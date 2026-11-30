@@ -3,11 +3,11 @@
   "mcp": {
     "nostr": {
       "type": "local",
-      "command": ["npx", "-y", "@nostrbook/mcp@latest"]
+      "command": ["npx", "-y", "@nostrbook/mcp@0.7.0"]
     },
     "openai-image": {
       "type": "local",
-      "command": ["npx", "-y", "@mindstone/mcp-server-openai-image"],
+      "command": ["npx", "-y", "@mindstone/mcp-server-openai-image@0.5.0"],
       "enabled": true,
       "timeout": 240000,
       "environment": {
