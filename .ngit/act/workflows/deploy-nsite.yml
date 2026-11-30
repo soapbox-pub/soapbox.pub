@@ -48,14 +48,21 @@ jobs:
         with:
           node-version: 22
 
-      # Ahead of the build, so a config nsyte will not accept costs seconds
-      # rather than failing at the end of a green-looking run.
-      - name: Install nsyte and validate the config
+      # A step of its own, so the secret is only ever in the environment of
+      # this check and of the publish step, never of a step that downloads or
+      # installs anything.
+      - name: Check the deploy secret is set
         env:
           NSYTE_BUNKER: ${{ secrets.NSYTE_BUNKER }}
         run: |
           set -eu
           : "${NSYTE_BUNKER:?NSYTE_BUNKER is not set; ask the ngit-ci operator to provision it for this repo alias.}"
+
+      # Ahead of the build, so a config nsyte will not accept costs seconds
+      # rather than failing at the end of a green-looking run.
+      - name: Install nsyte and validate the config
+        run: |
+          set -eu
 
           # Pin the binary as a FLOOR, not an exact version. An unversioned
           # install has been observed pulling 0.10.1, which emits legacy
@@ -77,9 +84,15 @@ jobs:
           # nsyte, and is exactly what kept failing here: the ~129 MB release
           # asset broke mid-transfer with "SSL_read: decryption failed or bad
           # record mac", identically on every attempt within a run, taking
-          # deploy-nsite down across every repo. Hence the loop, HTTP/1.1, and
-          # running the binary before trusting it.
+          # deploy-nsite down across every repo. Hence the loop and HTTP/1.1.
+          #
+          # The download is checked against a pinned sha256 before it is
+          # installed or run: the binary signs as the site's key in the publish
+          # step, so a tampered release must never get that far. The digest is
+          # GitHub's recorded one for the v0.28.0 asset, confirmed by hashing a
+          # download. Moving the floor means updating both values together.
           NSYTE_MIN_VERSION=0.28.0
+          NSYTE_SHA256=64faa5afcccea323c0dd61bd40d5ec9e6eac2952e75fa3c2e3fb668399047090
           # nsyte colours its version output with ANSI escapes even when piped.
           baked="$(NO_COLOR=1 nsyte --version 2>/dev/null \
                    | sed 's/\x1b\[[0-9;]*m//g' | awk 'NR == 1 { print $2 }')"
@@ -90,17 +103,20 @@ jobs:
             test -z "$baked" || echo "baked nsyte $baked is below $NSYTE_MIN_VERSION; downloading"
             NSYTE_URL="https://github.com/sandwichfarm/nsyte/releases/download/v${NSYTE_MIN_VERSION}/nsyte-linux-${NSYTE_MIN_VERSION}"
             ok=""
+            tmp="$(mktemp)"
             for attempt in 1 2 3 4 5; do
               if curl -fsSL --http1.1 --retry 2 --retry-delay 5 --retry-all-errors \
-                   --connect-timeout 20 --max-time 900 -o /usr/local/bin/nsyte "$NSYTE_URL" \
-                 && chmod +x /usr/local/bin/nsyte \
+                   --connect-timeout 20 --max-time 900 -o "$tmp" "$NSYTE_URL" \
+                 && echo "$NSYTE_SHA256  $tmp" | sha256sum -c --quiet - \
+                 && install -m 755 "$tmp" /usr/local/bin/nsyte \
                  && nsyte --version >/dev/null; then
                 ok=yes
                 break
               fi
-              echo "nsyte download attempt $attempt failed; retrying in 10s"
+              echo "nsyte download attempt $attempt failed (or its sha256 did not match); retrying in 10s"
               sleep 10
             done
+            rm -f "$tmp"
             test -n "$ok" || { echo "could not download a working nsyte after 5 attempts"; exit 1; }
           fi
           nsyte --version
