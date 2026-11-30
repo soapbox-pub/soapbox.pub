@@ -15,7 +15,6 @@ import BlogPostPage from "./pages/blog/BlogPostPage";
 import AuthorPage from "./pages/blog/AuthorPage";
 import Search from "./pages/Search";
 import NotFound from "./pages/NotFound";
-import CustomNipPage from "./pages/CustomNipPage";
 import ShakespeareResources from "./pages/ShakespeareResources";
 import ShakespeareCommunity from "./pages/ShakespeareCommunity";
 import SoapboxSessions from "./pages/SoapboxSessions";
@@ -72,7 +71,6 @@ export function AppRouter() {
         <Route path="/blog/author/:slug" element={<AuthorPage />} />
         <Route path="/blog/is-it-your-community-or-not" element={<Navigate to="/blog/how-to-self-host-armada" replace />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
-        <Route path="/nip/:naddr" element={<CustomNipPage />} />
         <Route path="/shakespeare-resources" element={<ShakespeareResources />} />
         <Route path="/shakespeare-community" element={<ShakespeareCommunity />} />
         {/* Redirect common variations to shakespeare-resources */}
