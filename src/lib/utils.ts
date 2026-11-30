@@ -17,3 +17,18 @@ export function shuffleArray<T>(array: T[]): T[] {
   }
   return shuffled;
 }
+
+/**
+ * Returns the URL if it is an absolute http(s) URL, or undefined otherwise.
+ * Use it for links built from untrusted data, such as Nostr event tags, so a
+ * `javascript:` or `data:` URL never ends up in an href.
+ */
+export function httpUrl(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  try {
+    const { protocol } = new URL(url);
+    return protocol === 'http:' || protocol === 'https:' ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}

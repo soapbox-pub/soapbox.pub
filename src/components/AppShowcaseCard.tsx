@@ -24,6 +24,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import type { AppSubmission } from '@/hooks/useAppSubmissions';
+import { httpUrl } from '@/lib/utils';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useNostrPublish } from '@/hooks/useNostrPublish';
 import { useNostr } from '@nostrify/react';
@@ -77,6 +78,10 @@ export function AppShowcaseCard({ app, onEdit, showModerationControls, hideAppro
     }
   })();
   const isModerator = user?.pubkey === MODERATOR_HEX;
+
+  // Submissions come from anyone's events, so only link to http(s) URLs.
+  const websiteUrl = httpUrl(app.websiteUrl);
+  const repositoryUrl = httpUrl(app.repositoryUrl);
 
   // Check if this is a Halloween submission by looking for Halloween tags
   const isHalloweenSubmission = app.appTags.includes('Halloween Hackathon 2025');
@@ -407,7 +412,7 @@ export function AppShowcaseCard({ app, onEdit, showModerationControls, hideAppro
       <div className="relative">
         {/* App Screenshot */}
         <a
-          href={app.websiteUrl}
+          href={websiteUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="block aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-t-lg overflow-hidden cursor-pointer"
@@ -633,16 +638,18 @@ export function AppShowcaseCard({ app, onEdit, showModerationControls, hideAppro
               className="h-6 hover:opacity-80 transition-opacity"
             />
           </a>
-          <Button variant="outline" size="sm" asChild>
-            <a
-              href={app.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Visit app"
-            >
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </Button>
+          {websiteUrl && (
+            <Button variant="outline" size="sm" asChild>
+              <a
+                href={websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Visit app"
+              >
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </Button>
+          )}
           {app.repositoryUrl.startsWith('nostr://') ? (
             <Button
               variant="outline"
@@ -658,10 +665,10 @@ export function AppShowcaseCard({ app, onEdit, showModerationControls, hideAppro
             >
               <GitBranch className="w-4 h-4" />
             </Button>
-          ) : (
+          ) : repositoryUrl && (
             <Button variant="outline" size="sm" asChild>
               <a
-                href={app.repositoryUrl}
+                href={repositoryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="View repository"
