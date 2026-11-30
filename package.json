@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "npm i && vite",
-    "build": "npm i && PRERENDER=1 vite build && mv dist/404/index.html dist/404.html && rmdir dist/404 && npm run generate-search-index",
+    "build": "PRERENDER=1 vite build && mv dist/404/index.html dist/404.html && rmdir dist/404 && npm run generate-search-index",
     "build:prerender": "npm run build",
-    "test": "npm i && tsc -p tsconfig.app.json --noEmit && eslint && vitest run && npm run build",
+    "test": "tsc -p tsconfig.app.json --noEmit && eslint && vitest run && npm run build",
     "update-routes": "node scripts/update-routes.mjs",
     "generate-sitemap": "node scripts/generate-sitemap.mjs",
     "generate-search-index": "node scripts/generate-search-index.mjs"
