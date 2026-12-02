@@ -77,7 +77,7 @@ export default function Shakespeare1WeekUpdate() {
 
               <div className="bg-white p-4 rounded-lg border border-purple-200 mb-4">
                 <p className="text-sm">
-                  <strong>By:</strong> <a href="https://njump.me/npub105em547c5m5gdxslr4fp2f29jav54sxml6cpk6gda7xyvxuzmv6s84a642" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@TravelTelly</a>
+                  <strong>By:</strong> <a href="https://ditto.pub/npub105em547c5m5gdxslr4fp2f29jav54sxml6cpk6gda7xyvxuzmv6s84a642" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@TravelTelly</a>
                 </p>
                 <p className="text-sm text-gray-600 mt-2">
                   Share your experiences and discover amazing places on Nostr
@@ -116,7 +116,7 @@ export default function Shakespeare1WeekUpdate() {
 
               <div className="bg-white p-4 rounded-lg border border-blue-200 mb-4">
                 <p className="text-sm">
-                  <strong>By:</strong> <a href="https://njump.me/nprofile1qqs9kqvr4dkruv3t7n2pc6e6a7v9v2s5fprmwjv4gde8c4fe5y29v0sd595dt" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@QW</a>
+                  <strong>By:</strong> <a href="https://ditto.pub/nprofile1qqs9kqvr4dkruv3t7n2pc6e6a7v9v2s5fprmwjv4gde8c4fe5y29v0sd595dt" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@QW</a>
                 </p>
                 <p className="text-sm text-gray-600 mt-2">
                   Pacman-style game built with Shakespeare
@@ -155,7 +155,7 @@ export default function Shakespeare1WeekUpdate() {
 
               <div className="bg-white p-4 rounded-lg border border-green-200 mb-4">
                 <p className="text-sm">
-                  <strong>By:</strong> <a href="https://njump.me/npub1ygzsm5m9ndtgch9n22cwsx2clwvxhk2pqvdfp36t5lmdyjqvz84qkca2m5" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@Keith Meola</a>
+                  <strong>By:</strong> <a href="https://ditto.pub/npub1ygzsm5m9ndtgch9n22cwsx2clwvxhk2pqvdfp36t5lmdyjqvz84qkca2m5" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@Keith Meola</a>
                 </p>
                 <p className="text-sm text-gray-600 mt-2">
                   Peer-to-peer betting with Lightning on Nostr

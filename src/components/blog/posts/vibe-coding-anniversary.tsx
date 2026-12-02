@@ -170,7 +170,7 @@ export default function VibeCodeAnniversary() {
       <h2>Chorus: The Proof of Concept</h2>
 
       <p>
-        In June, a group of us gathered for the <a href="https://oslofreedomforum.com/" target="_blank" rel="noopener noreferrer">Oslo Freedom Forum</a> with an ambitious goal: build a Facebook-style groups app with an eCash wallet. The team included <a href="https://njump.me/npub12rv5lskctqxxs2c8rf2zlzc7xx3qpvzs3w4etgemaez9aw5es82qumrgvj" target="_blank" rel="noopener noreferrer">Calle</a> from <a href="https://cashu.space/" target="_blank" rel="noopener noreferrer">Cashu</a>, <a href="https://njump.me/npub1zuuajd7u3sx8xu92yav9jwxpr839cs0kc3q6t56vd5u9q033xmhsk6c2uc" target="_blank" rel="noopener noreferrer">JeffG</a> from <a href="https://whitenoise.fyi/" target="_blank" rel="noopener noreferrer">White Noise</a>, <a href="https://njump.me/npub1wmr34t36fy03m8hvgl96zl3znndyzyaqhwmwdtshwmtkg03fetaqhjg240" target="_blank" rel="noopener noreferrer">Rabble</a> and <a href="https://njump.me/npub1pmwz736ys3mfhjdld4r36xqwfc5qkz7dwxdkmfu3qqd7kucvludscagq9x" target="_blank" rel="noopener noreferrer">Liz</a> from <a href="https://nos.social/" target="_blank" rel="noopener noreferrer">Nos</a>, and us from Soapbox. <a href="https://njump.me/npub1sg6plzptd64u62a878hep2kev88swjh3tw00gjsfl8f237lmu63q0uf63m" target="_blank" rel="noopener noreferrer">Jack Dorsey</a> advised.
+        In June, a group of us gathered for the <a href="https://oslofreedomforum.com/" target="_blank" rel="noopener noreferrer">Oslo Freedom Forum</a> with an ambitious goal: build a Facebook-style groups app with an eCash wallet. The team included <a href="https://ditto.pub/npub12rv5lskctqxxs2c8rf2zlzc7xx3qpvzs3w4etgemaez9aw5es82qumrgvj" target="_blank" rel="noopener noreferrer">Calle</a> from <a href="https://cashu.space/" target="_blank" rel="noopener noreferrer">Cashu</a>, <a href="https://ditto.pub/npub1zuuajd7u3sx8xu92yav9jwxpr839cs0kc3q6t56vd5u9q033xmhsk6c2uc" target="_blank" rel="noopener noreferrer">JeffG</a> from <a href="https://whitenoise.fyi/" target="_blank" rel="noopener noreferrer">White Noise</a>, <a href="https://ditto.pub/npub1wmr34t36fy03m8hvgl96zl3znndyzyaqhwmwdtshwmtkg03fetaqhjg240" target="_blank" rel="noopener noreferrer">Rabble</a> and <a href="https://ditto.pub/npub1pmwz736ys3mfhjdld4r36xqwfc5qkz7dwxdkmfu3qqd7kucvludscagq9x" target="_blank" rel="noopener noreferrer">Liz</a> from <a href="https://nos.social/" target="_blank" rel="noopener noreferrer">Nos</a>, and us from Soapbox. <a href="https://ditto.pub/npub1sg6plzptd64u62a878hep2kev88swjh3tw00gjsfl8f237lmu63q0uf63m" target="_blank" rel="noopener noreferrer">Jack Dorsey</a> advised.
       </p>
 
       <p><strong>We shipped in five days.</strong></p>
@@ -481,7 +481,7 @@ export default function VibeCodeAnniversary() {
                 size="lg"
                 variant="outline"
               >
-                <a href="https://njump.me/npub1equmepvyduj0c6mhw4y0ue2xwgmh7nxz5px2kxwdmmr4ktutfk7shq592d" target="_blank" rel="noopener noreferrer">
+                <a href="https://ditto.pub/npub1equmepvyduj0c6mhw4y0ue2xwgmh7nxz5px2kxwdmmr4ktutfk7shq592d" target="_blank" rel="noopener noreferrer">
                   Follow Quilly on Nostr
                   <ExternalLink className="w-4 h-4 ml-2" />
                 </a>

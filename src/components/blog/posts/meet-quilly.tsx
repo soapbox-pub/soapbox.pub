@@ -357,7 +357,7 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
                 asChild
                 className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
               >
-                <a href="https://njump.me/npub1equmepvyduj0c6mhw4y0ue2xwgmh7nxz5px2kxwdmmr4ktutfk7shq592d" target="_blank" rel="noopener noreferrer">
+                <a href="https://ditto.pub/npub1equmepvyduj0c6mhw4y0ue2xwgmh7nxz5px2kxwdmmr4ktutfk7shq592d" target="_blank" rel="noopener noreferrer">
                   Follow on Nostr →
                 </a>
               </Button>

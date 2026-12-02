@@ -532,7 +532,7 @@ function FeedPost({ event }: { event: NostrEvent }) {
   const picture = author?.metadata?.picture;
   const timeAgo = getTimeAgo(event.created_at);
   const nevent = nip19.neventEncode({ id: event.id, author: event.pubkey });
-  const njumpUrl = `https://njump.me/${nevent}`;
+  const dittoUrl = `https://ditto.pub/${nevent}`;
 
   // Simple content rendering - strip URLs and hashtags for preview
   const content = event.content
@@ -542,7 +542,7 @@ function FeedPost({ event }: { event: NostrEvent }) {
     .slice(0, 200);
 
   return (
-    <a href={njumpUrl} target="_blank" rel="noopener noreferrer" className="block h-full">
+    <a href={dittoUrl} target="_blank" rel="noopener noreferrer" className="block h-full">
       <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
         <CardContent className="pt-4 h-full">
           <div className="flex items-start gap-3 h-full">
