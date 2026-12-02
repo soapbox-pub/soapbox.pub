@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { TeamFollowPack } from "@/components/TeamFollowPack";
+import { TeamSection } from "@/components/TeamSection";
 import { ExternalLink, FileText } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { cn } from "@/lib/utils";
@@ -250,13 +250,7 @@ export default function About() {
         {/* Team Section */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
-            <TeamFollowPack
-              naddr="naddr1qvzqqqyckypzpyexz3t34l966ngh5xg7u2q788hthdqmj0av3lv8s2tz9t43zt6dqqxxkdrsx4mnqm3jxfeh2ess5pyrw"
-              excludePubkeys={[
-                // Quilly
-                "c839bc85846f24fc6b777548fe654672377f4cc2a04cab19cddec75b2f8b4dbd",
-              ]}
-            />
+            <TeamSection />
           </div>
         </section>
 
