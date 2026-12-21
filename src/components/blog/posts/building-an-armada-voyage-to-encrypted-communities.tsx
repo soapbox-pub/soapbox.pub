@@ -493,7 +493,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
         />
         <figcaption>
           A community is just an owner, some channels, and a handful of relays.
-          Swap the relays, keep the community, there's no server to lose.
+          Swap the relays, keep the community.
         </figcaption>
       </figure>
 
@@ -556,12 +556,11 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
       <figure className="m-0">
         <img
           src="/assets/blog/building-an-armada-voyage-to-encrypted-communities/armada-create-community.png"
-          alt="Armada's create-community dialog: 'gather your crew, start an encrypted community — serverless and end-to-end-encrypted'"
+          alt="Armada's create-community dialog: 'gather your crew, start an encrypted community'"
           className="w-full max-w-md mx-auto rounded-lg"
         />
         <figcaption>
-          Starting a community in Armada. No host, no server to trust, your key
-          is your membership, and you become the owner.
+          Starting a community in Armada. Your key is your membership, and you become the owner.
         </figcaption>
       </figure>
 

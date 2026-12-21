@@ -670,8 +670,7 @@ export default function BestDiscordAlternatives2026() {
         a platform-wide ban is technically impossible. Communities get the same
         treatment: a Concord community publishes to several independent relays at
         once, and if one relay drops the community or goes down, clients reroute to
-        the others and nothing is lost. There is no server to seize and no
-        headquarters to pressure. Guilded's shutdown is the cautionary tale on the
+        the others and nothing is lost. There is no headquarters to pressure. Guilded's shutdown is the cautionary tale on the
         other side of this: when a company owns your community, it can end it.
       </p>
 

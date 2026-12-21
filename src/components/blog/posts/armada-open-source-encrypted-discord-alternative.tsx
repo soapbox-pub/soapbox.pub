@@ -378,8 +378,7 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
         key that decrypts them. If a relay goes down or kicks the community
         off, clients reroute to the remaining relays and the conversation
         continues with nothing lost. Anyone can add more relays, including
-        one they run themselves. There is no server to seize and no
-        headquarters to pressure.
+        one they run themselves. There is no headquarters to pressure.
       </p>
 
       <h2>Sign Up Without a Phone Number, Email, or ID</h2>

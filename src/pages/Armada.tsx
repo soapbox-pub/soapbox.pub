@@ -266,7 +266,7 @@ export default function Armada() {
       '@type': 'SoftwareApplication',
       name: 'Armada',
       description:
-        'A Discord-style chat app built on Nostr with end-to-end encrypted communities powered by the Concord protocol. Servers, channels, voice, and moderation, with no company and no central server. Built by Team Soapbox.',
+        'A Discord-style chat app built on Nostr with end-to-end encrypted communities powered by the Concord protocol. Servers, channels, voice, and moderation, with no company in the middle. Built by Team Soapbox.',
       applicationCategory: 'CommunicationApplication',
       operatingSystem: 'Web, Android, macOS, Linux, Windows',
       softwareVersion: '0.37',

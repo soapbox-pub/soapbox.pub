@@ -10,7 +10,7 @@ export const meta: BlogPostMeta = {
   slug: 'master-at-arms-self-hosted-automod',
   title: 'Self-hosted auto-moderation for Armada: meet Master-at-Arms',
   excerpt:
-    "Armada Communities are serverless and end-to-end encrypted, so the relay can't moderate for you. Here is the bot we built to watch every message and act on spam in seconds, and how to run it yourself.",
+    "Armada Communities are end-to-end encrypted, so the relay can't moderate for you. Here is the bot we built to watch every message and act on spam in seconds, and how to run it yourself.",
   coverImage: '/assets/blog/master-at-arms-self-hosted-automod/cover.jpg',
   date: '2026-08-02',
   author: {
@@ -154,8 +154,7 @@ export default function MasterAtArmsSelfHostedAutomod() {
         <Link to="/blog/building-an-armada-voyage-to-encrypted-communities">
           Armada Communities
         </Link>{' '}
-        are serverless by default and Armada Communities are end to end
-        encrypted. This makes moderation unique. Because of this, a
+        are end to end encrypted. This makes moderation unique. Because of this, a
         relay could want to block spam and still be blind to it. The only actors
         who see a message in plaintext are the members of that community and the
         clients holding their keys.
