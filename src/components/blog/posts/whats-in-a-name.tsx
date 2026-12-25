@@ -34,10 +34,10 @@ export const meta: BlogPostMeta = {
 export default function WhatsInAName() {
   return (
     <article className="prose prose-lg max-w-none">
-      <blockquote className="border-l-4 border-purple-600 pl-4 italic text-xl text-gray-700 my-8">
+      <blockquote className="pl-4 italic text-xl text-soap-ink my-8 bg-soap-mist rounded-2xl">
         "What's in a name? That which we call a rose<br />
         By any other name would smell as sweet."<br />
-        <footer className="text-sm text-gray-600 mt-2 not-italic">— William Shakespeare, <em>Romeo and Juliet</em></footer>
+        <footer className="text-sm text-soap-ink/80 mt-2 not-italic">— William Shakespeare, <em>Romeo and Juliet</em></footer>
       </blockquote>
 
       <p>
@@ -60,28 +60,28 @@ export default function WhatsInAName() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-gray-200 bg-gray-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6 font-mono text-sm">
             <div className="space-y-4">
               <div>
-                <div className="text-gray-600 font-semibold mb-1">System:</div>
-                <div className="text-gray-800">You are Shakespeare, an expert software extraordinaire. Your goal is to work on the project in the current directory according to the user's request...</div>
+                <div className="text-soap-ink/80 font-semibold mb-1">System:</div>
+                <div className="text-soap-ink">You are Shakespeare, an expert software extraordinaire. Your goal is to work on the project in the current directory according to the user's request...</div>
               </div>
               <div>
-                <div className="text-blue-600 font-semibold mb-1">User:</div>
-                <div className="text-gray-800">Build me a blog about cats</div>
-              </div>
-              <div>
-                <div className="text-purple-600 font-semibold mb-1">Assistant:</div>
-                <div className="text-gray-800">I'll create a beautiful cat blog for you. Let me start by exploring the project structure...</div>
-              </div>
-              <div>
-                <div className="text-gray-600 font-semibold mb-1">Tool:</div>
-                <div className="text-gray-800">[text_editor_view results showing file structure]</div>
+                <div className="text-soap-line font-semibold mb-1">User:</div>
+                <div className="text-soap-ink">Build me a blog about cats</div>
               </div>
               <div>
                 <div className="text-purple-600 font-semibold mb-1">Assistant:</div>
-                <div className="text-gray-800">Now I'll create the blog components...</div>
+                <div className="text-soap-ink">I'll create a beautiful cat blog for you. Let me start by exploring the project structure...</div>
+              </div>
+              <div>
+                <div className="text-soap-ink/80 font-semibold mb-1">Tool:</div>
+                <div className="text-soap-ink">[text_editor_view results showing file structure]</div>
+              </div>
+              <div>
+                <div className="text-purple-600 font-semibold mb-1">Assistant:</div>
+                <div className="text-soap-ink">Now I'll create the blog components...</div>
               </div>
             </div>
           </CardContent>
@@ -132,7 +132,7 @@ export default function WhatsInAName() {
         <img
           src="/assets/blog/whats-in-a-name/monkey-on-a-typewriter-building-apps-in-shakespeare.png"
           alt="Monkey on a typewriter building apps in Shakespeare"
-          className="rounded-lg shadow-lg w-full"
+          className="rounded-2xl w-full"
         />
       </div>
 
@@ -218,15 +218,15 @@ export default function WhatsInAName() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-blue-200 bg-blue-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h3 className="text-xl font-bold text-gray-900 mb-3">The Beauty of Free Culture</h3>
-            <p className="text-gray-700 mb-3">
+            <h3 className="text-xl font-bold text-soap-ink mb-3">The Beauty of Free Culture</h3>
+            <p className="text-soap-ink mb-3">
               When creative works are free, culture flourishes. Artists can build on each other's work, creating
               new perspectives and reaching new audiences. The same principle applies to software and AI.
             </p>
-            <p className="text-sm text-gray-600 mb-4">
-              Learn more in our post: <a href="/blog/free-software-free-societies" className="text-blue-600 hover:underline">Free Software: Free Societies</a>
+            <p className="text-sm text-soap-ink/80 mb-4">
+              Learn more in our post: <a href="/blog/free-software-free-societies" className="text-soap-line hover:underline">Free Software: Free Societies</a>
             </p>
             <div className="aspect-video">
               <iframe
@@ -289,7 +289,7 @@ export default function WhatsInAName() {
       </p>
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-[#6b41cf]">
           <h2 className="text-4xl font-bold text-white mb-6">
             Start Creating Today
           </h2>
@@ -301,7 +301,7 @@ export default function WhatsInAName() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button
               size="lg"
-              className="bg-white text-purple-700 hover:bg-purple-50 px-8 py-4 text-lg font-semibold"
+              className="bg-white text-purple-700 hover:bg-soap-yellow px-8 py-4 text-lg font-semibold"
               asChild
             >
               <a

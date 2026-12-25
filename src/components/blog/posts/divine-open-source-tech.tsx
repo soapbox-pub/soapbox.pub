@@ -52,10 +52,10 @@ export default function DivineOpenSourceTech() {
   return (
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-12">
-        <div className="bg-gradient-to-r from-violet-600 to-purple-800 rounded-3xl p-8 text-white">
-          <h1 className="text-4xl font-bold text-white mb-4">
+        <div className="rounded-3xl p-8 text-white bg-[#6b41cf]">
+          <h2 className="text-4xl font-bold text-white mb-4">
             Building Divine with MKStack
-          </h1>
+          </h2>
           <p className="text-xl text-violet-100 max-w-3xl">
             How Soapbox's open source technology stack powers a modern, decentralized video platform
           </p>
@@ -87,18 +87,18 @@ export default function DivineOpenSourceTech() {
       </p>
 
       <div className="not-prose my-12">
-        <h3 className="text-2xl font-bold text-gray-900 mb-8">
+        <h3 className="text-2xl font-bold text-soap-ink mb-8">
           MKStack Technical Stack
         </h3>
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50">
+          <Card className="border-border bg-soap-yellow/25">
             <CardHeader>
               <CardTitle className="text-orange-800 text-lg flex items-center">
                 <Globe className="w-5 h-5 mr-2" />
                 Nostr Integration
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• Nostrify for protocol handling</li>
                 <li>• Built-in relay management</li>
@@ -108,14 +108,14 @@ export default function DivineOpenSourceTech() {
             </CardContent>
           </Card>
 
-          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
               <CardTitle className="text-purple-800 text-lg flex items-center">
                 <Code className="w-5 h-5 mr-2" />
                 Modern Design System
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• React 18 with TypeScript</li>
                 <li>• ShadCN UI components</li>
@@ -125,14 +125,14 @@ export default function DivineOpenSourceTech() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
-              <CardTitle className="text-blue-800 text-lg flex items-center">
+              <CardTitle className="text-soap-line text-lg flex items-center">
                 <Zap className="w-5 h-5 mr-2" />
                 Performance Optimized
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• Vite for fast builds</li>
                 <li>• React Query for caching</li>
@@ -142,14 +142,14 @@ export default function DivineOpenSourceTech() {
             </CardContent>
           </Card>
 
-          <Card className="border-green-200 bg-gradient-to-br from-green-50 to-green-100/50">
+          <Card className="border-border bg-soap-lime/25">
             <CardHeader>
               <CardTitle className="text-green-800 text-lg flex items-center">
                 <GitBranch className="w-5 h-5 mr-2" />
                 Developer Experience
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• TypeScript for type safety</li>
                 <li>• ESLint and testing built-in</li>
@@ -209,24 +209,24 @@ export default function DivineOpenSourceTech() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-2 border-violet-200 bg-gradient-to-br from-violet-50 to-violet-100/50">
+        <Card className="border-2 border-border bg-soap-mist">
           <CardHeader>
             <CardTitle className="text-2xl text-violet-900">
               Build a Nostr Video App in Minutes
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-gray-700">
+            <p className="text-soap-ink">
               With Shakespeare and MKStack, you can prototype and deploy Nostr applications faster than ever:
             </p>
-            <ol className="text-gray-700 space-y-2">
+            <ol className="text-soap-ink space-y-2">
               <li><strong>1. Describe Your Idea:</strong> "Build a video sharing app with hashtag feeds"</li>
               <li><strong>2. AI Generates Code:</strong> Shakespeare creates components, hooks, and pages using MKStack</li>
               <li><strong>3. Customize Freely:</strong> Edit code directly or continue refining with AI</li>
               <li><strong>4. Deploy Instantly:</strong> One command publishes your app to Nostr and decentralized hosting</li>
             </ol>
             <div className="flex flex-col sm:flex-row gap-4 mt-6">
-              <Button size="lg" className="bg-violet-600 hover:bg-violet-700 text-white" asChild>
+              <Button size="lg" className="bg-[#6b41cf] hover:bg-soap-ink text-white" asChild>
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   <Zap className="w-5 h-5 mr-2" />
                   Try Shakespeare
@@ -251,17 +251,17 @@ export default function DivineOpenSourceTech() {
       </p>
 
       <div className="not-prose my-12">
-        <div className="bg-gray-900 rounded-lg p-6 text-white">
+        <div className="bg-soap-ink rounded-2xl p-6 text-white">
           <div className="flex items-center mb-4">
             <GitBranch className="w-5 h-5 mr-2 text-green-400" />
             <span className="text-green-400 font-mono text-sm">Clone Divine</span>
           </div>
           <div className="space-y-3">
-            <p className="text-gray-300 text-sm mb-4">
+            <p className="text-white/85 text-sm mb-4">
               Fork the Divine repository and customize it to build your own video platform:
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-white text-gray-900 hover:bg-gray-100" asChild>
+              <Button size="lg" className="bg-white text-soap-ink hover:bg-soap-yellow" asChild>
                 <a
                   href="https://shakespeare.diy/clone?url=https%3A%2F%2Fgithub.com%2Fdivinevideo%2Fdivine-web.git"
                   target="_blank"
@@ -270,7 +270,7 @@ export default function DivineOpenSourceTech() {
                   <img src="https://shakespeare.diy/badge.svg" alt="Edit with Shakespeare" className="h-5" />
                 </a>
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900" asChild>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-soap-ink" asChild>
                 <a href="https://github.com/divinevideo/divine-web" target="_blank" rel="noopener noreferrer">
                   View Source Code
                   <ExternalLink className="w-4 h-4 ml-2" />
@@ -359,16 +359,16 @@ export default function DivineOpenSourceTech() {
       </p>
 
       <div className="not-prose my-12">
-        <div className="bg-gray-50 rounded-lg p-6 border-2 border-gray-200">
-          <h3 className="text-xl font-bold text-gray-900 mb-4">Two Ways to Start</h3>
+        <div className="bg-soap-mist rounded-2xl p-6 border-2 border-border">
+          <h3 className="text-xl font-bold text-soap-ink mb-4">Two Ways to Start</h3>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="text-lg font-semibold text-gray-900 mb-2">
+              <h4 className="text-lg font-semibold text-soap-ink mb-2">
                 <Badge className="mb-2">Beginner-Friendly</Badge>
                 <br />
                 Use Shakespeare (Browser-Based)
               </h4>
-              <p className="text-gray-700 text-sm mb-3">
+              <p className="text-soap-ink text-sm mb-3">
                 No installation required. Build with AI assistance directly in your browser.
               </p>
               <Button asChild>
@@ -379,12 +379,12 @@ export default function DivineOpenSourceTech() {
               </Button>
             </div>
             <div>
-              <h4 className="text-lg font-semibold text-gray-900 mb-2">
+              <h4 className="text-lg font-semibold text-soap-ink mb-2">
                 <Badge className="mb-2">Advanced</Badge>
                 <br />
                 Clone the Repository
               </h4>
-              <p className="text-gray-700 text-sm mb-3">
+              <p className="text-soap-ink text-sm mb-3">
                 Full control with local development using Git and your favorite editor.
               </p>
               <Button variant="outline" asChild>
@@ -411,7 +411,7 @@ export default function DivineOpenSourceTech() {
         <li><strong>Additional NIPs:</strong> Support for new protocol features as they're standardized</li>
       </ul>
 
-      <hr className="my-12 border-gray-200" />
+      <hr className="my-12 border-border" />
 
       <FAQSection
         items={[
@@ -481,7 +481,7 @@ export default function DivineOpenSourceTech() {
       </p>
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-violet-600 to-purple-800 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-[#6b41cf]">
           <h2 className="text-4xl font-bold text-white mb-6">
             Start Building Today
           </h2>
@@ -492,7 +492,7 @@ export default function DivineOpenSourceTech() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button
               size="lg"
-              className="bg-white text-violet-700 hover:bg-violet-50 px-8 py-4 text-lg font-semibold"
+              className="bg-white text-violet-700 hover:bg-soap-yellow px-8 py-4 text-lg font-semibold"
               asChild
             >
               <a

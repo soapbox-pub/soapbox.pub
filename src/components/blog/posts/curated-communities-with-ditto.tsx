@@ -30,7 +30,7 @@ export const meta: BlogPostMeta = {
 export default function CuratedCommunitiesWithDitto() {
   return (
     <article className="prose prose-lg max-w-none">
-      <div className="not-prose mb-8 rounded-lg border border-violet-200 bg-gradient-to-r from-violet-50 to-purple-50 p-4">
+      <div className="not-prose mb-8 rounded-2xl border border-border p-4 bg-soap-mist">
         <p className="text-sm font-semibold text-violet-900 mb-1">A new version of Ditto is here!</p>
         <p className="text-sm text-violet-700">Ditto has been completely redesigned with themes, infinite content types, and more. <a href="/ditto" className="font-medium text-violet-600 underline hover:text-violet-800">Learn more about Ditto</a> or check out the latest updates on <a href="https://ditto.pub" target="_blank" rel="noopener noreferrer" className="font-medium text-violet-600 underline hover:text-violet-800">ditto.pub</a>.</p>
       </div>
@@ -81,6 +81,6 @@ export default function CuratedCommunitiesWithDitto() {
       <hr />
       <h2>Join the First Woman-Only Ditto server</h2>
       <p>Ditto is still in development, but you can sign up now for early access to the first community Ditto server: henhouse.social, a Nostr relay just for women! Learn more and apply to join:</p>
-      <a href="https://henhouse.social" className="inline-flex items-center justify-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">Sign Up For Early Access to Hen House</a></article>
+      <a href="https://henhouse.social" className="inline-flex items-center justify-center rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">Sign Up For Early Access to Hen House</a></article>
   );
 }

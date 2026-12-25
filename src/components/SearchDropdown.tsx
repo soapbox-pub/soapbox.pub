@@ -41,13 +41,13 @@ export function SearchDropdown({ query, onClose }: SearchDropdownProps) {
   return (
     <div className="max-h-[70vh] overflow-y-auto py-2">
       {!hasQuery && (
-        <div className="px-4 py-6 text-center text-sm text-gray-500">
+        <div className="px-4 py-6 text-center text-sm text-soap-ink/75">
           Search blog posts, tools, and pages.
         </div>
       )}
 
       {hasQuery && results.length === 0 && (
-        <div className="px-4 py-6 text-center text-sm text-gray-500">
+        <div className="px-4 py-6 text-center text-sm text-soap-ink/75">
           No results found.
         </div>
       )}
@@ -61,15 +61,15 @@ export function SearchDropdown({ query, onClose }: SearchDropdownProps) {
                 key={result.id}
                 type="button"
                 onClick={() => go(result.path)}
-                className="flex w-full items-start gap-3 rounded-md px-2 py-2 text-left transition-colors hover:bg-gray-50"
+                className="flex w-full items-start gap-3 rounded-2xl px-2 py-2 text-left transition-colors hover:bg-soap-yellow"
               >
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
+                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-soap-line" />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-medium text-gray-900">
+                  <div className="truncate text-base font-bold text-soap-ink">
                     {result.title}
                   </div>
                   {result.description && (
-                    <div className="truncate text-xs text-gray-500">
+                    <div className="truncate text-sm text-soap-ink/75">
                       {result.description}
                     </div>
                   )}
@@ -85,14 +85,14 @@ export function SearchDropdown({ query, onClose }: SearchDropdownProps) {
           <button
             type="button"
             onClick={seeAll}
-            className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-sm text-gray-600 transition-colors hover:bg-gray-50"
+            className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left text-sm text-soap-ink transition-colors hover:bg-soap-yellow"
           >
-            <Search className="h-4 w-4 text-gray-400" />
+            <Search className="h-4 w-4 text-soap-line" />
             <span>
               See all results for{' '}
-              <span className="font-medium text-gray-900">"{query.trim()}"</span>
+              <span className="font-medium text-soap-ink">"{query.trim()}"</span>
             </span>
-            <CornerDownLeft className="ml-auto h-3.5 w-3.5 text-gray-400" />
+            <CornerDownLeft className="ml-auto h-3.5 w-3.5 text-soap-line" />
           </button>
         </div>
       )}

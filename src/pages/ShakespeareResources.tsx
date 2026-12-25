@@ -1,35 +1,79 @@
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
+import { Bot, CodeXml, FolderInput, GitBranch, KeyRound, Rocket, type LucideIcon } from 'lucide-react';
+import { Layout } from '@/components/Layout';
+import { Band, Heading, Pill, Pills } from '@/components/site';
+import { PageHero } from '@/components/network/PageHero';
+import { NetworkField, productNode, type FieldEdge, type FieldNode } from '@/components/network/NetworkField';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { BlogList } from '@/components/blog/BlogList';
 import { ShakespeareMailchimpForm } from '@/components/ShakespeareMailchimpForm';
+import { YouTubeEmbed } from '@/components/YouTubeEmbed';
 import { useSEO } from '@/hooks/useSEO';
 import { getAllPostsIncludingResources } from '@/lib/blog/utils';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger
-} from '@/components/ui/accordion';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import {
-  BookOpen,
-  MessageSquare,
-  Sparkles,
-  Play,
-  MessageCircle,
-  Calendar,
-  Award,
-  Users,
-  ArrowRight,
-  ExternalLink,
-  Hash,
-} from 'lucide-react';
-import { YouTubeEmbed } from '@/components/YouTubeEmbed';
+
+/** What the videos cover, around Shakespeare. */
+const topics: Array<{ id: string; label: string; icon: LucideIcon; x: number; y: number; r: number; color: string }> = [
+  { id: 'import', label: 'Importing projects', icon: FolderInput, x: 185, y: 185, r: 98, color: '#19e0ea' },
+  { id: 'git', label: 'Version control', icon: GitBranch, x: 480, y: 95, r: 80, color: '#ffffff' },
+  { id: 'code', label: 'Editing code', icon: CodeXml, x: 780, y: 185, r: 102, color: '#a6db3c' },
+  { id: 'deploy', label: 'Deploying', icon: Rocket, x: 795, y: 555, r: 104, color: '#19e0ea' },
+  { id: 'models', label: 'AI models', icon: Bot, x: 485, y: 690, r: 80, color: '#ffffff' },
+  { id: 'providers', label: 'AI providers', icon: KeyRound, x: 180, y: 575, r: 100, color: '#a6db3c' },
+];
+const topicNodes: FieldNode[] = [
+  ...topics.map(({ id, label, icon: Icon, x, y, r, color }): FieldNode => ({
+    id, label, x, y, r, color, rim: true,
+    inside: <Icon className="h-[46%] w-[46%] text-soap-ink" strokeWidth={2} aria-hidden="true" />,
+  })),
+  productNode('shakespeare', 480, 385, 158, { to: '/shakespeare', label: undefined }),
+];
+const topicEdges: FieldEdge[] = topics.map((t) => ({ a: 'shakespeare', b: t.id }));
+
+const faqData = [
+  {
+    question: "What is Shakespeare?",
+    answer: "Shakespeare is an AI-powered website builder that runs directly in your web browser. Describe the website you want, and Shakespeare builds it while you watch a live preview. You can view and edit the code, and share your site with a unique URL."
+  },
+  {
+    question: "Do I need coding experience to use Shakespeare?",
+    answer: "No. Shakespeare is for beginners and experienced developers alike. Describe your app in the chat, and Shakespeare writes the code. Developers can also view and edit the code directly."
+  },
+  {
+    question: "How much does Shakespeare cost?",
+    answer: "Shakespeare itself is free. It's a tool for using AI models, and the models charge by usage. Some are practically free (Google's Gemini Flash, for example) and others cost more (Claude Sonnet 4, for example). We can't change their pricing, but you can choose which model to use and configure your own providers. If you don't want to set up a provider, we offer a default one with several price points."
+  },
+  {
+    question: "What types of websites can I build with Shakespeare?",
+    answer: "Most kinds: portfolios, business sites, e-commerce stores, blogs, dashboards, social media apps, and more. It can make a simple landing page or a complex web app. Shakespeare is especially good at Nostr sites, including clients, explorers, and other tools that use the protocol."
+  },
+  {
+    question: "What can't I build with Shakespeare?",
+    answer: "Shakespeare only builds sites that run in the browser. You can't build backend services, mobile apps, or desktop apps with it. We also don't recommend it for sites that handle sensitive or private user data."
+  },
+  {
+    question: "What AI providers does Shakespeare support?",
+    answer: "Shakespeare supports OpenRouter, OpenAI, Anthropic, xAI, PayPerQ, Z.ai, Moonshot, and custom providers that you add. There's also a default provider if you don't want to set one up."
+  },
+  {
+    question: "Can I import existing projects into Shakespeare?",
+    answer: "Yes. Shakespeare can import code from GitHub, GitLab, Nostr repositories, and .zip files. You can work on existing projects with AI and submit pull requests back to the original repositories."
+  },
+  {
+    question: "Can I download my website's source code?",
+    answer: "Yes. You can download all of the source code as a ZIP file, deploy it wherever you want, or keep working on it on your own computer. You can also sync it with your GitHub or GitLab account for version control and collaboration."
+  },
+  {
+    question: "Where is my data stored?",
+    answer: "Shakespeare runs entirely in your web browser, so your data is stored locally on your device. We don't store your personal data or website content on our servers. If you choose to sign in with a Nostr key, your Nostr events will be submitted to relays."
+  },
+  {
+    question: "What makes Shakespeare different from other website builders?",
+    answer: "You aren't locked into a platform, your data stays yours, and you can choose between competing AI providers. Shakespeare is also open source, and it's built to work with decentralized, censorship-resistant systems."
+  }
+];
+
+const community = ['Live chat with builders', 'Workshops and events', 'The #ShakespeareDIY feed', 'The ambassador program', 'Channels by topic'];
 
 export default function ShakespeareResources() {
-  // Set custom SEO for Shakespeare Resources page
   useSEO({
     title: 'Shakespeare Resources - FAQ & Guides | Soapbox',
     description: 'Complete resource hub for Shakespeare AI website builder. Find answers to frequently asked questions and explore tutorials on how to make the most of Shakespeare.',
@@ -38,263 +82,86 @@ export default function ShakespeareResources() {
     image: '/assets/images/shakespeare-screenshots/resrouce-center.png',
   });
 
-  // Filter blog posts tagged with "shakespeare-resource"
-  const shakespearePosts = getAllPostsIncludingResources().filter(post =>
-    post.tags?.includes('shakespeare-resource')
-  );
-
-  const faqData = [
-    {
-      question: "What is Shakespeare and how does it work?",
-      answer: "Shakespeare is an AI-powered website builder that runs directly in your web browser. Simply describe what type of website you want, and Shakespeare creates it in real-time with a live preview system. You can even view and edit the code, and share your site with a unique URL."
-    },
-    {
-      question: "Do I need coding experience to use Shakespeare?",
-      answer: "No coding experience is required! Shakespeare is designed for everyone - from complete beginners to experienced developers. You interact with the AI using natural language, just like having a conversation with a skilled web developer. However, if you wish to view and edit the code directly, it's availeable for those with coding knowledge."
-    },
-    {
-      question: "How much does Shakespeare cost?",
-      answer: "Shakespeare itself is free, we simply provide a tool to access AI models. The models themselves charge based on usage, ranging from practically free (ex. Google's Gemini Flash) to more premium options (ex. Claude Sonnet 4). We cannot change their pricing, but you can choose which model to use and configure your own providers. For users who do not wish to set up their own AI providers, we offer a default provider with multiple price points."
-    },
-    {
-      question: "What types of websites can I build with Shakespeare?",
-      answer: "You can build virtually any type of website: portfolios, business sites, e-commerce stores, blogs, dashboards, social media apps, and more. Shakespeare can create everything from simple landing pages to complex web applications. Shakespeare specializes in building Nostr sites, and is capable of creating Nostr clients, explorers, and other tools that interact with the Nostr protocol."
-    },
-    {
-      question: "What types of things can I NOT build with Shakespeare?",
-      answer: "Shakespeare is only for builing sites that run in the browser. You cannot build backend services, mobile apps, or desktop applications. Additionally, we do not reccomend using Shakespeare for building sites to transmit any sensitive or private user data."
-    },
-    {
-      question: "What AI providers does Shakespeare support?",
-      answer: "Shakespeare supports OpenRouter, OpenAI, Anthropic, xAI, PayPerQ, Z.ai, Moonshot, and the ability to add a custom provider. We also have a default provider for users who do not wish to set up their own."
-    },
-    {
-      question: "Can I import existing projects into Shakespeare?",
-      answer: "Yes! Shakespeare can import and work with existing codebases from GitHub, GitLab, and Nostr repositories as we ll as importing via .zip files. You can enhance existing projects with AI assistance and even submit pull requests back to the original repositories."
-    },
-    {
-      question: "Can I download my website's source code?",
-      answer: "Absolutely! You can download the complete source code as a ZIP file, giving you full ownership of your website. You can also deploy it anywhere you want or continue development locally. You can also sync it with your GitHub or GitLab account for version control and collaboration."
-    },
-    {
-      question: "Where is my data stored",
-      answer: "Shakespeare runs entirely in your web browser, so your data is stored locally on your device. We do not store any of your personal data or website content on our servers. If you choose to sign in with a Nostr key, your Nostr events will be submitted to relays."
-    },
-    {
-      question: "What makes Shakespeare different from other website builders?",
-      answer: "Shakespeare combines AI-powered building with complete user freedom. Unlike traditional website builders, you're not locked into a platform, you maintain data sovereignty, and you can choose from multiple AI providers in a competitive marketplace. Shakespeare is also completely open source and built to work with decentralized and censorship-resistant systems."
-    }
-  ];
+  const shakespearePosts = getAllPostsIncludingResources().filter((post) => post.tags?.includes('shakespeare-resource'));
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      <Navigation />
+    <Layout>
+      <PageHero
+        tone="yellow"
+        title="Shakespeare resources"
+        actions={
+          <>
+            <Pill to="#videos" className="hover:border-white hover:bg-white">Watch the videos</Pill>
+            <Pill to="#faq" look="line" className="hover:border-white hover:bg-white">Questions</Pill>
+            <Pill to="#guides" look="line" className="hover:border-white hover:bg-white">Guides</Pill>
+          </>
+        }
+        art={<NetworkField width={960} height={800} nodes={topicNodes} edges={topicEdges} lineWidth={30} activeLine="#0a8cf0" lively labels labelClassName="text-xs sm:text-base" />}
+      >
+        <p>A resource hub for our AI app builder: videos, written guides, and answers to common questions.</p>
+      </PageHero>
 
-      {/* Hero Section */}
-      <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="space-y-6">
-            <Badge variant="secondary" className="bg-purple-100 text-purple-700 border-purple-200">
-              Resource Hub
-            </Badge>
-            <h1 className="text-5xl md:text-6xl font-display font-bold text-gray-900">
-              <span className="text-purple-600">Shakespeare</span> Resources
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Find answers to common questions and explore our latest guides.
-            </p>
-          </div>
+      <Band tone="night" id="videos" className="scroll-mt-[72px]">
+        <Heading title="Video tutorials">
+          <p>One playlist covers importing projects, version control, editing code, deploying, and choosing AI models and providers.</p>
+        </Heading>
+        <YouTubeEmbed
+          src="https://www.youtube.com/embed/videoseries?si=NoONPhl3VGl5cEOX&list=PLPVwsk16NNURX_8MJxm5luRZpGVoZ7Qba"
+          title="Shakespeare Tutorial Playlist - Complete Guide Series"
+          className="mb-0 mt-12"
+        />
+      </Band>
+
+      <Band tone="mist" id="faq" className="scroll-mt-[72px] overflow-visible">
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <Heading title="Frequently asked questions" className="self-start lg:sticky lg:top-[120px]" />
+          <Accordion type="single" collapsible className="w-full border-t-[3px] border-soap-ink">
+            {faqData.map((faq, index) => (
+              <AccordionItem key={faq.question} value={`item-${index}`} className="border-soap-ink">
+                <AccordionTrigger className="gap-4 py-5 text-left text-xl leading-snug sm:text-2xl sm:leading-snug">{faq.question}</AccordionTrigger>
+                <AccordionContent className="max-w-2xl pb-7">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
-      </section>
+      </Band>
 
-      {/* Community CTA Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <Card className="bg-gradient-to-br from-purple-100 to-blue-100 border-purple-200 overflow-hidden">
-            <div className="grid md:grid-cols-2 gap-6">
-              <CardHeader className="pb-0 md:pb-6">
-                <div className="flex items-center gap-2 mb-2">
-                  <Users className="h-6 w-6 text-purple-600" />
-                  <Badge variant="outline" className="border-purple-300 text-purple-700">
-                    Community
-                  </Badge>
-                </div>
-                <CardTitle className="text-2xl">Join the Shakespeare Community</CardTitle>
-                <CardDescription className="text-base">
-                  Connect with builders worldwide, get help with your projects, and be part of the future of AI-powered web development.
-                </CardDescription>
-                <div className="pt-4">
-                  <Button asChild className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700">
-                    <a href="/shakespeare-community">
-                      Visit Community
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </a>
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-6 md:pt-6">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="flex items-center gap-2 text-sm text-gray-700">
-                    <MessageCircle className="h-4 w-4 text-purple-600 flex-shrink-0" />
-                    <span>Live chat with builders</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-700">
-                    <Calendar className="h-4 w-4 text-blue-600 flex-shrink-0" />
-                    <span>Workshops & events</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-700">
-                    <Sparkles className="h-4 w-4 text-purple-600 flex-shrink-0" />
-                    <span>#ShakespeareDIY feed</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-700">
-                    <Award className="h-4 w-4 text-yellow-600 flex-shrink-0" />
-                    <span>Ambassador program</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-700">
-                    <Hash className="h-4 w-4 text-green-600 flex-shrink-0" />
-                    <span>Topic-based channels</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-700">
-                    <ExternalLink className="h-4 w-4 text-gray-600 flex-shrink-0" />
-                    <span>Built on Nostr</span>
-                  </div>
-                </div>
-              </CardContent>
-            </div>
-          </Card>
-        </div>
-      </section>
+      <Band id="guides" className="scroll-mt-[72px]">
+        <Heading title="Shakespeare guides and tutorials" className="mb-12" />
+        {shakespearePosts.length > 0 ? (
+          <BlogList posts={shakespearePosts} />
+        ) : (
+          <p className="text-lg">There aren't any guides here yet.</p>
+        )}
+      </Band>
 
-      {/* Video Tutorials Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 to-blue-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center mb-4">
-              <Play className="h-8 w-8 text-purple-600 mr-3" />
-              <h2 className="text-4xl font-display font-bold text-gray-900">
-                Video Tutorial Playlist
-              </h2>
-            </div>
-            <p className="text-lg text-gray-600">
-              Watch our complete video guide series to master Shakespeare
-            </p>
+      <Band tone="pink">
+        <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+          <div>
+            <Heading title="Join the community">
+              <p>Talk with other people building with Shakespeare, and get help with your project.</p>
+            </Heading>
+            <Pills><Pill to="/shakespeare-community">Visit the community</Pill></Pills>
           </div>
-
-          <div className="mb-8">
-            <YouTubeEmbed
-              src="https://www.youtube.com/embed/videoseries?si=NoONPhl3VGl5cEOX&list=PLPVwsk16NNURX_8MJxm5luRZpGVoZ7Qba"
-              title="Shakespeare Tutorial Playlist - Complete Guide Series"
-              className="max-w-5xl mx-auto"
-            />
-          </div>
-
-          <div className="text-center">
-            <p className="text-gray-600 mb-4">
-              This playlist includes step-by-step tutorials covering all major Shakespeare features
-            </p>
-            <div className="flex flex-wrap justify-center gap-2">
-              <Badge variant="outline" className="border-purple-200 text-purple-700">
-                Import Projects
-              </Badge>
-              <Badge variant="outline" className="border-blue-200 text-blue-700">
-                Version Control
-              </Badge>
-              <Badge variant="outline" className="border-green-200 text-green-700">
-                Code Editing
-              </Badge>
-              <Badge variant="outline" className="border-orange-200 text-orange-700">
-                Deployment
-              </Badge>
-              <Badge variant="outline" className="border-pink-200 text-pink-700">
-                AI Models
-              </Badge>
-              <Badge variant="outline" className="border-indigo-200 text-indigo-700">
-                AI Providers
-              </Badge>
-            </div>
-          </div>
+          {/* What the community page has, hung on one line. */}
+          <ul className="relative grid gap-5">
+            <span aria-hidden="true" className="absolute bottom-6 left-[18px] top-6 w-3 bg-white" />
+            {community.map((item) => (
+              <li key={item} className="relative flex items-center gap-5 font-display text-2xl font-bold leading-tight sm:text-3xl">
+                <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full border-[8px] border-white bg-soap-yellow" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </Band>
 
-      {/* FAQ Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center mb-4">
-              <MessageSquare className="h-8 w-8 text-purple-600 mr-3" />
-              <h2 className="text-4xl font-display font-bold text-gray-900">
-                Frequently Asked Questions
-              </h2>
-            </div>
-            <p className="text-lg text-gray-600">
-              Get quick answers to the most common questions about Shakespeare
-            </p>
-          </div>
-
-          <Card className="border-purple-200">
-            <CardContent className="p-6">
-              <Accordion type="single" collapsible className="w-full">
-                {faqData.map((faq, index) => (
-                  <AccordionItem key={index} value={`item-${index}`}>
-                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:text-purple-600">
-                      {faq.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-600 leading-relaxed">
-                      {faq.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </CardContent>
-          </Card>
+      <Band tone="violet">
+        <div className="grid items-start gap-x-16 gap-y-10 lg:grid-cols-2">
+          <Heading title="Hear about new features" />
+          <ShakespeareMailchimpForm className="bg-white" />
         </div>
-      </section>
-
-      {/* Blog Posts Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 to-blue-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center mb-4">
-              <BookOpen className="h-8 w-8 text-blue-600 mr-3" />
-              <h2 className="text-4xl font-display font-bold text-gray-900">
-                Shakespeare Guides and Tutorials
-              </h2>
-            </div>
-            <p className="text-lg text-gray-600">
-              Deep dive into becoming a Shakespeare power user
-            </p>
-          </div>
-
-          {shakespearePosts.length > 0 ? (
-            <BlogList posts={shakespearePosts} />
-          ) : (
-            <Card className="border-dashed border-2 border-gray-300">
-              <CardContent className="py-12 px-8 text-center">
-                <div className="max-w-sm mx-auto space-y-6">
-                  <Sparkles className="h-12 w-12 text-gray-400 mx-auto" />
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      No Shakespeare posts found
-                    </h3>
-                    <p className="text-gray-600">
-                      Blog posts tagged with "shakespeare-resource" will appear here. Check back soon for updates!
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-        </div>
-      </section>
-
-      {/* Email Signup Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <ShakespeareMailchimpForm />
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+      </Band>
+    </Layout>
   );
 }

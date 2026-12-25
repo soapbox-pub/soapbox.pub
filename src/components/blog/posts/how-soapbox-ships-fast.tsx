@@ -131,40 +131,40 @@ export default function HowSoapboxShipsFast() {
       <p>We ship fast because we removed the three things that usually slow teams down:</p>
 
       <div className="not-prose my-10 grid gap-6 md:grid-cols-3">
-        <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+        <Card className="border-border bg-soap-mist">
           <CardHeader>
             <CardTitle className="text-purple-800 text-base flex items-center">
               <Layers className="w-5 h-5 mr-2" />
               The protocol does the hard part
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm">
+          <CardContent className="text-soap-ink text-sm">
             On Nostr, your data lives on relays, not in your app. The app is just
             a view. That changes everything downstream.
           </CardContent>
         </Card>
 
-        <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardHeader>
             <CardTitle className="text-orange-800 text-base flex items-center">
               <Code2 className="w-5 h-5 mr-2" />
               The stack is built for AI
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm">
+          <CardContent className="text-soap-ink text-sm">
             Every layer, from the docs to the framework, is designed so an AI
             agent actually understands it and can build with it.
           </CardContent>
         </Card>
 
-        <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+        <Card className="border-border bg-soap-mist">
           <CardHeader>
             <CardTitle className="text-purple-800 text-base flex items-center">
               <Wand2 className="w-5 h-5 mr-2" />
               AI is a teammate, not autocomplete
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm">
+          <CardContent className="text-soap-ink text-sm">
             The human is the producer. The AI plays the instruments.
           </CardContent>
         </Card>
@@ -405,14 +405,14 @@ export default function HowSoapboxShipsFast() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="h-full border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50 transition-shadow hover:shadow-md">
+          <Card className="h-full border-border transition-shadow bg-soap-mist">
             <CardHeader className="pb-2">
               <CardTitle className="text-purple-800 text-base flex items-center">
                 <Wand2 className="w-5 h-5 mr-2" />
                 Shakespeare
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Build Nostr apps by chatting with AI. Preview live, deploy in
               minutes.
             </CardContent>
@@ -425,14 +425,14 @@ export default function HowSoapboxShipsFast() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="h-full border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50 transition-shadow hover:shadow-md">
+          <Card className="h-full border-border transition-shadow bg-soap-yellow/25">
             <CardHeader className="pb-2">
               <CardTitle className="text-orange-800 text-base flex items-center">
                 <Layers className="w-5 h-5 mr-2" />
                 MKStack
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               The full-stack toolkit for shipping Nostr apps fast. Clone it as
               your template.
             </CardContent>
@@ -445,14 +445,14 @@ export default function HowSoapboxShipsFast() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="h-full border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50 transition-shadow hover:shadow-md">
+          <Card className="h-full border-border transition-shadow bg-soap-mist">
             <CardHeader className="pb-2">
               <CardTitle className="text-purple-800 text-base flex items-center">
                 <Code2 className="w-5 h-5 mr-2" />
                 Nostrify
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               The batteries-included Nostr framework powering our apps.
             </CardContent>
           </Card>
@@ -464,14 +464,14 @@ export default function HowSoapboxShipsFast() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="h-full border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50 transition-shadow hover:shadow-md">
+          <Card className="h-full border-border transition-shadow bg-soap-yellow/25">
             <CardHeader className="pb-2">
               <CardTitle className="text-orange-800 text-base flex items-center">
                 <BookOpen className="w-5 h-5 mr-2" />
                 Nostrbook
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Docs and an MCP server that give your AI agent the full protocol.
             </CardContent>
           </Card>
@@ -483,14 +483,14 @@ export default function HowSoapboxShipsFast() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="h-full border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50 transition-shadow hover:shadow-md">
+          <Card className="h-full border-border transition-shadow bg-soap-mist">
             <CardHeader className="pb-2">
               <CardTitle className="text-purple-800 text-base flex items-center">
                 <Compass className="w-5 h-5 mr-2" />
                 NostrHub
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Explore every NIP and event kind. Publish your own.
             </CardContent>
           </Card>
@@ -502,14 +502,14 @@ export default function HowSoapboxShipsFast() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="h-full border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50 transition-shadow hover:shadow-md">
+          <Card className="h-full border-border transition-shadow bg-soap-yellow/25">
             <CardHeader className="pb-2">
               <CardTitle className="text-orange-800 text-base flex items-center">
                 <Server className="w-5 h-5 mr-2" />
                 Ditto Relay
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               High-performance relay infrastructure. Self-host or connect.
             </CardContent>
           </Card>

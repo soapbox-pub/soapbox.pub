@@ -54,7 +54,7 @@ export function VenezuelaReliefCTA() {
   };
 
   return (
-    <div className="not-prose my-10 overflow-hidden rounded-2xl border-2 border-orange-500 bg-gradient-to-br from-orange-500 to-orange-600 shadow-xl">
+    <div className="not-prose my-10 overflow-hidden rounded-2xl border-2 border-orange-500 bg-[#c93d10]">
       <div className="p-6 sm:p-8">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
           {/* Left: headline, funding bar, donate button */}
@@ -81,7 +81,7 @@ export function VenezuelaReliefCTA() {
                 </span>
               </div>
 
-              <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-orange-900/30">
+              <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-[#c93d10]">
                 <div
                   className="h-full rounded-full bg-white transition-all duration-700"
                   style={{ width: `${Math.max(progressPct, raisedUsd ? 1.5 : 0)}%` }}
@@ -100,7 +100,7 @@ export function VenezuelaReliefCTA() {
             <Button
               asChild
               size="lg"
-              className="mt-6 w-full bg-white text-orange-600 hover:bg-orange-50 sm:w-auto"
+              className="mt-6 w-full bg-white text-orange-600 hover:bg-soap-yellow sm:w-auto"
             >
               <a
                 href={COLLECTIVE_FUND_URL}
@@ -114,8 +114,8 @@ export function VenezuelaReliefCTA() {
           </div>
 
           {/* Right: QR code + copyable address */}
-          <div className="flex flex-col items-center rounded-xl bg-white p-4 shadow-inner">
-            <p className="mb-3 text-sm font-bold text-gray-900">
+          <div className="flex flex-col items-center rounded-3xl bg-white p-4">
+            <p className="mb-3 text-sm font-bold text-soap-ink">
               Donate Bitcoin
             </p>
             <QRCodeSVG
@@ -128,7 +128,7 @@ export function VenezuelaReliefCTA() {
             <button
               type="button"
               onClick={handleCopy}
-              className="mt-3 flex max-w-[180px] items-center gap-1.5 rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-mono text-gray-700 transition-colors hover:bg-gray-200"
+              className="mt-3 flex max-w-[180px] items-center gap-1.5 rounded-2xl bg-soap-mist px-2.5 py-1.5 text-xs font-mono text-soap-ink transition-colors hover:bg-soap-yellow"
               title="Copy Bitcoin address"
             >
               <span className="truncate">{COLLECTIVE_FUND_ADDRESS}</span>

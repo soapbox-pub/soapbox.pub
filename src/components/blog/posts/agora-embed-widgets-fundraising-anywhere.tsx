@@ -295,7 +295,7 @@ export default function AgoraEmbedWidgetsFundraisingAnywhere() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="border border-orange-500/50 bg-gradient-to-br from-[#211505] to-[#150d04] transition-shadow hover:shadow-lg hover:shadow-orange-500/20">
+          <Card className="border border-orange-500/50 transition-shadow">
             <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
               <Heart className="w-8 h-8 shrink-0 text-orange-400" />
               <div>
@@ -308,7 +308,7 @@ export default function AgoraEmbedWidgetsFundraisingAnywhere() {
                   web.
                 </p>
               </div>
-              <span className="inline-flex shrink-0 items-center rounded-full bg-orange-600 px-6 py-3 font-bold text-white">
+              <span className="inline-flex shrink-0 items-center rounded-full bg-[#c93d10] px-6 py-3 font-bold text-white">
                 Open Agora
               </span>
             </CardContent>

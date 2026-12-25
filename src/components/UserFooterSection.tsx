@@ -27,9 +27,9 @@ export function UserFooterSection() {
     // Show anonymous icon and login button when logged out
     return (
       <div className="space-y-3">
-        <h4 className="font-semibold text-sm uppercase tracking-wide">Account</h4>
+        <h4 className="font-display text-base font-bold">Account</h4>
         <div className="flex items-center space-x-3">
-          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-700 text-gray-400">
+          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-white/15 text-white">
             <UserCircle className="w-6 h-6" />
           </div>
           <div className="flex-1">
@@ -50,14 +50,14 @@ export function UserFooterSection() {
 
   return (
     <div className="space-y-3">
-      <h4 className="font-semibold text-sm uppercase tracking-wide">Account</h4>
+      <h4 className="font-display text-base font-bold">Account</h4>
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center space-x-3 w-full text-left hover:bg-gray-800 rounded-lg p-2 transition-colors">
+          <button className="flex items-center space-x-3 w-full text-left hover:bg-white/10 rounded-full p-2 transition-colors">
             <Avatar className="w-10 h-10">
               <AvatarImage src={profileImage} alt={displayName} />
-              <AvatarFallback className="bg-gray-700 text-gray-300">
+              <AvatarFallback className="bg-soap-blue text-white">
                 {displayName.slice(0, 2).toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -65,11 +65,11 @@ export function UserFooterSection() {
               <p className="text-white font-medium text-sm truncate">
                 {displayName}
               </p>
-              <p className="text-gray-400 text-xs">
+              <p className="text-white/80 text-xs">
                 Logged in
               </p>
             </div>
-            <ChevronDown className="w-4 h-4 text-gray-400" />
+            <ChevronDown className="w-4 h-4 text-white/80" />
           </button>
         </DropdownMenuTrigger>
 

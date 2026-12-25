@@ -235,7 +235,7 @@ export default function WhatIsNgit() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Card>
             <CardContent className="p-5 flex items-start gap-3">
-              <GitBranch className="w-6 h-6 text-azure flex-shrink-0 mt-0.5" />
+              <GitBranch className="w-6 h-6 text-soap-line flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold m-0">Repos as signed events</p>
                 <p className="text-sm text-muted-foreground m-0">
@@ -248,7 +248,7 @@ export default function WhatIsNgit() {
           </Card>
           <Card>
             <CardContent className="p-5 flex items-start gap-3">
-              <Globe className="w-6 h-6 text-azure flex-shrink-0 mt-0.5" />
+              <Globe className="w-6 h-6 text-soap-line flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold m-0">nostr:// clone URLs</p>
                 <p className="text-sm text-muted-foreground m-0">
@@ -261,7 +261,7 @@ export default function WhatIsNgit() {
           </Card>
           <Card>
             <CardContent className="p-5 flex items-start gap-3">
-              <KeyRound className="w-6 h-6 text-azure flex-shrink-0 mt-0.5" />
+              <KeyRound className="w-6 h-6 text-soap-line flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold m-0">
                   PRs and issues over relays
@@ -276,7 +276,7 @@ export default function WhatIsNgit() {
           </Card>
           <Card>
             <CardContent className="p-5 flex items-start gap-3">
-              <Server className="w-6 h-6 text-azure flex-shrink-0 mt-0.5" />
+              <Server className="w-6 h-6 text-soap-line flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold m-0">GRASP servers</p>
                 <p className="text-sm text-muted-foreground m-0">
@@ -328,7 +328,7 @@ export default function WhatIsNgit() {
         <img
           src="/assets/blog/what-is-ngit/gitworkshop-repo.png"
           alt="A Nostr git repository on gitworkshop.dev with code, issues, PRs, a clone button, and GRASP servers listed"
-          className="rounded-lg border shadow-md w-full"
+          className="rounded-2xl border w-full"
           loading="lazy"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
@@ -363,7 +363,7 @@ export default function WhatIsNgit() {
         <img
           src="/assets/blog/what-is-ngit/shakespeare-nostr-push.png"
           alt="Shakespeare pushing a project to Nostr git with one click, storing the repository on public Nostr git servers"
-          className="rounded-lg border shadow-md w-full"
+          className="rounded-2xl border w-full"
           loading="lazy"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
@@ -394,7 +394,7 @@ export default function WhatIsNgit() {
         <img
           src="/assets/blog/what-is-ngit/gitworkshop-profile.png"
           alt="A gitworkshop.dev profile with 55 Nostr git repositories, most of them built and pushed from Shakespeare"
-          className="rounded-lg border shadow-md w-full"
+          className="rounded-2xl border w-full"
           loading="lazy"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
@@ -426,7 +426,7 @@ export default function WhatIsNgit() {
         <img
           src="/assets/blog/what-is-ngit/buzz-repositories.png"
           alt="Buzz repositories tab showing a Nostr-hosted git repo with commits, pull requests, and issues"
-          className="rounded-lg border shadow-md w-full"
+          className="rounded-2xl border w-full"
           loading="lazy"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
@@ -438,7 +438,7 @@ export default function WhatIsNgit() {
         <img
           src="/assets/blog/what-is-ngit/buzz-overview.png"
           alt="Buzz projects overview showing repositories, pull requests, and issues, with AI agents and humans collaborating on Nostr git"
-          className="rounded-lg border shadow-md w-full"
+          className="rounded-2xl border w-full"
           loading="lazy"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
@@ -484,7 +484,7 @@ export default function WhatIsNgit() {
         <img
           src="/assets/blog/what-is-ngit/buzz-forge.png"
           alt="Buzz git forge pull request view with commits, reviewers, branches, and a merge button, all built on Nostr"
-          className="rounded-lg border shadow-md w-full"
+          className="rounded-2xl border w-full"
           loading="lazy"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">

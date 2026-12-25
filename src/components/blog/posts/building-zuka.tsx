@@ -77,7 +77,7 @@ export default function BuildingZuka() {
         <img
           src="/assets/blog/building-zuka/homepage.jpg"
           alt="Zuka homepage hero — Voices that can't be silenced. A young woman recording video on a phone gimbal overlooking Kigali, Rwanda, with the taglines: your identity stays hidden, a voice fully its own, impossible to silence."
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           Zuka's homepage: voices that can't be silenced.
@@ -146,7 +146,7 @@ export default function BuildingZuka() {
       <p>Her ask was as simple as it gets:</p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "You can't speak in Rwanda without being silenced or killed. I
@@ -169,7 +169,7 @@ export default function BuildingZuka() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-red-500">
+        <Card className="bg-soap-mist rounded-2xl">
           <CardContent className="p-6 space-y-4">
             <div>
               <p className="font-semibold text-red-700">
@@ -257,7 +257,7 @@ export default function BuildingZuka() {
         <img
           src="/assets/blog/building-zuka/team.jpg"
           alt="The Zuka hackathon team at Bitcoin Park Nashville"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           The Zuka team at Bitcoin Park Nashville.
@@ -327,7 +327,7 @@ export default function BuildingZuka() {
         <img
           src="/assets/blog/building-zuka/composer.jpg"
           alt="Zuka composer section — Your words. Their voice. The world's ears. Curate the sources, shape the tone, Zuka turns a raw thought into a styled post in your persona's voice with citations attached."
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           The composer: curate the sources, shape the tone, ship in your
@@ -371,7 +371,7 @@ export default function BuildingZuka() {
         <img
           src="/assets/blog/building-zuka/designed-deliberately.jpg"
           alt="Zuka designed deliberately section — For the people whose words have weight. Zuka is built where compromise isn't an option. Every choice — what's encrypted, what's signed, what survives — was made with one question in mind: what happens when someone's safety depends on this?"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           Every architectural choice answered one question: what happens when
@@ -488,7 +488,7 @@ export default function BuildingZuka() {
       <p>We built it in a weekend. We're just getting started.</p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-orange-300 bg-gradient-to-br from-orange-50 to-red-50">
+        <Card className="border-dashed border-2 border-border bg-soap-yellow/25">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-2">🗣️</div>
             <div className="text-2xl font-bold mb-3">
@@ -502,7 +502,7 @@ export default function BuildingZuka() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#c93d10]"
               >
                 <a
                   href="https://zuka.live"

@@ -49,7 +49,7 @@ export default function ThreadsServerBlocking() {
   frameBorder="0"
   allowFullScreen
   sandbox="allow-same-origin allow-scripts allow-popups"
-  className="shadow rounded-xl max-w-full"
+  className="rounded-3xl max-w-full"
  />
       <h3>Spinster</h3>
       <a href="https://spinster.xyz/" target="_blank" rel="noopener noreferrer">Spinster</a> is the largest feminist server running on Soapbox, and is arguably the largest independent feminist community online. It is one of the sites blocked by Threads.

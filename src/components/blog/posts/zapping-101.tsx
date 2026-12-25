@@ -72,7 +72,7 @@ export default function Zapping101() {
             <img
               src="/assets/blog/zapping-101/agora-3.png"
               alt="Agora action detail: Libérenlos a todos campaign with $6.93 bounty, activist submissions including political art"
-              className="rounded-xl shadow-lg w-full"
+              className="rounded-3xl w-full"
             />
             <p className="text-sm text-center text-muted-foreground">Activists submit photos and earn Bitcoin bounties</p>
           </div>
@@ -80,7 +80,7 @@ export default function Zapping101() {
             <img
               src="/assets/blog/zapping-101/agora-2.png"
               alt="Agora Venezuela Dashboard showing 396 active members, 897 posts, 1.4 million sats in total zaps, and top actions"
-              className="rounded-xl shadow-lg w-full"
+              className="rounded-3xl w-full"
             />
             <p className="text-sm text-center text-muted-foreground">396 members, 1.4M sats flowing to activists</p>
           </div>
@@ -88,7 +88,7 @@ export default function Zapping101() {
             <img
               src="/assets/blog/zapping-101/agora-4.png"
               alt="Activist Campanita receives 20,000 sats from the Freedom Zap Fund for participating in the campaign"
-              className="rounded-xl shadow-lg w-full"
+              className="rounded-3xl w-full"
             />
             <p className="text-sm text-center text-muted-foreground"><strong>20,000 sats</strong> from the Freedom Zap Fund to an activist</p>
           </div>
@@ -114,10 +114,10 @@ export default function Zapping101() {
       </p>
 
       <div className="not-prose my-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Card className="border-l-4 border-l-orange-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-orange-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-5">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="h-5 w-5 text-orange-500" />
+              <CheckCircle className="h-5 w-5 text-orange-700" />
               <h4 className="font-semibold">No Middleman</h4>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -126,10 +126,10 @@ export default function Zapping101() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-blue-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-5">
             <div className="flex items-center gap-2 mb-2">
-              <Globe className="h-5 w-5 text-blue-500" />
+              <Globe className="h-5 w-5 text-soap-line" />
               <h4 className="font-semibold">No Borders</h4>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -138,10 +138,10 @@ export default function Zapping101() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-green-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-green-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-5">
             <div className="flex items-center gap-2 mb-2">
-              <Clock className="h-5 w-5 text-green-500" />
+              <Clock className="h-5 w-5 text-green-700" />
               <h4 className="font-semibold">Instant</h4>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -150,10 +150,10 @@ export default function Zapping101() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-purple-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-purple-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-5">
             <div className="flex items-center gap-2 mb-2">
-              <Coins className="h-5 w-5 text-purple-500" />
+              <Coins className="h-5 w-5 text-purple-700" />
               <h4 className="font-semibold">Tiny Amounts</h4>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -168,10 +168,10 @@ export default function Zapping101() {
       </p>
 
       <div className="not-prose my-6">
-        <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-4">
-              <BookOpen className="h-5 w-5 text-orange-500" />
+              <BookOpen className="h-5 w-5 text-orange-700" />
               <h4 className="font-semibold text-orange-900">Learn More About Bitcoin</h4>
             </div>
             <div className="space-y-3">
@@ -182,7 +182,7 @@ export default function Zapping101() {
               ].map(({ name, url, desc }) => (
                 <a key={name} href={url} target="_blank" rel="noopener noreferrer"
                   className="flex items-start gap-3 group no-underline">
-                  <span className="flex-shrink-0 w-2 h-2 rounded-full bg-orange-500 mt-2" />
+                  <span className="flex-shrink-0 w-2 h-2 rounded-full bg-[#c93d10] mt-2" />
                   <div>
                     <span className="font-medium text-orange-800 group-hover:underline">{name}</span>
                     <span className="text-sm text-orange-700"> — {desc}</span>
@@ -195,7 +195,7 @@ export default function Zapping101() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-yellow-200 bg-gradient-to-br from-yellow-50 to-amber-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <AlertTriangle className="w-6 h-6 text-yellow-600 flex-shrink-0 mt-1" />
@@ -236,14 +236,14 @@ export default function Zapping101() {
       {/* TODO: Add screenshot collage of wallet apps (WoS, Primal, Rizful, CoinOS, Strike) */}
 
       <div className="not-prose my-8 space-y-4">
-        <Card className="hover:shadow-lg transition-all duration-300">
+        <Card className="transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
-              <Wallet className="w-6 h-6 text-orange-500 flex-shrink-0 mt-1" />
+              <Wallet className="w-6 h-6 text-orange-700 flex-shrink-0 mt-1" />
               <div>
                 <div className="flex items-center flex-wrap gap-2 mb-1">
                   <a href="https://www.walletofsatoshi.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-lg hover:underline">Wallet of Satoshi</a>
-                  <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-medium">Best for Beginners</span>
+                  <span className="text-xs bg-soap-yellow/25 text-orange-700 px-2 py-0.5 rounded-full font-medium">Best for Beginners</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Available on iPhone and Android. Download the app and you instantly have a Lightning address like <code>yourname@walletofsatoshi.com</code>. No setup required. Just open it and you're ready to zap and get zapped.
@@ -253,14 +253,14 @@ export default function Zapping101() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-lg transition-all duration-300">
+        <Card className="transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
-              <Wallet className="w-6 h-6 text-purple-500 flex-shrink-0 mt-1" />
+              <Wallet className="w-6 h-6 text-purple-700 flex-shrink-0 mt-1" />
               <div>
                 <div className="flex items-center flex-wrap gap-2 mb-1">
                   <a href="https://primal.net/" target="_blank" rel="noopener noreferrer" className="font-bold text-lg hover:underline">Primal</a>
-                  <span className="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">All-in-One Nostr App</span>
+                  <span className="text-xs bg-soap-mist text-purple-700 px-2 py-0.5 rounded-full font-medium">All-in-One Nostr App</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Primal is a Nostr client with a built-in wallet. Your social feed and your wallet in one place — great if you want everything under one roof.
@@ -270,14 +270,14 @@ export default function Zapping101() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-lg transition-all duration-300">
+        <Card className="transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
-              <Wallet className="w-6 h-6 text-blue-500 flex-shrink-0 mt-1" />
+              <Wallet className="w-6 h-6 text-soap-line flex-shrink-0 mt-1" />
               <div>
                 <div className="flex items-center flex-wrap gap-2 mb-1">
                   <a href="https://rizful.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-lg hover:underline">Rizful</a>
-                  <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Browser-Based, No Install</span>
+                  <span className="text-xs bg-soap-mist text-soap-line px-2 py-0.5 rounded-full font-medium">Browser-Based, No Install</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Works on any device right from your browser. Sign up, claim a Lightning address like <code>yourname@rizful.com</code>, and you're set. No app download needed. Built by the team behind one of the largest Lightning Network routing nodes.
@@ -287,14 +287,14 @@ export default function Zapping101() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-lg transition-all duration-300">
+        <Card className="transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
-              <Wallet className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" />
+              <Wallet className="w-6 h-6 text-green-700 flex-shrink-0 mt-1" />
               <div>
                 <div className="flex items-center flex-wrap gap-2 mb-1">
                   <a href="https://coinos.io/" target="_blank" rel="noopener noreferrer" className="font-bold text-lg hover:underline">CoinOS</a>
-                  <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">No Account Required</span>
+                  <span className="text-xs bg-soap-lime/25 text-green-700 px-2 py-0.5 rounded-full font-medium">No Account Required</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Just pick a username and password — that's it. Your Lightning address becomes <code>yourname@coinos.io</code>. No email address, no ID, no personal information required. Sign up in seconds and start receiving zaps immediately.
@@ -304,14 +304,14 @@ export default function Zapping101() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-lg transition-all duration-300">
+        <Card className="transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
-              <Wallet className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-1" />
+              <Wallet className="w-6 h-6 text-yellow-700 flex-shrink-0 mt-1" />
               <div>
                 <div className="flex items-center flex-wrap gap-2 mb-1">
                   <a href="https://strike.me/" target="_blank" rel="noopener noreferrer" className="font-bold text-lg hover:underline">Strike</a>
-                  <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-medium">Best for Funding Your Wallet</span>
+                  <span className="text-xs bg-soap-yellow/25 text-yellow-700 px-2 py-0.5 rounded-full font-medium">Best for Funding Your Wallet</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Strike is the easiest way to buy Bitcoin with your bank account and get it onto Lightning. Available in many countries worldwide. Requires ID verification, but it's the most trusted way to get real money into your Lightning wallet so you have sats to zap with.
@@ -332,9 +332,9 @@ export default function Zapping101() {
         <img
           src="/assets/blog/zapping-101/edit-profile-lightning.png"
           alt="Edit Profile in Ditto showing the Lightning address field filled in with mkfain@breez.tips"
-          className="rounded-xl shadow-lg w-full object-cover"
+          className="rounded-3xl w-full object-cover"
         />
-        <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/50 flex">
+        <Card className="border-border flex bg-soap-mist">
           <CardContent className="p-6 flex flex-col justify-center">
             <ol className="space-y-3 list-none m-0 p-0">
               {[
@@ -345,7 +345,7 @@ export default function Zapping101() {
                 <>Save your profile</>,
               ].map((step, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-blue-500 text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-soap-line text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
                   <span className="text-sm pt-1">{step}</span>
                 </li>
               ))}
@@ -363,7 +363,7 @@ export default function Zapping101() {
       <p>Now for the fun part.</p>
 
       <div className="not-prose my-6">
-        <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <ol className="space-y-3 list-none m-0 p-0">
               {[
@@ -374,7 +374,7 @@ export default function Zapping101() {
                 <>Confirm the payment in your wallet app</>,
               ].map((step, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-orange-500 text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#c93d10] text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
                   <span className="text-sm pt-1">{step}</span>
                 </li>
               ))}
@@ -389,7 +389,7 @@ export default function Zapping101() {
             <img
               src="/assets/blog/zapping-101/derek-post.png"
               alt="Derek Ross's post on Ditto with 18 reactions, 5 zaps, and a lightning bolt zap button in the action bar"
-              className="rounded-xl shadow-lg w-full"
+              className="rounded-3xl w-full"
             />
             <p className="text-sm text-center text-muted-foreground">Find a post and tap the <strong>⚡</strong> zap button</p>
           </div>
@@ -397,7 +397,7 @@ export default function Zapping101() {
             <img
               src="/assets/blog/zapping-101/zap-action.png"
               alt="Send a Zap dialog showing preset amounts (21, 50, 100, 250, 1000 sats) with 100 selected and a message field"
-              className="rounded-xl shadow-lg w-full"
+              className="rounded-3xl w-full"
             />
             <p className="text-sm text-center text-muted-foreground">Pick an amount, add a message, tap <strong>Zap</strong></p>
           </div>
@@ -405,7 +405,7 @@ export default function Zapping101() {
             <img
               src="/assets/blog/zapping-101/list-of-derek-zapped.png"
               alt="Post interactions showing 5 zaps totaling 126 sats from users like Brave Falcon, TheGrinder, Tanja, and others"
-              className="rounded-xl shadow-lg w-full"
+              className="rounded-3xl w-full"
             />
             <p className="text-sm text-center text-muted-foreground"><strong>126 sats</strong> from 5 zappers — real money, instantly</p>
           </div>
@@ -419,7 +419,7 @@ export default function Zapping101() {
       {/* TODO: Add demo video of zapping with Ditto — embed YouTube video here
           <div className="not-prose my-8 aspect-video">
             <iframe
-              className="w-full h-full rounded-lg"
+              className="w-full h-full rounded-2xl"
               src="https://www.youtube.com/embed/VIDEO_ID"
               title="Demo: Sending a Zap with Ditto"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -438,13 +438,13 @@ export default function Zapping101() {
           { amount: '100 sats', label: 'Nice', desc: '"This was really good."', color: 'yellow' },
           { amount: '1,000 sats', label: 'Fire 🔥', desc: '"This made my day."', color: 'green' },
           { amount: '10,000+ sats', label: 'Legend', desc: '"This was genuinely valuable to me."', color: 'purple' },
-        ].map(({ amount, label, desc, color }) => (
-          <Card key={amount} className={`border-l-4 border-l-${color}-500`}>
+        ].map(({ amount, label, desc }) => (
+          <Card key={amount} className="border-0 bg-soap-mist">
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-1">
-                <Zap className={`h-4 w-4 text-${color}-500`} />
+                <Zap className="h-4 w-4 text-soap-line" />
                 <span className="font-bold">{amount}</span>
-                <span className={`text-xs bg-${color}-100 text-${color}-700}-900/30}-300 px-2 py-0.5 rounded-full`}>{label}</span>
+                <span className="rounded-full bg-soap-yellow px-2 py-0.5 text-xs font-bold">{label}</span>
               </div>
               <p className="text-sm text-muted-foreground">{desc}</p>
             </CardContent>
@@ -461,7 +461,7 @@ export default function Zapping101() {
       </p>
 
       <div className="not-prose my-6">
-        <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
             <h4 className="font-semibold text-purple-900 mb-3">Wallets that support Nostr Wallet Connect</h4>
             <div className="flex flex-wrap gap-2 mb-3">
@@ -471,7 +471,7 @@ export default function Zapping101() {
                 { name: 'CoinOS', url: 'https://coinos.io' },
               ].map(({ name, url }) => (
                 <a key={name} href={url} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 bg-white border border-purple-200 rounded-full px-3 py-1 text-sm font-medium text-purple-700 hover:bg-purple-50 transition-colors">
+                  className="inline-flex items-center gap-1 bg-white border border-border rounded-full px-3 py-1 text-sm font-medium text-purple-700 hover:bg-soap-yellow transition-colors">
                   <CheckCircle className="h-3 w-3" />
                   {name}
                 </a>
@@ -501,9 +501,9 @@ export default function Zapping101() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 text-center">
+        <Card className="border-border text-center bg-soap-yellow/25">
           <CardContent className="p-8">
-            <Zap className="h-12 w-12 text-orange-500 mx-auto mb-4" />
+            <Zap className="h-12 w-12 text-orange-700 mx-auto mb-4" />
             <p className="text-xl font-semibold text-orange-900">
               Real money. Real people. No permission needed.
             </p>

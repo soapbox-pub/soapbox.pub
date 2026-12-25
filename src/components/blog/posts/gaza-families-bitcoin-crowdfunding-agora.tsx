@@ -77,7 +77,7 @@ export default function GazaFamiliesBitcoinCrowdfundingAgora() {
       </p>
 
       <div className="not-prose my-8 mx-4 sm:mx-12">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "I am a father trying to protect my small family, but amid the
@@ -125,7 +125,7 @@ export default function GazaFamiliesBitcoinCrowdfundingAgora() {
       </p>
 
       <div className="not-prose my-8 mx-4 sm:mx-12">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "We previously tried to seek a path to safety. I launched a
@@ -185,11 +185,11 @@ export default function GazaFamiliesBitcoinCrowdfundingAgora() {
           <img
             src="/assets/media-kit/forbes-bitcoin-crisis-coverage.png"
             alt="Forbes article: When The Financial System Can't Reach People In Crisis, Bitcoin Can"
-            className="rounded-xl border border-border/60 shadow-lg w-full h-auto transition-all hover:shadow-xl"
+            className="rounded-3xl border border-border/60 w-full h-auto transition-all"
             loading="lazy"
           />
         </a>
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           <a
             href="https://www.forbes.com/sites/digital-assets/2026/07/16/when-the-financial-system-cant-reach-people-in-crisis-bitcoin-can/"
             target="_blank"
@@ -242,7 +242,7 @@ export default function GazaFamiliesBitcoinCrowdfundingAgora() {
         <img
           src="/assets/blog/sami-gaza-agora/gofundme-vs-agora.jpg"
           alt="Graphic showing GoFundMe's limitations: most crowdfunding platforms only work in a limited number of countries, require bank accounts and centralized intermediaries, and campaigns can be frozen, removed, delayed, or financially isolated"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
       </figure>
@@ -309,7 +309,7 @@ export default function GazaFamiliesBitcoinCrowdfundingAgora() {
       </p>
 
       <div className="not-prose my-8 mx-4 sm:mx-12">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "I appeal to your humanity today as a father who simply wants to
@@ -338,17 +338,17 @@ export default function GazaFamiliesBitcoinCrowdfundingAgora() {
           href="https://agora.spot/sami/your-support-keeps-us-alive"
           target="_blank"
           rel="noopener noreferrer"
-          className="group block overflow-hidden rounded-xl border border-border/70 bg-card no-underline shadow-sm transition-all hover:shadow-lg motion-safe:hover:-translate-y-0.5"
+          className="group block overflow-hidden rounded-3xl border border-border/70 bg-card no-underline transition-all motion-safe:hover:-translate-y-0.5"
         >
           {/* Campaign cover, as it appears on Agora */}
-          <div className="relative w-full bg-gradient-to-br from-orange-500/15 via-orange-500/5 to-secondary">
+          <div className="relative w-full bg-soap-yellow/25">
             <img
               src="/assets/blog/sami-gaza-agora/agora-campaign-banner.jpg"
               alt="Save Our Family campaign banner showing Sami Shannat and his wife and two children in Gaza"
               className="w-full h-auto"
               loading="lazy"
             />
-            <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+            <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
               <span>🇵🇸</span>
               <span>Palestine</span>
             </div>
@@ -391,13 +391,13 @@ export default function GazaFamiliesBitcoinCrowdfundingAgora() {
               <img
                 src="/assets/blog/sami-gaza-agora/agora-campaign-qr.png"
                 alt="QR code linking to Sami Shannat's Your Support Keeps Us Alive campaign on Agora"
-                className="h-32 w-32 rounded-lg border border-border/60 bg-white p-1.5"
+                className="h-32 w-32 rounded-2xl border border-border/60 bg-white p-1.5"
                 loading="lazy"
               />
               <span className="text-center text-xs text-muted-foreground">
                 Scan to donate
               </span>
-              <span className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF6A00] px-4 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#e55f00]">
+              <span className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FF6A00] px-4 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#e55f00]">
                 Donate on Agora
                 <ExternalLink className="h-4 w-4" />
               </span>

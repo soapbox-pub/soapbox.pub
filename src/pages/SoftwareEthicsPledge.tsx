@@ -1,9 +1,96 @@
-import { Shield, Code, Globe, Lock, Scale, Building, ArrowRight, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { Card, CardContent } from "@/components/ui/card";
+import { Layout } from "@/components/Layout";
+import { Band, Heading, Pill, Pills, TextLink } from "@/components/site";
+import { PageHero } from "@/components/network/PageHero";
+import { NetworkField, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
 import { useSEO } from "@/hooks/useSEO";
+
+const pledges: Array<{ color: string; ink?: boolean; title: string; body: string; links: Array<{ to: string; label: string }> }> = [
+  {
+    color: "#0a8cf0",
+    title: "Open source software",
+    body: "All of our work intended for public consumption is released as open source, freely licensed software. Anyone can view, modify, audit, and distribute our code. There are no black boxes, no proprietary lock-in, and no hidden surveillance.",
+    links: [
+      { to: "https://gitlab.com/soapbox-pub", label: "View our code" },
+      { to: "/blog/our-stance-on-ai", label: "Our stance on AI" },
+      { to: "/blog/free-software-free-societies", label: "Free software, free societies" },
+    ],
+  },
+  {
+    color: "#7c52e0",
+    title: "Decentralized protocols",
+    body: "We build exclusively on decentralized protocols like Nostr and ActivityPub. We reject centralized platforms that concentrate power in corporate hands. We consider decentralization a moral imperative, because it's how people keep control.",
+    links: [
+      { to: "/blog/nostr101", label: "Nostr 101" },
+      { to: "/blog/comparing-protocols", label: "Comparing protocols" },
+      { to: "/blog/future-is-decentralized", label: "The future is decentralized" },
+    ],
+  },
+  {
+    color: "#a6db3c",
+    ink: true,
+    title: "Never selling user data",
+    body: "Your data is yours. We will never sell, trade, or exploit user data for profit. We're here to provide valuable tools and services, and surveillance has no part in how we fund them.",
+    links: [
+      { to: "/transparency", label: "How we're funded" },
+      { to: "/blog/future-is-decentralized", label: "The future is decentralized" },
+    ],
+  },
+  {
+    color: "#ed4c18",
+    title: "Fighting government censorship",
+    body: "We build tools that resist censorship from any authority. Free speech is not negotiable. We will not implement backdoors, comply with unjust takedown requests, or compromise our users' ability to communicate freely.",
+    links: [
+      { to: "/blog/agora-connecting-freedom-fighters", label: "Agora: connecting freedom fighters" },
+      { to: "/blog/building-freedom-first-communities", label: "Building freedom-first communities" },
+    ],
+  },
+  {
+    color: "#ff4f98",
+    ink: true,
+    title: "Resisting corporate control",
+    body: "Digital resources should not be controlled by corporations seeking to maximize profit at users' expense. We reject extractive business models, walled gardens, and artificial scarcity.",
+    links: [
+      { to: "/blog/comparing-protocols", label: "Comparing protocols" },
+      { to: "/blog/nostr101", label: "Nostr 101" },
+    ],
+  },
+  {
+    color: "#19e0ea",
+    ink: true,
+    title: "Staying independent",
+    body: "We will never sell our products or company to any entity that does not share and uphold these commitments. Our mission is not for sale. We would rather shut down than compromise our principles for profit.",
+    links: [
+      { to: "/about", label: "About Soapbox" },
+      { to: "/get-involved", label: "Get involved" },
+    ],
+  },
+];
+
+const spots: Array<[number, number, string]> = [
+  [215, 165, "Open source"],
+  [560, 105, "Decentralized"],
+  [835, 330, "Private"],
+  [740, 660, "Uncensored"],
+  [390, 715, "Not corporate"],
+  [105, 470, "Independent"],
+];
+const heroNodes: FieldNode[] = [
+  ...spots.map(([x, y, label], i): FieldNode => ({
+    id: label, x, y, r: 98, label, rim: true,
+    // Violet would disappear into the page.
+    color: pledges[i].color === "#7c52e0" ? "#ffd234" : pledges[i].color,
+    inside: <span className="pb-[1cqw] font-display text-[8.5cqw] font-extrabold" style={{ color: pledges[i].ink || i === 1 ? "#1d0f30" : "#ffffff" }}>{i + 1}</span>,
+  })),
+  { id: "soapbox", x: 480, y: 410, r: 142, color: "#0668c4", icon: "/assets/network/soapbox.svg", iconScale: 0.56 },
+];
+const heroEdges: FieldEdge[] = spots.map(([, , label]) => ({ a: "soapbox", b: label }));
+
+const reading = [
+  { title: "Our stance on AI", body: "How we approach AI with open source principles", to: "/blog/our-stance-on-ai" },
+  { title: "Free software, free societies", body: "Why free software matters for a free world", to: "/blog/free-software-free-societies" },
+  { title: "The future is decentralized", body: "Why decentralized protocols will win", to: "/blog/future-is-decentralized" },
+];
 
 export default function SoftwareEthicsPledge() {
   useSEO({
@@ -14,236 +101,69 @@ export default function SoftwareEthicsPledge() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-azure-50 via-white to-blue-50">
-      <Navigation />
+    <Layout>
+      <PageHero
+        tone="violet"
+        title="Our software ethics pledge"
+        art={<NetworkField width={960} height={840} nodes={heroNodes} edges={heroEdges} lineWidth={28} lively labels labelClassName="text-[11px] sm:text-base" />}
+      >
+        <p>
+          We believe software should serve people. This pledge holds us accountable to our community, and to
+          the principles of freedom, transparency, and user sovereignty.
+        </p>
+      </PageHero>
 
-      <div className="pt-24 pb-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 text-sm font-medium text-azure tracking-wide uppercase mb-6">
-              <Shield className="w-4 h-4" />
-              Our Commitment
-            </div>
-            <h1 className="text-5xl md:text-6xl font-display font-bold text-gray-900 mb-6 leading-[1.1]">
-              Our Software{" "}
-              <span className="bg-gradient-to-r from-azure to-blue-600 bg-clip-text text-transparent">
-                Ethics Pledge
+      <Band>
+        <Heading title="We commit to" />
+        <ol className="mt-14">
+          {pledges.map((p, i) => (
+            <li key={p.title} className="relative grid grid-cols-[64px_minmax(0,1fr)] gap-x-5 pb-14 last:pb-0 sm:grid-cols-[128px_minmax(0,1fr)] sm:gap-x-10 sm:pb-20">
+              {i < pledges.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[27px] top-8 w-[10px] bg-soap-ink sm:left-[55px] sm:w-[18px]" />}
+              <span
+                aria-hidden="true"
+                className="relative flex h-16 w-16 items-center justify-center rounded-full border-[6px] border-soap-ink font-display text-2xl font-extrabold sm:h-32 sm:w-32 sm:border-[12px] sm:text-6xl"
+                style={{ backgroundColor: p.color, color: p.ink ? "#1d0f30" : "#ffffff" }}
+              >
+                {i + 1}
               </span>
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              The principles that guide every line of code we write and every product we build
-            </p>
-          </div>
+              <div className="max-w-3xl pt-2 sm:pt-4">
+                <h2 className="font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">{p.title}</h2>
+                <p className="mt-4 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">{p.body}</p>
+                <p className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-lg">
+                  {p.links.map((l) => <TextLink key={l.to} to={l.to}>{l.label}</TextLink>)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Band>
 
-          {/* Introduction */}
-          <div className="mb-16">
-            <blockquote className="border-l-4 border-azure pl-6 md:pl-8">
-              <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
-                At Soapbox, we believe that software should serve people, not corporations. Our commitment to ethical software development is not just a marketing message&mdash;it's woven into every decision we make, every tool we build, and every line of code we write. This pledge holds us accountable to our community and to the principles of freedom, transparency, and user sovereignty.
-              </p>
-            </blockquote>
-          </div>
-
-          {/* Pledge Sections */}
-          <div className="space-y-6 mb-16">
-            {/* Open Source Commitment */}
-            <Card className="border border-blue-200 bg-gradient-to-br from-blue-50/80 to-white hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex items-start gap-5">
-                  <div className="bg-blue-600 rounded-xl p-3 flex-shrink-0 shadow-sm">
-                    <Code className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">
-                      We Commit to Open Source Software
-                    </h2>
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      All of our work intended for public consumption is released as open source, freely licensed software. This means anyone can view, modify, audit, and distribute our code. No black boxes, no proprietary lock-in, no hidden surveillance.
-                    </p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4 pt-4 border-t border-blue-100 text-sm">
-                      <a href="https://gitlab.com/soapbox-pub" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 font-medium transition-colors">View our code <ExternalLink className="w-3 h-3" /></a>
-                      <Link to="/blog/our-stance-on-ai" className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 font-medium transition-colors">Our Stance on AI <ArrowRight className="w-3 h-3" /></Link>
-                      <Link to="/blog/free-software-free-societies" className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 font-medium transition-colors">Free Software, Free Societies <ArrowRight className="w-3 h-3" /></Link>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Decentralization Commitment */}
-            <Card className="border border-purple-200 bg-gradient-to-br from-purple-50/80 to-white hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex items-start gap-5">
-                  <div className="bg-purple-600 rounded-xl p-3 flex-shrink-0 shadow-sm">
-                    <Globe className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">
-                      We Commit to Decentralized Protocols
-                    </h2>
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      We build exclusively on decentralized protocols like Nostr and ActivityPub. We reject centralized platforms that concentrate power in corporate hands. Decentralization isn't just a technical choice&mdash;it's a moral imperative for user sovereignty.
-                    </p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4 pt-4 border-t border-purple-100 text-sm">
-                      <Link to="/blog/nostr101" className="inline-flex items-center gap-1.5 text-purple-600 hover:text-purple-800 font-medium transition-colors">Nostr 101 <ArrowRight className="w-3 h-3" /></Link>
-                      <Link to="/blog/comparing-protocols" className="inline-flex items-center gap-1.5 text-purple-600 hover:text-purple-800 font-medium transition-colors">Comparing Protocols <ArrowRight className="w-3 h-3" /></Link>
-                      <Link to="/blog/future-is-decentralized" className="inline-flex items-center gap-1.5 text-purple-600 hover:text-purple-800 font-medium transition-colors">The Future is Decentralized <ArrowRight className="w-3 h-3" /></Link>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Privacy Commitment */}
-            <Card className="border border-green-200 bg-gradient-to-br from-green-50/80 to-white hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex items-start gap-5">
-                  <div className="bg-green-600 rounded-xl p-3 flex-shrink-0 shadow-sm">
-                    <Lock className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">
-                      We Commit to Never Selling User Data
-                    </h2>
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      Your data is yours, not ours to monetize. We will never sell, trade, or exploit user data for profit. Our business model is built on providing valuable tools and services, not on surveillance capitalism.
-                    </p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4 pt-4 border-t border-green-100 text-sm">
-                      <Link to="/blog/future-is-decentralized" className="inline-flex items-center gap-1.5 text-green-600 hover:text-green-800 font-medium transition-colors">The Future is Decentralized <ArrowRight className="w-3 h-3" /></Link>
-                      <Link to="/blog/free-software-free-societies" className="inline-flex items-center gap-1.5 text-green-600 hover:text-green-800 font-medium transition-colors">Free Software, Free Societies <ArrowRight className="w-3 h-3" /></Link>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Censorship Resistance */}
-            <Card className="border border-orange-200 bg-gradient-to-br from-orange-50/80 to-white hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex items-start gap-5">
-                  <div className="bg-orange-600 rounded-xl p-3 flex-shrink-0 shadow-sm">
-                    <Scale className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">
-                      We Commit to Fighting Government Censorship
-                    </h2>
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      We build tools that resist censorship from any authority. Free speech is not negotiable. We will not implement backdoors, comply with unjust takedown requests, or compromise our users' ability to communicate freely.
-                    </p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4 pt-4 border-t border-orange-100 text-sm">
-                      <Link to="/blog/agora-connecting-freedom-fighters" className="inline-flex items-center gap-1.5 text-orange-600 hover:text-orange-800 font-medium transition-colors">Agora: Connecting Freedom Fighters <ArrowRight className="w-3 h-3" /></Link>
-                      <Link to="/blog/building-freedom-first-communities" className="inline-flex items-center gap-1.5 text-orange-600 hover:text-orange-800 font-medium transition-colors">Building Freedom-First Communities <ArrowRight className="w-3 h-3" /></Link>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Corporate Control Resistance */}
-            <Card className="border border-red-200 bg-gradient-to-br from-red-50/80 to-white hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex items-start gap-5">
-                  <div className="bg-red-600 rounded-xl p-3 flex-shrink-0 shadow-sm">
-                    <Shield className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">
-                      We Commit to Resisting Corporate Control
-                    </h2>
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      Digital resources should not be controlled by corporations seeking to maximize profit at users' expense. We reject extractive business models, walled gardens, and artificial scarcity. Technology should serve humanity, not shareholders.
-                    </p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4 pt-4 border-t border-red-100 text-sm">
-                      <Link to="/blog/comparing-protocols" className="inline-flex items-center gap-1.5 text-red-600 hover:text-red-800 font-medium transition-colors">Comparing Protocols <ArrowRight className="w-3 h-3" /></Link>
-                      <Link to="/blog/nostr101" className="inline-flex items-center gap-1.5 text-red-600 hover:text-red-800 font-medium transition-colors">Nostr 101 <ArrowRight className="w-3 h-3" /></Link>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Independence Commitment */}
-            <Card className="border border-indigo-200 bg-gradient-to-br from-indigo-50/80 to-white hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex items-start gap-5">
-                  <div className="bg-indigo-600 rounded-xl p-3 flex-shrink-0 shadow-sm">
-                    <Building className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">
-                      We Commit to Maintaining Independence
-                    </h2>
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      We will never sell our products or company to any entity that does not share and uphold these commitments. Our mission is not for sale. We would rather shut down than compromise our principles for profit.
-                    </p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4 pt-4 border-t border-indigo-100 text-sm">
-                      <Link to="/about" className="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-medium transition-colors">About Soapbox <ArrowRight className="w-3 h-3" /></Link>
-                      <Link to="/get-involved" className="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-medium transition-colors">Get Involved <ArrowRight className="w-3 h-3" /></Link>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Join Us */}
-          <div className="mt-16 bg-gradient-to-r from-azure to-blue-600 rounded-3xl p-10 md:p-12 text-white text-center shadow-xl">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-              Join the Movement
-            </h2>
-            <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-2xl mx-auto leading-relaxed">
-              We believe these principles should be the foundation of all software development. Whether you're a developer, user, or organization, we invite you to join us in building a more ethical, decentralized future.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="https://gitlab.com/soapbox-pub"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3 text-lg font-semibold rounded-xl bg-white text-azure hover:bg-gray-100 transition-colors"
-              >
-                <Code className="w-5 h-5" />
-                View Our Code
-              </a>
-              <Link
-                to="/showcase"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3 text-lg font-semibold rounded-xl border-2 border-white/30 text-white hover:bg-white/10 transition-colors"
-              >
-                <Globe className="w-5 h-5" />
-                See What We've Built
+      <Band tone="mist">
+        <Heading size="md" title="Further reading" />
+        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          {reading.map((r) => (
+            <li key={r.to}>
+              <Link to={r.to} className="block h-full rounded-[2rem] bg-white p-7 outline-none transition-colors hover:bg-soap-yellow focus-visible:bg-soap-yellow">
+                <h3 className="font-display text-2xl font-bold leading-tight">{r.title}</h3>
+                <p className="mt-2 text-lg leading-snug">{r.body}</p>
               </Link>
-            </div>
-          </div>
+            </li>
+          ))}
+        </ul>
+      </Band>
 
-          {/* See Also */}
-          <div className="mt-12 grid sm:grid-cols-3 gap-4">
-            {[
-              { title: "Our Stance on AI", description: "How we approach AI with open source principles", to: "/blog/our-stance-on-ai" },
-              { title: "Free Software, Free Societies", description: "Why free software matters for a free world", to: "/blog/free-software-free-societies" },
-              { title: "The Future is Decentralized", description: "Why decentralized protocols will win", to: "/blog/future-is-decentralized" },
-            ].map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="group flex items-start gap-3 p-5 rounded-xl border border-gray-200 bg-white hover:border-azure/30 hover:shadow-md transition-all duration-200"
-              >
-                <div className="flex-1 min-w-0">
-                  <p className="font-medium text-gray-900 group-hover:text-azure transition-colors">
-                    {item.title}
-                  </p>
-                  <p className="text-sm text-gray-500 mt-1">
-                    {item.description}
-                  </p>
-                </div>
-                <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-azure mt-0.5 shrink-0 transition-colors" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <Footer />
-    </div>
+      <Band tone="yellow">
+        <Heading title="Take the pledge with us">
+          <p>
+            We think these principles should be the foundation of all software development. If you're a
+            developer, a user, or an organization, come build a more ethical, decentralized future with us.
+          </p>
+        </Heading>
+        <Pills>
+          <Pill to="https://gitlab.com/soapbox-pub">View our code</Pill>
+          <Pill to="/ecosystem" look="line">See our projects</Pill>
+        </Pills>
+      </Band>
+    </Layout>
   );
 }

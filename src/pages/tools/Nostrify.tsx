@@ -1,15 +1,202 @@
-import { ArrowRight, Code, Shield, Package, Globe, Terminal, Layers, ExternalLink, BookOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
+import { useId, useState, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Layout } from "@/components/Layout";
+import { Band, Heading, Pill, Pills, TextLink } from "@/components/site";
+import { ProductHero } from "@/components/network/PageHero";
+import { ConnectsTo, ProductDot, ProductLink } from "@/components/network/Connections";
 import { SupportCard } from "@/components/SupportCard";
 import { useSEO } from "@/hooks/useSEO";
+import { getProduct, type ProductId } from "@/lib/ecosystem";
+import { cn } from "@/lib/utils";
+
+/* Colours for the code samples. */
+const K = ({ children }: { children: ReactNode }) => <span className="text-soap-cyan">{children}</span>;
+const F = ({ children }: { children: ReactNode }) => <span className="text-soap-yellow">{children}</span>;
+const S = ({ children }: { children: ReactNode }) => <span className="text-soap-lime">{children}</span>;
+const C = ({ children }: { children: ReactNode }) => <span className="text-white/70">{children}</span>;
+
+function Code({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <pre className={cn("min-w-0 overflow-x-auto rounded-[1.5rem] bg-soap-ink p-5 font-mono text-sm leading-relaxed text-white sm:p-8 sm:text-base sm:leading-relaxed", className)}>
+      <code>{children}</code>
+    </pre>
+  );
+}
+
+const Install = ({ className }: { className?: string }) => (
+  <div className={cn("rounded-[1.5rem] bg-soap-ink px-5 py-4 font-mono text-base leading-relaxed text-white sm:px-7", className)}>
+    <div><C>$</C> npx jsr add @nostrify/nostrify</div>
+    <div><C>// Available on JSR, a modern alternative to npm</C></div>
+  </div>
+);
+
+/** Our projects that use Nostrify. */
+const standing: ProductId[] = ["ditto", "agora", "armada", "shakespeare", "mkstack", "mostr"];
+
+/** Our apps as circles on posts, all resting on one slab. */
+function Foundation() {
+  return (
+    <div className="mt-14">
+      <ul className="grid grid-cols-6">
+        {standing.map((id, i) => {
+          const p = getProduct(id);
+          return (
+            <li key={id} className="flex flex-col items-center justify-end">
+              <ProductLink product={p} className="group relative z-10 flex flex-col items-center outline-none">
+                <ProductDot product={p} size={132} className="!h-[13.5vw] max-h-[132px] !w-[13.5vw] max-w-[132px] max-sm:!border-[5px] transition-transform group-hover:scale-105 group-focus-visible:scale-105" />
+                <span className="-mt-2 whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 font-display text-xs font-bold text-soap-ink group-hover:bg-soap-yellow group-focus-visible:bg-soap-yellow sm:-mt-4 sm:px-4 sm:py-1 sm:text-lg">
+                  {p.name}
+                </span>
+              </ProductLink>
+              <span aria-hidden="true" className={cn("-mt-2 w-[10px] bg-white sm:w-[26px]", i % 2 ? "h-10 sm:h-16" : "h-28 sm:h-36")} />
+            </li>
+          );
+        })}
+      </ul>
+      <div className="relative z-10 rounded-[2rem] border-[8px] border-white bg-soap-cyan px-6 py-7 text-soap-ink sm:border-[14px] sm:px-10 sm:py-10">
+        <p className="flex items-center gap-4 font-display text-5xl font-extrabold leading-none tracking-tight sm:gap-7 sm:text-8xl">
+          <img src="/assets/toolbox/nostrify-icon.png" alt="" className="h-12 w-12 object-contain sm:h-24 sm:w-24" />
+          Nostrify
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const modules = [
+  { name: "Relays", to: "https://nostrify.dev/relay/", body: "Connect to the servers that carry Nostr. Connections come back by themselves, events from a pool are gathered efficiently, and results stream in through AsyncGenerators.", color: "#0a8cf0" },
+  { name: "Storages", to: "https://nostrify.dev/store/", body: "Keep events in memory, a SQL database, or a relay. They share one interface, so you can swap one for another.", color: "#ff4f98" },
+  { name: "Signers", to: "https://nostrify.dev/sign/", body: "Sign with private keys, hardware wallets, remote signers, and more. They're all compatible with NIP-07, the standard for browser extensions.", color: "#ffd234" },
+  { name: "Schemas", to: "https://nostrify.dev/schema/", body: "Check events, relay messages, and other data you can't trust before you use it.", color: "#a6db3c" },
+  { name: "Policies", to: "https://nostrify.dev/policy/", body: "Reject events by your own rules, in an app or on a relay. Chain several together to moderate.", color: "#7c52e0" },
+  { name: "Uploaders", to: "https://nostrify.dev/upload/", body: "Send files to Blossom, nostr.build, and others, with NIP-94 metadata.", color: "#ed4c18" },
+];
+
+const samples = [
+  {
+    id: "relay",
+    name: "Relays",
+    title: "Stream events with a loop",
+    body: "Relays return AsyncGenerators, so you read them with for await. Leaving the loop closes the subscription.",
+    code: (
+      <>
+        <K>import</K> {"{ NRelay1 }"} <K>from</K> <S>'@nostrify/nostrify'</S>;{"\n\n"}
+        <K>const</K> relay = <K>new</K> <F>NRelay1</F>(<S>'wss://relay.damus.io'</S>);{"\n\n"}
+        <K>for await</K> (<K>const</K> msg <K>of</K> relay.<F>req</F>([{"{ kinds: [1, 6] }"}])) {"{\n  "}
+        <K>if</K> (msg[0] === <S>'EVENT'</S>) console.<F>log</F>(msg[2]);{"\n  "}
+        <K>if</K> (msg[0] === <S>'EOSE'</S>) <K>break</K>;{"\n}\n"}
+        <C>// Breaking out of loop automatically sends CLOSE</C>
+      </>
+    ),
+  },
+  {
+    id: "storage",
+    name: "Storage",
+    title: "Treat a cache and a relay alike",
+    body: "Relays and storages implement the same NStore interface.",
+    code: (
+      <>
+        <K>import</K> {"{ NCache, NRelay1 }"} <K>from</K> <S>'@nostrify/nostrify'</S>;{"\n\n"}
+        <C>// Both implement NStore interface</C>{"\n"}
+        <K>const</K> cache = <K>new</K> <F>NCache</F>();{"\n"}
+        <K>const</K> relay = <K>new</K> <F>NRelay1</F>(<S>'wss://relay.damus.io'</S>);{"\n\n"}
+        <C>// Same interface works on both!</C>{"\n"}
+        <K>await</K> cache.<F>event</F>(event);{"\n"}
+        <K>await</K> relay.<F>event</F>(event);{"\n\n"}
+        <K>const</K> events = <K>await</K> cache.<F>query</F>([{"{ kinds: [0] }"}]);
+      </>
+    ),
+  },
+  {
+    id: "signer",
+    name: "Signers",
+    title: "Swap in another signer",
+    body: "Several signers stand in for window.nostr, the object that browser extensions provide.",
+    code: (
+      <>
+        <K>import</K> {"{ NSeedSigner }"} <K>from</K> <S>'@nostrify/nostrify'</S>;{"\n\n"}
+        <K>const</K> signer = <K>new</K> <F>NSeedSigner</F>(<S>'your-seed-phrase...'</S>);{"\n\n"}
+        <C>// Full NIP-07 interface</C>{"\n"}
+        <K>const</K> pubkey = <K>await</K> signer.<F>getPublicKey</F>();{"\n"}
+        <K>const</K> signed = <K>await</K> signer.<F>signEvent</F>(event);{"\n\n"}
+        <C>// NIP-44 encryption</C>{"\n"}
+        <K>const</K> encrypted = <K>await</K> signer.nip44.<F>encrypt</F>(pubkey, <S>'secret'</S>);
+      </>
+    ),
+  },
+  {
+    id: "policy",
+    name: "Policies",
+    title: "Build a filter from small rules",
+    body: "A pipeline runs an event through each policy you give it, and custom rules can join in.",
+    code: (
+      <>
+        <K>import</K> {"{ PipePolicy, PowPolicy, KeywordPolicy }"} <K>from</K> <S>'@nostrify/policies'</S>;{"\n\n"}
+        <K>const</K> policy = <K>new</K> <F>PipePolicy</F>([{"\n  "}
+        <K>new</K> <F>PowPolicy</F>({"{ difficulty: 20 }"}),{"\n  "}
+        <K>new</K> <F>KeywordPolicy</F>([<S>'spam'</S>, <S>'bitcoin giveaway'</S>]),{"\n"}
+        ]);{"\n\n"}
+        <K>const</K> [_, eventId, ok, reason] = <K>await</K> policy.<F>call</F>(event);{"\n"}
+        <C>// Powerful moderation without complexity</C>
+      </>
+    ),
+  },
+];
+
+function Samples() {
+  const [active, setActive] = useState(0);
+  const uid = useId();
+  const sample = samples[active];
+  return (
+    <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+      <div>
+        <div
+          role="tablist"
+          aria-label="Code samples"
+          className="flex flex-wrap gap-x-7 gap-y-1 lg:flex-col lg:gap-2"
+          onKeyDown={(e) => {
+            const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+            if (!step) return;
+            e.preventDefault();
+            const next = (active + step + samples.length) % samples.length;
+            setActive(next);
+            document.getElementById(`${uid}-tab-${next}`)?.focus();
+          }}
+        >
+          {samples.map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              id={`${uid}-tab-${i}`}
+              aria-selected={i === active}
+              aria-controls={`${uid}-panel`}
+              tabIndex={i === active ? 0 : -1}
+              onClick={() => setActive(i)}
+              className="group flex min-h-[48px] items-center gap-3 rounded-full text-left font-display text-2xl font-extrabold outline-none focus-visible:ring-4 focus-visible:ring-soap-ink sm:text-4xl lg:text-5xl"
+            >
+              <span aria-hidden="true" className={cn("h-5 w-5 shrink-0 rounded-full border-[5px] border-soap-ink sm:h-7 sm:w-7", i === active ? "bg-soap-ink" : "bg-white group-hover:bg-soap-pink")} />
+              {s.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${active}`} className="min-w-0 lg:min-h-[520px]">
+        <h3 className="font-display text-2xl font-bold leading-tight sm:text-3xl">{sample.title}</h3>
+        <p className="mt-2 max-w-2xl text-lg leading-relaxed">{sample.body}</p>
+        <Code className="mt-5">{sample.code}</Code>
+      </div>
+    </div>
+  );
+}
+
+const resources = [
+  { title: "Quick start guide", body: "Build a first app with relays, storage, and signers. It's a 5 minute read.", href: "https://nostrify.dev/start/" },
+  { title: "Documentation", body: "Relays, storages, signers, policies, uploaders, and integrations.", href: "https://nostrify.dev/" },
+  { title: "Source code", body: "Read it, report a problem, or contribute. It has an MIT license.", href: "https://gitlab.com/soapbox-pub/nostrify" },
+];
 
 export default function Nostrify() {
-  // Set custom SEO for Nostrify page
   useSEO({
     title: 'Nostrify - TypeScript Framework for Nostr Development | Cross-Platform Library',
     description: 'Build Nostr applications with TypeScript. Flexible library for relays, storage, signers, policies and more. Works in browsers, Node.js, Deno, and mobile apps.',
@@ -43,450 +230,103 @@ export default function Nostrify() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
-      <Navigation />
+    <Layout>
+      <ProductHero
+        product="nostrify"
+        tone="cyan"
+        around={["ditto", "agora", "armada", "shakespeare", "mkstack"]}
+        title="Nostrify"
+        actions={
+          <>
+            <Pill to="https://nostrify.dev/start/">Get started <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+            <Pill to="https://nostrify.dev/" look="white">Documentation</Pill>
+          </>
+        }
+      >
+        <p>
+          The code library our apps share. It's written in TypeScript, it handles the Nostr protocol, and it
+          works in browsers, Node.js, Deno, and mobile apps.
+        </p>
+      </ProductHero>
 
-      {/* Hero Section */}
-      <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <Badge variant="secondary" className="bg-blue-100 text-blue-700 border-blue-200">
-                  🌱 Nostr Development
-                </Badge>
-                <h1 className="text-5xl md:text-6xl font-display font-bold text-gray-900">
-                  <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                    Nostrify
-                  </span>
-                </h1>
-                <p className="text-2xl font-medium text-gray-700">
-                  Bring your projects to life on Nostr. 🌱
-                </p>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  A flexible TypeScript library for building Nostr apps with relays, signers, 
-                  storages, and more. Works in browsers, Node.js, Deno, and mobile apps.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg" asChild>
-                  <a href="https://nostrify.dev/start/" target="_blank" rel="noopener noreferrer">
-                    Get Started
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </a>
-                </Button>
-                <Button size="lg" variant="outline" className="px-8 py-3 text-lg" asChild>
-                  <a href="https://nostrify.dev/" target="_blank" rel="noopener noreferrer">
-                    <BookOpen className="mr-2 h-5 w-5" />
-                    Documentation
-                  </a>
-                </Button>
-              </div>
-
-              <div className="bg-gray-900 rounded-lg p-4 text-white font-mono text-sm">
-                <div className="flex items-center mb-2">
-                  <div className="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
-                  <div className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
-                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                </div>
-                <div className="space-y-1">
-                  <div><span className="text-gray-400">$</span> npx jsr add @nostrify/nostrify</div>
-                  <div className="text-gray-400">// Available on JSR, a modern alternative to npm</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative">
-              {/* Code Example */}
-              <div className="bg-white rounded-2xl shadow-2xl p-6 border">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                    <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                  </div>
-                  <span className="text-sm text-gray-500 font-mono">main.ts</span>
-                </div>
-                <div className="font-mono text-sm space-y-2">
-                  <div><span className="text-blue-600">import</span> <span className="text-gray-700">{'{ NostrEvent, NRelay1 }'}</span> <span className="text-blue-600">from</span> <span className="text-green-600">'@nostrify/nostrify'</span>;</div>
-                  <div className="text-gray-400">// Simple, powerful, cross-platform</div>
-                  <div></div>
-                  <div><span className="text-blue-600">const</span> <span className="text-gray-700">relay</span> = <span className="text-blue-600">new</span> <span className="text-yellow-600">NRelay1</span>(<span className="text-green-600">'wss://relay.damus.io'</span>);</div>
-                  <div></div>
-                  <div><span className="text-blue-600">for await</span> (<span className="text-blue-600">const</span> <span className="text-gray-700">msg</span> <span className="text-blue-600">of</span> <span className="text-gray-700">relay</span>.<span className="text-yellow-600">req</span>([{'{'}])) {'{'}</div>
-                  <div className="ml-4"><span className="text-blue-600">if</span> (<span className="text-gray-700">msg</span>[<span className="text-orange-600">0</span>] === <span className="text-green-600">'EVENT'</span>) <span className="text-blue-600">break</span>;</div>
-                  <div>{'}'}</div>
-                </div>
-              </div>
-              
-              {/* Stats overlay */}
-              <div className="absolute -bottom-6 left-4 right-4">
-                <div className="bg-white rounded-xl shadow-lg p-4 grid grid-cols-3 gap-6">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">JSR</div>
-                    <div className="text-xs text-gray-600">Modern Registry</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-indigo-600">Async</div>
-                    <div className="text-xs text-gray-600">Generators</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-violet-600">NIP-07</div>
-                    <div className="text-xs text-gray-600">Compatible</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Key Features */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Simple Modules That Do One Thing Well
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Nostrify provides flexible building blocks that work together. Each module implements 
-              standard interfaces so you can easily switch implementations or build your own.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="border-2 hover:border-blue-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-4">
-                  <Terminal className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>🛰️ Relays</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">
-                  Automatically reconnect and gather events efficiently from pools. Uses AsyncGenerators for powerful streaming.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-blue-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mb-4">
-                  <Package className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>📦 Storages</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">
-                  Store events in memory, SQL databases, and relays all using the same interface. Interchangeable with relays.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-blue-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-cyan-600 rounded-xl flex items-center justify-center mb-4">
-                  <Shield className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>✒️ Signers</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">
-                  Sign events with private keys, hardware wallets, remote signers, and more. Full NIP-07 compatibility.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-blue-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-violet-600 rounded-xl flex items-center justify-center mb-4">
-                  <Code className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>📜 Schemas</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">
-                  Parse Nostr events, relay messages, and other untrusted sources with built-in validation.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-blue-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-sky-600 rounded-xl flex items-center justify-center mb-4">
-                  <Layers className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>👩‍⚖️ Policies</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">
-                  Reject events in clients and relays based on custom rules. Composable moderation pipelines.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-blue-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-orange-600 rounded-xl flex items-center justify-center mb-4">
-                  <Globe className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>🖼️ Uploaders</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">
-                  Upload files to Blossom, nostr.build, and more with NIP-94 compatible metadata.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Code Examples */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-indigo-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              See Nostrify in Action
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              AsyncGenerators, standard interfaces, and powerful abstractions make Nostr development elegant.
-            </p>
-          </div>
-
-          <Tabs defaultValue="relay" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="relay">Relays</TabsTrigger>
-              <TabsTrigger value="storage">Storage</TabsTrigger>
-              <TabsTrigger value="signer">Signers</TabsTrigger>
-              <TabsTrigger value="policy">Policies</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="relay" className="mt-8">
-              <Card>
-                <CardHeader>
-                  <CardTitle>AsyncGenerator-Based Relay Streaming</CardTitle>
-                  <CardDescription>
-                    Stream events from relays using for-await loops with automatic cleanup
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-gray-900 rounded-lg p-6 text-white font-mono text-sm overflow-x-auto">
-                    <div className="space-y-2">
-                      <div><span className="text-blue-400">import</span> <span className="text-gray-300">{'{ NRelay1 }'}</span> <span className="text-blue-400">from</span> <span className="text-green-400">'@nostrify/nostrify'</span>;</div>
-                      <div></div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">relay</span> = <span className="text-blue-400">new</span> <span className="text-yellow-400">NRelay1</span>(<span className="text-green-400">'wss://relay.damus.io'</span>);</div>
-                      <div></div>
-                      <div><span className="text-blue-400">for await</span> (<span className="text-blue-400">const</span> <span className="text-gray-300">msg</span> <span className="text-blue-400">of</span> <span className="text-gray-300">relay</span>.<span className="text-yellow-400">req</span>([{`{ kinds: [1, 6] }`}])) {`{`}</div>
-                      <div className="ml-4"><span className="text-blue-400">if</span> (<span className="text-gray-300">msg</span>[<span className="text-orange-400">0</span>] === <span className="text-green-400">'EVENT'</span>) <span className="text-blue-400">console</span>.<span className="text-yellow-400">log</span>(<span className="text-gray-300">msg</span>[<span className="text-orange-400">2</span>]);</div>
-                      <div className="ml-4"><span className="text-blue-400">if</span> (<span className="text-gray-300">msg</span>[<span className="text-orange-400">0</span>] === <span className="text-green-400">'EOSE'</span>) <span className="text-blue-400">break</span>;</div>
-                      <div>{`}`}</div>
-                      <div><span className="text-gray-500">// Breaking out of loop automatically sends CLOSE 🚀</span></div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="storage" className="mt-8">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Interchangeable Storage Interfaces</CardTitle>
-                  <CardDescription>
-                    Relays and storages implement the same NStore interface
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-gray-900 rounded-lg p-6 text-white font-mono text-sm overflow-x-auto">
-                    <div className="space-y-2">
-                      <div><span className="text-blue-400">import</span> <span className="text-gray-300">{'{ NCache, NRelay1 }'}</span> <span className="text-blue-400">from</span> <span className="text-green-400">'@nostrify/nostrify'</span>;</div>
-                      <div></div>
-                      <div><span className="text-gray-500">// Both implement NStore interface</span></div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">cache</span> = <span className="text-blue-400">new</span> <span className="text-yellow-400">NCache</span>();</div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">relay</span> = <span className="text-blue-400">new</span> <span className="text-yellow-400">NRelay1</span>(<span className="text-green-400">'wss://relay.damus.io'</span>);</div>
-                      <div></div>
-                      <div><span className="text-gray-500">// Same interface works on both!</span></div>
-                      <div><span className="text-blue-400">await</span> <span className="text-gray-300">cache</span>.<span className="text-yellow-400">event</span>(<span className="text-gray-300">event</span>);</div>
-                      <div><span className="text-blue-400">await</span> <span className="text-gray-300">relay</span>.<span className="text-yellow-400">event</span>(<span className="text-gray-300">event</span>);</div>
-                      <div></div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">events</span> = <span className="text-blue-400">await</span> <span className="text-gray-300">cache</span>.<span className="text-yellow-400">query</span>([{`{ kinds: [0] }`}]);</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="signer" className="mt-8">
-              <Card>
-                <CardHeader>
-                  <CardTitle>NIP-07 Compatible Signers</CardTitle>
-                  <CardDescription>
-                    Drop-in replacements for window.nostr with multiple implementations
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-gray-900 rounded-lg p-6 text-white font-mono text-sm overflow-x-auto">
-                    <div className="space-y-2">
-                      <div><span className="text-blue-400">import</span> <span className="text-gray-300">{'{ NSeedSigner }'}</span> <span className="text-blue-400">from</span> <span className="text-green-400">'@nostrify/nostrify'</span>;</div>
-                      <div></div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">signer</span> = <span className="text-blue-400">new</span> <span className="text-yellow-400">NSeedSigner</span>(<span className="text-green-400">'your-seed-phrase...'</span>);</div>
-                      <div></div>
-                      <div><span className="text-gray-500">// Full NIP-07 interface</span></div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">pubkey</span> = <span className="text-blue-400">await</span> <span className="text-gray-300">signer</span>.<span className="text-yellow-400">getPublicKey</span>();</div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">signed</span> = <span className="text-blue-400">await</span> <span className="text-gray-300">signer</span>.<span className="text-yellow-400">signEvent</span>(<span className="text-gray-300">event</span>);</div>
-                      <div></div>
-                      <div><span className="text-gray-500">// NIP-44 encryption</span></div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">encrypted</span> = <span className="text-blue-400">await</span> <span className="text-gray-300">signer</span>.<span className="text-gray-300">nip44</span>.<span className="text-yellow-400">encrypt</span>(<span className="text-gray-300">pubkey</span>, <span className="text-green-400">'secret'</span>);</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="policy" className="mt-8">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Composable Moderation Policies</CardTitle>
-                  <CardDescription>
-                    Build smart content filtering with pipelines and custom rules
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-gray-900 rounded-lg p-6 text-white font-mono text-sm overflow-x-auto">
-                    <div className="space-y-2">
-                      <div><span className="text-blue-400">import</span> <span className="text-gray-300">{'{ PipePolicy, PowPolicy, KeywordPolicy }'}</span> <span className="text-blue-400">from</span> <span className="text-green-400">'@nostrify/policies'</span>;</div>
-                      <div></div>
-                      <div><span className="text-blue-400">const</span> <span className="text-gray-300">policy</span> = <span className="text-blue-400">new</span> <span className="text-yellow-400">PipePolicy</span>([</div>
-                      <div className="ml-4"><span className="text-blue-400">new</span> <span className="text-yellow-400">PowPolicy</span>({`{ difficulty: 20 }`}),</div>
-                      <div className="ml-4"><span className="text-blue-400">new</span> <span className="text-yellow-400">KeywordPolicy</span>([<span className="text-green-400">'spam'</span>, <span className="text-green-400">'bitcoin giveaway'</span>]),</div>
-                      <div>]);</div>
-                      <div></div>
-                      <div><span className="text-blue-400">const</span> [<span className="text-gray-300">_</span>, <span className="text-gray-300">eventId</span>, <span className="text-gray-300">ok</span>, <span className="text-gray-300">reason</span>] = <span className="text-blue-400">await</span> <span className="text-gray-300">policy</span>.<span className="text-yellow-400">call</span>(<span className="text-gray-300">event</span>);</div>
-                      <div><span className="text-gray-500">// Powerful moderation without complexity</span></div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
-        </div>
-      </section>
-
-      {/* Documentation & Resources */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-display font-bold text-gray-900 mb-6">
-              Learn Nostrify
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive guides, tutorials, and documentation to get you building fast.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="bg-white shadow-lg hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 space-y-4">
-                <Badge>Getting Started</Badge>
-                <h3 className="text-xl font-semibold">Quick Start Guide</h3>
-                <p className="text-gray-600">Build your first Nostr application with Nostrify - relays, storage, and signers in minutes.</p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <span>5 min read</span>
-                  <Button variant="ghost" size="sm" asChild>
-                    <a href="https://nostrify.dev/start/" target="_blank" rel="noopener noreferrer">
-                      Read Guide
-                    </a>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white shadow-lg hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 space-y-4">
-                <Badge>Documentation</Badge>
-                <h3 className="text-xl font-semibold">Complete Documentation</h3>
-                <p className="text-gray-600">Explore all modules - relays, storages, signers, policies, uploaders, and integrations.</p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <span>Comprehensive</span>
-                  <Button variant="ghost" size="sm" asChild>
-                    <a href="https://nostrify.dev/" target="_blank" rel="noopener noreferrer">
-                      Browse Docs
-                    </a>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white shadow-lg hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 space-y-4">
-                <Badge>Source Code</Badge>
-                <h3 className="text-xl font-semibold">GitLab Repository</h3>
-                <p className="text-gray-600">Open source TypeScript library. Contribute, report issues, or explore the code.</p>
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <span>MIT License</span>
-                  <Button variant="ghost" size="sm" asChild>
-                    <a href="https://gitlab.com/soapbox-pub/nostrify" target="_blank" rel="noopener noreferrer">
-                      View Source
-                    </a>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="text-center mt-12">
-            <Button size="lg" variant="outline" className="px-8 py-3" asChild>
-              <a href="https://nostrify.dev/" target="_blank" rel="noopener noreferrer">
-                Visit Nostrify Docs
-                <ExternalLink className="ml-2 h-5 w-5" />
-              </a>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          <h2 className="text-4xl md:text-5xl font-display font-bold">
-            Start Building with Nostrify
-          </h2>
-          <p className="text-xl opacity-90 max-w-2xl mx-auto">
-            Join the growing community of developers building the decentralized future with TypeScript and Nostr.
+      <Band tone="ink">
+        <Heading title="The library behind six Soapbox projects">
+          <p>
+            Reading posts, publishing them, and signing in are the same job in any Nostr app. We wrote that
+            code once, and you can use it too.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button size="lg" variant="secondary" className="px-8 py-3 text-lg bg-white text-blue-600 hover:bg-gray-100" asChild>
-              <a href="https://nostrify.dev/start/" target="_blank" rel="noopener noreferrer">
-                Get Started
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="px-8 py-3 text-lg border-white text-white hover:bg-white hover:text-blue-600" asChild>
-              <a href="https://gitlab.com/soapbox-pub/nostrify" target="_blank" rel="noopener noreferrer">
-                <Code className="mr-2 h-5 w-5" />
-                View on GitLab
-              </a>
-            </Button>
-          </div>
+        </Heading>
+        <Foundation />
+      </Band>
 
-          <div className="bg-white/10 backdrop-blur rounded-lg p-4 font-mono text-sm max-w-md mx-auto">
-            <div className="text-left">
-              <div><span className="text-blue-300">$</span> npx jsr add @nostrify/nostrify</div>
-              <div className="text-blue-200 text-xs mt-1">Available on JSR ⚡</div>
-            </div>
-          </div>
+      <Band>
+        <div className="grid items-end gap-x-14 gap-y-10 lg:grid-cols-2">
+          <Heading title="Small, focused modules">
+            <p>
+              Each module follows a standard interface, so you can switch to a different implementation or
+              write your own.
+            </p>
+          </Heading>
+          <Code>
+            <K>import</K> {"{ NostrEvent, NRelay1 }"} <K>from</K> <S>'@nostrify/nostrify'</S>;{"\n"}
+            <C>// Simple, powerful, cross-platform</C>{"\n\n"}
+            <K>const</K> relay = <K>new</K> <F>NRelay1</F>(<S>'wss://relay.damus.io'</S>);{"\n\n"}
+            <K>for await</K> (<K>const</K> msg <K>of</K> relay.<F>req</F>([{"{}"}])) {"{\n  "}
+            <K>if</K> (msg[0] === <S>'EVENT'</S>) <K>break</K>;{"\n}"}
+          </Code>
         </div>
-      </section>
+        <ul className="mt-16 grid gap-x-14 gap-y-10 md:grid-cols-2">
+          {modules.map((m) => (
+            <li key={m.name} className="flex gap-5 sm:gap-7">
+              <span aria-hidden="true" className="mt-1.5 h-9 w-9 shrink-0 rounded-full sm:h-14 sm:w-14" style={{ backgroundColor: m.color }} />
+              <div>
+                <h3 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">
+                  <a href={m.to} target="_blank" rel="noopener noreferrer" className="outline-none decoration-soap-blue decoration-[5px] underline-offset-8 hover:underline focus-visible:underline">{m.name}</a>
+                </h3>
+                <p className="mt-2 text-lg leading-relaxed">{m.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Band>
 
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-3xl mx-auto">
-          <SupportCard />
-        </div>
-      </section>
+      <Band tone="yellow">
+        <Heading title="Code examples" />
+        <Samples />
+      </Band>
 
-      <Footer />
-    </div>
+      <Band tone="mist">
+        <Heading title="Documentation and source" />
+        <ul className="mt-10 border-t-[6px] border-soap-blue">
+          {resources.map((r) => (
+            <li key={r.title} className="border-b-[6px] border-soap-blue">
+              <a href={r.href} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-7 outline-none lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto]">
+                <span className="font-display text-3xl font-extrabold leading-tight decoration-[4px] underline-offset-8 group-hover:underline group-focus-visible:underline sm:text-4xl">{r.title}</span>
+                <span className="text-lg leading-snug max-lg:order-last max-lg:col-span-2">{r.body}</span>
+                <ArrowRight className="h-9 w-9 shrink-0 -rotate-45" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <ConnectsTo id="nostrify" tone="violet" />
+
+      <Band tone="lime">
+        <Heading title="Start with one line" size="xl" />
+        <Install className="mt-10 max-w-2xl" />
+        <Pills>
+          <Pill to="https://nostrify.dev/start/">Get started <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+          <Pill to="https://gitlab.com/soapbox-pub/nostrify" look="line">View on GitLab</Pill>
+        </Pills>
+        <p className="mt-10 max-w-2xl text-lg leading-relaxed">
+          If you'd like an app that already uses Nostrify, begin with <TextLink to="/mkstack">MKStack</TextLink>.
+        </p>
+      </Band>
+
+      <Band className="py-10 sm:py-14">
+        <SupportCard />
+      </Band>
+    </Layout>
   );
 }

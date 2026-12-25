@@ -21,14 +21,14 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
+				sans: ['Figtree Variable', 'Figtree', 'system-ui', 'sans-serif'],
 				display: ['Outfit Variable', 'Outfit', 'system-ui', 'sans-serif'],
-				gothic: ['Creepster', 'Nosifer', 'Butcherman', 'Chiller', 'Ravie', 'Impact', 'serif'],
+				gothic: ['Creepster', 'Impact', 'serif'],
 				// Agora-specific display family: Bebas Neue is the condensed
 				// all-caps display face Agora itself uses on its hero. It
 				// only ships at weight 400, so faux-bold is achieved with
 				// `WebkitTextStroke` instead of synthetic font-weight.
-				agora: ['Bebas Neue', 'Impact', 'Inter Variable', 'system-ui', 'sans-serif'],
+				agora: ['Bebas Neue', 'Impact', 'Outfit Variable', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -36,6 +36,23 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				// The network palette. See DESIGN.md for what each colour is for.
+				soap: {
+					blue: '#0a8cf0',
+					line: '#0668c4',
+					yellow: '#ffd234',
+					green: '#2ee66b',
+					pink: '#ff4f98',
+					cyan: '#19e0ea',
+					violet: '#7c52e0',
+					orange: '#ed4c18',
+					lime: '#a6db3c',
+					amber: '#ff8a1f',
+					magenta: '#d227ec',
+					ink: '#1d0f30',
+					night: '#100b15',
+					mist: '#e9f4ff',
+				},
 				azure: {
 					DEFAULT: 'hsl(var(--azure))',
 					50: 'hsl(var(--azure-50))',
@@ -214,48 +231,49 @@ export default {
 				DEFAULT: {
 					css: {
 						maxWidth: 'none',
-						color: 'rgb(55 65 81)', // gray-700
+						color: '#3f3450', // gray-700
 						lineHeight: '1.75',
 						fontSize: '1.125rem', // text-lg
 						'[class~="lead"]': {
 							fontSize: '1.25rem',
 							lineHeight: '1.6',
+							color: '#1d0f30',
 						},
 						h1: {
-							color: 'rgb(17 24 39)', // gray-900
+							color: '#1d0f30', // gray-900
 							fontWeight: '700',
 							fontSize: '2.25rem', // text-4xl
 							marginTop: '3rem',
 							marginBottom: '1.5rem',
 							lineHeight: '1.1',
-							fontFamily: 'var(--font-display)',
+							fontFamily: '"Outfit Variable", Outfit, sans-serif',
 						},
 						h2: {
-							color: 'rgb(17 24 39)', // gray-900
-							fontWeight: '700',
-							fontSize: '1.875rem', // text-3xl
+							color: '#1d0f30', // gray-900
+							fontWeight: '800',
+							fontSize: '2.125rem', // text-3xl
 							marginTop: '2.5rem',
 							marginBottom: '1.25rem',
 							lineHeight: '1.2',
-							fontFamily: 'var(--font-display)',
+							fontFamily: '"Outfit Variable", Outfit, sans-serif',
 						},
 						h3: {
-							color: 'rgb(17 24 39)', // gray-900
+							color: '#1d0f30', // gray-900
 							fontWeight: '600',
 							fontSize: '1.5rem', // text-2xl
 							marginTop: '2rem',
 							marginBottom: '1rem',
 							lineHeight: '1.3',
-							fontFamily: 'var(--font-display)',
+							fontFamily: '"Outfit Variable", Outfit, sans-serif',
 						},
 						h4: {
-							color: 'rgb(17 24 39)', // gray-900
+							color: '#1d0f30', // gray-900
 							fontWeight: '600',
 							fontSize: '1.25rem', // text-xl
 							marginTop: '1.5rem',
 							marginBottom: '0.75rem',
 							lineHeight: '1.4',
-							fontFamily: 'var(--font-display)',
+							fontFamily: '"Outfit Variable", Outfit, sans-serif',
 						},
 						p: {
 							marginTop: '1.5rem',
@@ -273,12 +291,12 @@ export default {
 							},
 						},
 						strong: {
-							color: 'rgb(17 24 39)', // gray-900
+							color: '#1d0f30', // gray-900
 							fontWeight: '600',
 						},
 						code: {
-							color: 'rgb(55 65 81)', // gray-700
-							backgroundColor: 'rgb(243 244 246)', // gray-100
+							color: '#3f3450', // gray-700
+							backgroundColor: '#e9f4ff', // gray-100
 							paddingLeft: '0.5rem',
 							paddingRight: '0.5rem',
 							paddingTop: '0.25rem',
@@ -293,34 +311,35 @@ export default {
 							padding: '0',
 						},
 						pre: {
-							backgroundColor: 'rgb(17 24 39)', // gray-900
-							color: 'rgb(243 244 246)', // gray-100
+							backgroundColor: '#1d0f30', // gray-900
+							color: '#e9f4ff', // gray-100
 							padding: '1.5rem',
-							borderRadius: '0.75rem',
+							borderRadius: '1.25rem',
 							overflow: 'auto',
 							marginTop: '2rem',
 							marginBottom: '2rem',
 						},
 						blockquote: {
-							borderLeftWidth: '4px',
-							borderLeftColor: 'hsl(var(--azure))',
-							paddingLeft: '1.5rem',
-							paddingTop: '0.5rem',
-							paddingBottom: '0.5rem',
+							borderLeftWidth: '0',
+							paddingLeft: '1.75rem',
+							paddingRight: '1.75rem',
+							paddingTop: '1.5rem',
+							paddingBottom: '1.5rem',
 							marginTop: '2rem',
 							marginBottom: '2rem',
 							backgroundColor: 'hsl(var(--azure-50))',
-							borderRadius: '0 0.5rem 0.5rem 0',
-							fontStyle: 'italic',
+							borderRadius: '1.25rem',
+							fontStyle: 'normal',
+							fontWeight: '500',
 						},
 						'blockquote p': {
-							color: 'rgb(55 65 81)', // gray-700
+							color: '#3f3450', // gray-700
 							marginTop: '0',
 							marginBottom: '0',
 						},
 						img: {
-							borderRadius: '0.75rem',
-							boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
+							borderRadius: '1.25rem',
+							boxShadow: 'none',
 							marginTop: '2rem',
 							marginBottom: '2rem',
 						},
@@ -331,13 +350,13 @@ export default {
 						figcaption: {
 							textAlign: 'center',
 							fontSize: '0.875rem',
-							color: 'rgb(107 114 128)', // gray-500
+							color: '#6b6079', // gray-500
 							marginTop: '0.75rem',
 							fontStyle: 'italic',
 						},
 						iframe: {
-							borderRadius: '0.75rem',
-							boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
+							borderRadius: '1.25rem',
+							boxShadow: 'none',
 							marginTop: '2rem',
 							marginBottom: '2rem',
 							width: '100%',

@@ -75,7 +75,7 @@ export default function AnnouncingSoapboxSigner() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-gradient-to-br from-green-50 to-green-100/50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <Shield className="w-8 h-8 text-green-600 flex-shrink-0 mt-1" />
@@ -93,10 +93,10 @@ export default function AnnouncingSoapboxSigner() {
       <h2>Key Features of Soapbox Signer</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8 not-prose">
-        <Card className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-blue-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-3">
-              <Users className="h-5 w-5 text-blue-500" />
+              <Users className="h-5 w-5 text-soap-line" />
               <h4 className="font-semibold">Multi-Identity Support</h4>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -105,10 +105,10 @@ export default function AnnouncingSoapboxSigner() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-purple-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-purple-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-3">
-              <Shield className="h-5 w-5 text-purple-500" />
+              <Shield className="h-5 w-5 text-purple-700" />
               <h4 className="font-semibold">Granular Permissions</h4>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -117,10 +117,10 @@ export default function AnnouncingSoapboxSigner() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-green-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-green-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-3">
-              <Lock className="h-5 w-5 text-green-500" />
+              <Lock className="h-5 w-5 text-green-700" />
               <h4 className="font-semibold">NIP-04 & NIP-44 Encryption</h4>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -129,10 +129,10 @@ export default function AnnouncingSoapboxSigner() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-orange-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-orange-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-3">
-              <Key className="h-5 w-5 text-orange-500" />
+              <Key className="h-5 w-5 text-orange-700" />
               <h4 className="font-semibold">Import & Export</h4>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -165,7 +165,7 @@ export default function AnnouncingSoapboxSigner() {
           <img
             src="/assets/blog/announcing-soapbox-signer/add-identity-basic.png"
             alt="Add New Identity dialog with Create New and Import Existing options"
-            className="w-full rounded-lg shadow-lg border"
+            className="w-full rounded-2xl border"
           />
           <p className="text-sm text-muted-foreground text-center mt-2">Create a new identity or import an existing one</p>
         </div>
@@ -173,7 +173,7 @@ export default function AnnouncingSoapboxSigner() {
           <img
             src="/assets/blog/announcing-soapbox-signer/add-identity-advanced.png"
             alt="Advanced identity settings showing NIP-05, profile image, about, and website fields"
-            className="w-full rounded-lg shadow-lg border"
+            className="w-full rounded-2xl border"
           />
           <p className="text-sm text-muted-foreground text-center mt-2">Advanced settings let you configure your full profile</p>
         </div>
@@ -202,7 +202,7 @@ export default function AnnouncingSoapboxSigner() {
         <img
           src="/assets/blog/announcing-soapbox-signer/multi-identity-settings.png"
           alt="Settings page showing multiple Nostr identities with profile cards"
-          className="w-full rounded-lg shadow-lg border"
+          className="w-full rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">Manage multiple identities from one extension</p>
       </div>
@@ -221,7 +221,7 @@ export default function AnnouncingSoapboxSigner() {
         <img
           src="/assets/blog/announcing-soapbox-signer/permission-request.png"
           alt="Permission request dialog showing event signing options with Deny, Approve Once, Trust This Action, and Trust This Site buttons"
-          className="w-full max-w-md mx-auto rounded-lg shadow-lg border"
+          className="w-full max-w-md mx-auto rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">Clear permission requests show exactly what each site wants to do</p>
       </div>
@@ -244,25 +244,25 @@ export default function AnnouncingSoapboxSigner() {
 
       <div className="not-prose my-8">
         <div className="grid sm:grid-cols-2 gap-4">
-          <Card className="border-red-200 bg-red-50">
+          <Card className="border-border bg-soap-yellow/25">
             <CardContent className="p-4">
               <h4 className="font-semibold text-red-800 mb-1">Deny</h4>
               <p className="text-sm text-red-700">Reject this request. The website won't be able to perform this action.</p>
             </CardContent>
           </Card>
-          <Card className="border-orange-200 bg-orange-50">
+          <Card className="border-border bg-soap-yellow/25">
             <CardContent className="p-4">
               <h4 className="font-semibold text-orange-800 mb-1">Approve Once</h4>
               <p className="text-sm text-orange-700">Allow this specific request only. You'll be asked again next time.</p>
             </CardContent>
           </Card>
-          <Card className="border-blue-200 bg-blue-50">
+          <Card className="border-border bg-soap-mist">
             <CardContent className="p-4">
-              <h4 className="font-semibold text-blue-800 mb-1">Trust This Action</h4>
-              <p className="text-sm text-blue-700">Always allow this specific event kind from this website.</p>
+              <h4 className="font-semibold text-soap-line mb-1">Trust This Action</h4>
+              <p className="text-sm text-soap-line">Always allow this specific event kind from this website.</p>
             </CardContent>
           </Card>
-          <Card className="border-green-200 bg-green-50">
+          <Card className="border-border bg-soap-lime/25">
             <CardContent className="p-4">
               <h4 className="font-semibold text-green-800 mb-1">Trust This Site</h4>
               <p className="text-sm text-green-700">Grant full access to this website for all event types.</p>
@@ -272,7 +272,7 @@ export default function AnnouncingSoapboxSigner() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200 bg-orange-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <AlertTriangle className="w-6 h-6 text-orange-600 flex-shrink-0 mt-1" />
@@ -297,7 +297,7 @@ export default function AnnouncingSoapboxSigner() {
         <img
           src="/assets/blog/announcing-soapbox-signer/connected-sites-permissions.png"
           alt="Connected Sites and Permissions page showing website access management"
-          className="w-full rounded-lg shadow-lg border"
+          className="w-full rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">View and manage all website permissions in one place</p>
       </div>
@@ -327,7 +327,7 @@ export default function AnnouncingSoapboxSigner() {
         <img
           src="/assets/blog/announcing-soapbox-signer/export-import-identities.png"
           alt="Export and Import Identities section with JSON and CSV export options"
-          className="w-full rounded-lg shadow-lg border"
+          className="w-full rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">Export your identities for backup or migration</p>
       </div>
@@ -340,7 +340,7 @@ export default function AnnouncingSoapboxSigner() {
       </ul>
 
       <div className="not-prose my-8">
-        <Card className="border-red-200 bg-red-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <AlertTriangle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
@@ -376,21 +376,21 @@ export default function AnnouncingSoapboxSigner() {
       <div className="not-prose my-8">
         <div className="grid md:grid-cols-3 gap-6">
           <Card className="text-center p-6">
-            <Shield className="h-12 w-12 mx-auto mb-4 text-blue-500" />
+            <Shield className="h-12 w-12 mx-auto mb-4 text-soap-line" />
             <h4 className="font-semibold mb-2">Security First</h4>
             <p className="text-sm text-muted-foreground">
               Clear permission prompts, granular controls, and transparent access management keep you in control.
             </p>
           </Card>
           <Card className="text-center p-6">
-            <Users className="h-12 w-12 mx-auto mb-4 text-purple-500" />
+            <Users className="h-12 w-12 mx-auto mb-4 text-purple-700" />
             <h4 className="font-semibold mb-2">Multi-Identity Native</h4>
             <p className="text-sm text-muted-foreground">
               Built from the ground up to support multiple identities—not an afterthought.
             </p>
           </Card>
           <Card className="text-center p-6">
-            <Settings className="h-12 w-12 mx-auto mb-4 text-green-500" />
+            <Settings className="h-12 w-12 mx-auto mb-4 text-green-700" />
             <h4 className="font-semibold mb-2">Open Source</h4>
             <p className="text-sm text-muted-foreground">
               MIT licensed and open source. Audit the code, contribute improvements, or fork it for your needs.
@@ -421,7 +421,7 @@ export default function AnnouncingSoapboxSigner() {
           </a>
         </Button>
         <Button asChild variant="outline" size="lg">
-          <a href="https://gitlab.com/soapbox-pub/soapbox-signer" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/xyzshantaram/soapbox-signer" target="_blank" rel="noopener noreferrer">
             View Source Code
             <ExternalLink className="ml-2 h-4 w-4" />
           </a>
@@ -434,7 +434,7 @@ export default function AnnouncingSoapboxSigner() {
         <li><a href="/blog/managing-nostr-keys">How to Store and Manage Your Nostr Private Key</a> - Comprehensive guide to key security</li>
         <li><a href="/blog/nostr101">Nostr 101: A Beginner's Guide</a> - Understanding the Nostr protocol</li>
         <li><a href="https://nostrhub.io/07" target="_blank" rel="noopener noreferrer">NIP-07 Specification</a> - Technical details of the signer protocol</li>
-        <li><a href="https://gitlab.com/soapbox-pub/soapbox-signer" target="_blank" rel="noopener noreferrer">Soapbox Signer Repository</a> - Source code and issue tracker</li>
+        <li><a href="https://github.com/xyzshantaram/soapbox-signer" target="_blank" rel="noopener noreferrer">Soapbox Signer Repository</a> - Source code and issue tracker</li>
       </ul>
 
       <p className="text-xl font-semibold text-center text-primary mt-12">

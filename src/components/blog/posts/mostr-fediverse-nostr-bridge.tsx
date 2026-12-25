@@ -30,7 +30,7 @@ export const meta: BlogPostMeta = {
 export default function MostrFediverseNostrBridge() {
   return (
     <article className="prose prose-lg max-w-none">
-      <h1>Introducing Mostr: a Fediverse Nostr bridge</h1>
+      <h2>Introducing Mostr: a Fediverse Nostr bridge</h2>
       <iframe width="100%" height="400" src="https://www.youtube.com/embed/075wrIJ1vHg?si=xOhhKCyUgKuy_gdX" title="Nostr 101 Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
       <p>When I first saw Nostr, I didn't think people would actually do it. The last few months have told a different story. Nostr has been exploding with developer activity! I looked closer.</p>
       <p>Nostr solves my most basic frustration with ActivityPub, which is that some of my followers on different servers can't see me because their admin said so. I'm tired of it.</p>

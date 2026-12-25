@@ -40,7 +40,7 @@ export default function BuildWithoutCoding() {
       </p>
 
       <p>
-        Thanks to AI-powered tools, like our AI builder <Link to="/shakespeare" className="text-azure hover:text-azure-600 underline">Shakespeare</Link>, the barriers between imagination and implementation are dissolving, creating unprecedented opportunities for non-technical creators. As our CEO, Alex Gleason, says, "Implementation is becoming commoditized so that if you have a good idea, then you can just build it almost immediately. The implementation is becoming a given."
+        Thanks to AI-powered tools, like our AI builder <Link to="/shakespeare" className="text-soap-line hover:text-soap-line underline">Shakespeare</Link>, the barriers between imagination and implementation are dissolving, creating unprecedented opportunities for non-technical creators. As our CEO, Alex Gleason, says, "Implementation is becoming commoditized so that if you have a good idea, then you can just build it almost immediately. The implementation is becoming a given."
       </p>
 
       <h2>A Faster Creator Economy is Primed to Emerge</h2>
@@ -50,16 +50,16 @@ export default function BuildWithoutCoding() {
       </p>
 
       <p>
-        This leads to empowerment. You no longer have to be "technical" to bring ideas to life. <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Shakespeare</a> helps you create through conversation, just like you are used to doing with AI assistants like ChatGPT, Gemini, or Claude. Instead of getting an answer to your question, you're asking it to create a website or app for you.
+        This leads to empowerment. You no longer have to be "technical" to bring ideas to life. <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Shakespeare</a> helps you create through conversation, just like you are used to doing with AI assistants like ChatGPT, Gemini, or Claude. Instead of getting an answer to your question, you're asking it to create a website or app for you.
       </p>
 
       <div className="not-prose my-8">
         <img
           src="/assets/blog/build-without-coding/file-upload-ezample.png"
           alt="Building a file upload app in one prompt with Shakespeare"
-          className="rounded-lg w-full"
+          className="rounded-2xl w-full"
         />
-        <p className="text-sm text-gray-600 mt-2 text-center italic">
+        <p className="text-sm text-soap-ink/80 mt-2 text-center italic">
           Building a complete file upload app with a single prompt in Shakespeare
         </p>
       </div>
@@ -83,7 +83,7 @@ export default function BuildWithoutCoding() {
       <h2>Getting Started with AI: It's About the Tools</h2>
 
       <p>
-        For newcomers to AI-powered creation, the most important thing to know isn't about coding—it's which tools to use. <Link to="/blog/announcing-shakespeare" className="text-azure hover:text-azure-600 underline">Shakespeare</Link> is designed to be accessible even on mobile devices. It's for the musician who wants to build a fan club website or the mom who wants to build her book club online. You can type out your idea while away from your computer and come back later to see what AI has built. It allows anyone to turn a shower thought into a working prototype without touching a terminal or writing code.
+        For newcomers to AI-powered creation, the most important thing to know isn't about coding—it's which tools to use. <Link to="/blog/announcing-shakespeare" className="text-soap-line hover:text-soap-line underline">Shakespeare</Link> is designed to be accessible even on mobile devices. It's for the musician who wants to build a fan club website or the mom who wants to build her book club online. You can type out your idea while away from your computer and come back later to see what AI has built. It allows anyone to turn a shower thought into a working prototype without touching a terminal or writing code.
       </p>
 
       <h2>The Real-World Impact of AI Builders</h2>
@@ -94,8 +94,8 @@ export default function BuildWithoutCoding() {
 
       <div className="not-prose grid md:grid-cols-2 gap-6 my-8">
         {/* Treasures.to */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 overflow-hidden hover:border-azure-300 hover:shadow-lg transition-all">
-          <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="bg-white rounded-3xl border-2 border-border overflow-hidden hover:border-border transition-all">
+          <div className="aspect-video bg-soap-mist">
             <img
               src="https://media.ditto.pub/4b536f5a5085b93d9ec0e656154a4e11a1d166ca83689747be4c52f34d8268f5.png"
               alt="Treasures screenshot"
@@ -105,15 +105,15 @@ export default function BuildWithoutCoding() {
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <h3 className="text-xl font-display font-bold text-gray-900">Treasures</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-xl font-display font-bold text-soap-ink">Treasures</h3>
+                <p className="text-sm text-soap-ink/80">
                   A decentralized geocaching platform built on the Nostr protocol. Discover hidden geocaches, share locations, and connect with explorers worldwide.
                 </p>
               </div>
               <img
                 src="https://treasures.to/icon.svg"
                 alt="Treasures icon"
-                className="w-12 h-12 rounded-lg flex-shrink-0"
+                className="w-12 h-12 rounded-2xl flex-shrink-0"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -144,10 +144,10 @@ export default function BuildWithoutCoding() {
         </div>
 
         {/* Villager */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 overflow-hidden hover:border-azure-300 hover:shadow-lg transition-all">
-          <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="bg-white rounded-3xl border-2 border-border overflow-hidden hover:border-border transition-all">
+          <div className="aspect-video bg-soap-mist">
             <img
-              src="https://gitlab.com/soapbox-pub/villager/-/raw/main/public/screenshot.png"
+              src="/assets/blog/build-without-coding/villager-screenshot.png"
               alt="Villager screenshot"
               className="w-full h-full object-cover"
             />
@@ -155,15 +155,15 @@ export default function BuildWithoutCoding() {
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <h3 className="text-xl font-display font-bold text-gray-900">Villager</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-xl font-display font-bold text-soap-ink">Villager</h3>
+                <p className="text-sm text-soap-ink/80">
                   Connect with your community to share resources, offer help, and build a stronger neighborhood together.
                 </p>
               </div>
               <img
                 src="https://villager.shakespeare.wtf/favicon.png"
                 alt="Villager icon"
-                className="w-12 h-12 rounded-lg flex-shrink-0"
+                className="w-12 h-12 rounded-2xl flex-shrink-0"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -194,8 +194,8 @@ export default function BuildWithoutCoding() {
         </div>
 
         {/* Divine Video */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 overflow-hidden hover:border-azure-300 hover:shadow-lg transition-all">
-          <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="bg-white rounded-3xl border-2 border-border overflow-hidden hover:border-border transition-all">
+          <div className="aspect-video bg-soap-mist">
             <img
               src="/assets/communities/divine-screenshot.png"
               alt="Divine screenshot"
@@ -205,15 +205,15 @@ export default function BuildWithoutCoding() {
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <h3 className="text-xl font-display font-bold text-gray-900">diVine</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-xl font-display font-bold text-soap-ink">diVine</h3>
+                <p className="text-sm text-soap-ink/80">
                   A new short-form video app inspired by Vine's creative 6-second format, preserving authentic human creativity.
                 </p>
               </div>
               <img
                 src="/assets/communities/divine-icon.png"
                 alt="Divine icon"
-                className="w-12 h-12 rounded-lg flex-shrink-0"
+                className="w-12 h-12 rounded-2xl flex-shrink-0"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -244,8 +244,8 @@ export default function BuildWithoutCoding() {
         </div>
 
         {/* Bookstr */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 overflow-hidden hover:border-azure-300 hover:shadow-lg transition-all">
-          <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="bg-white rounded-3xl border-2 border-border overflow-hidden hover:border-border transition-all">
+          <div className="aspect-video bg-soap-mist">
             <img
               src="/assets/communities/bookstr-screenshot.png"
               alt="Bookstr screenshot"
@@ -255,15 +255,15 @@ export default function BuildWithoutCoding() {
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <h3 className="text-xl font-display font-bold text-gray-900">Bookstr</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-xl font-display font-bold text-soap-ink">Bookstr</h3>
+                <p className="text-sm text-soap-ink/80">
                   Track your reading journey, discover amazing books, and connect with fellow readers on the decentralized web.
                 </p>
               </div>
               <img
                 src="/assets/communities/bookstr-icon.png"
                 alt="Bookstr icon"
-                className="w-12 h-12 rounded-lg flex-shrink-0"
+                className="w-12 h-12 rounded-2xl flex-shrink-0"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -297,7 +297,7 @@ export default function BuildWithoutCoding() {
       <div className="not-prose my-8 text-center">
         <Link
           to="/showcase"
-          className="inline-flex items-center px-6 py-3 bg-azure hover:bg-azure-600 text-white font-semibold rounded-lg transition-colors"
+          className="inline-flex items-center px-6 py-3 bg-soap-line hover:bg-soap-ink text-white font-semibold rounded-2xl transition-colors"
         >
           View More Examples in Our Showcase
         </Link>
@@ -316,7 +316,7 @@ export default function BuildWithoutCoding() {
       <h2>Why Open Source and Decentralization Matter</h2>
 
       <p>
-        But accessibility alone isn't enough. For AI-powered creation tools to truly democratize the internet, they must be built on <Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">open source</Link> and decentralized foundations. Here's why:
+        But accessibility alone isn't enough. For AI-powered creation tools to truly democratize the internet, they must be built on <Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">open source</Link> and decentralized foundations. Here's why:
       </p>
 
       <p>
@@ -324,7 +324,7 @@ export default function BuildWithoutCoding() {
       </p>
 
       <p>
-        Shakespeare is different. It's built on <Link to="/blog/nostr101" className="text-azure hover:text-azure-600 underline">Nostr</Link>, a decentralized protocol that ensures:
+        Shakespeare is different. It's built on <Link to="/blog/nostr101" className="text-soap-line hover:text-soap-line underline">Nostr</Link>, a decentralized protocol that ensures:
       </p>
 
       <ul>
@@ -335,7 +335,7 @@ export default function BuildWithoutCoding() {
       </ul>
 
       <p>
-        As we discuss in our article on <Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">Free Software: Free Societies</Link>, technology now mediates nearly every basic human need: housing, food access, personal liberty, communication, and community. When that infrastructure is controlled by a handful of corporations, the result is predictable: oversight without accountability, power without transparency, and dependence without recourse.
+        As we discuss in our article on <Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">Free Software: Free Societies</Link>, technology now mediates nearly every basic human need: housing, food access, personal liberty, communication, and community. When that infrastructure is controlled by a handful of corporations, the result is predictable: oversight without accountability, power without transparency, and dependence without recourse.
       </p>
 
       <p>
@@ -361,7 +361,7 @@ export default function BuildWithoutCoding() {
           href="https://shakespeare.diy"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-lg transition-colors"
+          className="inline-flex items-center px-6 py-3 bg-[#c93d10] hover:bg-soap-ink text-white font-semibold rounded-2xl transition-colors"
         >
           Start Building with Shakespeare
         </a>

@@ -46,7 +46,7 @@ function CommentItem({ comment }: CommentItemProps) {
   };
 
   return (
-    <div className="flex space-x-3 py-4 border-b border-gray-100 last:border-b-0">
+    <div className="flex space-x-3 py-4 border-b border-border last:border-b-0">
       <Avatar className="w-10 h-10 flex-shrink-0">
         <AvatarImage src={profileImage} alt={displayName} />
         <AvatarFallback className="text-sm">
@@ -56,15 +56,15 @@ function CommentItem({ comment }: CommentItemProps) {
       
       <div className="flex-1 min-w-0">
         <div className="flex items-center space-x-2 mb-2">
-          <span className="font-medium text-sm text-gray-900 truncate">
+          <span className="font-medium text-sm text-soap-ink truncate">
             {displayName}
           </span>
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-soap-ink/80">
             {formatDate(comment.created_at)}
           </span>
         </div>
         
-        <div className="text-sm text-gray-700 leading-relaxed">
+        <div className="text-sm text-soap-ink leading-relaxed">
           <NoteContent event={comment} hideQuoteReferences={isQuotePost} />
         </div>
 
@@ -208,7 +208,7 @@ export function PostModal({ event, isOpen, onClose }: PostModalProps) {
         {/* Single scrollable content area */}
         <div className="overflow-y-auto max-h-[calc(90vh-4rem)]">
           {/* Main Post */}
-          <div className="p-4 border-b border-gray-200">
+          <div className="p-4 border-b border-border">
             <div className="flex items-start space-x-3 mb-4">
               <Avatar className="w-12 h-12">
                 <AvatarImage src={profileImage} alt={displayName} />
@@ -217,19 +217,19 @@ export function PostModal({ event, isOpen, onClose }: PostModalProps) {
               
               <div className="flex-1 min-w-0">
                 <div className="flex items-center space-x-2">
-                  <h3 className="font-semibold text-gray-900 truncate">{displayName}</h3>
-                  <Badge variant="secondary" className="bg-azure-100 text-azure-700 text-xs">
+                  <h3 className="font-semibold text-soap-ink truncate">{displayName}</h3>
+                  <Badge variant="secondary" className="bg-soap-mist text-soap-line text-xs">
                     Soapbox
                   </Badge>
                 </div>
-                <p className="text-sm text-gray-500">{formatDate(event.created_at)}</p>
+                <p className="text-sm text-soap-ink/80">{formatDate(event.created_at)}</p>
                 {about && (
-                  <p className="text-sm text-gray-600 mt-1 line-clamp-1">{about}</p>
+                  <p className="text-sm text-soap-ink/80 mt-1 line-clamp-1">{about}</p>
                 )}
               </div>
             </div>
             
-            <div className="text-gray-900 leading-relaxed mb-4">
+            <div className="text-soap-ink leading-relaxed mb-4">
               <NoteContent event={event} hideQuoteReferences={isQuotePost} />
             </div>
 
@@ -257,7 +257,7 @@ export function PostModal({ event, isOpen, onClose }: PostModalProps) {
           </div>
 
           {/* Reply Form */}
-          <div className="p-4 border-b border-gray-200">
+          <div className="p-4 border-b border-border">
             {user ? (
               <div className="space-y-3">
                 <Textarea
@@ -278,7 +278,7 @@ export function PostModal({ event, isOpen, onClose }: PostModalProps) {
               </div>
             ) : (
               <div className="text-center py-4">
-                <p className="text-gray-600 mb-3">Log in to reply to this post</p>
+                <p className="text-soap-ink/80 mb-3">Log in to reply to this post</p>
                 <LoginArea className="justify-center" />
               </div>
             )}
@@ -287,12 +287,12 @@ export function PostModal({ event, isOpen, onClose }: PostModalProps) {
           {/* Comments Section */}
           <div>
             {interactionsLoading ? (
-              <div className="p-4 text-center text-gray-500">
+              <div className="p-4 text-center text-soap-ink/80">
                 Loading comments...
               </div>
             ) : sortedComments.length > 0 ? (
               <div className="p-4">
-                <h3 className="font-medium text-gray-900 mb-4">
+                <h3 className="font-medium text-soap-ink mb-4">
                   {sortedComments.length} {sortedComments.length === 1 ? 'Comment' : 'Comments'}
                 </h3>
                 <div className="space-y-0">
@@ -302,7 +302,7 @@ export function PostModal({ event, isOpen, onClose }: PostModalProps) {
                 </div>
               </div>
             ) : (
-              <div className="p-4 text-center text-gray-500">
+              <div className="p-4 text-center text-soap-ink/80">
                 No comments yet. Be the first to reply!
               </div>
             )}

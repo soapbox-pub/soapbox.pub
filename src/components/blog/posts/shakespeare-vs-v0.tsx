@@ -68,7 +68,7 @@ export default function ShakespeareVsV0() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Lock className="h-6 w-6 text-orange-500" />
+        <Lock className="h-6 w-6 text-orange-700" />
         Do You Own Your Code With v0?
       </h2>
 
@@ -81,7 +81,7 @@ export default function ShakespeareVsV0() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <DollarSign className="h-6 w-6 text-yellow-500" />
+        <DollarSign className="h-6 w-6 text-yellow-700" />
         v0 vs. Shakespeare: Pricing
       </h2>
 
@@ -94,74 +94,74 @@ export default function ShakespeareVsV0() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <Zap className="h-6 w-6 text-blue-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <Zap className="h-6 w-6 text-soap-line" />
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Stay on Budget While Vibe Coding
               </h3>
             </div>
-            <p className="text-gray-700 m-0">
-              If you're concerned about vibe coding costs while paying per use, there are ways you can stay on budget. You can prompt in more effective ways that debug and help prevent runaway fees. Learn more in our blog post about <Link to="/blog/debugging-in-shakespeare" className="text-azure hover:text-azure-600 underline">Debugging In Shakespeare</Link>.
+            <p className="text-soap-ink m-0">
+              If you're concerned about vibe coding costs while paying per use, there are ways you can stay on budget. You can prompt in more effective ways that debug and help prevent runaway fees. Learn more in our blog post about <Link to="/blog/debugging-in-shakespeare" className="text-soap-line hover:text-soap-line underline">Debugging In Shakespeare</Link>.
             </p>
           </CardContent>
         </Card>
       </div>
 
       <h2 className="flex items-center gap-2">
-        <CreditCard className="h-6 w-6 text-green-500" />
+        <CreditCard className="h-6 w-6 text-green-700" />
         v0 vs. Shakespeare: Payment Options
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <XCircle className="h-5 w-5 text-red-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <XCircle className="h-5 w-5 text-red-700" />
                   v0
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Card payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bank account
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Google Pay
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     No Bitcoin payments
                   </li>
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-700" />
                   Shakespeare
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Card payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bitcoin payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Lightning payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Permissionless
                   </li>
                 </ul>
@@ -176,7 +176,7 @@ export default function ShakespeareVsV0() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Code className="h-6 w-6 text-purple-500" />
+        <Code className="h-6 w-6 text-purple-700" />
         v0 vs. Shakespeare: AI Choice
       </h2>
 
@@ -189,7 +189,7 @@ export default function ShakespeareVsV0() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Server className="h-6 w-6 text-blue-500" />
+        <Server className="h-6 w-6 text-soap-line" />
         v0 vs. Shakespeare: Local LLM Support
       </h2>
 
@@ -202,23 +202,23 @@ export default function ShakespeareVsV0() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <Server className="h-6 w-6 text-purple-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Local AI Setup Guide
               </h3>
             </div>
-            <p className="text-gray-700 m-0">
-              Setting up a local model as an AI provider requires some technical skill and we've written a guide on how to <Link to="/blog/shakespeare-local-ai-model" className="text-azure hover:text-azure-600 underline">set up Shakespeare with local models like GPT-OSS, Ollama, Gemma, and Deepseek</Link>.
+            <p className="text-soap-ink m-0">
+              Setting up a local model as an AI provider requires some technical skill and we've written a guide on how to <Link to="/blog/shakespeare-local-ai-model" className="text-soap-line hover:text-soap-line underline">set up Shakespeare with local models like GPT-OSS, Ollama, Gemma, and Deepseek</Link>.
             </p>
           </CardContent>
         </Card>
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Download className="h-6 w-6 text-green-500" />
+        <Download className="h-6 w-6 text-green-700" />
         v0 vs. Shakespeare: Import and Export Existing Projects
       </h2>
 
@@ -231,7 +231,7 @@ export default function ShakespeareVsV0() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <GitBranch className="h-6 w-6 text-indigo-500" />
+        <GitBranch className="h-6 w-6 text-soap-line" />
         v0 vs. Shakespeare: Git Integration
       </h2>
 
@@ -244,7 +244,7 @@ export default function ShakespeareVsV0() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Rocket className="h-6 w-6 text-orange-500" />
+        <Rocket className="h-6 w-6 text-orange-700" />
         v0 vs. Shakespeare: Deployment Options
       </h2>
 
@@ -253,25 +253,25 @@ export default function ShakespeareVsV0() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <Rocket className="h-6 w-6 text-green-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Shakespeare Deployment Options
               </h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Railway</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Vercel</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Netlify</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">nsite</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Shakespeare (.wtf)</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Cloudflare</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Deno Deploy</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Custom Provider</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Railway</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Vercel</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Netlify</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">nsite</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Shakespeare (.wtf)</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Cloudflare</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Deno Deploy</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Custom Provider</Badge>
             </div>
-            <p className="text-gray-700 mt-4 mb-0">
+            <p className="text-soap-ink mt-4 mb-0">
               Shakespeare gives you choices. You decide where your app lives.
             </p>
           </CardContent>
@@ -279,7 +279,7 @@ export default function ShakespeareVsV0() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Globe className="h-6 w-6 text-purple-500" />
+        <Globe className="h-6 w-6 text-purple-700" />
         v0 vs. Shakespeare: Nostr Support
       </h2>
 
@@ -292,7 +292,7 @@ export default function ShakespeareVsV0() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <EyeOff className="h-6 w-6 text-red-500" />
+        <EyeOff className="h-6 w-6 text-red-700" />
         v0 vs. Shakespeare: Project Privacy
       </h2>
 
@@ -300,7 +300,7 @@ export default function ShakespeareVsV0() {
         v0 requires sign-up with Google, GitHub, email, GitLab, or Bitbucket. Vercel collects your source code, billing info including your address, and location data based on IP.
       </p>
 
-      <blockquote className="border-l-4 border-orange-500 pl-6 my-8 italic text-gray-700 bg-orange-50 py-4 rounded-r-lg">
+      <blockquote className="pl-6 my-8 italic text-soap-ink bg-soap-yellow/25 py-4 rounded-2xl">
         You also can't delete your own data--you have to request deletion from Vercel.
       </blockquote>
 
@@ -314,15 +314,15 @@ export default function ShakespeareVsV0() {
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-red-200 bg-gradient-to-br from-red-50 to-orange-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <XCircle className="h-6 w-6 text-red-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 v0's Limitation: Front-End Only
               </h3>
             </div>
-            <p className="text-gray-700 mb-0">
+            <p className="text-soap-ink mb-0">
               Here's where v0 falls short: it's front-end only. No backends, no databases. If you need a full-stack application, you'll need another tool.
             </p>
           </CardContent>
@@ -333,10 +333,10 @@ export default function ShakespeareVsV0() {
         With the recent addition of Railway, Shakespeare handles backend frameworks like databases, containerization, and high-traffic applications.
       </p>
 
-      <hr className="my-12 border-gray-200" />
+      <hr className="my-12 border-border" />
 
       <h2 className="flex items-center gap-2">
-        <Shield className="h-6 w-6 text-blue-500" />
+        <Shield className="h-6 w-6 text-soap-line" />
         The Bottom Line
       </h2>
 
@@ -353,12 +353,12 @@ export default function ShakespeareVsV0() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <Zap className="h-12 w-12 text-purple-600" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to build something you actually own?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -368,7 +368,7 @@ export default function ShakespeareVsV0() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Try Shakespeare
@@ -392,13 +392,13 @@ export default function ShakespeareVsV0() {
       <h2>Related Reading</h2>
 
       <ul>
-        <li><Link to="/blog/shakespeare-vs-lovable" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Lovable</Link></li>
-        <li><Link to="/blog/shakespeare-vs-goose" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Goose</Link></li>
-        <li><Link to="/blog/shakespeare-vs-replit" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Replit</Link></li>
-        <li><Link to="/blog/our-stance-on-ai" className="text-azure hover:text-azure-600 underline">Really Open AI</Link></li>
-        <li><Link to="/blog/build-without-coding" className="text-azure hover:text-azure-600 underline">Build Anything Without Coding: AI's Revolution is For Everyone</Link></li>
-        <li><Link to="/blog/debugging-in-shakespeare" className="text-azure hover:text-azure-600 underline">Debugging In Shakespeare</Link></li>
-        <li><Link to="/blog/shakespeare-local-ai-model" className="text-azure hover:text-azure-600 underline">How to Use a Local AI Model with Shakespeare</Link></li>
+        <li><Link to="/blog/shakespeare-vs-lovable" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Lovable</Link></li>
+        <li><Link to="/blog/shakespeare-vs-goose" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Goose</Link></li>
+        <li><Link to="/blog/shakespeare-vs-replit" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Replit</Link></li>
+        <li><Link to="/blog/our-stance-on-ai" className="text-soap-line hover:text-soap-line underline">Really Open AI</Link></li>
+        <li><Link to="/blog/build-without-coding" className="text-soap-line hover:text-soap-line underline">Build Anything Without Coding: AI's Revolution is For Everyone</Link></li>
+        <li><Link to="/blog/debugging-in-shakespeare" className="text-soap-line hover:text-soap-line underline">Debugging In Shakespeare</Link></li>
+        <li><Link to="/blog/shakespeare-local-ai-model" className="text-soap-line hover:text-soap-line underline">How to Use a Local AI Model with Shakespeare</Link></li>
       </ul>
     </article>
   );

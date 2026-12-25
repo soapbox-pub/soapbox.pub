@@ -52,16 +52,16 @@ export default function ShakespeareConfiguringAIProviders() {
 
       <div className="not-prose mb-8">
         <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className="bg-soap-mist text-purple-800">
             🤖 40+ Models
           </Badge>
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className="bg-soap-mist text-soap-line">
             ☁️ Cloud Providers
           </Badge>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-soap-lime/25 text-green-800">
             💻 Local Models
           </Badge>
-          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+          <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800">
             🔐 Privacy-First
           </Badge>
         </div>
@@ -77,10 +77,10 @@ export default function ShakespeareConfiguringAIProviders() {
 
       <div className="not-prose my-6">
         <div className="space-y-4">
-          <Card className="border-l-4 border-blue-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-blue-100 rounded-full p-2 text-blue-600 font-bold text-sm min-w-[2rem] text-center">1</div>
+                <div className="bg-soap-mist rounded-full p-2 text-soap-line font-bold text-sm min-w-[2rem] text-center">1</div>
                 <div>
                   <h4 className="font-semibold mb-1">Navigate to Settings</h4>
                   <p className="text-sm text-muted-foreground">
@@ -91,10 +91,10 @@ export default function ShakespeareConfiguringAIProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-purple-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-purple-100 rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">2</div>
+                <div className="bg-soap-mist rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">2</div>
                 <div>
                   <h4 className="font-semibold mb-1">Click AI Settings</h4>
                   <p className="text-sm text-muted-foreground">
@@ -105,10 +105,10 @@ export default function ShakespeareConfiguringAIProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-green-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-green-100 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">3</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">3</div>
                 <div>
                   <h4 className="font-semibold mb-1">Manage Providers</h4>
                   <p className="text-sm text-muted-foreground">
@@ -125,7 +125,7 @@ export default function ShakespeareConfiguringAIProviders() {
         <img
           src="/assets/blog/shakespeare-configure-providers/configure-providers.png"
           alt="Shakespeare AI Settings Interface"
-          className="rounded-lg shadow-lg border border-gray-200"
+          className="rounded-2xl border border-border"
         />
         <p className="text-center mt-2">
             <a
@@ -145,7 +145,7 @@ export default function ShakespeareConfiguringAIProviders() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-purple-200">
+          <Card className="border-border">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold mb-4 text-purple-700">
                 ✅ Configured Providers
@@ -153,7 +153,7 @@ export default function ShakespeareConfiguringAIProviders() {
               <p className="text-sm text-muted-foreground mb-3">
                 Shows your active providers like:
               </p>
-              <ul className="space-y-2 text-sm text-gray-700">
+              <ul className="space-y-2 text-sm text-soap-ink">
                 <li>• <strong>Shakespeare AI</strong> - Default provider</li>
                 <li>• Current Balance (e.g., "$0.00")</li>
                 <li>• Configure or delete provider options</li>
@@ -162,15 +162,15 @@ export default function ShakespeareConfiguringAIProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200">
+          <Card className="border-border">
             <CardContent className="p-6">
-              <h3 className="text-xl font-bold mb-4 text-blue-700">
+              <h3 className="text-xl font-bold mb-4 text-soap-line">
                 ➕ Add Provider
               </h3>
               <p className="text-sm text-muted-foreground mb-3">
                 Choose from multiple options:
               </p>
-              <ul className="space-y-2 text-sm text-gray-700">
+              <ul className="space-y-2 text-sm text-soap-ink">
                 <li>• 40+ cloud models</li>
                 <li>• Local installations</li>
                 <li>• Custom API endpoints</li>
@@ -185,15 +185,15 @@ export default function ShakespeareConfiguringAIProviders() {
 
       <div className="not-prose mb-8">
         <div className="space-y-6">
-          <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+          <Card className="border-2 border-border bg-soap-mist">
             <CardContent className="p-6">
-              <h3 className="text-xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+              <h3 className="text-xl font-bold mb-4">
                 ☁️ Cloud Providers (40+ models)
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <h4 className="font-semibold text-sm mb-2">Premium Providers</h4>
-                  <ul className="space-y-1 text-sm text-gray-700">
+                  <ul className="space-y-1 text-sm text-soap-ink">
                     <li><strong>OpenRouter</strong> - Claude, GPT-5, Gemini & more</li>
                     <li><strong>Anthropic</strong> - Claude models</li>
                     <li><strong>OpenAI</strong> - GPT-5 & ChatGPT models</li>
@@ -201,7 +201,7 @@ export default function ShakespeareConfiguringAIProviders() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-sm mb-2">Alternative Options</h4>
-                  <ul className="space-y-1 text-sm text-gray-700">
+                  <ul className="space-y-1 text-sm text-soap-ink">
                     <li><strong>PayPerQ</strong> - Pay-per-query services</li>
                     <li><strong>Routstr</strong> - Decentralized routing</li>
                     <li><strong>Z.ai</strong> - Cost-effective alternatives</li>
@@ -212,7 +212,7 @@ export default function ShakespeareConfiguringAIProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-green-200">
+          <Card className="border-2 border-border">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold mb-4 text-green-700">
                 💻 Local Models
@@ -229,7 +229,7 @@ export default function ShakespeareConfiguringAIProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-orange-200">
+          <Card className="border-2 border-border">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold mb-4 text-orange-700">
                 🔧 Custom APIs
@@ -308,10 +308,10 @@ export default function ShakespeareConfiguringAIProviders() {
 
       <h2>Setting Up Local AI with Ollama</h2>
 
-      <p>For ultimate privacy and offline capabilities, you can run AI models locally using Ollama. For detailed installation instructions and more information, visit our <a href="/blog/shakespeare-local-ai-model" className="text-blue-600 hover:underline">full article on using local AI models with Shakespeare</a>.</p>
+      <p>For ultimate privacy and offline capabilities, you can run AI models locally using Ollama. For detailed installation instructions and more information, visit our <a href="/blog/shakespeare-local-ai-model" className="text-soap-line hover:underline">full article on using local AI models with Shakespeare</a>.</p>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-dashed border-2 border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <h3 className="text-lg font-bold mb-4 text-green-800">
               📦 Install Ollama
@@ -327,32 +327,32 @@ export default function ShakespeareConfiguringAIProviders() {
               </li>
               <li className="flex items-start">
                 <span className="font-bold mr-2 text-green-600">3.</span>
-                Download models: <code className="bg-gray-100 px-2 py-1 rounded">ollama pull gpt-oss</code>
+                Download models: <code className="bg-soap-mist px-2 py-1 rounded-lg">ollama pull gpt-oss</code>
               </li>
             </ol>
           </CardContent>
         </Card>
 
-        <Card className="border-dashed border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-cyan-50 mt-4">
+        <Card className="border-dashed border-2 border-border mt-4 bg-soap-mist">
           <CardContent className="p-6">
-            <h3 className="text-lg font-bold mb-4 text-blue-800">
+            <h3 className="text-lg font-bold mb-4 text-soap-line">
               ⚙️ Configure in Shakespeare
             </h3>
             <ol className="space-y-3 text-sm">
               <li className="flex items-start">
-                <span className="font-bold mr-2 text-blue-600">1.</span>
+                <span className="font-bold mr-2 text-soap-line">1.</span>
                 Scroll to "Add Custom Provider"
               </li>
               <li className="flex items-start">
-                <span className="font-bold mr-2 text-blue-600">2.</span>
-                Enter endpoint: <code className="bg-gray-100 px-2 py-1 rounded">http://localhost:11434</code>
+                <span className="font-bold mr-2 text-soap-line">2.</span>
+                Enter endpoint: <code className="bg-soap-mist px-2 py-1 rounded-lg">http://localhost:11434</code>
               </li>
               <li className="flex items-start">
-                <span className="font-bold mr-2 text-blue-600">3.</span>
+                <span className="font-bold mr-2 text-soap-line">3.</span>
                 Specify your downloaded model name
               </li>
               <li className="flex items-start">
-                <span className="font-bold mr-2 text-blue-600">4.</span>
+                <span className="font-bold mr-2 text-soap-line">4.</span>
                 Test connection and save
               </li>
             </ol>
@@ -370,7 +370,7 @@ export default function ShakespeareConfiguringAIProviders() {
         <img
           src="/assets/blog/shakespeare-configure-providers/drop-down-menu.png"
           alt="Choose AI Model Dropdown in Shakespeare"
-          className="rounded-lg shadow-lg border border-gray-200"
+          className="rounded-2xl border border-border"
         />
       </div>
 
@@ -403,7 +403,7 @@ export default function ShakespeareConfiguringAIProviders() {
       </p>
 
       <div className="not-prose my-6">
-        <Card className="border-2 border-red-200 bg-red-50">
+        <Card className="border-2 border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start space-x-3">
               <div className="text-2xl">🔒</div>
@@ -411,7 +411,7 @@ export default function ShakespeareConfiguringAIProviders() {
                 <h3 className="text-lg font-bold mb-2 text-red-800">
                   Local Storage Security
                 </h3>
-                <p className="text-sm text-gray-700 mb-3">
+                <p className="text-sm text-soap-ink mb-3">
                   All API keys are stored locally in your browser, ensuring:
                 </p>
                 <ul className="space-y-1 text-sm">
@@ -439,37 +439,37 @@ export default function ShakespeareConfiguringAIProviders() {
       <h2>Breaking Free from Vendor Lock-In</h2>
 
       <div className="not-prose my-8">
-        <Card className="border-2 border-purple-200">
+        <Card className="border-2 border-border">
           <CardContent className="p-8">
-            <h3 className="text-2xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent text-center">
+            <h3 className="text-2xl font-bold mb-6 text-center">
               🗽 True AI Freedom with Shakespeare
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-3">
                 <div className="flex items-center space-x-2">
-                  <div className="text-green-500">✓</div>
+                  <div className="text-green-700">✓</div>
                   <span className="text-sm">Instant provider switching</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <div className="text-green-500">✓</div>
+                  <div className="text-green-700">✓</div>
                   <span className="text-sm">No code changes required</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <div className="text-green-500">✓</div>
+                  <div className="text-green-700">✓</div>
                   <span className="text-sm">Compare model performance</span>
                 </div>
               </div>
               <div className="space-y-3">
                 <div className="flex items-center space-x-2">
-                  <div className="text-green-500">✓</div>
+                  <div className="text-green-700">✓</div>
                   <span className="text-sm">Optimize costs per task</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <div className="text-green-500">✓</div>
+                  <div className="text-green-700">✓</div>
                   <span className="text-sm">Multiple backup options</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <div className="text-green-500">✓</div>
+                  <div className="text-green-700">✓</div>
                   <span className="text-sm">Never locked to one vendor</span>
                 </div>
               </div>
@@ -485,7 +485,7 @@ export default function ShakespeareConfiguringAIProviders() {
       </p>
 
       <p>
-        Learn more about choosing the right AI model for your project in our comprehensive guide: <a href="/blog/shakespeare-ai-model-selection" className="text-blue-600 hover:underline">What AI model should I use with Shakespeare?</a>
+        Learn more about choosing the right AI model for your project in our comprehensive guide: <a href="/blog/shakespeare-ai-model-selection" className="text-soap-line hover:underline">What AI model should I use with Shakespeare?</a>
       </p>
 
       <p>
@@ -493,10 +493,10 @@ export default function ShakespeareConfiguringAIProviders() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🎭</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to Build with Shakespeare?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -507,7 +507,7 @@ export default function ShakespeareConfiguringAIProviders() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                  className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
                 >
                   <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                     🎭 Try Shakespeare
@@ -517,7 +517,7 @@ export default function ShakespeareConfiguringAIProviders() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-purple-200 text-purple-700 hover:bg-purple-50 font-semibold px-8 py-3"
+                  className="border-border text-purple-700 hover:bg-soap-yellow font-semibold px-8 py-3"
                 >
                   <a href="/shakespeare-resources">
                     📚 More Resources

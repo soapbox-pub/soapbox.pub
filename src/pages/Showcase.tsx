@@ -1,40 +1,108 @@
-import React, { useState, useMemo, useEffect } from "react";
-import { Plus, Search, EyeOff } from "lucide-react";
+import { useState, useMemo, useEffect, type ReactNode } from "react";
+import { Loader2, Plus, Search } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
+import { nip19 } from "nostr-tools";
+import { Layout } from "@/components/Layout";
+import { Band, Heading, Pill, StepLine, type Tone } from "@/components/site";
+import { PageHero } from "@/components/network/PageHero";
+import { NetworkField, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { useSEO } from "@/hooks/useSEO";
-import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { useAppSubmissions } from "@/hooks/useAppSubmissions";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AppSubmissionForm } from "@/components/AppSubmissionForm";
 import { AppShowcaseCard } from "@/components/AppShowcaseCard";
 import LoginDialog from "@/components/auth/LoginDialog";
 import SignupDialog from "@/components/auth/SignupDialog";
+import { useSEO } from "@/hooks/useSEO";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useAppSubmissions, type AppSubmission } from "@/hooks/useAppSubmissions";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { nip19 } from 'nostr-tools';
-import { shuffleArray } from "@/lib/utils";
-import type { AppSubmission } from "@/hooks/useAppSubmissions";
+import { cn, httpUrl, shuffleArray } from "@/lib/utils";
 
-// App submission event kind
-// const APP_SUBMISSION_KIND = 31733;
+const HALLOWEEN_TAG = "Halloween Hackathon 2025";
+const MODERATOR_NPUB = "npub1jvnpg4c6ljadf5t6ry0w9q0rnm4mksde87kglkrc993z46c39axsgq89sc";
+const MODERATOR_HEX = (() => {
+  try {
+    const decoded = nip19.decode(MODERATOR_NPUB);
+    return decoded.type === "npub" ? decoded.data : "";
+  } catch {
+    return "";
+  }
+})();
+
+/** An app's icon filling its circle, or its first letter when the image is gone. */
+function AppIcon({ src, name }: { src?: string; name: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) return <span className="font-display text-[5cqw] font-extrabold text-soap-ink">{name.trim().charAt(0).toUpperCase()}</span>;
+  return <img src={src} alt="" draggable={false} onError={() => setFailed(true)} className="h-full w-full object-cover" />;
+}
+
+const spots: Array<[number, number, number, string]> = [
+  [770, 165, 100, "#ffffff"],
+  [180, 170, 92, "#ffd234"],
+  [800, 520, 94, "#ff4f98"],
+  [175, 610, 98, "#ffffff"],
+  [500, 715, 72, "#ffd234"],
+  [485, 80, 68, "#ff4f98"],
+];
+
+/** Community apps tied to the tools they were built with. */
+function AppNetwork({ apps }: { apps: AppSubmission[] }) {
+  const { nodes, edges } = useMemo(() => {
+    const picks = apps.slice(0, spots.length);
+    const nodes: FieldNode[] = [
+      { id: "far-a", x: 960, y: 335, r: 62, color: "#ffd234" },
+      { id: "far-b", x: 20, y: 390, r: 50, color: "#ff4f98" },
+      ...spots.map(([x, y, r, color], i): FieldNode => {
+        const app = picks[i];
+        if (!app) return { id: `spot-${i}`, x, y, r, color };
+        return {
+          id: `spot-${i}`, x, y, r, color, label: app.appName, href: httpUrl(app.websiteUrl), rim: true,
+          inside: <AppIcon key={app.id} src={httpUrl(app.appIconUrl) ?? (app.appIconUrl?.startsWith("/") ? app.appIconUrl : undefined)} name={app.appName} />,
+        };
+      }),
+      { id: "soapbox", x: 475, y: 400, r: 165, color: "#0a8cf0", icon: "/assets/network/soapbox.svg", iconScale: 0.6 },
+    ];
+    const edges: FieldEdge[] = [
+      { a: "far-a", b: "spot-0", far: true },
+      { a: "far-b", b: "spot-1", far: true },
+      ...spots.map((_, i) => ({ a: "soapbox", b: `spot-${i}` })),
+    ];
+    return { nodes, edges };
+  }, [apps]);
+  return <NetworkField width={940} height={800} nodes={nodes} edges={edges} farLine="rgba(29,15,48,0.22)" lineWidth={30} lively />;
+}
+
+/** A band of app cards. Long ones start short, with a button for the rest. */
+function AppBand({ tone, title, children, apps, filtering, onEdit, isModerator }: {
+  tone: Tone;
+  title: string;
+  children?: ReactNode;
+  apps: AppSubmission[];
+  /** A search is on, so show all the matches. */
+  filtering: boolean;
+  onEdit: (app: AppSubmission) => void;
+  isModerator: boolean;
+}) {
+  const isMobile = useIsMobile();
+  const [open, setOpen] = useState(false);
+  if (apps.length === 0) return null;
+  const shown = open || filtering ? apps : apps.slice(0, isMobile ? 4 : 9);
+  return (
+    <Band tone={tone}>
+      <Heading title={title}>{children}</Heading>
+      <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {shown.map((app) => <AppShowcaseCard key={app.id} app={app} onEdit={onEdit} showModerationControls={isModerator} />)}
+      </div>
+      {shown.length < apps.length && (
+        <Button size="lg" className={cn("mt-10", tone === "night" && "bg-white text-soap-ink")} onClick={() => setOpen(true)}>Show all {apps.length}</Button>
+      )}
+    </Band>
+  );
+}
 
 export default function Showcase() {
   const { user } = useCurrentUser();
-  const { data: submissions = [], isLoading } = useAppSubmissions();
+  const { data: submissions, isLoading } = useAppSubmissions();
   const isMobile = useIsMobile();
   const [searchParams, setSearchParams] = useSearchParams();
   const [showSubmissionForm, setShowSubmissionForm] = useState(false);
@@ -43,135 +111,71 @@ export default function Showcase() {
   const [editingApp, setEditingApp] = useState<AppSubmission | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [showAllApps, setShowAllApps] = useState(true);
-  const [showPendingApps, setShowPendingApps] = useState(false);
-  const [showHiddenApps, setShowHiddenApps] = useState(false);
   const [showAllTags, setShowAllTags] = useState(false);
 
-  // Initialize selectedTag from URL parameter
   useEffect(() => {
-    const tagParam = searchParams.get('tag');
-    if (tagParam) {
-      setSelectedTag(tagParam);
-    }
+    const tagParam = searchParams.get("tag");
+    if (tagParam) setSelectedTag(tagParam);
   }, [searchParams]);
 
-  const MODERATOR_NPUB = 'npub1jvnpg4c6ljadf5t6ry0w9q0rnm4mksde87kglkrc993z46c39axsgq89sc';
-  const MODERATOR_HEX = (() => {
-    try {
-      const decoded = nip19.decode(MODERATOR_NPUB);
-      return decoded.type === 'npub' ? decoded.data : '';
-    } catch {
-      return '';
-    }
-  })();
   const isModerator = user?.pubkey === MODERATOR_HEX;
 
-  // Filter submissions
-  const visibleSubmissions = submissions.filter(app => !app.isHidden);
-  const hiddenSubmissions = submissions.filter(app => app.isHidden);
+  // Sorted into groups and shuffled once per load, so cards hold still while you type.
+  const groups = useMemo(() => {
+    const all = submissions ?? [];
+    const visible = all.filter((app) => !app.isHidden);
+    const apps = visible.filter((app) => !app.appTags.includes("Template"));
+    const regular = apps.filter((app) => !app.appTags.includes(HALLOWEEN_TAG));
+    return {
+      templates: shuffleArray(visible.filter((app) => app.appTags.includes("Template"))),
+      halloween: shuffleArray(apps.filter((app) => app.appTags.includes(HALLOWEEN_TAG) && app.isFeatured)),
+      featured: shuffleArray(regular.filter((app) => app.isFeatured)),
+      approved: shuffleArray(regular.filter((app) => app.isApproved && !app.isFeatured)),
+      pending: regular.filter((app) => !app.isApproved),
+      hidden: all.filter((app) => app.isHidden),
+    };
+  }, [submissions]);
 
-  // Separate template apps from other apps
-  const templateApps = useMemo(() =>
-    shuffleArray(visibleSubmissions.filter(app => app.appTags.includes('Template'))),
-    [visibleSubmissions]
-  );
-  const nonTemplateSubmissions = visibleSubmissions.filter(app => !app.appTags.includes('Template'));
-
-  // Get Halloween Hackathon 2025 apps that are featured (for main showcase)
-  const halloweenApps = useMemo(() =>
-    shuffleArray(nonTemplateSubmissions.filter(app =>
-      app.appTags.includes('Halloween Hackathon 2025') && app.isFeatured
-    )),
-    [nonTemplateSubmissions]
-  );
-
-  // Filter out Halloween Hackathon 2025 apps from other sections (unless featured, they go in Halloween section)
-  const nonHalloweenSubmissions = nonTemplateSubmissions.filter(app =>
-    !app.appTags.includes('Halloween Hackathon 2025')
-  );
-
-  // Shuffle featured and approved apps on each component mount/render for random display order
-  const featuredApps = useMemo(() =>
-    shuffleArray(nonHalloweenSubmissions.filter(app => app.isFeatured)),
-    [nonHalloweenSubmissions]
-  );
-  const approvedApps = useMemo(() =>
-    shuffleArray(nonHalloweenSubmissions.filter(app => app.isApproved && !app.isFeatured)),
-    [nonHalloweenSubmissions]
-  );
-  const pendingApps = nonHalloweenSubmissions.filter(app => !app.isApproved);
-
-  // Check if current user has any pending submissions (after pendingApps is defined)
-  const userPendingApps = user ? pendingApps.filter(app => app.pubkey === user.pubkey) : [];
-  const hasUserPendingApps = userPendingApps.length > 0;
-
-  // Apply search and tag filters
-  const filterApps = (apps: AppSubmission[]) => {
-    return apps.filter(app => {
-      const matchesSearch = !searchTerm ||
-        app.appName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        app.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        app.appTags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-
-      const matchesTag = !selectedTag || app.appTags.includes(selectedTag);
-
-      return matchesSearch && matchesTag;
-    });
-  };
-
-  const filteredFeaturedApps = filterApps(featuredApps);
-  const filteredHalloweenApps = filterApps(halloweenApps);
-  const filteredApprovedApps = filterApps(approvedApps);
-  const filteredTemplateApps = filterApps(templateApps);
-
-  // For pending apps: moderators see all, users see only their own
-  const pendingAppsToShow = isModerator ? pendingApps : userPendingApps;
-  const filteredPendingApps = filterApps(pendingAppsToShow);
-
-  const filteredHiddenApps = filterApps(hiddenSubmissions);
-
-  // Get all unique tags from approved and featured apps only (exclude pending, hidden, and template apps)
-  // const allTags = Array.from(new Set([...featuredApps, ...approvedApps].flatMap(app => app.appTags))).sort();
-
-  // Get the most popular tags based on frequency (excluding Halloween Hackathon 2025 tag)
-  const tagCounts = new Map<string, number>();
-  [...featuredApps, ...approvedApps, ...templateApps].forEach(app => {
-    app.appTags.forEach(tag => {
-      // Don't include Halloween Hackathon 2025 in the tag filters
-      if (tag !== 'Halloween Hackathon 2025') {
-        tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
-      }
-    });
+  const term = searchTerm.trim().toLowerCase();
+  const filterApps = (apps: AppSubmission[]) => apps.filter((app) => {
+    const matchesSearch = !term ||
+      app.appName.toLowerCase().includes(term) ||
+      app.description.toLowerCase().includes(term) ||
+      app.appTags.some((tag) => tag.toLowerCase().includes(term));
+    return matchesSearch && (!selectedTag || app.appTags.includes(selectedTag));
   });
 
-  const sortedTags = Array.from(tagCounts.entries())
-    .sort((a, b) => b[1] - a[1]) // Sort by count descending
-    .map(([tag]) => tag); // Extract just the tag names
+  const templatesOnly = selectedTag === "Template";
+  const featured = templatesOnly ? [] : filterApps(groups.featured);
+  const halloween = templatesOnly ? [] : filterApps(groups.halloween);
+  const approved = templatesOnly ? [] : filterApps(groups.approved);
+  const templates = filterApps(groups.templates);
+  // The moderator sees all pending apps. Everyone else sees their own.
+  const pending = templatesOnly || !user ? [] : filterApps(isModerator ? groups.pending : groups.pending.filter((app) => app.pubkey === user.pubkey));
+  const hidden = templatesOnly || !isModerator ? [] : filterApps(groups.hidden);
+  const nothing = featured.length + halloween.length + approved.length + templates.length === 0;
 
-  // Always show Template as the first tag if templates exist
-  const topTags: string[] = [];
-  if (templateApps.length > 0) {
-    topTags.push('Template');
-    // Remove Template from sortedTags to avoid duplication
-    const templateIndex = sortedTags.indexOf('Template');
-    if (templateIndex > -1) {
-      sortedTags.splice(templateIndex, 1);
+  const filtering = Boolean(term || selectedTag);
+
+  // Most used tags first, with Template at the front when there are any.
+  const tags = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const app of [...groups.featured, ...groups.approved, ...groups.templates]) {
+      for (const tag of app.appTags) {
+        if (tag !== HALLOWEEN_TAG && tag !== "Template") counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
     }
-  }
-
-  // Show fewer tags on mobile, more on desktop
-  const maxTagsToShow = isMobile ? 3 : 5;
-  const availableSlots = maxTagsToShow - topTags.length;
-  const popularTags = [...topTags, ...sortedTags.slice(0, availableSlots)];
-  const remainingTags = sortedTags.slice(availableSlots);
+    const sorted = [...counts].sort((a, b) => b[1] - a[1]).map(([tag]) => tag);
+    return groups.templates.length > 0 ? ["Template", ...sorted] : sorted;
+  }, [groups]);
+  const firstTags = tags.slice(0, isMobile ? 4 : 7);
+  // A tag chosen by URL stays in view even if it isn't a common one.
+  if (selectedTag && !firstTags.includes(selectedTag)) firstTags.push(selectedTag);
+  const tagsShown = showAllTags ? tags : firstTags;
 
   const handleSubmitClick = () => {
-    if (!user) {
-      setShowLoginDialog(true);
-    } else {
-      setShowSubmissionForm(true);
-    }
+    if (user) setShowSubmissionForm(true);
+    else setShowLoginDialog(true);
   };
 
   const handleEditApp = (app: AppSubmission) => {
@@ -186,23 +190,17 @@ export default function Showcase() {
 
   const handleTagSelect = (tag: string | null) => {
     setSelectedTag(tag);
-
-    // Update URL parameters
-    const newSearchParams = new URLSearchParams(searchParams);
-    if (tag) {
-      newSearchParams.set('tag', tag);
-    } else {
-      newSearchParams.delete('tag');
-    }
-    setSearchParams(newSearchParams);
+    const next = new URLSearchParams(searchParams);
+    if (tag) next.set("tag", tag);
+    else next.delete("tag");
+    setSearchParams(next, { preventScrollReset: true });
   };
 
-  // Set custom SEO for Showcase page
   useSEO({
     title: 'App Showcase - Community-Submitted Apps Built with Soapbox Tools | Soapbox',
     description: 'Discover and submit applications built with Soapbox tools. Browse community-submitted projects, games, social platforms, and business applications. Submit your own app to the showcase.',
     type: 'website',
-    image: '/assets/images/shakespeare-screenshots/showcase-page-cover.png',
+    image: '/assets/og/showcase.jpg',
     keywords: 'soapbox apps, nostr applications, app showcase, submit app, community apps, decentralized apps, nostr showcase, soapbox tools, app directory',
     structuredData: {
       "@context": "https://schema.org",
@@ -216,408 +214,128 @@ export default function Showcase() {
     }
   });
 
+  const chip = (active: boolean) => cn(
+    "min-h-[44px] rounded-full px-5 font-display text-lg font-bold outline-none transition-colors focus-visible:ring-4 focus-visible:ring-soap-yellow",
+    active ? "bg-soap-ink text-white" : "bg-soap-mist hover:bg-soap-yellow",
+  );
+  const cards = { onEdit: handleEditApp, isModerator, filtering };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-azure-50 via-white to-blue-50">
-      <Navigation />
+    <Layout>
+      <PageHero
+        tone="cyan"
+        title="App showcase"
+        art={<AppNetwork apps={groups.featured} />}
+        actions={
+          <>
+            <Button size="lg" onClick={handleSubmitClick}><Plus aria-hidden="true" /> Submit your app</Button>
+            <Pill to="/tools" look="line">See our tools</Pill>
+          </>
+        }
+      >
+        <p>Apps, games, and websites people in our community built with Soapbox tools.</p>
+      </PageHero>
 
-      {/* Hero Section */}
-      <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <Badge variant="secondary" className="bg-azure-100 text-azure-700 border-azure-200 mb-6">
-              🚀 Community Showcase
-            </Badge>
-            <h1 className="text-5xl md:text-6xl font-display font-bold text-gray-900 mb-6">
-              App{" "}
-              <span className="bg-gradient-to-r from-azure to-blue-600 bg-clip-text text-transparent">
-                Showcase
-              </span>
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Discover amazing applications built by our community using Soapbox tools.
-              Submit your own app to join the showcase and get discovered.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" onClick={handleSubmitClick} className="bg-azure hover:bg-azure-dark">
-                <Plus className="w-5 h-5 mr-2" />
-                Submit Your App
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="/tools" target="_blank" rel="noopener noreferrer">
-                  Explore Tools
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          {/* Search and Filter */}
-          <div className="max-w-4xl mx-auto mb-8">
-            <div className="flex flex-col gap-4 mb-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <Input
-                  placeholder="Search apps..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-
-              {/* Tag Filters */}
-              <div className="space-y-3">
-                <div className="flex flex-wrap gap-2 justify-start sm:justify-center">
-                  <Button
-                    variant={selectedTag ? "outline" : "default"}
-                    size="sm"
-                    onClick={() => handleTagSelect(null)}
-                    className="shrink-0"
-                  >
-                    All Tags
-                  </Button>
-                  {popularTags.map((tag) => (
-                    <Button
-                      key={tag}
-                      variant={selectedTag === tag ? "default" : "outline"}
-                      size="sm"
-                      onClick={() => handleTagSelect(selectedTag === tag ? null : tag)}
-                      className="shrink-0"
-                    >
-                      {tag === 'Template' ? 'Templates' : tag}
-                    </Button>
-                  ))}
-
-                  {/* Show More Tags Button */}
-                  {remainingTags.length > 0 && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setShowAllTags(!showAllTags)}
-                      className="shrink-0 text-azure hover:text-azure-dark"
-                    >
-                      {showAllTags ? 'Show Less' : `+${remainingTags.length} More`}
-                    </Button>
-                  )}
-                </div>
-
-                {/* Additional Tags (Collapsible) */}
-                {showAllTags && remainingTags.length > 0 && (
-                  <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-200 justify-start sm:justify-center">
-                    {remainingTags.map((tag) => (
-                      <Button
-                        key={tag}
-                        variant={selectedTag === tag ? "default" : "outline"}
-                        size="sm"
-                        onClick={() => handleTagSelect(selectedTag === tag ? null : tag)}
-                        className="shrink-0"
-                      >
-                        {tag === 'Template' ? 'Templates' : tag}
-                      </Button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="max-w-7xl mx-auto">
-          {isLoading ? (
-            <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-azure mx-auto mb-4"></div>
-              <p className="text-gray-600">Loading apps...</p>
-            </div>
-          ) : (
-            <>
-              {/* When Template tag is selected, show only Templates */}
-              {selectedTag === 'Template' ? (
-                <>
-                  {/* Templates Section */}
-                  {filteredTemplateApps.length > 0 && (
-                    <div className="mb-16">
-                      <div className="flex items-center gap-3 mb-8">
-                        <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                          <span className="text-xl">📋</span>
-                        </div>
-                        <div>
-                          <h2 className="text-3xl font-display font-bold text-gray-900">Templates</h2>
-                          <p className="text-gray-600">Ready-to-use templates to kickstart your project</p>
-                        </div>
-                      </div>
-                      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {filteredTemplateApps.map((app) => (
-                          <AppShowcaseCard
-                            key={app.id}
-                            app={app}
-                            onEdit={handleEditApp}
-                            showModerationControls={isModerator}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <>
-                  {/* Featured Apps */}
-                  {filteredFeaturedApps.length > 0 && (
-                    <div className="mb-16">
-                      <div className="flex items-center gap-3 mb-8">
-                        <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
-                          <span className="text-xl">⭐</span>
-                        </div>
-                        <div>
-                          <h2 className="text-3xl font-display font-bold text-gray-900">Featured Apps</h2>
-                          <p className="text-gray-600">Handpicked applications showcasing the best of our community</p>
-                        </div>
-                      </div>
-                      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {filteredFeaturedApps.map((app) => (
-                          <AppShowcaseCard
-                            key={app.id}
-                            app={app}
-                            onEdit={handleEditApp}
-                            showModerationControls={isModerator}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Halloween Hackathon 2025 Apps */}
-                  {filteredHalloweenApps.length > 0 && (
-                    <div className="mb-16">
-                      <div className="flex items-center gap-3 mb-8">
-                        <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
-                          <span className="text-xl">🎃</span>
-                        </div>
-                        <div>
-                          <h2 className="text-3xl font-display font-bold text-gray-900">Halloween Hackathon 2025</h2>
-                          <p className="text-gray-600">Featured spooky creations from our Halloween hackathon</p>
-                        </div>
-                      </div>
-                      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {filteredHalloweenApps.map((app) => (
-                          <AppShowcaseCard
-                            key={app.id}
-                            app={app}
-                            onEdit={handleEditApp}
-                            showModerationControls={isModerator}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* All Apps (Approved) */}
-                  {filteredApprovedApps.length > 0 && (
-                    <div className="mb-16">
-                      <Collapsible open={showAllApps} onOpenChange={setShowAllApps}>
-                        <CollapsibleTrigger asChild>
-                          <Button variant="ghost" className="p-0 h-auto mb-8 hover:bg-transparent">
-                            <div className="flex items-center gap-3">
-                              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                                <span className="text-xl">📱</span>
-                              </div>
-                              <div className="text-left">
-                                <h2 className="text-3xl font-display font-bold text-gray-900">
-                                  All Apps ({filteredApprovedApps.length})
-                                </h2>
-                                <p className="text-gray-600">
-                                  {showAllApps ? 'Click to collapse' : 'Click to view all approved community apps'}
-                                </p>
-                              </div>
-                            </div>
-                          </Button>
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredApprovedApps.map((app) => (
-                              <AppShowcaseCard
-                                key={app.id}
-                                app={app}
-                                onEdit={handleEditApp}
-                                showModerationControls={isModerator}
-                              />
-                            ))}
-                          </div>
-                        </CollapsibleContent>
-                      </Collapsible>
-                    </div>
-                  )}
-
-                  {/* Templates Section */}
-                  {filteredTemplateApps.length > 0 && (
-                    <div className="mb-16">
-                      <div className="flex items-center gap-3 mb-8">
-                        <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                          <span className="text-xl">📋</span>
-                        </div>
-                        <div>
-                          <h2 className="text-3xl font-display font-bold text-gray-900">Templates</h2>
-                          <p className="text-gray-600">Ready-to-use templates to kickstart your project</p>
-                        </div>
-                      </div>
-                      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {filteredTemplateApps.map((app) => (
-                          <AppShowcaseCard
-                            key={app.id}
-                            app={app}
-                            onEdit={handleEditApp}
-                            showModerationControls={isModerator}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </>
-              )}
-
-              {/* Only show pending and hidden apps when not filtering by Template */}
-              {selectedTag !== 'Template' && (
-                <>
-                  {/* Pending Apps (Moderator + Users with pending apps) */}
-                  {(isModerator || hasUserPendingApps) && filteredPendingApps.length > 0 && (
-                    <div className="mb-16">
-                      <Collapsible open={showPendingApps} onOpenChange={setShowPendingApps}>
-                        <CollapsibleTrigger asChild>
-                          <Button variant="ghost" className="p-0 h-auto mb-8 hover:bg-transparent">
-                            <div className="flex items-center gap-3">
-                              <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
-                                <span className="text-xl">⏳</span>
-                              </div>
-                              <div className="text-left">
-                                <h2 className="text-3xl font-display font-bold text-gray-900">
-                                  {isModerator ? 'Pending Approval' : 'Your Pending Apps'} ({filteredPendingApps.length})
-                                </h2>
-                                <p className="text-gray-600">
-                                  {isModerator
-                                    ? 'Apps awaiting moderator approval'
-                                    : 'Your submitted apps awaiting approval'
-                                  }
-                                </p>
-                              </div>
-                            </div>
-                          </Button>
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          {!isModerator && (
-                            <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                              <div className="flex items-start gap-3">
-                                <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                                  <span className="text-white text-sm">ℹ</span>
-                                </div>
-                                <div>
-                                  <h4 className="font-semibold text-blue-900 mb-1">Pending Review</h4>
-                                  <p className="text-blue-700 text-sm">
-                                    Your app submissions are being reviewed by our moderation team.
-                                    Once approved, they will appear in the public showcase. You can edit
-                                    your submissions while they're pending.
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredPendingApps.map((app) => (
-                              <AppShowcaseCard
-                                key={app.id}
-                                app={app}
-                                onEdit={handleEditApp}
-                                showModerationControls={isModerator}
-                              />
-                            ))}
-                          </div>
-                        </CollapsibleContent>
-                      </Collapsible>
-                    </div>
-                  )}
-
-                  {/* Hidden Apps (Moderator Only) */}
-                  {isModerator && filteredHiddenApps.length > 0 && (
-                    <div className="mb-16">
-                      <Collapsible open={showHiddenApps} onOpenChange={setShowHiddenApps}>
-                        <CollapsibleTrigger asChild>
-                          <Button variant="ghost" className="p-0 h-auto mb-8 hover:bg-transparent">
-                            <div className="flex items-center gap-3">
-                              <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
-                                <EyeOff className="w-6 h-6 text-red-600" />
-                              </div>
-                              <div className="text-left">
-                                <h2 className="text-3xl font-display font-bold text-gray-900">
-                                  Hidden Apps ({filteredHiddenApps.length})
-                                </h2>
-                                <p className="text-gray-600">
-                                  Moderator view - hidden from public
-                                </p>
-                              </div>
-                            </div>
-                          </Button>
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredHiddenApps.map((app) => (
-                              <AppShowcaseCard
-                                key={app.id}
-                                app={app}
-                                onEdit={handleEditApp}
-                                showModerationControls={true}
-                              />
-                            ))}
-                          </div>
-                        </CollapsibleContent>
-                      </Collapsible>
-                    </div>
-                  )}
-                </>
-              )}
-
-              {/* Empty State */}
-              {(() => {
-                if (selectedTag === 'Template') {
-                  return filteredTemplateApps.length === 0;
-                }
-                return filteredFeaturedApps.length === 0 && filteredHalloweenApps.length === 0 && filteredApprovedApps.length === 0 && filteredTemplateApps.length === 0;
-              })() && (
-                <div className="text-center py-12">
-                  <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                    <Search className="w-8 h-8 text-gray-400" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    {selectedTag === 'Template' ? 'No templates found' : 'No apps found'}
-                  </h3>
-                  <p className="text-gray-600 mb-6">
-                    {searchTerm || selectedTag
-                      ? "Try adjusting your search or filters"
-                      : "Be the first to submit an app to the showcase!"
-                    }
-                  </p>
-                  <Button onClick={handleSubmitClick}>
-                    <Plus className="w-4 h-4 mr-2" />
-                    Submit Your App
-                  </Button>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      </section>
-
-      {/* Dialogs */}
-      <Dialog open={showSubmissionForm} onOpenChange={setShowSubmissionForm}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>
-              {editingApp ? 'Edit App Submission' : 'Submit Your App'}
-            </DialogTitle>
-          </DialogHeader>
-          <AppSubmissionForm
-            editingApp={editingApp || undefined}
-            onSuccess={handleFormClose}
-            onCancel={handleFormClose}
+      <Band className="py-12 sm:py-16">
+        <label className="relative block max-w-3xl">
+          <span className="sr-only">Search apps</span>
+          <Search className="absolute left-6 top-1/2 h-6 w-6 -translate-y-1/2" aria-hidden="true" />
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search apps"
+            className="h-16 w-full rounded-full border-[4px] border-soap-ink bg-white pl-16 pr-6 text-xl font-medium outline-none placeholder:text-muted-foreground focus:border-soap-blue"
           />
+        </label>
+        {tags.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
+            <button type="button" className={chip(!selectedTag)} aria-pressed={!selectedTag} onClick={() => handleTagSelect(null)}>All apps</button>
+            {tagsShown.map((tag) => (
+              <button key={tag} type="button" className={chip(selectedTag === tag)} aria-pressed={selectedTag === tag} onClick={() => handleTagSelect(selectedTag === tag ? null : tag)}>
+                {tag === "Template" ? "Templates" : tag}
+              </button>
+            ))}
+            {tags.length > firstTags.length && (
+              <button type="button" className="min-h-[44px] px-4 font-display text-lg font-bold underline decoration-[3px] underline-offset-4 hover:decoration-soap-yellow" aria-expanded={showAllTags} onClick={() => setShowAllTags(!showAllTags)}>
+                {showAllTags ? "Fewer tags" : `${tags.length - firstTags.length} more tags`}
+              </button>
+            )}
+          </div>
+        )}
+      </Band>
+
+      {isLoading ? (
+        <Band tone="yellow">
+          <p className="flex items-center gap-4 font-display text-3xl font-bold" role="status">
+            <Loader2 className="h-9 w-9 animate-spin motion-reduce:animate-none" aria-hidden="true" /> Loading apps
+          </p>
+        </Band>
+      ) : (
+        <>
+          <AppBand tone="yellow" title="Featured apps" apps={featured} {...cards}>
+            <p>Picked by our team.</p>
+          </AppBand>
+
+          <AppBand tone="night" title={HALLOWEEN_TAG} apps={halloween} {...cards}>
+            <p>Featured entries from our Halloween hackathon.</p>
+          </AppBand>
+
+          <AppBand tone="mist" title={filtering ? "More apps" : `${approved.length} more apps`} apps={approved} {...cards} />
+
+          <AppBand tone="pink" title="Templates" apps={templates} {...cards}>
+            <p>Finished sites you can copy and make your own.</p>
+          </AppBand>
+
+          <AppBand tone="cyan" title={isModerator ? `Waiting for approval (${pending.length})` : "Your pending apps"} apps={pending} {...cards}>
+            {!isModerator && (
+              <p>
+                Our moderators are reviewing these. Once approved, they'll show up here for everyone. You can
+                edit them while they're pending.
+              </p>
+            )}
+          </AppBand>
+
+          <AppBand tone="blue" title={`Hidden apps (${hidden.length})`} apps={hidden} {...cards}>
+            <p className="text-2xl">Only moderators can see these.</p>
+          </AppBand>
+
+          {nothing && (
+            <Band tone="yellow">
+              <Heading title={templatesOnly ? "No templates found" : "No apps found"}>
+                <p>{filtering ? "Nothing matches that search and tag." : "Be the first to submit an app to the showcase."}</p>
+              </Heading>
+              {filtering && (
+                <Button size="lg" className="mt-8" onClick={() => { setSearchTerm(""); handleTagSelect(null); }}>Clear the search</Button>
+              )}
+            </Band>
+          )}
+        </>
+      )}
+
+      <Band tone="violet">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <Heading title="Add your app" />
+          <Button size="lg" onClick={handleSubmitClick} className="bg-soap-yellow text-soap-ink hover:bg-white">
+            <Plus aria-hidden="true" /> Submit your app
+          </Button>
+        </div>
+        <StepLine
+          className="mt-14"
+          steps={[
+            { mark: "1", color: "#ff4f98", title: "Log in with Nostr", body: "Your submission is signed with your own key, so only you can edit it." },
+            { mark: "2", color: "#0668c4", title: "Describe your app", body: "A link to the app, a link to its code, an icon, a screenshot, and a few tags." },
+            { mark: "3", color: "#1d0f30", title: "Get reviewed and listed", body: "Once a moderator approves your app, it shows up on this page." },
+          ]}
+        />
+      </Band>
+
+      <Dialog open={showSubmissionForm} onOpenChange={(open) => (open ? setShowSubmissionForm(true) : handleFormClose())}>
+        <DialogContent className="max-h-[90vh] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto rounded-[2rem] border-0 p-6 text-soap-ink shadow-none sm:rounded-[2rem] sm:p-10">
+          <DialogHeader className="pr-8 text-left">
+            <DialogTitle className="font-display text-3xl font-extrabold sm:text-4xl">{editingApp ? "Edit your app" : "Submit your app"}</DialogTitle>
+          </DialogHeader>
+          <AppSubmissionForm key={editingApp?.id ?? "new"} editingApp={editingApp || undefined} onSuccess={handleFormClose} onCancel={handleFormClose} />
         </DialogContent>
       </Dialog>
 
@@ -633,7 +351,6 @@ export default function Showcase() {
           setShowSignupDialog(true);
         }}
       />
-
       <SignupDialog
         isOpen={showSignupDialog}
         onClose={() => {
@@ -641,8 +358,6 @@ export default function Showcase() {
           setShowSubmissionForm(true);
         }}
       />
-
-      <Footer />
-    </div>
+    </Layout>
   );
 }

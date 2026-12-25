@@ -1,36 +1,24 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, Home, Search } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Search } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Pill } from "@/components/site";
+import { NetworkField, productNode, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
 import { useSEO } from "@/hooks/useSEO";
 
-const destinations = [
-  {
-    name: "Ditto",
-    description: "Social media with your own themes",
-    to: "/ditto",
-    icon: "/ditto-logo-transparent.png",
-  },
-  {
-    name: "Shakespeare",
-    description: "Build Nostr apps by chatting with AI",
-    to: "/shakespeare",
-    icon: "/assets/logos/shakespeare-logo.png",
-  },
-  {
-    name: "Agora",
-    description: "Fundraise without borders",
-    to: "/agora",
-    icon: "/assets/media-kit/logos/agora-logo.svg",
-  },
-  {
-    name: "Armada",
-    description: "Encrypted community chat",
-    to: "/armada",
-    icon: "/assets/media-kit/logos/armada-logo.svg",
-  },
+// The missing page is the dot nothing connects to.
+const nodes: FieldNode[] = [
+  { id: "404", x: 235, y: 250, r: 165, color: "#0668c4", inside: <span className="font-display text-[13cqw] font-extrabold text-white">404</span> },
+  productNode("ditto", 560, 130, 96),
+  productNode("din", 830, 210, 96),
+  productNode("npanel", 560, 470, 90),
+  productNode("armada", 830, 560, 92),
+];
+const edges: FieldEdge[] = [
+  { a: "ditto", b: "din" },
+  { a: "npanel", b: "armada" },
+  { a: "din", b: "npanel" },
+  { a: "ditto", b: "npanel" },
 ];
 
 const NotFound = () => {
@@ -44,10 +32,7 @@ const NotFound = () => {
   });
 
   useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
+    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
   }, [location.pathname]);
 
   const handleSearch = (e: FormEvent) => {
@@ -58,98 +43,33 @@ const NotFound = () => {
 
   return (
     <Layout>
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="text-center lg:text-left">
-            <p className="text-sm font-semibold uppercase tracking-wider text-azure mb-4">
-              Error 404
+      <section className="overflow-hidden bg-soap-blue px-5 py-16 text-white sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <h1 className="text-balance font-display text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl">Page not found</h1>
+            <p className="mt-6 max-w-lg text-2xl font-semibold leading-snug">
+              The link may be broken, or the page may have moved.
             </p>
-            <h1 className="text-4xl md:text-5xl font-bold font-display text-gray-900 mb-6">
-              We couldn't find that page
-            </h1>
-            <p className="text-lg text-gray-600 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
-              The link may be broken, or the page may have moved. Try searching for it,
-              or head somewhere below.
-            </p>
-
-            <form onSubmit={handleSearch} className="flex gap-2 max-w-md mx-auto lg:mx-0 mb-6">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <Input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search soapbox.pub"
-                  aria-label="Search soapbox.pub"
-                  className="pl-9 bg-white"
-                />
-              </div>
-              <Button type="submit" className="bg-azure hover:bg-azure-600 text-white">
-                Search
-              </Button>
+            <form onSubmit={handleSearch} className="mt-8 flex max-w-lg gap-2">
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search the site"
+                aria-label="Search the site"
+                className="h-[52px] w-full min-w-0 rounded-full bg-white px-6 text-lg font-medium text-soap-ink outline-none placeholder:text-soap-ink/60 focus-visible:ring-4 focus-visible:ring-soap-yellow"
+              />
+              <button type="submit" aria-label="Search" className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-soap-ink transition-colors hover:bg-soap-yellow hover:text-soap-ink">
+                <Search className="h-5 w-5" strokeWidth={3} />
+              </button>
             </form>
-
-            <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-              <Button variant="outline" asChild>
-                <Link to="/">
-                  <Home className="h-4 w-4 mr-2" />
-                  Home
-                </Link>
-              </Button>
-              <Button variant="outline" asChild>
-                <Link to="/blog">
-                  <BookOpen className="h-4 w-4 mr-2" />
-                  Blog
-                </Link>
-              </Button>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Pill to="/" look="white">Home</Pill>
+              <Pill to="/blog" look="line">Blog</Pill>
+              <Pill to="/ecosystem" look="line">Ecosystem</Pill>
             </div>
           </div>
-
-          {/* Echoes the browser window on the home page, pointed at the missing URL. */}
-          <div className="rounded-xl border border-gray-200 shadow-2xl overflow-hidden bg-white" aria-hidden="true">
-            <div className="flex items-center gap-3 px-4 py-3 bg-gray-100 border-b border-gray-200">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
-                <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
-                <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
-              </div>
-              <div className="flex-1 min-w-0 px-3 py-1 rounded-md bg-white border border-gray-200 text-xs text-gray-400 font-mono truncate">
-                soapbox.pub{location.pathname}
-              </div>
-            </div>
-            <div className="aspect-[10/7] flex flex-col items-center justify-center bg-gradient-to-br from-azure-50 via-white to-gray-50 px-6">
-              <span className="text-8xl md:text-9xl font-bold font-display text-azure leading-none tracking-tight">
-                404
-              </span>
-              <span className="mt-4 text-gray-500">Nothing to see here</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-xl font-bold font-display text-gray-900 mb-6 text-center lg:text-left">
-            Popular pages
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {destinations.map((d) => (
-              <Link
-                key={d.to}
-                to={d.to}
-                className="group flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 transition-all hover:border-azure/40 hover:shadow-md"
-              >
-                <img src={d.icon} alt="" className="w-10 h-10 object-contain flex-shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <div className="font-semibold text-gray-900 flex items-center gap-1">
-                    {d.name}
-                    <ArrowRight className="h-3.5 w-3.5 text-azure opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
-                  </div>
-                  <div className="text-sm text-gray-500">{d.description}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <NetworkField width={960} height={700} nodes={nodes} edges={edges} lineWidth={28} lively labels labelClassName="text-sm sm:text-base" />
         </div>
       </section>
     </Layout>

@@ -1,9 +1,13 @@
 import { Layout } from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Briefcase } from "lucide-react";
+import { Band, Heading, Panel, Pill, Pills, TextLink } from "@/components/site";
+import { IssueBoard } from "@/components/involved/IssueBoard";
+import { PaperPlane } from "@/components/involved/PaperPlane";
+import { StageRaising } from "@/components/involved/StageRaising";
+import { TownClock } from "@/components/involved/TownClock";
 import { useSEO } from "@/hooks/useSEO";
+import { OCE_URL } from "@/lib/transparencyReports";
+
+const AGORA_DONATE_URL = "https://agora.spot/naddr1qvzqqqyygupzq7q6z5ns2hm5c8msyv83qwzxpxe52j8c4d4q5m92wsp9sflelkh9qqx8getpd5khxmmpwp3x77q6va4q9";
 
 const openPositions = [
   {
@@ -64,7 +68,7 @@ export default function GetInvolved() {
     title: 'Get Involved with Soapbox - Careers & Open Source Contributions | Join Our Mission',
     description: 'Join Soapbox team and help build the future of decentralized social media. Open positions for developers, marketing, and open source contributors welcome.',
     type: 'website',
-    image: '/assets/images/mentee.jpg',
+    image: '/assets/og/get-involved.jpg',
     keywords: 'soapbox careers, decentralized social media jobs, open source contributions, remote developer jobs, nostr development, gitlab contributions',
     structuredData: {
       "@context": "https://schema.org",
@@ -88,221 +92,137 @@ export default function GetInvolved() {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-        {/* Hero Section */}
-        <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 overflow-hidden">
-
-          {/* Floating Elements */}
-          <div className="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl animate-pulse"></div>
-          <div className="absolute bottom-20 right-10 w-32 h-32 bg-white/5 rounded-full blur-2xl animate-pulse delay-1000"></div>
-          <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/15 rounded-full blur-lg animate-pulse delay-500"></div>
-
-          <div className="relative max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              {/* Text Content */}
-              <div className="text-center lg:text-left">
-                <div className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white/90 text-sm font-medium mb-6">
-                  <span className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
-                  Open Source Project
-                </div>
-
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold font-display text-white mb-6 leading-tight">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-400">
-                    Get Involved
-                  </span>
-                </h1>
-
-                <p className="text-xl text-blue-100 mb-8 max-w-2xl leading-relaxed">
-                  Join us in building the future of decentralized social media. Whether you're a developer, designer, writer, or just passionate about free software, there's a place for you in our community.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <Button size="lg" className="bg-white text-purple-600 hover:bg-gray-100 font-semibold px-8" asChild>
-                    <a href="https://gitlab.com/soapbox-pub" target="_blank" rel="noopener noreferrer">
-                      Start Contributing
-                    </a>
-                  </Button>
-
-                </div>
-              </div>
-
-              {/* Image/Illustration Side */}
-              <div className="relative">
-                <div className="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
-                  {/* Code Editor Mock */}
-                  <div className="bg-gray-900 rounded-xl overflow-hidden shadow-2xl">
-                    <div className="flex items-center gap-2 px-4 py-3 bg-gray-800">
-                      <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                      <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                      <span className="ml-4 text-gray-400 text-sm font-mono">soapbox-project</span>
-                    </div>
-                    <div className="p-4 text-sm font-mono space-y-2">
-                      <div className="text-purple-400">import <span className="text-blue-300">{'{ NostrProvider }'}</span> from <span className="text-green-300">'@nostrify/react'</span></div>
-                      <div className="text-gray-500">// Building decentralized social media</div>
-                      <div className="text-orange-400">function <span className="text-yellow-300">SoapboxApp</span>() {'{'}</div>
-                      <div className="text-pink-400 ml-4">return <span className="text-blue-300">{'<'}</span><span className="text-red-400">NostrProvider</span><span className="text-blue-300">{'>'}</span></div>
-                      <div className="text-gray-400 ml-8">{'<'}YourContribution /{'>'}
-                      <div className="animate-pulse ml-8 w-2 h-4 bg-white inline-block"></div>
-                      </div>
-                      <div className="text-pink-400 ml-4">{'</'}<span className="text-red-400">NostrProvider</span>{'>'}</div>
-                      <div className="text-orange-400">{'}'}</div>
-                    </div>
-                  </div>
-
-                  {/* Floating Stats */}
-                  <div className="absolute -top-4 -right-4 bg-green-500 text-white px-3 py-2 rounded-lg text-sm font-semibold shadow-lg">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-green-300 rounded-full animate-pulse"></div>
-                      Free Software
-                    </div>
-                  </div>
-
-                  <div className="absolute -bottom-4 -left-4 bg-blue-500 text-white px-3 py-2 rounded-lg text-sm font-semibold shadow-lg">
-                    <div className="flex items-center gap-2">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                      </svg>
-                      Decentralization
-                    </div>
-                  </div>
-                </div>
-
-                {/* Additional Decorative Elements */}
-                <div className="absolute top-1/4 -right-8 w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full opacity-20 blur-xl"></div>
-                <div className="absolute bottom-1/4 -left-8 w-32 h-32 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full opacity-15 blur-2xl"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Open Positions */}
-        <section id="open-positions" className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-4">
-                Open Positions
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                We're growing our team! Join us in building the next generation of social media platforms.
+      <section className="overflow-hidden bg-soap-lime pt-10 text-soap-ink sm:pt-12">
+        <div className="relative z-10 px-5 sm:px-8">
+          <div className="mx-auto grid max-w-7xl items-end gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <h1 className="text-balance font-display text-[3.35rem] font-extrabold leading-[0.95] tracking-tight sm:text-7xl sm:leading-[0.93] xl:text-[4.9rem]">Build a free internet with Soapbox</h1>
+            <div>
+              <p className="max-w-xl text-pretty text-xl font-medium leading-snug sm:text-2xl sm:leading-snug">
+                Write code, design, test, translate, or tell a friend. Add your piece, and the whole world gets a bigger stage.
               </p>
-            </div>
-
-            <div className="grid gap-8">
-              {openPositions.map((position, index) => (
-                <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
-                  <CardHeader className="p-0 mb-4">
-                    <div>
-                      <CardTitle className="text-xl font-bold text-gray-900 mb-1">
-                        {position.title}
-                      </CardTitle>
-                      <div className="flex items-center space-x-4 text-sm text-gray-600">
-                        <span className="inline-flex items-center">
-                          <Briefcase className="h-3 w-3 mr-1" />
-                          {position.department}
-                        </span>
-                        <Badge variant="secondary">{position.type}</Badge>
-                        <span>{position.location}</span>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-0">
-                    <CardDescription className="text-gray-600 mb-4">
-                      {position.description}
-                    </CardDescription>
-
-                    <div className="mb-4">
-                      <h4 className="font-semibold text-gray-900 mb-2">Compensation:</h4>
-                      <p className="text-sm text-gray-600 bg-green-50 p-3 rounded-md border-l-4 border-green-500">
-                        {position.compensation}
-                      </p>
-                    </div>
-
-                    <div className="mb-4">
-                      <h4 className="font-semibold text-gray-900 mb-2">Requirements:</h4>
-                      <ul className="space-y-1">
-                        {position.requirements.map((req, reqIndex) => (
-                          <li key={reqIndex} className="text-sm text-gray-600 flex items-start">
-                            <span className="text-blue-500 mr-2">•</span>
-                            {req}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mb-4">
-                      <h4 className="font-semibold text-gray-900 mb-2">How to Apply:</h4>
-                      <p className="text-sm text-gray-600 bg-blue-50 p-3 rounded-md border-l-4 border-blue-500">
-                        {position.applicationInstructions}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {position.tags.map((tag, tagIndex) => (
-                        <Badge key={tagIndex} variant="outline">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+              <Pills className="mt-5">
+                <Pill to="#issues">Find an open issue</Pill>
+                <Pill to="#open-positions" look="white">Open positions</Pill>
+              </Pills>
             </div>
           </div>
-        </section>
+        </div>
+        <StageRaising />
+      </section>
 
-        {/* Equal Opportunity Statement */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-blue-50 border-t border-blue-100">
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-lg p-8 shadow-sm border border-blue-200">
-              <h3 className="text-2xl font-bold font-display text-gray-900 mb-4 text-center">
-                Equal Opportunity Employer
-              </h3>
-              <div className="prose prose-gray max-w-none text-center">
-                <p className="text-gray-700 leading-relaxed mb-4">
-                  We welcome applications from all qualified candidates regardless of race, color, religion, sex, sexual orientation, national origin, age, disability, veteran status, or any other characteristic protected by law.
-                </p>
+      <Band tone="mist" id="issues" className="scroll-mt-16">
+        <Heading title="Pick up an open issue" size="xl">
+          <p>Choose a note, read the issue, and send a patch. You can also claim one by leaving a comment.</p>
+        </Heading>
+        <div className="mt-10"><IssueBoard /></div>
+      </Band>
+
+      <Band tone="cyan" className="pb-20 sm:pb-28">
+        <Heading title="Help for five minutes or for years" size="xl" />
+        <div className="mt-10"><TownClock /></div>
+      </Band>
+
+      <section className="overflow-hidden bg-soap-pink text-soap-ink">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28">
+          <div className="mx-auto max-w-7xl pb-10">
+            <Heading title="One small fix reaches thousands" size="xl">
+              <p>
+                More than 9,400 people used Armada in 2026. Correct one typo, and all of them see your work in the next release.
+              </p>
+            </Heading>
+          </div>
+        </div>
+        <PaperPlane />
+      </section>
+
+      <Band>
+        <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div>
+            <Heading title="Learn beside us" size="xl">
+              <p>
+                We offer paid mentorships for young or new developers who are passionate about free software. Patrick dos Reis of Brazil and Shantaram of India started as mentees, and both are on our team today.
+              </p>
+              <p className="mt-4">
+                Are you a teacher or an organizer? Our workshop guide helps you show a room full of beginners how to build an app in an hour.
+              </p>
+            </Heading>
+            <Pills>
+              <Pill to="mailto:contact@soapbox.pub?subject=Mentorship">Ask about mentorships</Pill>
+              <Pill to="/blog/shakespeare-workshop-guide" look="line">Host a workshop</Pill>
+            </Pills>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <figure className="sm:col-span-2">
+              <img src="/assets/about/sao-paulo-mentoring.webp" alt="Young developers work on laptops covered in stickers" loading="lazy" className="aspect-[16/9] w-full rounded-[2rem] object-cover" />
+              <figcaption className="mt-2.5 text-lg">Mentoring women in open source, São Paulo</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/images/riga-team.png" alt="Alex Gleason, Patrick dos Reis, and Jack Dorsey give a thumbs up under purple lights" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover" />
+              <figcaption className="mt-2.5 text-lg">Alex Gleason with mentee Patrick dos Reis and Jack Dorsey, Riga, 2024</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/about/brazil-workshop.webp" alt="A presenter teaches Shakespeare in a workshop room lit in purple" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover" style={{ objectPosition: "45% 50%" }} />
+              <figcaption className="mt-2.5 text-lg">Shakespeare workshop, Brazil, 2025</figcaption>
+            </figure>
+          </div>
+        </div>
+      </Band>
+
+      <Band tone="violet" id="open-positions" className="scroll-mt-16">
+        <Heading title="Open positions">
+          <p>We're growing our team. All of these are remote.</p>
+        </Heading>
+        <div className="mt-12 grid gap-5">
+          {openPositions.map((job) => (
+            <Panel key={job.title} tone="white" className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:p-10">
+              <div>
+                <h3 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">{job.title}</h3>
+                <p className="mt-2 text-lg font-bold">{job.department}, {job.type.toLowerCase()}, {job.location.toLowerCase()}</p>
+                <p className="mt-4 text-lg leading-relaxed">{job.description}</p>
+                <h4 className="mt-6 font-display text-xl font-bold">Pay</h4>
+                <p className="mt-1 text-lg leading-relaxed">{job.compensation}</p>
               </div>
-            </div>
-          </div>
-        </section>
+              <div>
+                <h4 className="font-display text-xl font-bold">What we're looking for</h4>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-lg leading-relaxed marker:text-soap-violet">
+                  {job.requirements.map((r) => <li key={r}>{r}</li>)}
+                </ul>
+                <p className="mt-4 text-lg leading-relaxed"><span className="font-bold">You'll use </span>{job.tags.slice(0, -1).join(", ")}, and {job.tags[job.tags.length - 1]}.</p>
+              </div>
+              <p className="rounded-[1.5rem] bg-soap-mist p-5 text-lg leading-relaxed lg:col-span-2">{job.applicationInstructions}</p>
+            </Panel>
+          ))}
+        </div>
+        <p className="mt-10 max-w-3xl text-lg leading-relaxed">
+          Soapbox is an equal opportunity employer. We welcome applications from all qualified candidates
+          regardless of race, color, religion, sex, sexual orientation, national origin, age, disability,
+          veteran status, or any other characteristic protected by law.
+        </p>
+      </Band>
 
-        {/* Open Source Contributions */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-4">
-              Open Source Contributions
-            </h2>
-            <p className="text-lg text-gray-600 mb-8">
-              All our projects are open source and available on GitLab. We welcome contributions from developers of all skill levels.
+      <Band tone="yellow" id="donate" className="scroll-mt-16">
+        <Heading title="Fund a free internet" size="xl">
+          <p>
+            We make no money from our products or our users. Grants and donations pay for everything we build, and our <TextLink to="/transparency">public reports</TextLink> show what we build with them.
+          </p>
+        </Heading>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <Panel tone="white" className="flex flex-col items-start lg:p-10">
+            <h3 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Dollars and euros</h3>
+            <p className="mb-7 mt-3 text-lg leading-relaxed">
+              Give once or every month on Open Collective Europe, through our fiscal sponsor, And Other Stuff.
             </p>
-            <Button size="lg" asChild>
-              <a href="https://gitlab.com/soapbox-pub" target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-                Visit our GitLab <ExternalLink className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
-          </div>
-        </section>
-
-        {/* Call to Action */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900 text-white">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold font-display mb-6">
-              Ready to Make an Impact?
-            </h2>
-            <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Whether you're contributing code, joining our team, or spreading the word, every action helps build a more open and free internet for everyone.
+            <Pill to={OCE_URL} className="mt-auto">Donate on Open Collective</Pill>
+          </Panel>
+          <Panel tone="orange" className="flex flex-col items-start lg:p-10">
+            <h3 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Bitcoin</h3>
+            <p className="mb-7 mt-3 text-xl font-bold leading-relaxed">
+              Give through Agora, our own fundraising platform. Bitcoin goes straight from your wallet to ours.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="secondary" asChild>
-                <a href="https://gitlab.com/soapbox-pub" target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-                  Start Contributing <ExternalLink className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </section>
-      </div>
+            <Pill to={AGORA_DONATE_URL} look="white" className="mt-auto">Donate on Agora</Pill>
+          </Panel>
+        </div>
+      </Band>
     </Layout>
   );
 }

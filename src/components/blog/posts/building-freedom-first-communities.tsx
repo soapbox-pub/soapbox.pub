@@ -48,21 +48,21 @@ export default function BuildingFreedomFirstCommunities() {
       </p>
 
       <p>
-        According to the Human Rights Foundation, AI tools, like <Link to="/shakespeare" className="text-azure hover:text-azure-600 underline">Shakespeare</Link> from Soapbox, can be used to liberate. "AI tools can be paired with Freedom Tech protocols like Bitcoin and <Link to="/blog/nostr101" className="text-azure hover:text-azure-600 underline">Nostr</Link> to ensure that anyone can safely and securely access the world's best intelligence."
+        According to the Human Rights Foundation, AI tools, like <Link to="/shakespeare" className="text-soap-line hover:text-soap-line underline">Shakespeare</Link> from Soapbox, can be used to liberate. "AI tools can be paired with Freedom Tech protocols like Bitcoin and <Link to="/blog/nostr101" className="text-soap-line hover:text-soap-line underline">Nostr</Link> to ensure that anyone can safely and securely access the world's best intelligence."
       </p>
 
       <p>
-        <strong>Soapbox uses <Link to="/blog/nostr101" className="text-azure hover:text-azure-600 underline">Nostr's</Link> censorship-resistant technology to provide tools for building a free and open Internet.</strong> As it's a protocol rather than a company, Nostr remains censorship-resistant, so there is no central control. Nostr lives not on centralized server racks, but on independent relays distributed globally. It's what our conversational AI builder, <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Shakespeare</a>, builds on for your websites and apps. You build them and they exist on Nostr so there's no need to sign up for a subscription to deploy your creations.
+        <strong>Soapbox uses <Link to="/blog/nostr101" className="text-soap-line hover:text-soap-line underline">Nostr's</Link> censorship-resistant technology to provide tools for building a free and open Internet.</strong> As it's a protocol rather than a company, Nostr remains censorship-resistant, so there is no central control. Nostr lives not on centralized server racks, but on independent relays distributed globally. It's what our conversational AI builder, <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Shakespeare</a>, builds on for your websites and apps. You build them and they exist on Nostr so there's no need to sign up for a subscription to deploy your creations.
       </p>
 
       <h2>Starting with a Clear Tech Decentralization Mission</h2>
 
       <p>
-        <strong>In 2019, we witnessed platforms actively censoring women discussing their rights.</strong> Existing decentralized platforms like <Link to="/blog/comparing-protocols" className="text-azure hover:text-azure-600 underline">ActivityPub and Mastodon</Link> offered partial solutions but didn't solve the core problem: giving communities true independence from centralized control.
+        <strong>In 2019, we witnessed platforms actively censoring women discussing their rights.</strong> Existing decentralized platforms like <Link to="/blog/comparing-protocols" className="text-soap-line hover:text-soap-line underline">ActivityPub and Mastodon</Link> offered partial solutions but didn't solve the core problem: giving communities true independence from centralized control.
       </p>
 
       <p>
-        We launched our first project, <a href="https://spinster.xyz" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Spinster</a>, to prove what's possible when communities control their own spaces.
+        We launched our first project, <a href="https://spinster.xyz" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Spinster</a>, to prove what's possible when communities control their own spaces.
       </p>
 
       <p>
@@ -76,11 +76,11 @@ export default function BuildingFreedomFirstCommunities() {
       <h2>Moving to True Online Decentralization</h2>
 
       <p>
-        <strong>Our early work revealed a flaw in existing decentralized protocols like <Link to="/blog/comparing-protocols" className="text-azure hover:text-azure-600 underline">Mastodon</Link>, which created "mini Twitters" where administrators held ultimate power over user content and identity. The <Link to="/blog/nostr101" className="text-azure hover:text-azure-600 underline">Nostr</Link> protocol offered a breakthrough solution.</strong>
+        <strong>Our early work revealed a flaw in existing decentralized protocols like <Link to="/blog/comparing-protocols" className="text-soap-line hover:text-soap-line underline">Mastodon</Link>, which created "mini Twitters" where administrators held ultimate power over user content and identity. The <Link to="/blog/nostr101" className="text-soap-line hover:text-soap-line underline">Nostr</Link> protocol offered a breakthrough solution.</strong>
       </p>
 
       <p>
-        Fain says, "We were having the same problem on <Link to="/blog/comparing-protocols" className="text-azure hover:text-azure-600 underline">ActivityPub</Link> servers as on Twitter. ActivityPub doesn't work like Nostr where everyone has their own identity. It's a bunch of mini Twitters. One admin controls everything, and each person is dependent on that admin."
+        Fain says, "We were having the same problem on <Link to="/blog/comparing-protocols" className="text-soap-line hover:text-soap-line underline">ActivityPub</Link> servers as on Twitter. ActivityPub doesn't work like Nostr where everyone has their own identity. It's a bunch of mini Twitters. One admin controls everything, and each person is dependent on that admin."
       </p>
 
       <p>
@@ -99,8 +99,8 @@ export default function BuildingFreedomFirstCommunities() {
 
       <div className="not-prose grid md:grid-cols-2 gap-6 my-8">
         {/* Treasures.to */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 overflow-hidden hover:border-azure-300 hover:shadow-lg transition-all">
-          <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="bg-white rounded-3xl border-2 border-border overflow-hidden hover:border-border transition-all">
+          <div className="aspect-video bg-soap-mist">
             <img
               src="https://media.ditto.pub/4b536f5a5085b93d9ec0e656154a4e11a1d166ca83689747be4c52f34d8268f5.png"
               alt="Treasures screenshot"
@@ -110,15 +110,15 @@ export default function BuildingFreedomFirstCommunities() {
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <h3 className="text-xl font-display font-bold text-gray-900">Treasures</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-xl font-display font-bold text-soap-ink">Treasures</h3>
+                <p className="text-sm text-soap-ink/80">
                   Treasures.to is a decentralized geocaching platform built on the Nostr protocol. Discover hidden geocaches, share locations, and connect with explorers worldwide through a censorship-resistant, open network.
                 </p>
               </div>
               <img
                 src="https://treasures.to/icon.svg"
                 alt="Treasures icon"
-                className="w-12 h-12 rounded-lg flex-shrink-0"
+                className="w-12 h-12 rounded-2xl flex-shrink-0"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -149,10 +149,10 @@ export default function BuildingFreedomFirstCommunities() {
         </div>
 
         {/* Villager */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 overflow-hidden hover:border-azure-300 hover:shadow-lg transition-all">
-          <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="bg-white rounded-3xl border-2 border-border overflow-hidden hover:border-border transition-all">
+          <div className="aspect-video bg-soap-mist">
             <img
-              src="https://gitlab.com/soapbox-pub/villager/-/raw/main/public/screenshot.png"
+              src="/assets/blog/build-without-coding/villager-screenshot.png"
               alt="Villager screenshot"
               className="w-full h-full object-cover"
             />
@@ -160,15 +160,15 @@ export default function BuildingFreedomFirstCommunities() {
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <h3 className="text-xl font-display font-bold text-gray-900">Villager</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-xl font-display font-bold text-soap-ink">Villager</h3>
+                <p className="text-sm text-soap-ink/80">
                   Connect with your community to share resources, offer help, and build a stronger neighborhood together.
                 </p>
               </div>
               <img
                 src="https://villager.shakespeare.wtf/favicon.png"
                 alt="Villager icon"
-                className="w-12 h-12 rounded-lg flex-shrink-0"
+                className="w-12 h-12 rounded-2xl flex-shrink-0"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -199,8 +199,8 @@ export default function BuildingFreedomFirstCommunities() {
         </div>
 
         {/* Divine Video */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 overflow-hidden hover:border-azure-300 hover:shadow-lg transition-all">
-          <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="bg-white rounded-3xl border-2 border-border overflow-hidden hover:border-border transition-all">
+          <div className="aspect-video bg-soap-mist">
             <img
               src="/assets/communities/divine-screenshot.png"
               alt="Divine screenshot"
@@ -210,15 +210,15 @@ export default function BuildingFreedomFirstCommunities() {
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <h3 className="text-xl font-display font-bold text-gray-900">diVine</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-xl font-display font-bold text-soap-ink">diVine</h3>
+                <p className="text-sm text-soap-ink/80">
                   Divine is a new short-form video app inspired by Vine's creative 6-second format, preserving authentic human creativity.
                 </p>
               </div>
               <img
                 src="/assets/communities/divine-icon.png"
                 alt="Divine icon"
-                className="w-12 h-12 rounded-lg flex-shrink-0"
+                className="w-12 h-12 rounded-2xl flex-shrink-0"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -249,8 +249,8 @@ export default function BuildingFreedomFirstCommunities() {
         </div>
 
         {/* Bookstr */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 overflow-hidden hover:border-azure-300 hover:shadow-lg transition-all">
-          <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="bg-white rounded-3xl border-2 border-border overflow-hidden hover:border-border transition-all">
+          <div className="aspect-video bg-soap-mist">
             <img
               src="/assets/communities/bookstr-screenshot.png"
               alt="Bookstr screenshot"
@@ -260,15 +260,15 @@ export default function BuildingFreedomFirstCommunities() {
           <div className="p-6 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2 flex-1">
-                <h3 className="text-xl font-display font-bold text-gray-900">Bookstr</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-xl font-display font-bold text-soap-ink">Bookstr</h3>
+                <p className="text-sm text-soap-ink/80">
                   Track your reading journey, discover amazing books, and connect with fellow readers on the decentralized web.
                 </p>
               </div>
               <img
                 src="/assets/communities/bookstr-icon.png"
                 alt="Bookstr icon"
-                className="w-12 h-12 rounded-lg flex-shrink-0"
+                className="w-12 h-12 rounded-2xl flex-shrink-0"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -302,7 +302,7 @@ export default function BuildingFreedomFirstCommunities() {
       <div className="not-prose my-8 text-center">
         <Link
           to="/showcase"
-          className="inline-flex items-center px-6 py-3 bg-azure hover:bg-azure-600 text-white font-semibold rounded-lg transition-colors"
+          className="inline-flex items-center px-6 py-3 bg-soap-line hover:bg-soap-ink text-white font-semibold rounded-2xl transition-colors"
         >
           View Community Showcase
         </Link>
@@ -311,7 +311,7 @@ export default function BuildingFreedomFirstCommunities() {
       <h2>Building with And Other Stuff (AOS)</h2>
 
       <p>
-        Soapbox is now part of <a href="https://andotherstuff.org/" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">And Other Stuff (AOS)</a>, a collective of innovative Nostr projects. Working with teams from White Noise, Cashu, and Nos, we're focused on:
+        Soapbox is now part of <a href="https://andotherstuff.org/" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">And Other Stuff (AOS)</a>, a collective of innovative Nostr projects. Working with teams from White Noise, Cashu, and Nos, we're focused on:
       </p>
 
       <ul>
@@ -323,7 +323,7 @@ export default function BuildingFreedomFirstCommunities() {
       </ul>
 
       <p>
-        Communities will benefit from other tools in the <a href="https://andotherstuff.org/" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">AOS</a> collective, like the privacy-enhancing tools in Cashu and White Noise. The group's goal is to make Nostr the best social protocol for <Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">open-source</Link> AI-first development and integration. Together, we want to build Nostr's future so that it's widely adopted and sustainable. Decentralized AI tools, like <Link to="/blog/announcing-shakespeare-act-2" className="text-azure hover:text-azure-600 underline">Shakespeare</Link>, will empower non-profits and the oppressed.
+        Communities will benefit from other tools in the <a href="https://andotherstuff.org/" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">AOS</a> collective, like the privacy-enhancing tools in Cashu and White Noise. The group's goal is to make Nostr the best social protocol for <Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">open-source</Link> AI-first development and integration. Together, we want to build Nostr's future so that it's widely adopted and sustainable. Decentralized AI tools, like <Link to="/blog/announcing-shakespeare-act-2" className="text-soap-line hover:text-soap-line underline">Shakespeare</Link>, will empower non-profits and the oppressed.
       </p>
 
       <h2>Join Us in Building a Free and Open Internet</h2>
@@ -343,47 +343,47 @@ export default function BuildingFreedomFirstCommunities() {
       </p>
 
       <p>
-        If you don't know how to code, that's OK! You can start building your censorship-resistant community using <Link to="/blog/announcing-shakespeare" className="text-azure hover:text-azure-600 underline">Shakespeare</Link>. You can also check out <Link to="/blog/chorus-vibe-coding" className="text-azure hover:text-azure-600 underline">Chorus</Link> by AOS, an app we debuted at the Oslo Freedom Forum in May. If you're already a dev, check out our tools like MKStack. Teach yourself Nostr NIPs with <Link to="/tools/nostrhub" className="text-azure hover:text-azure-600 underline">NostrHub</Link>, which lets you explore a complete NIP database and publish custom NIPs.
+        If you don't know how to code, that's OK! You can start building your censorship-resistant community using <Link to="/blog/announcing-shakespeare" className="text-soap-line hover:text-soap-line underline">Shakespeare</Link>. You can also check out <Link to="/blog/chorus-vibe-coding" className="text-soap-line hover:text-soap-line underline">Chorus</Link> by AOS, an app we debuted at the Oslo Freedom Forum in May. If you're already a dev, check out our tools like MKStack. Teach yourself Nostr NIPs with <Link to="/tools/nostrhub" className="text-soap-line hover:text-soap-line underline">NostrHub</Link>, which lets you explore a complete NIP database and publish custom NIPs.
       </p>
 
       <p>
-        Our tools are <Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">open source</Link>, decentralized, and production-ready.
+        Our tools are <Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">open source</Link>, decentralized, and production-ready.
       </p>
 
-      <div className="not-prose bg-gradient-to-r from-azure-50 to-blue-50 rounded-xl p-8 my-8 border-2 border-azure-200">
-        <h3 className="text-2xl font-display font-bold text-gray-900 mb-6">
+      <div className="not-prose rounded-3xl p-8 my-8 border-2 border-border bg-soap-mist">
+        <h3 className="text-2xl font-display font-bold text-soap-ink mb-6">
           Shakespeare helps you build without:
         </h3>
         <ul className="space-y-3 mb-6">
           <li className="flex items-start">
-            <span className="text-azure mr-3">•</span>
-            <span className="text-gray-700">Censorship</span>
+            <span className="text-soap-line mr-3">•</span>
+            <span className="text-soap-ink">Censorship</span>
           </li>
           <li className="flex items-start">
-            <span className="text-azure mr-3">•</span>
-            <span className="text-gray-700">Platform lock-in</span>
+            <span className="text-soap-line mr-3">•</span>
+            <span className="text-soap-ink">Platform lock-in</span>
           </li>
           <li className="flex items-start">
-            <span className="text-azure mr-3">•</span>
-            <span className="text-gray-700">Monthly subscriptions to build your websites & apps</span>
+            <span className="text-soap-line mr-3">•</span>
+            <span className="text-soap-ink">Monthly subscriptions to build your websites & apps</span>
           </li>
         </ul>
 
-        <h3 className="text-2xl font-display font-bold text-gray-900 mb-6">
+        <h3 className="text-2xl font-display font-bold text-soap-ink mb-6">
           Shakespeare gives you the ability to:
         </h3>
         <ul className="space-y-3 mb-8">
           <li className="flex items-start">
-            <span className="text-azure mr-3">•</span>
-            <span className="text-gray-700">Pay for AI credits with Bitcoin or use a free LLM to get started</span>
+            <span className="text-soap-line mr-3">•</span>
+            <span className="text-soap-ink">Pay for AI credits with Bitcoin or use a free LLM to get started</span>
           </li>
           <li className="flex items-start">
-            <span className="text-azure mr-3">•</span>
-            <span className="text-gray-700">Deploy without purchasing a domain (though you can if you want to)</span>
+            <span className="text-soap-line mr-3">•</span>
+            <span className="text-soap-ink">Deploy without purchasing a domain (though you can if you want to)</span>
           </li>
           <li className="flex items-start">
-            <span className="text-azure mr-3">•</span>
-            <span className="text-gray-700">Get started building websites & apps without knowing how to write code</span>
+            <span className="text-soap-line mr-3">•</span>
+            <span className="text-soap-ink">Get started building websites & apps without knowing how to write code</span>
           </li>
         </ul>
 
@@ -391,7 +391,7 @@ export default function BuildingFreedomFirstCommunities() {
           href="https://shakespeare.diy"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-lg transition-colors"
+          className="inline-flex items-center px-6 py-3 bg-[#c93d10] hover:bg-soap-ink text-white font-semibold rounded-2xl transition-colors"
         >
           Get Started with Shakespeare
         </a>

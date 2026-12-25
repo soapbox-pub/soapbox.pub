@@ -1,1084 +1,310 @@
-/**
- * /agora — Agora marketing landing page on Soapbox.pub.
- *
- * Replaces the previous redirect to the announcement blog post. The
- * page is a standalone marketing site for Agora that:
- *
- *  - Frames Agora as "GoFundMe without borders" — censorship-resistant
- *    on-chain Bitcoin donations to activists.
- *  - Explains the public/private campaign model (activist chooses;
- *    donor experience is identical either way).
- *  - Pulls live featured campaigns from Nostr using the same
- *    moderation labels Agora itself uses to surface them.
- *  - Mirrors Agora's actual /help disclaimer about above-ground
- *    activism rather than over-promising privacy.
- *
- * Visual identity: official Agora orange (#ed4c18) via the bespoke
- * `agora-*` color ramp in tailwind.config.ts, on a deep near-black hero
- * (#0a0c14), with editorial typography.
- */
-
-import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Bitcoin,
-  ShieldCheck,
-  Eye,
-  Megaphone,
-  HandHeart,
-  CheckCircle2,
-  ExternalLink,
-  Globe,
-  Lock,
-  Sparkles,
-} from 'lucide-react';
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import type { ReactNode } from 'react';
+import { Layout } from '@/components/Layout';
+import { Band, Heading, Panel, Pill, Pills, Shot, TextLink } from '@/components/site';
 import { useSEO } from '@/hooks/useSEO';
-import {
-  useAgoraFeaturedCampaigns,
-  MAX_FEATURED_CAMPAIGNS,
-} from '@/hooks/useAgoraFeaturedCampaigns';
-import {
-  AgoraCampaignCard,
-  AgoraCampaignCardSkeleton,
-} from '@/components/agora/AgoraCampaignCard';
+import { useAgoraFeaturedCampaigns, MAX_FEATURED_CAMPAIGNS } from '@/hooks/useAgoraFeaturedCampaigns';
+import { AgoraCampaignCard, AgoraCampaignCardSkeleton } from '@/components/agora/AgoraCampaignCard';
+import { CrowdFinish } from '@/components/agora/CrowdFinish';
+import { Gatekeepers } from '@/components/agora/Gatekeepers';
+import { GiftGlobe } from '@/components/agora/GiftGlobe';
+import { PowerSwitch } from '@/components/agora/PowerSwitch';
+import { StreetOfLights } from '@/components/agora/StreetOfLights';
 
-/** Hero background image — agora-glow connected world-map artwork. */
-const HERO_BG = '/assets/agora/world-map-bg.png';
+const DONATE = 'https://agora.spot/campaigns';
+const START = 'https://agora.spot/campaigns/new';
+const DONOR_GUIDE = 'https://agora.spot/help/donors';
+const ACTIVIST_GUIDE = 'https://agora.spot/help/activists';
+const FORBES = 'https://www.forbes.com/sites/digital-assets/2026/07/16/when-the-financial-system-cant-reach-people-in-crisis-bitcoin-can/';
+const GAZA_POST = '/blog/gaza-families-bitcoin-crowdfunding-agora';
 
-/** Dedicated 1920x1080 OG/Twitter share image for the /agora landing page. */
-const AGORA_OG_IMAGE = '/assets/agora/og-cover.png';
+/** Real campaigns, with what each public address received by December 24, 2026, in dollars on the day of each gift. */
+const reached = [
+  { photo: '/assets/blog/soapbox-2026-year-in-review/agora/benin.webp', alt: 'Children at the Bon Arbre orphanage receiving bags of food', place: 'Benin', raised: '$2,993', what: 'Food for the children of the Bon Arbre orphanage' },
+  { photo: '/assets/blog/soapbox-2026-year-in-review/agora/uganda.webp', alt: 'Dozens of children in front of an unfinished brick building', place: 'Uganda', raised: '$1,335', what: 'A home and school for orphans in Bugiri' },
+  { photo: '/assets/blog/bitcoin-babies-kenya/cover.jpg', alt: 'A smiling woman outside a bright orange shop in Matangi, next to a painted Bitcoin Accepted Here sign', place: 'Kenya', raised: '$1,235', what: 'Mothers in Matangi earning and spending Bitcoin' },
+  { photo: '/assets/blog/soapbox-2026-year-in-review/agora/venezuela.webp', alt: 'Young people lined up outside an election office, seen from behind', place: 'Venezuela', raised: '$700', what: 'Helping young people register to vote' },
+];
+
+const steps = [
+  { title: 'Tell your story', body: 'Create an account in seconds. You need no bank, no paperwork, and no approval.' },
+  { title: 'Share your campaign', body: 'Send a short link anywhere, or put a donation widget on your own website.' },
+  { title: 'Receive gifts directly', body: 'Bitcoin arrives in a wallet only you control. Hold the money, move it, or spend it.' },
+];
+
+const facts: Array<{ name: string; value: ReactNode }> = [
+  { name: 'Who holds the money', value: "The campaign's organizer. Bitcoin moves from the donor's wallet to the campaign's address, and Agora never holds or routes the gift. Payments can't be reversed or refunded." },
+  { name: 'Fees', value: 'Agora takes nothing. Donors pay the Bitcoin network fee, which goes to miners.' },
+  { name: 'Ways to give', value: 'Any Bitcoin wallet works, including Cash App, Coinbase, Strike, and hardware wallets. Some campaigns also accept USDT on the TRON network, a digital dollar whose issuer can freeze addresses.' },
+  { name: 'Card payments', value: "Shared funds run by Agora also take cards through Stripe. Agora manages those funds and passes the money to several campaigns, so they aren't direct gifts." },
+  { name: 'What the public can see', value: "Each Bitcoin gift's amount, time, and sending and receiving addresses are on the public blockchain. Giving from Agora's built-in wallet also publishes a receipt under your Agora account." },
+  { name: 'What stays off the blockchain', value: "Your name and location aren't recorded there. The service where you bought Bitcoin may still know who you are, and other people may be able to link an address to you." },
+  { name: 'Verified campaigns', value: "A verified badge shows who vouches for a campaign. Agora doesn't run background checks, and a badge is no guarantee, so read the story before you give." },
+  { name: 'Your account', value: 'One secret key opens your account and your wallet, and nobody can reset a lost key. Save the key somewhere safe, along with your wallet\'s 24 backup words.' },
+];
+
+const guides = [
+  {
+    image: '/assets/agora/donor-guide-freedom-libertad.jpeg',
+    alt: "Hooded protesters in a European city street at dusk, holding red flares and 'FREEDOM' and 'LIBERTAD' banners",
+    title: 'For donors',
+    body: 'Open a campaign, scan the code, and pay from any Bitcoin wallet you already have.',
+    href: DONOR_GUIDE,
+    label: 'Read the donor guide',
+  },
+  {
+    image: '/assets/agora/activist-guide-unity.png',
+    alt: "Thousands of protesters in a city square at night, seen from above, with 'UNITY IN DARKNESS' projected on a building",
+    title: 'For activists',
+    body: 'Learn how to receive gifts, protect your wallet, and turn Bitcoin into cash or groceries.',
+    href: ACTIVIST_GUIDE,
+    label: 'Read the activist guide',
+  },
+];
 
 export default function Agora() {
   useSEO({
-    title: 'Agora — GoFundMe Without Borders | Soapbox',
+    title: 'Agora - Fundraising Without Borders | Soapbox',
     description:
-      'Agora is a censorship-resistant donation platform connecting activists to unstoppable funding. Send Bitcoin directly to people fighting for freedom around the world — wallet-to-wallet, no custodian, no middleman.',
-    image: AGORA_OG_IMAGE,
+      "Agora sends your help straight to families and activists around the world. Bitcoin goes from your wallet to theirs, with no platform fee and no company in between that can freeze the money.",
+    image: '/assets/og/agora.jpg',
     type: 'website',
     keywords:
-      'agora, agora.spot, bitcoin donations, censorship resistant, on-chain bitcoin, nostr, soapbox, activist funding, freedom tech, silent payments, bip-352, dana wallet, ditto wallet, no custodian, political prisoners, venezuela, iran, zimbabwe, cambodia, uganda, nicaragua',
+      'agora, agora.spot, bitcoin donations, bitcoin fundraising, gofundme alternative, censorship resistant fundraising, on-chain bitcoin, nostr, soapbox, activist funding, freedom tech, no custodian, gaza, venezuela, benin, kenya, uganda, nicaragua, zimbabwe',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: 'Agora',
-      description:
-        'A censorship-resistant Bitcoin donation platform for the global freedom movement. Donations move wallet-to-wallet — Agora is never the custodian. Built by Team Soapbox.',
+      description: "Fundraising for families and activists anywhere in the world. Bitcoin moves from the donor's wallet to the campaign's wallet, and Agora never holds the money. Built by Soapbox.",
       applicationCategory: 'Finance',
       operatingSystem: 'Web, iOS, Android',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       url: 'https://agora.spot',
       sameAs: ['https://gitlab.com/soapbox-pub/agora'],
-      publisher: {
-        '@type': 'Organization',
-        name: 'Soapbox',
-        url: 'https://soapbox.pub',
-      },
+      publisher: { '@type': 'Organization', name: 'Soapbox', url: 'https://soapbox.pub' },
     },
   });
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-
-      <HeroSection />
-      <FeaturedCampaignsSection />
-      <HowItWorksSection />
-      <PaymentTypesSection />
-      <WhyBitcoinSection />
-      <GuidesSection />
-      <PullQuoteSection />
-      <FinalCtaSection />
-
-      <Footer />
-    </div>
-  );
-}
-
-// ───────────────────────────────────────────────────────────────────────────
-// Section: Hero
-// ───────────────────────────────────────────────────────────────────────────
-
-function HeroSection() {
-  return (
-    <section
-      className="relative overflow-hidden bg-[#0a0c14] text-white"
-      style={{
-        backgroundImage: `url('${HERO_BG}')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-      }}
-    >
-      {/* Dark overlay to keep the text legible over the bright map dots */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0c14]/85 via-[#0a0c14]/70 to-[#0a0c14]/95" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Left: copy */}
-          <div className="lg:col-span-7">
-            {/*
-              Hero headline — identical typographic recipe to the Agora
-              app's own hero on agora.spot/campaigns. Bebas Neue at
-              weight 400, italic, all-caps, tight tracking. Because
-              Bebas Neue only ships at weight 400, the apparent
-              weight is added with `WebkitTextStroke` painting a stroke
-              the same color as the fill — much cleaner than synthetic
-              font-weight or font-stretch tricks.
-
-              The word "unstoppable" gets a solid brand-orange
-              highlighter block. The padding is intentionally asymmetric
-              (zero left, extra right) so the U sits flush with the
-              column edge above it; the inner negative-margin nudges
-              the glyph leftward to optically align with the "C" in
-              "Connecting" (Bebas Neue's italic skew shifts the visual
-              left edge of the U rightward of its geometric box).
-            */}
-            <h1
-              className="font-agora italic font-normal uppercase tracking-wide leading-none text-white text-6xl sm:text-7xl lg:text-8xl mb-8"
-              style={{ WebkitTextStroke: '0.022em currentColor' }}
-            >
-              Connecting activists to
-              <br />
-              <span className="inline-block w-fit pl-0 pr-3 pt-1 pb-0 -mt-1 -mb-3 bg-agora-500 text-white leading-[0.8] align-baseline">
-                <span className="-ml-1 inline-block">unstoppable</span>
-              </span>{' '}
-              funding.
-            </h1>
-
-            <p className="text-lg lg:text-xl text-gray-300 max-w-2xl leading-relaxed mb-8">
-              Agora is a censorship-resistant donation platform built on Nostr
-              and Bitcoin. No frozen bank accounts. No corporate shut-downs.
-              Just direct support from people who believe in your cause.
-            </p>
-
-            <div className="flex flex-wrap gap-3">
-              <Button
-                asChild
-                size="lg"
-                className="bg-agora-500 hover:bg-agora-600 text-white font-semibold h-12 px-6 text-base shadow-lg shadow-agora-500/25"
-              >
-                <a
-                  href="https://agora.spot"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Agora
-                  <ArrowRight className="ml-2 size-4" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white/30 bg-white/5 text-white hover:bg-white/10 hover:text-white font-medium h-12 px-6 text-base"
-              >
-                <a
-                  href="https://agora.spot/help/activists"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  For Activists
-                  <ArrowRight className="ml-1.5 size-4" />
-                </a>
-              </Button>
-            </div>
-
-            {/* Trust signals */}
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-400">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-agora-400" />
-                <span>Decentralized</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-agora-400" />
-                <span>Open source</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-agora-400" />
-                <span>Censorship resistant</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: floating campaign card mockup */}
-          <div className="lg:col-span-5">
-            <HeroCampaignMockup />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function HeroCampaignMockup() {
-  return (
-    <div className="relative max-w-md mx-auto">
-      {/* Warm glow behind the card */}
-      <div
-        className="absolute inset-0 -m-8 rounded-3xl opacity-50 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle at center, rgba(255, 102, 0, 0.4), transparent 65%)',
-        }}
-      />
-
-      <Card className="relative bg-[#1a1d24] border-white/10 overflow-hidden shadow-2xl rotate-[1.5deg] hover:rotate-0 transition-transform duration-500">
-        {/* Banner */}
-        <div className="aspect-[16/9] bg-gradient-to-br from-agora-900 via-red-900 to-agora-800 relative">
-          <img
-            src="/assets/agora/venezuela-libertad-presos-politicos.png"
-            alt="Venezuelan activists at a candlelight vigil holding a sign reading 'Liberen a todos los presos políticos · ¡Cese la represión!'"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-          {/* Country pill */}
-          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur text-white text-xs font-medium flex items-center gap-1.5">
-            <span className="text-sm leading-none">🇻🇪</span>
-            <span>Venezuela</span>
-          </div>
-
-          {/* Mode pill */}
-          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-agora-600/90 backdrop-blur text-white text-[11px] font-semibold flex items-center gap-1.5">
-            <Globe className="size-3" />
-            <span>Public</span>
-          </div>
-        </div>
-
-        <CardContent className="p-5 text-white">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="size-7 rounded-full bg-gradient-to-br from-yellow-400 via-red-500 to-red-700 flex items-center justify-center text-white text-xs font-bold">
-              V
-            </div>
-            <span className="text-xs text-gray-400">Venezolanos Libres</span>
-            <span className="text-agora-400">✓</span>
-          </div>
-
-          <h3 className="font-display font-bold text-white text-lg leading-tight mb-3">
-            Free Venezuela's Political Prisoners
-          </h3>
-
-          <p className="text-xs text-gray-400 leading-snug mb-4 line-clamp-2">
-            Legal defense and family support for 800+ political prisoners
-            detained by the Maduro regime.
-          </p>
-
-          {/* Progress bar */}
-          <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden mb-2">
-            <div
-              className="h-full bg-gradient-to-r from-agora-400 to-agora-600 rounded-full"
-              style={{ width: '78%' }}
-            />
-          </div>
-          <div className="flex items-baseline justify-between mb-1">
-            <div>
-              <span className="font-bold text-white text-base">$8,420</span>
-              <span className="text-gray-400 text-xs"> raised</span>
-            </div>
-            <span className="text-gray-500 text-xs">of $10,000</span>
-          </div>
-          <p className="text-[11px] text-gray-500 mb-4">
-            247 donors · 12 countries
-          </p>
-
-          <a
-            href="https://agora.spot/campaigns"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full bg-agora-500 hover:bg-agora-600 text-white font-semibold text-sm h-10 rounded-md flex items-center justify-center gap-2 transition-colors"
-          >
-            <Bitcoin className="size-4" />
-            Donate Bitcoin
-          </a>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
-// ───────────────────────────────────────────────────────────────────────────
-// Section: How It Works
-// ───────────────────────────────────────────────────────────────────────────
-
-function HowItWorksSection() {
-  const steps = [
-    {
-      n: '01',
-      image: '/assets/agora/step-1-account.jpg',
-      imageAlt:
-        'A glowing orange cryptographic key floating in dark space, symbolizing self-sovereign identity',
-      heading: 'Activists sign up in seconds.',
-      body:
-        'No bank. No paperwork. No approval. The moment an activist creates an account on Agora, they have a Bitcoin address ready to receive support, anywhere in the world.',
-    },
-    {
-      n: '02',
-      image: '/assets/agora/step-2-send.jpg',
-      imageAlt:
-        'A glowing Bitcoin coin flying through the air across a dark world map, symbolizing instant cross-border payment',
-      heading: 'Donors send Bitcoin directly.',
-      body:
-        'Donors send Bitcoin from any wallet they already use (Cash App, Coinbase, Strike, a hardware wallet) straight to the activist. Agora never touches the money. No server in the middle, no custodian.',
-    },
-    {
-      n: '03',
-      image: '/assets/agora/step-3-spend.jpg',
-      imageAlt:
-        'An open hand with warm orange light radiating from the palm, symbolizing receiving and agency',
-      heading: 'Support lands where it matters.',
-      body:
-        'Funds arrive at the activist directly. They keep custody, they keep control. Move it, swap it, or spend it; the guides on Agora explain how to do it privately and safely.',
-    },
-  ];
-
-  return (
-    <section
-      id="how-it-works"
-      className="relative bg-[#0a0c14] text-white py-20 md:py-28 overflow-hidden"
-    >
-      {/* Subtle texture from the world map background */}
-      <div
-        className="absolute inset-0 opacity-[0.08] pointer-events-none"
-        style={{
-          backgroundImage: `url('${HERO_BG}')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-agora-400 mb-3">
-            How it works
-          </p>
-          <h2 className="font-display font-bold text-white text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4">
-            Three steps. No middleman.
-          </h2>
-          <p className="text-lg text-gray-400">
-            No banks, no borders, no permission.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          {steps.map((step) => (
-            <div
-              key={step.n}
-              className="relative bg-white rounded-2xl overflow-hidden border border-white/5 shadow-2xl hover:-translate-y-1 transition-transform duration-300"
-            >
-              {/* Step image */}
-              <div className="aspect-[4/3] bg-[#0a0c14] relative overflow-hidden">
-                <img
-                  src={step.image}
-                  alt={step.imageAlt}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                <div className="absolute top-4 left-4 font-display font-bold text-white text-5xl leading-none drop-shadow-lg">
-                  {step.n}
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-7">
-                <h3 className="font-display font-bold text-gray-900 text-xl mb-3 leading-snug">
-                  {step.heading}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">{step.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ───────────────────────────────────────────────────────────────────────────
-// Section: Payment types accepted (public Bitcoin / silent payments)
-//
-// Activists pick which payment options to accept when they create a
-// campaign. If they accept both, the donation page produces a single QR
-// code that works for any Bitcoin wallet AND for silent-payments-aware
-// wallets. Donations land directly in the activist's wallet on either
-// option, and Agora is never in custody.
-// ───────────────────────────────────────────────────────────────────────────
-
-function PaymentTypesSection() {
-  return (
-    <section className="bg-[#faf8f4] py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-agora-600 mb-3">
-            Bitcoin · One QR, two options
-          </p>
-          <h2 className="font-display font-bold text-gray-900 text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4">
-            Two ways to get paid.
-          </h2>
-          <p className="text-lg text-gray-600">
-            Both options are Bitcoin. The difference is what you trade off for
-            privacy. When an activist creates a campaign, they choose which
-            options to accept. If both, the donation page shows a single QR
-            code that works for any wallet.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-          {/* Bitcoin Public Payments */}
-          <Card className="overflow-hidden border-gray-200 bg-white shadow-sm">
-            <div className="bg-gradient-to-r from-agora-500 to-agora-600 px-6 py-5 text-white">
-              <div className="flex items-center gap-2 mb-1">
-                <Globe className="size-4" />
-                <span className="text-xs font-semibold uppercase tracking-widest">
-                  Bitcoin Public Payments
-                </span>
-              </div>
-              <p className="text-agora-50 text-sm">
-                Universal · Fast · Transparent
-              </p>
-            </div>
-            <CardContent className="p-6 space-y-4">
-              <div>
-                <h3 className="font-display font-bold text-gray-900 text-xl mb-2">
-                  Works with every wallet on earth.
-                </h3>
-                <p className="text-gray-600 leading-relaxed text-[15px]">
-                  Donations land at a regular Bitcoin address the activist
-                  controls. Anyone with any Bitcoin wallet can send. No new
-                  app, no new account, no learning curve.
-                </p>
-              </div>
-
-              <ul className="space-y-2.5">
-                {[
-                  'Works in every Bitcoin wallet: Cash App, Coinbase, Strike, hardware',
-                  'Fastest settlement: Bitcoin confirmations only',
-                  'Verifiable on-chain: anyone can see what an activist has received',
-                ].map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="text-gray-700 text-sm leading-snug">
-                      {bullet}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-4 border-t border-gray-100">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span className="size-2 rounded-full bg-amber-500" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">
-                    Trade-off: Public on-chain.
-                  </span>
-                </div>
-                <p className="text-sm text-gray-600 leading-snug">
-                  Every donation is public on the Bitcoin blockchain and on
-                  Nostr. Agora is recommended only for above-ground activism.
-                  If you or your donors require extreme privacy, including
-                  from state actors, read the{' '}
-                  <a
-                    href="https://agora.spot/about/donors"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-agora-600 hover:text-agora-700 hover:underline"
-                  >
-                    Donor Guide
-                  </a>{' '}
-                  and{' '}
-                  <a
-                    href="https://agora.spot/about/activists"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-agora-600 hover:text-agora-700 hover:underline"
-                  >
-                    Activist Guide
-                  </a>{' '}
-                  before participating.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Bitcoin Silent Payments */}
-          <Card className="overflow-hidden border-gray-200 bg-white shadow-sm">
-            <div className="bg-gradient-to-r from-indigo-600 to-indigo-700 px-6 py-5 text-white">
-              <div className="flex items-center gap-2 mb-1">
-                <Lock className="size-4" />
-                <span className="text-xs font-semibold uppercase tracking-widest">
-                  Bitcoin Silent Payments
-                </span>
-              </div>
-              <p className="text-indigo-100 text-sm">
-                Unlinkable · Direct · BIP-352
-              </p>
-            </div>
-            <CardContent className="p-6 space-y-4">
-              <div>
-                <h3 className="font-display font-bold text-gray-900 text-xl mb-2">
-                  Unlinkable, on-chain, direct.
-                </h3>
-                <p className="text-gray-600 leading-relaxed text-[15px]">
-                  Donations are sent as BIP-352 silent payments. Each one
-                  lands at a fresh, unlinkable Bitcoin output that an observer
-                  staring at the blockchain can't tie back to the campaign.
-                </p>
-              </div>
-
-              <ul className="space-y-2.5">
-                {[
-                  "Donation trail can't be reconstructed on-chain",
-                  'Protects activists facing serious adversaries',
-                  "Lands directly in the activist's wallet, no server in the middle",
-                ].map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="size-4 text-indigo-600 shrink-0 mt-0.5" />
-                    <span className="text-gray-700 text-sm leading-snug">
-                      {bullet}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-4 border-t border-gray-100">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span className="size-2 rounded-full bg-amber-500" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">
-                    Trade-off: Silent payments are early.
-                  </span>
-                </div>
-                <div className="text-sm text-gray-600 leading-snug space-y-2">
-                  <p>
-                    The most private way to receive Bitcoin on-chain, but the
-                    ecosystem is young and rough today:
-                  </p>
-                  <ul className="space-y-1.5 pt-1">
-                    {[
-                      'Few wallets support it.',
-                      'Receiving is slow.',
-                      'No push notifications.',
-                      'Wallets are still buggy.',
-                      "Donation counts aren't public.",
-                    ].map((b) => (
-                      <li key={b} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden
-                          className="mt-1.5 size-1.5 shrink-0 rounded-full bg-amber-500"
-                        />
-                        <strong className="font-semibold text-gray-800">
-                          {b}
-                        </strong>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* No-middleman highlight band — the load-bearing claim of the page. */}
-        <div className="mt-10 max-w-5xl mx-auto">
-          <div className="rounded-2xl border border-agora-200 bg-gradient-to-br from-white to-agora-50/40 p-6 sm:p-8">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-6">
-              <div className="size-12 shrink-0 rounded-xl bg-agora-500/10 border border-agora-500/20 flex items-center justify-center">
-                <ShieldCheck className="size-6 text-agora-600" />
-              </div>
-              <div>
-                <h3 className="font-display font-bold text-gray-900 text-xl sm:text-2xl mb-1.5">
-                  No custody. No middleman.
-                </h3>
-                <p className="text-gray-600 leading-relaxed text-[15px]">
-                  Agora never holds funds. Donations move wallet-to-wallet on
-                  Bitcoin. There's no server standing between donor and
-                  activist on either option. If Agora disappeared tomorrow,
-                  every campaign would keep working.
-                </p>
-              </div>
-            </div>
-
-            {/* Comparison grid: how this differs from existing options */}
-            <ul className="grid sm:grid-cols-3 gap-5 sm:gap-6 pt-5 border-t border-agora-100">
-              <li>
-                <p className="text-xs font-bold uppercase tracking-widest text-agora-600 mb-1.5">
-                  Unlike GoFundMe
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  No platform can freeze your donations, demand refunds, or
-                  terminate your campaign over policy disagreements.
-                </p>
-              </li>
-              <li>
-                <p className="text-xs font-bold uppercase tracking-widest text-agora-600 mb-1.5">
-                  Unlike GiveSendGo
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  No payment processor sits in the middle, so no Stripe, no
-                  Visa, no bank can cut you off mid-campaign.
-                </p>
-              </li>
-              <li>
-                <p className="text-xs font-bold uppercase tracking-widest text-agora-600 mb-1.5">
-                  Unlike other &lsquo;Bitcoin&rsquo; platforms
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  No central Lightning node, custodian, or LSP to fail or go
-                  offline. Funds settle directly on-chain to a wallet you
-                  control.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <p className="text-center mt-10 max-w-2xl mx-auto text-gray-600 text-sm leading-relaxed">
-          Read more about this design and why we chose it:{' '}
-          <a
-            href="https://agora.spot/help"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-agora-600 hover:text-agora-700 underline decoration-agora-300 hover:decoration-agora-500 underline-offset-2 inline-flex items-center gap-1"
-          >
-            agora.spot/help
-            <ExternalLink className="size-3.5" />
-          </a>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-// ───────────────────────────────────────────────────────────────────────────
-// Section: Featured Campaigns
-//
-// Fetches moderator-featured campaigns live from the network on every
-// render; the data wiring lives in `useAgoraFeaturedCampaigns`. The UI
-// here intentionally does not surface the Nostr plumbing — to a visitor
-// these are just real campaigns from real people.
-// ───────────────────────────────────────────────────────────────────────────
-
-function FeaturedCampaignsSection() {
-  const { data: campaigns, isLoading, isError } = useAgoraFeaturedCampaigns();
-
-  const hasResults = !!campaigns && campaigns.length > 0;
-  const showSkeletons = isLoading && !hasResults;
-  const showEmpty = !isLoading && (!campaigns || campaigns.length === 0);
-
-  return (
-    <section className="bg-[#f5f1eb] py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-3">
+    <Layout>
+      <section className="overflow-hidden bg-soap-orange px-5 pb-10 pt-12 text-white sm:px-8 lg:py-6">
+        <div className="mx-auto grid max-w-7xl items-center gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
           <div>
-            <p className="text-xs font-semibold tracking-widest uppercase text-agora-600 mb-3">
-              Featured
+            <h1 className="text-balance font-display text-[3.5rem] font-extrabold leading-[0.95] tracking-tight sm:text-7xl sm:leading-[0.93] xl:text-[5.5rem]">Your help gets there with&nbsp;Agora</h1>
+            <p className="mt-6 max-w-xl text-pretty text-2xl font-medium leading-snug">
+              Send Bitcoin straight to a family in Gaza, an orphanage in Benin, or an activist in Venezuela. No company can freeze your gift or take a cut.
             </p>
-            <h2 className="font-display font-bold text-gray-900 text-3xl sm:text-4xl lg:text-5xl tracking-tight">
-              Campaigns on Agora today
-            </h2>
+            <Pills>
+              <Pill to={DONATE} look="yellow">Back a campaign</Pill>
+              <Pill to={START} look="white">Start a campaign</Pill>
+            </Pills>
           </div>
-          <a
-            href="https://agora.spot/campaigns"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-agora-600 hover:text-agora-700 font-medium text-sm inline-flex items-center gap-1 group"
-          >
-            Browse all on agora.spot
-            <ArrowRight className="size-4 group-hover:translate-x-0.5 transition-transform" />
-          </a>
+          <div>
+            <GiftGlobe className="mx-auto aspect-square w-full max-w-[max(340px,min(100%,calc(100svh-150px)))]" />
+            <p className="mx-auto max-w-xl text-center text-[1.2rem] font-bold leading-snug">
+              Real gifts from May to December 2026, read from the Bitcoin blockchain. The donors are drawn, because Bitcoin never records where you live.
+            </p>
+          </div>
         </div>
-        <p className="text-gray-600 mb-10 max-w-3xl">
-          Real campaigns from real people fighting for freedom around the
-          world. Pick one that speaks to you and send Bitcoin straight to the
-          organizer — no signup, no waiting, no middleman.
+      </section>
+
+      <section className="overflow-hidden bg-soap-cyan text-soap-ink">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28"><div className="mx-auto max-w-7xl">
+          <Heading title="Go around the gatekeepers" size="xl">
+            <p>
+              Banks freeze accounts. Card companies decline donations. Platforms shut campaigns down. With Agora, your Bitcoin goes from your wallet to theirs, and nobody in the middle can stop the gift.
+            </p>
+          </Heading>
+        </div></div>
+        <div className="mt-6 lg:mt-0"><Gatekeepers /></div>
+      </section>
+
+      <CampaignsBand />
+
+      <section className="overflow-hidden bg-soap-violet text-white">
+        <div className="px-5 pb-14 pt-20 sm:px-8 sm:pt-28"><div className="mx-auto max-w-7xl">
+          <Heading title="Small gifts light up whole streets" size="xl" className="max-w-4xl">
+            <p className="text-2xl leading-snug">
+              More than half the gifts on Agora are $25 or less. Send what you can, and other donors join you until a family is fed or a school has a roof.
+            </p>
+          </Heading>
+        </div></div>
+        <StreetOfLights />
+      </section>
+
+      <Band tone="yellow">
+        <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div>
+            <Heading title="Sami's donations finally reach Sami" size="xl">
+              <p>
+                Sami Shannat raised more than £55,000 on GoFundMe to get his family out of Gaza. GoFundMe doesn't pay out in Gaza, so the money went to a beneficiary in the UK, who Sami says kept it.
+              </p>
+              <p className="mt-4">
+                He started over on Agora, where gifts land in a wallet only he controls. Donors sent $3,100 by December, and <TextLink to={FORBES}>Forbes told his story</TextLink>.
+              </p>
+            </Heading>
+            <Pills>
+              <Pill to="https://agora.spot/sami/your-support-keeps-us-alive">Give to Sami's family</Pill>
+              <Pill to={GAZA_POST} look="white">Read the full story</Pill>
+            </Pills>
+          </div>
+          <figure>
+            <Shot src="/assets/blog/sami-gaza-agora/agora-campaign-banner.jpg" alt="Sami Shannat's campaign banner, with the words Save Our Family over photos of him, his wife, and their two children in Gaza" />
+            <blockquote className="mt-6 text-pretty font-display text-2xl font-bold leading-snug sm:text-3xl sm:leading-snug">
+              "Every single donation, no matter how small, means the world to us and gives my children hope for a safer tomorrow."
+            </blockquote>
+            <figcaption className="mt-3 text-xl font-bold">Sami Shannat, on his Agora campaign</figcaption>
+          </figure>
+        </div>
+        <ul className="mt-20 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {reached.map((r) => (
+            <li key={r.place}>
+              <img src={r.photo} alt={r.alt} loading="lazy" width={720} height={480} className="block aspect-[3/2] w-full rounded-[1.75rem] border-[8px] border-white object-cover" />
+              <h3 className="mt-4 font-display text-3xl font-extrabold leading-tight">{r.place}</h3>
+              <p className="font-display text-2xl font-bold tabular-nums">{r.raised} raised</p>
+              <p className="mt-1 text-xl leading-snug">{r.what}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 max-w-3xl text-lg leading-relaxed">
+          Each total is what one campaign's public Bitcoin address received through December 24, 2026, in dollars on the day each gift arrived.
         </p>
+      </Band>
 
-        {showSkeletons && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {Array.from({ length: MAX_FEATURED_CAMPAIGNS }).map((_, i) => (
-              <AgoraCampaignCardSkeleton key={i} />
-            ))}
-          </div>
-        )}
-
-        {hasResults && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {campaigns.map((c) => (
-              <AgoraCampaignCard key={c.aTag} campaign={c} />
-            ))}
-          </div>
-        )}
-
-        {(showEmpty || isError) && (
-          <Card className="border-dashed border-2 border-agora-200 bg-white/60">
-            <CardContent className="py-12 px-8 text-center">
-              <div className="max-w-md mx-auto space-y-4">
-                <div className="size-12 rounded-full bg-agora-100 flex items-center justify-center mx-auto">
-                  <Sparkles className="size-6 text-agora-500" />
+      <section className="overflow-hidden bg-soap-green text-soap-ink">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28"><div className="mx-auto max-w-7xl">
+          <Heading title="Start a campaign, bring a crowd" size="xl" className="max-w-4xl">
+            <p>
+              Your cause doesn't need a bank's approval. Launch today, share your story, and let people around the world carry you over the finish line.
+            </p>
+          </Heading>
+          <Pills><Pill to={START}>Start a campaign</Pill></Pills>
+          <p className="mt-5 text-lg"><TextLink to="#safety" className="hover:decoration-soap-ink">High-risk activists: read the privacy guide first</TextLink></p>
+        </div></div>
+        <div className="mt-6"><CrowdFinish /></div>
+        <div className="bg-soap-ink px-5 pb-20 pt-14 text-white sm:px-8 sm:pb-24"><div className="mx-auto max-w-7xl">
+          <ol className="grid gap-x-12 gap-y-10 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="flex gap-5 md:block">
+                <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-[6px] border-white bg-soap-orange font-display text-2xl font-extrabold">{i + 1}</span>
+                <div className="min-w-0 md:mt-5">
+                  <h3 className="font-display text-3xl font-bold leading-tight">{s.title}</h3>
+                  <p className="mt-2 max-w-md text-xl leading-snug">{s.body}</p>
                 </div>
-                <h3 className="font-display font-bold text-gray-900 text-xl">
-                  Featured campaigns are loading
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Head over to agora.spot to see every active campaign and find
-                  one to support.
-                </p>
-                <Button
-                  asChild
-                  className="bg-agora-500 hover:bg-agora-600 text-white"
-                >
-                  <a
-                    href="https://agora.spot"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open Agora
-                    <ArrowRight className="ml-2 size-4" />
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-      </div>
-    </section>
-  );
-}
+              </li>
+            ))}
+          </ol>
+        </div></div>
+      </section>
 
-// ───────────────────────────────────────────────────────────────────────────
-// Section: Why on-chain Bitcoin (design rationale)
-// ───────────────────────────────────────────────────────────────────────────
-
-function WhyBitcoinSection() {
-  const tiles = [
-    {
-      icon: Bitcoin,
-      heading: 'Works with every Bitcoin wallet',
-      body:
-        'Cash App, Coinbase, Strike, Kraken, a hardware wallet — they all send Bitcoin natively. No new app for donors to install.',
-    },
-    {
-      icon: ShieldCheck,
-      heading: 'No custodian to shut down',
-      body:
-        "Agora is never the custodian. Donations move wallet-to-wallet on Bitcoin — there's no server in the path, even ours.",
-    },
-    {
-      icon: Eye,
-      heading: 'Public is a feature, not a bug',
-      body:
-        "For public campaigns, donors and the world can verify exactly what activists have received. For activists who need privacy, accepting silent payments routes donations to fresh, unlinkable on-chain outputs — without any third party in between.",
-    },
-  ];
-
-  return (
-    <section className="bg-[#0a0c14] text-white py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-agora-400 mb-3">
-            By design
+      <Band tone="blue">
+        <Heading title="Turn off Agora, and gifts keep coming" size="xl" className="max-w-4xl">
+          <p className="text-2xl leading-snug">
+            Campaigns live on an open network called Nostr, and gifts travel on Bitcoin. If Agora ever shuts down, donors can still pay your address and find your campaign in other apps, such as <TextLink to="/ditto">Ditto</TextLink>.
           </p>
-          <h2 className="font-display font-bold text-white text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4">
-            Built to be unstoppable.
-          </h2>
-          <p className="text-lg text-gray-400">
-            Every choice in Agora was made to keep support flowing — even when
-            governments, banks, or platforms try to cut it off.
-          </p>
-        </div>
+        </Heading>
+        <div className="mt-12"><PowerSwitch /></div>
+      </Band>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-5xl mx-auto">
-          {tiles.map(({ icon: Icon, heading, body }) => (
-            <div
-              key={heading}
-              className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 hover:bg-white/[0.06] transition-colors"
-            >
-              <div className="size-10 rounded-lg bg-agora-500/15 border border-agora-500/30 flex items-center justify-center mb-5">
-                <Icon className="size-5 text-agora-400" />
-              </div>
-              <h3 className="font-display font-bold text-white text-lg mb-2.5 leading-snug">
-                {heading}
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">{body}</p>
+      <Band>
+        <Heading title="Where your money goes" size="xl" />
+        <dl className="mt-12 grid gap-x-14 gap-y-9 md:grid-cols-2">
+          {facts.map((f) => (
+            <div key={f.name} className="border-t-[4px] border-soap-ink pt-4">
+              <dt className="font-display text-2xl font-bold">{f.name}</dt>
+              <dd className="mt-1 text-lg leading-relaxed">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Panel tone="yellow" className="mt-14 scroll-mt-24">
+          <div id="safety" className="scroll-mt-28">
+            <h3 className="font-display text-2xl font-bold">High-risk activists: read the privacy guide first</h3>
+            <p className="mt-2 max-w-4xl text-lg leading-relaxed">
+              We recommend Agora only for above-ground activism. If you or your donors require extreme
+              privacy, including from state actors, read the <TextLink to={DONOR_GUIDE}>donor guide</TextLink>{' '}
+              and the <TextLink to={ACTIVIST_GUIDE}>activist guide</TextLink> before you take part. There's
+              more about this design, and why we chose it, in{' '}
+              <TextLink to="https://agora.spot/help">Agora's help pages</TextLink>.
+            </p>
+          </div>
+        </Panel>
+        <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-10">
+          {guides.map((g) => (
+            <div key={g.title} className="flex flex-col items-start">
+              <img src={g.image} alt={g.alt} loading="lazy" className="aspect-[16/9] w-full rounded-[1.75rem] object-cover" />
+              <h3 className="mt-6 font-display text-3xl font-extrabold">{g.title}</h3>
+              <p className="mb-6 mt-2 text-xl leading-snug">{g.body}</p>
+              <Pill to={g.href} className="mt-auto">{g.label}</Pill>
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
+      </Band>
 
-// ───────────────────────────────────────────────────────────────────────────
-// Section: Donor / Activist guides
-// ───────────────────────────────────────────────────────────────────────────
-
-function GuidesSection() {
-  return (
-    <section className="bg-white py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-agora-600 mb-3">
-            Guides
-          </p>
-          <h2 className="font-display font-bold text-gray-900 text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4">
-            Pick the side you're on.
-          </h2>
-          <p className="text-lg text-gray-600">
-            Whether you're sending or receiving, learn how to do it safely and
-            privately.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-          {/* Donors */}
-          <Card className="overflow-hidden border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-            {/* Cover image — protesters in dark hooded coats marching
-                through a European city at dusk, holding bright red flares
-                and "FREEDOM" / "LIBERTAD" banners. Reads as serious,
-                committed support across borders — the same energy a
-                donor card needs. */}
-            <div className="aspect-[16/9] bg-gray-100 relative overflow-hidden">
-              <img
-                src="/assets/agora/donor-guide-freedom-libertad.jpeg"
-                alt="Hooded protesters marching through a European city street at dusk, holding burning red flares and 'FREEDOM' and 'LIBERTAD' banners"
-                className="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              <div className="absolute bottom-4 left-5 flex items-center gap-3">
-                <div className="size-10 rounded-xl bg-white/95 backdrop-blur flex items-center justify-center shadow">
-                  <HandHeart className="size-5 text-blue-600" />
-                </div>
-                <span className="text-white text-xs font-semibold uppercase tracking-widest drop-shadow">
-                  For Donors
-                </span>
-              </div>
-            </div>
-            <CardContent className="p-7 sm:p-8 flex flex-col flex-1">
-              <h3 className="font-display font-bold text-gray-900 text-2xl mb-2">
-                Support causes the banks won't.
-              </h3>
-              <p className="text-gray-600 mb-5">
-                Send Bitcoin directly to activists and movements anywhere in
-                the world, without asking a payment processor for permission.
-              </p>
-              <ul className="space-y-2.5 mb-7">
-                {[
-                  'Use any Bitcoin wallet you already have.',
-                  'Donations land directly with the activist. No custodian, no middleman.',
-                  'For privacy, use a wallet that supports silent payments.',
-                ].map((b) => (
-                  <li key={b} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="size-4 text-blue-600 shrink-0 mt-0.5" />
-                    <span className="text-gray-700 text-sm leading-snug">
-                      {b}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto">
-                <Button
-                  asChild
-                  className="bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto"
-                >
-                  <a
-                    href="https://agora.spot/help/donors"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Read the Donor Guide
-                    <ExternalLink className="ml-2 size-4" />
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Activists */}
-          <Card className="overflow-hidden border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-            {/* Cover image — aerial of a "UNITY IN DARKNESS" night
-                rally in a European city square: thousands of people,
-                burning red flares, illuminated palace facade. Reads as
-                scale and collective momentum — exactly the energy of
-                "get funded without permission". */}
-            <div className="aspect-[16/9] bg-gray-100 relative overflow-hidden">
-              <img
-                src="/assets/agora/activist-guide-unity.png"
-                alt="Aerial view of thousands of protesters gathered at night in a city square with burning red flares, beneath a 'UNITY IN DARKNESS' banner projected on the surrounding buildings"
-                className="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              <div className="absolute bottom-4 left-5 flex items-center gap-3">
-                <div className="size-10 rounded-xl bg-white/95 backdrop-blur flex items-center justify-center shadow">
-                  <Megaphone className="size-5 text-agora-600" />
-                </div>
-                <span className="text-white text-xs font-semibold uppercase tracking-widest drop-shadow">
-                  For Activists
-                </span>
-              </div>
-            </div>
-            <CardContent className="p-7 sm:p-8 flex flex-col flex-1">
-              <h3 className="font-display font-bold text-gray-900 text-2xl mb-2">
-                Get funded without permission.
-              </h3>
-              <p className="text-gray-600 mb-5">
-                Receive support directly from people who believe in your cause.
-                No bank account, no application form, no company in the
-                middle.
-              </p>
-              <ul className="space-y-2.5 mb-7">
-                {[
-                  'Start receiving donations as soon as you sign up.',
-                  'Pick which payment types to accept: public, silent payments, or both.',
-                  'For private cash-out, send to a silent-payments wallet first, then forward anywhere.',
-                ].map((b) => (
-                  <li key={b} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="size-4 text-agora-600 shrink-0 mt-0.5" />
-                    <span className="text-gray-700 text-sm leading-snug">
-                      {b}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto">
-                <Button
-                  asChild
-                  className="bg-agora-500 hover:bg-agora-600 text-white w-full sm:w-auto"
-                >
-                  <a
-                    href="https://agora.spot/help/activists"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Read the Activist Guide
-                    <ExternalLink className="ml-2 size-4" />
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ───────────────────────────────────────────────────────────────────────────
-// Section: Leopoldo López pull quote
-// ───────────────────────────────────────────────────────────────────────────
-
-function PullQuoteSection() {
-  return (
-    <section className="bg-[#f5f1eb] py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-12 gap-10 items-center">
-          <div className="md:col-span-4">
-            <div className="aspect-[4/5] rounded-2xl bg-gradient-to-br from-agora-100 to-agora-200 overflow-hidden border-l-4 border-agora-500 shadow-lg">
-              <img
-                src="/assets/agora/leopoldo-lopez.png"
-                alt="Leopoldo López, Venezuelan opposition leader and co-founder of the World Liberty Congress"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-          <div className="md:col-span-8">
-            <blockquote className="font-display text-gray-900 text-2xl sm:text-3xl lg:text-4xl leading-tight italic">
-              "We are witnessing a coordinated assault on democratic principles.
-              Agora is the infrastructure for an equally coordinated network of
-              support going in the other direction."
+      <Band tone="night">
+        <figure className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16">
+          <img
+            src="/assets/agora/leopoldo-lopez.png"
+            alt="Leopoldo López"
+            loading="lazy"
+            className="aspect-square w-56 rounded-full border-[12px] border-soap-orange object-cover object-top md:w-full"
+          />
+          <div>
+            <blockquote className="text-pretty font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl lg:leading-[1.12]">
+              "We are witnessing a coordinated assault on democratic principles. Agora is the infrastructure
+              for an equally coordinated network of support going in the other direction."
             </blockquote>
-            <div className="mt-8 flex items-center gap-4">
-              <div className="h-px w-12 bg-agora-500" />
-              <div>
-                <p className="font-semibold text-gray-900 tracking-wider uppercase text-sm">
-                  Leopoldo López
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Venezuelan political leader · Co-founder of the World Liberty
-                  Congress
-                </p>
-              </div>
-            </div>
+            <figcaption className="mt-8 text-lg leading-relaxed">
+              <span className="block font-display text-2xl font-bold">Leopoldo López</span>
+              Venezuelan political leader and co-founder of the World Liberty Congress
+            </figcaption>
           </div>
-        </div>
-      </div>
-    </section>
+        </figure>
+      </Band>
+
+      <Band tone="orange">
+        <Heading title="Be the help that gets there" size="xl">
+          <p className="text-2xl leading-snug">
+            Pick a campaign and send your first gift, or start one for someone you love. Agora is free, open source, and has no ads.
+          </p>
+        </Heading>
+        <Pills>
+          <Pill to={DONATE} look="yellow">Back a campaign</Pill>
+          <Pill to={START} look="white">Start a campaign</Pill>
+          <Pill to="/blog/agora-connecting-freedom-fighters" look="line">Read the launch story</Pill>
+          <Pill to="https://gitlab.com/soapbox-pub/agora" look="line">View source</Pill>
+        </Pills>
+      </Band>
+    </Layout>
   );
 }
 
-// ───────────────────────────────────────────────────────────────────────────
-// Section: Final CTA
-// ───────────────────────────────────────────────────────────────────────────
+function CampaignsBand() {
+  const { data: campaigns, isLoading } = useAgoraFeaturedCampaigns();
+  const hasResults = Boolean(campaigns?.length);
 
-function FinalCtaSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#521a07] via-[#a1320d] to-[#ed4c18] text-white py-20 md:py-28">
-      {/* Texture overlay */}
-      <div
-        className="absolute inset-0 opacity-10 mix-blend-overlay"
-        style={{
-          backgroundImage: `url('${HERO_BG}')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      />
-
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="text-xs font-semibold tracking-widest uppercase text-white/80 mb-4">
-          Join the network
-        </p>
-        <h2 className="font-display font-bold text-white text-5xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-tight mb-6 leading-[0.95]">
-          Power to the people.
-        </h2>
-        <p className="text-lg sm:text-xl text-white/90 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Agora is open source, built by Team Soapbox, and free for everyone,
-          everywhere — no platform, no permission, no middleman.
-        </p>
-        <div className="flex flex-wrap gap-4 justify-center mb-8">
-          <Button
-            asChild
-            size="lg"
-            className="bg-white text-agora-700 hover:bg-agora-50 font-bold h-14 px-8 text-lg shadow-2xl"
-          >
-            <a
-              href="https://agora.spot"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Agora
-              <ArrowRight className="ml-2 size-5" />
-            </a>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white font-medium h-14 px-7 text-base"
-          >
-            <Link to="/blog/agora-connecting-freedom-fighters">
-              Read on the blog
-            </Link>
-          </Button>
-        </div>
-        <p className="text-sm text-white/70">
-          Built by{' '}
-          <Link to="/about" className="underline hover:text-white">
-            Team Soapbox
-          </Link>{' '}
-          ·{' '}
-          <a
-            href="https://gitlab.com/soapbox-pub/agora"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-white"
-          >
-            Open source on GitLab
-          </a>{' '}
-          · No tracking, no analytics, no custodian
-        </p>
+    <Band id="campaigns">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+        <Heading title="Back a campaign today" size="xl">
+          <p>
+            These are real families and organizers raising money right now. Each campaign has a trusted verifier vouching for it, and you can give without an account.
+          </p>
+        </Heading>
+        <Pill to={DONATE}>See all campaigns</Pill>
       </div>
-    </section>
+      {hasResults || isLoading ? (
+        <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 max-sm:[&>*]:w-[84%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-center sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 lg:grid-cols-3">
+          {hasResults
+            ? campaigns!.map((c, i) => <AgoraCampaignCard key={c.aTag} campaign={c} lead={i === 0 && campaigns!.length % 3 === 2} />)
+            : Array.from({ length: MAX_FEATURED_CAMPAIGNS }, (_, i) => <AgoraCampaignCardSkeleton key={i} lead={i === 0 && MAX_FEATURED_CAMPAIGNS % 3 === 2} />)}
+        </div>
+      ) : (
+        <Panel className="mt-12">
+          <h3 className="font-display text-2xl font-bold">Browse campaigns on Agora</h3>
+          <p className="mt-2 text-lg">
+            We couldn't load them here just now. They're all on <TextLink to={DONATE}>agora.spot</TextLink>.
+          </p>
+        </Panel>
+      )}
+    </Band>
   );
 }

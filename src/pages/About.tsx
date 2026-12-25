@@ -1,308 +1,191 @@
-import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { TeamSection } from "@/components/TeamSection";
-import { ExternalLink, FileText } from "lucide-react";
+import { Band, Heading, Pill, Pills, TextLink } from "@/components/site";
+import { FreeMarket } from "@/components/about/FreeMarket";
+import { PhotoWall } from "@/components/about/PhotoWall";
+import { SoapboxTower } from "@/components/about/SoapboxTower";
+import { SquareHero } from "@/components/about/SquareHero";
+import { TakeTheStand } from "@/components/about/TakeTheStand";
+import { TugOfWar } from "@/components/about/TugOfWar";
 import { useSEO } from "@/hooks/useSEO";
-import { cn } from "@/lib/utils";
+import { teamMembers } from "@/lib/teamData";
 
+const ditto = (npub: string) => `https://ditto.pub/${npub}`;
 
-
-const missionValues = [
-  {
-    image: "/assets/media-kit/alex-presents-agora-nairobi-btc++-june-2026-2.jpg",
-    imageAlt: "Alex Gleason presents Agora at BTC++ Nairobi, June 2026",
-    title: "Promoting Freedom",
-    description: "We believe in open source software that empowers users to control their own data and digital experiences."
-  },
-  {
-    image: "/assets/media-kit/mk-with-bitcoin-babies-merchants-kenya-june-2026-agora.jpg",
-    imageAlt: "MK Fain with Bitcoin Babies merchants in Kenya, June 2026",
-    title: "Empowering Communities",
-    description: "Building tools that help communities form, grow, and thrive in the decentralized web."
-  },
-  {
-    image: "/assets/media-kit/alex-awards-hackathon-prize-nairobi-btc++-june-2026.jpg",
-    imageAlt: "Alex Gleason awards a hackathon prize at BTC++ Nairobi, June 2026",
-    title: "Inspiring Creativity",
-    description: "Creating platforms and tools that unlock new possibilities for creators and innovators worldwide."
-  }
+/** Counted in public data on December 24, 2026. */
+const numbers = [
+  { value: "600+", label: "releases in 2026, in public code repositories", link: { to: "https://github.com/soapbox-pub", label: "See the code" } },
+  { value: "346 million", label: "posts and other events stored on our free relay", link: { to: "https://relay.ditto.pub/stats", label: "See the live count" } },
+  { value: "129", label: "code contributions merged by other open source projects in 2026", link: { to: "https://github.com/spesmilo/electrum/pull/11331", label: "See one in Electrum" } },
+  { value: "95", label: "volunteers who sent us code, bug reports, and ideas in 2026", link: { to: "/get-involved", label: "Join them" } },
 ];
 
-const whatWeBuild = [
-  {
-    image: "/assets/media-kit/alex-presents-nostr-world-riga-2024.jpg",
-    imageAlt: "Alex Gleason presents at Nostr World: Riga, 2024",
-    imageClass: "scale-125",
-    title: "Decentralized Social Platforms",
-    description: "Ditto is the world's first fully customizable, open source, decentralized social platform. No ads, no algorithms working against you, and no company that can take your community away.",
-    link: "/ditto",
-    linkText: "Explore Ditto →"
-  },
-  {
-    image: "/assets/media-kit/leo-using-agora-oslo-freedom-forum-may-2026.jpg",
-    imageAlt: "Leopoldo López creating an Agora campaign at Oslo Freedom Forum, May 2026",
-    title: "Freedom & Humanitarian Tech",
-    description: "Agora, built with the World Liberty Congress, enables censorship-resistant Bitcoin crowdfunding for human rights movements and communities in crisis around the world.",
-    link: "/agora",
-    linkText: "Discover Agora →"
-  },
-  {
-    image: "/assets/press/satsconf-brazil-2025/shakespeare-workshop.jpeg",
-    imageAlt: "Shakespeare workshop at SatsConf Brazil, November 2025",
-    imageClass: "scale-125",
-    title: "AI-Powered Creation Tools",
-    description: "Shakespeare and MKStack let anyone build and publish real apps through natural conversation — no coding required, with full ownership of everything you create.",
-    link: "/shakespeare",
-    linkText: "Meet Shakespeare →"
-  },
-  {
-    image: "/assets/media-kit/alex-judge-hackathon-nairobi-btc++-june-2026-3.jpg",
-    imageAlt: "Alex Gleason judging the hackathon at BTC++ Nairobi, June 2026",
-    title: "Open Protocols & Developer Tools",
-    description: "From the Mostr Bridge connecting Nostr and the Fediverse to Nostrify and other open source libraries, we build the infrastructure that makes the decentralized web work.",
-    link: "/toolbox",
-    linkText: "Browse the Toolbox →"
-  }
+const funders = [
+  { name: "OpenSats", href: "https://opensats.org/", logo: "/assets/logos/opensats-logo-soapbox.png" },
+  { name: "And Other Stuff", href: "https://andotherstuff.org/", logo: "/assets/logos/aos-andotherstuff-logo-soapbox.png" },
+  { name: "Human Rights Foundation", href: "https://hrf.org/", logo: "/assets/logos/hrf-humanrightsfoudnation-logo.png" },
 ];
 
 export default function About() {
-  // Set custom SEO for About page
   useSEO({
     title: 'About Soapbox - Our Mission & Team',
-    description: 'Learn about Soapbox\'s mission to empower communities with free and open source decentralized social media tools. Meet our team building the future of digital freedom.',
+    description: 'Soapbox is a tiny team building free, open source tools so nobody can be thrown off the internet. Meet the team, see our history since 2019, and find out who funds us.',
     type: 'website',
-    image: '/og-image-v2.png',
-    keywords: 'soapbox team, about soapbox, decentralized social media, open source, nostr, mission'
+    image: '/assets/og/about.jpg',
+    keywords: 'soapbox team, about soapbox, decentralized social media, open source, nostr, mission, free speech online, freedom tech'
   });
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-        {/* Hero Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-5xl md:text-6xl font-bold font-display text-gray-900 mb-6">
-                About Soapbox
-              </h1>
-            </div>
-          <div className="max-w-6xl mx-auto">
-            <div className="rounded-2xl overflow-hidden shadow-2xl">
-              <img
-                src="/assets/images/riga-team.png"
-                alt="Soapbox team in Riga"
-                className="w-full h-96 md:h-[500px] object-cover"
-              />
-            </div>
-            <div className="max-w-3xl mx-auto mt-8">
-              <h2 className="text-2xl md:text-3xl font-bold font-display text-gray-900 mb-4">
-                Building a better internet
-              </h2>
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
-                Soapbox builds open source tools for freedom online. At a time when a handful of corporations
-                control the internet's most important spaces, Soapbox is building the alternative: decentralized
-                social media, censorship-resistant fundraising, encrypted communication, and creative tools that
-                anyone can use and own. Everything Soapbox makes is free and built on open protocols, in service
-                of an open culture and a world where technology works for the people, not against them.
+      <section className="overflow-hidden bg-soap-yellow pt-10 text-soap-ink sm:pt-12">
+        <div className="relative z-10 px-5 sm:px-8">
+          <div className="mx-auto grid max-w-7xl items-end gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <h1 className="text-balance font-display text-[3.35rem] font-extrabold leading-[0.95] tracking-tight sm:text-7xl sm:leading-[0.93] xl:text-[4.9rem]">Soapbox keeps your voice online</h1>
+            <div>
+              <p className="max-w-xl text-pretty text-xl font-medium leading-snug sm:text-2xl sm:leading-snug">
+                We're a tiny team building free, open source tools, so nobody can be thrown off the internet.
               </p>
+              <Pills className="mt-5">
+                <Pill to="/ecosystem">See what we build</Pill>
+                <Pill to="/get-involved" look="white">Get involved</Pill>
+              </Pills>
             </div>
           </div>
-        </section>
+        </div>
+        <SquareHero />
+      </section>
 
-        {/* Mission Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-4">
-                Our Mission
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Every project we build is guided by three core principles that shape how we approach technology and community.
+      <section className="overflow-hidden bg-soap-pink text-soap-ink">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28">
+          <div className="mx-auto max-w-7xl pb-12">
+            <Heading title="A tiny team taking on Big Tech" size="xl">
+              <p>
+                A handful of corporations own the places where the world talks, and they decide who gets to stay. Our small team and volunteers around the world are building places that belong to you.
               </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              {missionValues.map((value, index) => (
-                <Card key={index} className="text-center overflow-hidden border-2 hover:border-azure/50 transition-colors">
-                  <img
-                    src={value.image}
-                    alt={value.imageAlt}
-                    className="w-full h-44 object-cover"
-                    loading="lazy"
-                  />
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">
-                      {value.title}
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed">
-                      {value.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            </Heading>
           </div>
-        </section>
+        </div>
+        <TugOfWar />
+        <div className="bg-soap-lime px-5 pb-20 pt-6 sm:px-8 sm:pb-24">
+          <dl className="mx-auto grid max-w-7xl gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+            {numbers.map((n) => (
+              <div key={n.value} className="flex flex-col-reverse justify-end border-t-[5px] border-soap-ink pt-4">
+                <dt className="mt-1 text-lg leading-snug">
+                  {n.label}. <TextLink to={n.link.to}>{n.link.label}</TextLink>
+                </dt>
+                <dd className="whitespace-nowrap font-display text-4xl font-extrabold leading-tight">{n.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-        {/* What We Build Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-4">
-                What We Build
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                From social platforms to humanitarian tools, everything we make is free, open source, and built on decentralized protocols.
-              </p>
-            </div>
+      <Band tone="mist">
+        <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <Heading title="Free tools for a free internet" size="xl" />
+          <p className="max-w-xl text-pretty text-lg font-medium leading-relaxed sm:text-xl">
+            Everything we make costs nothing, and the code is open for you to copy, change, and share. We make no money from our products or our users.
+          </p>
+        </div>
+        <FreeMarket />
+        <Pills className="mt-14">
+          <Pill to="/ecosystem">See all of our projects</Pill>
+          <Pill to="/ethics" look="line">Read our ethics pledge</Pill>
+        </Pills>
+      </Band>
 
-            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              {whatWeBuild.map((area, index) => (
-                <Card key={index} className="overflow-hidden border-2 hover:border-azure/50 transition-colors">
-                  <div className="h-48 overflow-hidden">
-                    <img
-                      src={area.image}
-                      alt={area.imageAlt}
-                      className={cn("w-full h-full object-cover", area.imageClass)}
-                      loading="lazy"
-                    />
-                  </div>
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {area.title}
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed mb-4">
-                      {area.description}
-                    </p>
-                    <Link to={area.link} className="text-azure font-medium hover:underline inline-flex items-center">
-                      {area.linkText}
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Supported By Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-4">
-                Supported by
-              </h2>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Soapbox receives no revenue from our products or users. We are entirely supported by grants and donations from organizations and individuals who believe in our mission.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-8">
-              <a
-                href="https://opensats.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center p-4 rounded-lg transition-all hover:shadow-lg hover:scale-105"
-              >
-                <img
-                  src="/assets/logos/opensats-logo-soapbox.png"
-                  alt="OpenSats"
-                  className="max-h-32 md:max-h-40 w-full object-contain"
-                />
-              </a>
-              <a
-                href="https://andotherstuff.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center p-4 rounded-lg transition-all hover:shadow-lg hover:scale-105"
-              >
-                <img
-                  src="/assets/logos/aos-andotherstuff-logo-soapbox.png"
-                  alt="And Other Stuff"
-                  className="max-h-32 md:max-h-40 w-full object-contain"
-                />
-              </a>
-              <a
-                href="https://hrf.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center p-4 rounded-lg transition-all hover:shadow-lg hover:scale-105"
-              >
-                <img
-                  src="/assets/logos/hrf-humanrightsfoudnation-logo.png"
-                  alt="Human Rights Foundation"
-                  className="max-h-32 md:max-h-40 w-full object-contain"
-                />
-              </a>
-            </div>
-
-            <div className="text-center">
-              <Button variant="outline" asChild>
-                <Link to="/transparency" className="inline-flex items-center">
-                  How We're Funded
-                  <ExternalLink className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* Team Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <TeamSection />
-          </div>
-        </section>
-
-        {/* Media Kit Section */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
-          <div className="max-w-4xl mx-auto text-center">
-            <Card className="border-azure-200 bg-gradient-to-r from-azure-50 to-blue-50">
-              <CardContent className="p-8">
-                <div className="flex items-center justify-center mb-4">
-                  <FileText className="h-8 w-8 text-azure mr-3" />
-                  <h3 className="text-2xl font-bold text-gray-900">Media Kit</h3>
-                </div>
-                <p className="text-gray-700 mb-6 max-w-2xl mx-auto leading-relaxed">
-                  Looking for team photos, press materials, or want to book our leadership for interviews?
-                  Our media kit has everything you need.
-                </p>
-                <Button size="lg" className="bg-azure hover:bg-azure-600 text-white" asChild>
-                  <Link to="/media-kit" className="inline-flex items-center">
-                    <FileText className="mr-2 h-5 w-5" />
-                    View Media Kit
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-
-        {/* Get Involved Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900 text-white">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold font-display mb-6">
-              Want to Get Involved?
-            </h2>
-            <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Soapbox is seeking active contributors to join our volunteer and freelance community.
-              We also offer paid mentorships for young or new developers who are passionate about free software.
+      <SoapboxTower
+        heading={
+          <Heading title="Seven years of speaking up" size="xl">
+            <p className="text-2xl font-semibold leading-snug">
+              One small social network in 2019 grew into an operating system, a bridge between networks, and tools for activists around the world.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="secondary" asChild>
-                <Link to="/get-involved" className="inline-flex items-center">
-                  Get Involved
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900" asChild>
-                <a href="https://gitlab.com/soapbox-pub/soapbox/-/issues" target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-                  Browse Open Issues <ExternalLink className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-            </div>
+          </Heading>
+        }
+      />
+
+      <Band tone="yellow">
+        <Heading title="Meet us in the real world" size="xl">
+          <p>
+            We bring our laptops to market stalls, classrooms, and hackathons, teach people to build their own apps, and go home with a list of things to fix.
+          </p>
+        </Heading>
+        <PhotoWall />
+      </Band>
+
+      <Band>
+        <Heading title="Meet the team" size="xl" />
+        <ul className="mt-12 grid gap-12 md:grid-cols-3">
+          {teamMembers.map((m, i) => (
+            <li key={m.npub}>
+              <img src={m.avatar} alt="" loading="lazy" className="h-44 w-44 rounded-full border-[10px] object-cover" style={{ borderColor: ["#a6db3c", "#ff4f98", "#0a8cf0"][i % 3] }} />
+              <h3 className="mt-5 font-display text-3xl font-extrabold leading-none">{m.name}</h3>
+              <p className="mt-2 text-lg font-bold">{m.role}</p>
+              <p className="mt-3 text-lg leading-relaxed">{m.bio}</p>
+              <Pill to={ditto(m.npub)} look="line" size="sm" className="mt-5">Follow on Ditto</Pill>
+            </li>
+          ))}
+        </ul>
+        <figure className="mt-20 grid items-center gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <img src="/assets/about/team-oslo.webp" alt="Seven members of Team Soapbox crowd together on a boat deck in Oslo and smile" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover" style={{ objectPosition: "50% 78%" }} />
+          <figcaption>
+            <span className="block font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">One small team, many time zones</span>
+            <span className="mt-4 block text-lg leading-relaxed sm:text-xl">
+              Some of Team Soapbox in Oslo, Norway, in May 2026. All of us work remotely, from several countries, and we're <TextLink to="/get-involved#open-positions">hiring</TextLink>.
+            </span>
+          </figcaption>
+        </figure>
+      </Band>
+
+      <Band tone="mist">
+        <Heading title="Supported by">
+          <p>
+            Soapbox receives no revenue from our products or users. We are entirely supported by grants and
+            donations from organizations and individuals who believe in our mission.
+          </p>
+        </Heading>
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {funders.map((f) => (
+            <li key={f.name}>
+              <a href={f.href} target="_blank" rel="noopener noreferrer" className="flex h-44 items-center justify-center rounded-[2rem] border-[6px] border-white bg-white p-8 outline-none transition-colors hover:border-soap-yellow focus-visible:border-soap-yellow">
+                <img src={f.logo} alt={f.name} loading="lazy" className="max-h-full w-full object-contain" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Pills><Pill to="/transparency">How we're funded</Pill></Pills>
+      </Band>
+
+      <section className="overflow-hidden bg-soap-cyan text-soap-ink">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28">
+          <div className="mx-auto max-w-7xl pb-9">
+            <Heading title="Take your turn on the soapbox" size="xl">
+              <p>Type a line, pick a neighbor, and speak up. Your words stay in your browser.</p>
+            </Heading>
           </div>
-        </section>
-      </div>
+        </div>
+        <TakeTheStand />
+      </section>
+
+      <Band>
+        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
+          <div>
+            <Heading title="Join the project">
+              <p>
+                We're looking for active contributors to join our volunteer and freelance community. We also offer paid mentorships for young or new developers who are passionate about free software.
+              </p>
+            </Heading>
+            <Pills><Pill to="/get-involved">Get involved</Pill></Pills>
+          </div>
+          <div>
+            <Heading title="Tell our story">
+              <p>
+                The media kit has team photos, press materials, logos, and how to book our leadership for interviews. You can also read about <TextLink to="/security">security</TextLink> at Soapbox.
+              </p>
+            </Heading>
+            <Pills><Pill to="/media-kit" look="line">View the media kit</Pill></Pills>
+          </div>
+        </div>
+      </Band>
     </Layout>
   );
 }

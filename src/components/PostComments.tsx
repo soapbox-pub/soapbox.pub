@@ -21,7 +21,7 @@ export function PostComments({ comments, onShowComments, className }: PostCommen
           variant="ghost"
           size="sm"
           onClick={onShowComments}
-          className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 text-sm w-full justify-start"
+          className="flex items-center space-x-2 text-soap-ink/80 hover:text-soap-ink text-sm w-full justify-start"
         >
           <MessageCircle className="h-4 w-4" />
           <span>Show {comments.length} {comments.length === 1 ? 'comment' : 'comments'}</span>

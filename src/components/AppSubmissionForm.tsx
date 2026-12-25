@@ -6,14 +6,78 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { X, Plus, Upload } from 'lucide-react';
+import { X, Plus } from 'lucide-react';
 import { useNostrPublish } from '@/hooks/useNostrPublish';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { toast } from '@/hooks/useToast';
 import { nip19 } from 'nostr-tools';
 import type { AppSubmission } from '@/hooks/useAppSubmissions';
+import LoginDialog from '@/components/auth/LoginDialog';
+import SignupDialog from '@/components/auth/SignupDialog';
+
+const fieldClass = 'h-12 px-5 text-base text-soap-ink md:text-base';
+const areaClass = 'rounded-3xl border-2 px-5 py-3 text-base text-soap-ink';
+
+/** A labelled input, with its hint and error underneath. */
+export function FormField({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <Label htmlFor={id} className="mb-2 block font-display text-lg font-bold">{label}</Label>
+      {children}
+      {hint && <p className="mt-2 text-base">{hint}</p>}
+      {error && <p className="mt-2 text-base font-bold text-[#b3261e]" role="alert">{error}</p>}
+    </div>
+  );
+}
+
+/** Chosen tags, a box for adding your own, and a row of suggestions. `fixed` can't be removed. */
+export function TagPicker({ tags, suggestions, onChange, fixed, error }: { tags: string[]; suggestions: string[]; onChange: (tags: string[]) => void; fixed?: string; error?: string }) {
+  const [input, setInput] = useState('');
+  const add = (tag: string) => {
+    if (tag && !tags.includes(tag)) onChange([...tags, tag]);
+  };
+  const addInput = () => { add(input.trim()); setInput(''); };
+  const rest = suggestions.filter((tag) => !tags.includes(tag));
+
+  return (
+    <FormField id="tagInput" label="Tags" error={error}>
+      {tags.length > 0 && (
+        <ul className="mb-3 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li key={tag} className="flex min-h-[44px] items-center gap-1 rounded-full bg-soap-yellow pl-4 pr-1 font-display font-bold text-soap-ink">
+              {tag}
+              {tag === fixed ? <span className="w-3" /> : (
+                <button type="button" aria-label={`Remove ${tag}`} onClick={() => onChange(tags.filter((t) => t !== tag))} className="flex h-9 w-9 items-center justify-center rounded-full outline-none hover:bg-white focus-visible:bg-white">
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex gap-2">
+        <Input
+          id="tagInput"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addInput(); } }}
+          placeholder="Social, games, productivity"
+          className={fieldClass}
+        />
+        <Button type="button" size="icon" className="h-12 w-12 shrink-0" onClick={addInput} aria-label="Add tag"><Plus /></Button>
+      </div>
+      {rest.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {rest.map((tag) => (
+            <button key={tag} type="button" onClick={() => add(tag)} className="min-h-[44px] rounded-full bg-soap-mist px-4 font-display font-bold text-soap-ink outline-none transition-colors hover:bg-soap-yellow focus-visible:ring-4 focus-visible:ring-soap-yellow">
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+    </FormField>
+  );
+}
 
 const appSubmissionSchema = z.object({
   appName: z.string().min(1, 'App name is required'),
@@ -70,7 +134,8 @@ const SUGGESTED_TAGS = [
 export function AppSubmissionForm({ editingApp, onSuccess, onCancel }: AppSubmissionFormProps) {
   const { user } = useCurrentUser();
   const { mutate: publishEvent, isPending } = useNostrPublish();
-  const [tagInput, setTagInput] = useState('');
+  const [showLogin, setShowLogin] = useState(false);
+  const [showSignup, setShowSignup] = useState(false);
 
   const {
     register,
@@ -97,23 +162,6 @@ export function AppSubmissionForm({ editingApp, onSuccess, onCancel }: AppSubmis
   });
 
   const watchedTags = watch('tags') || [];
-
-  const addTag = () => {
-    if (tagInput.trim() && !watchedTags.includes(tagInput.trim())) {
-      setValue('tags', [...watchedTags, tagInput.trim()]);
-      setTagInput('');
-    }
-  };
-
-  const addSuggestedTag = (tag: string) => {
-    if (!watchedTags.includes(tag)) {
-      setValue('tags', [...watchedTags, tag]);
-    }
-  };
-
-  const removeTag = (tagToRemove: string) => {
-    setValue('tags', watchedTags.filter(tag => tag !== tagToRemove));
-  };
 
   const onSubmit = async (data: AppSubmissionFormData) => {
     if (!user) {
@@ -151,8 +199,8 @@ export function AppSubmissionForm({ editingApp, onSuccess, onCancel }: AppSubmis
       });
 
       toast({
-        title: 'Success!',
-        description: editingApp ? 'App updated successfully!' : 'App submitted successfully!'
+        title: 'Done',
+        description: editingApp ? 'Your app was updated.' : 'Your app was submitted.'
       });
       reset();
       onSuccess?.();
@@ -168,194 +216,72 @@ export function AppSubmissionForm({ editingApp, onSuccess, onCancel }: AppSubmis
 
   if (!user) {
     return (
-      <Card>
-        <CardContent className="p-6 text-center">
-          <p className="text-gray-600 mb-4">Please log in to submit an app to the showcase.</p>
-          <Button variant="outline">Log In</Button>
-        </CardContent>
-      </Card>
+      <>
+        <div>
+          <p className="text-lg leading-relaxed">You need a Nostr account to submit an app to the showcase.</p>
+          <Button size="lg" className="mt-5" onClick={() => setShowLogin(true)}>Log in</Button>
+        </div>
+        <LoginDialog
+          isOpen={showLogin}
+          onClose={() => setShowLogin(false)}
+          onLogin={() => setShowLogin(false)}
+          onSignup={() => { setShowLogin(false); setShowSignup(true); }}
+        />
+        <SignupDialog isOpen={showSignup} onClose={() => setShowSignup(false)} />
+      </>
     );
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Upload className="w-5 h-5" />
-          {editingApp ? 'Edit App Submission' : 'Submit Your App'}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="appName">App Name *</Label>
-              <Input
-                id="appName"
-                {...register('appName')}
-                placeholder="My Awesome App"
-              />
-              {errors.appName && (
-                <p className="text-sm text-red-600">{errors.appName.message}</p>
-              )}
-            </div>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="grid gap-6 md:grid-cols-2">
+        <FormField id="appName" label="App name" error={errors.appName?.message}>
+          <Input id="appName" {...register('appName')} placeholder="My app" className={fieldClass} />
+        </FormField>
+        <FormField id="websiteUrl" label="Website URL" error={errors.websiteUrl?.message}>
+          <Input id="websiteUrl" {...register('websiteUrl')} placeholder="https://myapp.com" className={fieldClass} />
+        </FormField>
+      </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="websiteUrl">Website URL *</Label>
-              <Input
-                id="websiteUrl"
-                {...register('websiteUrl')}
-                placeholder="https://myapp.com"
-              />
-              {errors.websiteUrl && (
-                <p className="text-sm text-red-600">{errors.websiteUrl.message}</p>
-              )}
-            </div>
-          </div>
+      <FormField
+        id="repositoryUrl"
+        label="Repository URL"
+        error={errors.repositoryUrl?.message}
+        hint="An HTTPS clone URL ending in .git, or a Nostr git URL (nostr://npub.../path/repo)."
+      >
+        <Input id="repositoryUrl" {...register('repositoryUrl')} placeholder="https://github.com/username/repo.git" className={fieldClass} />
+      </FormField>
 
-          <div className="space-y-2">
-            <Label htmlFor="repositoryUrl">Repository URL *</Label>
-            <Input
-              id="repositoryUrl"
-              {...register('repositoryUrl')}
-              placeholder="https://github.com/username/repo.git or nostr://npub.../repo"
-            />
-            <p className="text-sm text-gray-600">
-              Provide either:
-              <br />• HTTPS clone URL ending with .git (e.g., https://github.com/username/repo.git)
-              <br />• Nostr git URL (e.g., nostr://npub.../path/repo)
-            </p>
-            {errors.repositoryUrl && (
-              <p className="text-sm text-red-600">{errors.repositoryUrl.message}</p>
-            )}
-          </div>
+      <FormField id="description" label="Description" error={errors.description?.message}>
+        <Textarea id="description" {...register('description')} placeholder="What does your app do?" rows={4} className={areaClass} />
+      </FormField>
 
-          <div className="space-y-2">
-            <Label htmlFor="description">Description *</Label>
-            <Textarea
-              id="description"
-              {...register('description')}
-              placeholder="Describe your app, its features, and what makes it special..."
-              rows={4}
-            />
-            {errors.description && (
-              <p className="text-sm text-red-600">{errors.description.message}</p>
-            )}
-          </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <FormField id="appIconUrl" label="App icon URL" error={errors.appIconUrl?.message}>
+          <Input id="appIconUrl" {...register('appIconUrl')} placeholder="https://example.com/icon.png" className={fieldClass} />
+        </FormField>
+        <FormField id="screenshotUrl" label="Screenshot URL" error={errors.screenshotUrl?.message}>
+          <Input id="screenshotUrl" {...register('screenshotUrl')} placeholder="https://example.com/screenshot.png" className={fieldClass} />
+        </FormField>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="appIconUrl">App Icon URL *</Label>
-              <Input
-                id="appIconUrl"
-                {...register('appIconUrl')}
-                placeholder="https://example.com/icon.png"
-              />
-              {errors.appIconUrl && (
-                <p className="text-sm text-red-600">{errors.appIconUrl.message}</p>
-              )}
-            </div>
+      <FormField id="authorNpub" label="Author npub" error={errors.authorNpub?.message}>
+        <Input id="authorNpub" {...register('authorNpub')} placeholder="npub1..." className={fieldClass} />
+      </FormField>
 
-            <div className="space-y-2">
-              <Label htmlFor="screenshotUrl">Screenshot URL *</Label>
-              <Input
-                id="screenshotUrl"
-                {...register('screenshotUrl')}
-                placeholder="https://example.com/screenshot.png"
-              />
-              {errors.screenshotUrl && (
-                <p className="text-sm text-red-600">{errors.screenshotUrl.message}</p>
-              )}
-            </div>
-          </div>
+      <TagPicker
+        tags={watchedTags}
+        suggestions={SUGGESTED_TAGS}
+        onChange={(tags) => setValue('tags', tags)}
+        error={errors.tags?.message}
+      />
 
-          <div className="space-y-2">
-            <Label htmlFor="authorNpub">Author Npub *</Label>
-            <Input
-              id="authorNpub"
-              {...register('authorNpub')}
-              placeholder="npub1..."
-            />
-            {errors.authorNpub && (
-              <p className="text-sm text-red-600">{errors.authorNpub.message}</p>
-            )}
-          </div>
-
-          <div className="space-y-3">
-            <Label>Tags *</Label>
-            <div className="flex gap-2">
-              <Input
-                value={tagInput}
-                onChange={(e) => setTagInput(e.target.value)}
-                placeholder="Add a tag (e.g., social, gaming, productivity)"
-                onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addTag())}
-              />
-              <Button type="button" onClick={addTag} variant="outline" size="sm">
-                <Plus className="w-4 h-4" />
-              </Button>
-            </div>
-
-            {/* Suggested Tags */}
-            <div className="space-y-2">
-              <p className="text-sm text-gray-600">Suggested tags (click to add):</p>
-              <div className="flex flex-wrap gap-2">
-                {SUGGESTED_TAGS.map((suggestedTag) => (
-                  <Button
-                    key={suggestedTag}
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => addSuggestedTag(suggestedTag)}
-                    disabled={watchedTags.includes(suggestedTag)}
-                    className={`text-xs ${
-                      watchedTags.includes(suggestedTag)
-                        ? 'opacity-50 cursor-not-allowed'
-                        : 'hover:bg-azure-50 hover:border-azure-500'
-                    }`}
-                  >
-                    {suggestedTag}
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            {/* Selected Tags */}
-            {watchedTags.length > 0 && (
-              <div className="space-y-2">
-                <p className="text-sm text-gray-600">Selected tags:</p>
-                <div className="flex flex-wrap gap-2">
-                  {watchedTags.map((tag) => (
-                    <Badge key={tag} variant="secondary" className="flex items-center gap-1">
-                      {tag}
-                      <button
-                        type="button"
-                        onClick={() => removeTag(tag)}
-                        className="ml-1 hover:text-red-600"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            )}
-            {errors.tags && (
-              <p className="text-sm text-red-600">{errors.tags.message}</p>
-            )}
-          </div>
-
-          <div className="flex gap-3">
-            <Button type="submit" disabled={isPending} className="flex-1">
-              {isPending ? 'Submitting...' : editingApp ? 'Update App' : 'Submit App'}
-            </Button>
-            {onCancel && (
-              <Button type="button" variant="outline" onClick={onCancel}>
-                Cancel
-              </Button>
-            )}
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+      <div className="flex flex-wrap gap-3 pt-2">
+        <Button type="submit" size="lg" disabled={isPending}>
+          {isPending ? 'Submitting...' : editingApp ? 'Update app' : 'Submit app'}
+        </Button>
+        {onCancel && <Button type="button" size="lg" variant="outline" onClick={onCancel}>Cancel</Button>}
+      </div>
+    </form>
   );
 }

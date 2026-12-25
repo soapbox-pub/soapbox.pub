@@ -1,31 +1,32 @@
-import { Download, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { ArrowUpRight } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Pill } from "@/components/site";
 import { useAuthor } from "@/hooks/useAuthor";
 import { genUserName } from "@/lib/genUserName";
+import { cn } from "@/lib/utils";
 import type { StackEvent } from "@/hooks/useStacks";
 import { nip19 } from 'nostr-tools';
 
 interface StackCardProps {
   stack: StackEvent;
+  /** Gives the row a yellow dot and larger title. */
   featured?: boolean;
+  /** The line stops at the last row. */
+  last?: boolean;
 }
 
-export function StackCard({ stack, featured = false }: StackCardProps) {
+/** One published template, as a dot on the list's line with its author inside. */
+export function StackCard({ stack, featured = false, last = false }: StackCardProps) {
   const author = useAuthor(stack.pubkey);
   const metadata = author.data?.metadata;
 
-  // Extract stack metadata from tags
   const d = stack.tags.find(([name]) => name === 'd')?.[1] || '';
   const title = stack.tags.find(([name]) => name === 'title')?.[1] || 'Untitled Stack';
-  const description = stack.tags.find(([name]) => name === 'description')?.[1] || 
+  const description = stack.tags.find(([name]) => name === 'description')?.[1] ||
                      stack.content || 'No description available';
   const version = stack.tags.find(([name]) => name === 'version')?.[1] || 'v1.0.0';
   const tags = stack.tags.filter(([name]) => name === 't').map(([, tag]) => tag);
-  
-  // Generate naddr for the stack
+
   const naddr = nip19.naddrEncode({
     identifier: d,
     pubkey: stack.pubkey,
@@ -35,80 +36,31 @@ export function StackCard({ stack, featured = false }: StackCardProps) {
   const displayName = metadata?.name ?? genUserName(stack.pubkey);
   const authorInitials = displayName.slice(0, 2).toUpperCase();
 
-  // Generate getstacks.dev URL
-  const getstacksUrl = `https://getstacks.dev/stack/${naddr}`;
-
   return (
-    <Card className={`bg-white shadow-lg hover:shadow-xl transition-shadow ${
-      featured ? 'border-2 border-violet-200' : ''
-    }`}>
-      <CardContent className="p-6">
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex items-center space-x-3">
-            <Avatar className="h-10 w-10">
-              <AvatarFallback className={featured ? "bg-violet-100 text-violet-700" : "bg-gray-100 text-gray-700"}>
-                {authorInitials}
-              </AvatarFallback>
-            </Avatar>
-            <div>
-              <h3 className="text-lg font-semibold">{title}</h3>
-              <p className="text-sm text-gray-600">by @{displayName}</p>
-            </div>
-          </div>
-          {featured && (
-            <Badge variant="secondary" className="bg-violet-100 text-violet-700">
-              ⭐ Featured
-            </Badge>
+    <li className="relative grid grid-cols-[56px_minmax(0,1fr)] gap-x-5 pb-12 last:pb-0 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-x-8">
+      {!last && <span aria-hidden="true" className="absolute bottom-0 left-[23px] top-4 w-[10px] bg-soap-blue sm:left-[33px] sm:w-[14px]" />}
+      <Avatar className="relative h-14 w-14 border-[5px] border-soap-blue sm:h-20 sm:w-20 sm:border-[7px]">
+        <AvatarImage src={metadata?.picture} alt="" className="object-cover" />
+        <AvatarFallback className={cn("font-display text-lg font-extrabold text-soap-ink", featured ? "bg-soap-yellow" : "bg-white")}>
+          {authorInitials}
+        </AvatarFallback>
+      </Avatar>
+      <div className="grid min-w-0 gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <div className="min-w-0">
+          <h3 className={cn("break-words font-display font-extrabold leading-tight", featured ? "text-4xl sm:text-5xl" : "text-3xl")}>{title}</h3>
+          <p className="mt-1 text-lg">by @{displayName}, {version}</p>
+          <p className="mt-2 line-clamp-3 max-w-3xl break-words text-lg leading-relaxed">{description}</p>
+          {tags.length > 0 && (
+            <p className="mt-2 break-words text-base font-bold">
+              {tags.slice(0, 4).map((tag) => `#${tag}`).join('  ')}
+              {tags.length > 4 && ` and ${tags.length - 4} more`}
+            </p>
           )}
         </div>
-        
-        <p className="text-gray-600 mb-4 line-clamp-3">
-          {description}
-        </p>
-        
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4">
-            {tags.slice(0, 4).map((tag, index) => (
-              <Badge key={index} variant="outline" className="text-xs">
-                {tag}
-              </Badge>
-            ))}
-            {tags.length > 4 && (
-              <Badge variant="outline" className="text-xs">
-                +{tags.length - 4} more
-              </Badge>
-            )}
-          </div>
-        )}
-        
-        <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center">
-              <Star className="h-4 w-4 text-yellow-500 mr-1" />
-              <span>Stack</span>
-            </div>
-            <div className="flex items-center">
-              <Download className="h-4 w-4 mr-1" />
-              <span>Template</span>
-            </div>
-          </div>
-          <span>{version}</span>
-        </div>
-        
-        <Button 
-          className={`w-full ${
-            featured 
-              ? 'bg-violet-600 hover:bg-violet-700' 
-              : 'bg-emerald-600 hover:bg-emerald-700'
-          }`} 
-          asChild
-        >
-          <a href={getstacksUrl} target="_blank" rel="noopener noreferrer">
-            <Download className="mr-2 h-4 w-4" />
-            Use Stack
-          </a>
-        </Button>
-      </CardContent>
-    </Card>
+        <Pill to={`https://getstacks.dev/stack/${naddr}`} look={featured ? "ink" : "line"} size="sm" className="justify-self-start">
+          Use this stack <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </Pill>
+      </div>
+    </li>
   );
 }

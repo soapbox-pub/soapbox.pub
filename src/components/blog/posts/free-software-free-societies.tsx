@@ -89,20 +89,20 @@ export default function FreeSoftwareFreeSocieties() {
       <p>Free software is the only scalable counterweight.</p>
 
       <div className="not-prose my-8">
-        <div className="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-lg">
-          <h3 className="text-xl font-bold text-gray-900 mb-3">What is Free Software?</h3>
-          <p className="text-gray-700 mb-4">
+        <div className="bg-soap-mist p-6 rounded-2xl">
+          <h3 className="text-xl font-bold text-soap-ink mb-3">What is Free Software?</h3>
+          <p className="text-soap-ink mb-4">
             <strong>Free software</strong> (also called <strong>open source</strong>) is software that respects users' freedom and community.
-            It grants users the <a href="https://www.gnu.org/philosophy/free-sw.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Four Essential Freedoms</a>:
+            It grants users the <a href="https://www.gnu.org/philosophy/free-sw.html" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:underline">Four Essential Freedoms</a>:
           </p>
-          <ol className="text-gray-700 space-y-1 ml-4">
+          <ol className="text-soap-ink space-y-1 ml-4">
             <li><strong>0.</strong> The freedom to run the program as you wish, for any purpose</li>
             <li><strong>1.</strong> The freedom to study how the program works, and change it</li>
             <li><strong>2.</strong> The freedom to redistribute copies so you can help others</li>
             <li><strong>3.</strong> The freedom to distribute copies of your modified versions to others</li>
           </ol>
-          <p className="text-sm text-gray-600 mt-4">
-            Learn more at the <a href="https://www.gnu.org/philosophy/free-sw.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Free Software Foundation</a>
+          <p className="text-sm text-soap-ink/80 mt-4">
+            Learn more at the <a href="https://www.gnu.org/philosophy/free-sw.html" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:underline">Free Software Foundation</a>
           </p>
         </div>
       </div>
@@ -186,7 +186,7 @@ export default function FreeSoftwareFreeSocieties() {
       </p>
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-800 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-soap-line">
           <h2 className="text-4xl font-bold text-white mb-6">
             Build the Future You Want to See
           </h2>
@@ -199,13 +199,13 @@ export default function FreeSoftwareFreeSocieties() {
               href="https://shakespeare.diy"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 text-lg font-semibold rounded-lg transition-colors inline-flex items-center"
+              className="bg-white text-soap-line hover:bg-soap-yellow px-8 py-4 text-lg font-semibold rounded-2xl transition-colors inline-flex items-center"
             >
               Try Shakespeare
             </a>
             <a
               href="/tools"
-              className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-700 px-8 py-4 text-lg font-semibold rounded-lg transition-colors inline-flex items-center"
+              className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-soap-line px-8 py-4 text-lg font-semibold rounded-2xl transition-colors inline-flex items-center"
             >
               Explore Our Tools
             </a>

@@ -1,807 +1,208 @@
-import {
-  ArrowRight,
-  ExternalLink,
-  Code,
-  Palette,
-  MessageSquare,
-  Newspaper,
-  Video,
-  Radio,
-  BarChart3,
-  Users,
-  Gamepad2,
-  Map,
-  BookOpen,
-  Music,
-  Podcast,
-  Smile,
-  Globe,
-  ImageIcon,
-  CalendarDays,
-  Puzzle,
-  Paintbrush,
-  Shield,
-  Heart,
-  Zap,
-  Link2,
-  Search,
-  Server,
-  Wrench,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
+import { useState } from "react";
+import { FolderDown, KeyRound, Megaphone, ShieldCheck } from "lucide-react";
+import { Layout } from "@/components/Layout";
+import { Band, Heading, Pill, Pills, Shot, TextLink } from "@/components/site";
+import { FriendParty } from "@/components/ditto/FriendParty";
+import { HomeStreet } from "@/components/ditto/HomeStreet";
+import { MovingDay } from "@/components/ditto/MovingDay";
+import { PhoneRow } from "@/components/ditto/PhoneRow";
+import { ThemeStage } from "@/components/ditto/ThemeStage";
+import { ToyBox } from "@/components/ditto/ToyBox";
+import { MOMENTS } from "@/components/ditto/moments";
+import { stores } from "@/components/ditto/stores";
+import { blobbi } from "@/components/ditto/themes";
 import { useSEO } from "@/hooks/useSEO";
 
-/** Profile theme data for the showcase grid (none should overlap with hero collage images). */
-const themes = [
-  { name: "Gamer", src: "/assets/images/ditto/profiles/gamer.png", rotate: "-1deg" },
-  { name: "MS Paint", src: "/assets/images/ditto/profiles/mspaint.png", rotate: "2deg" },
-  { name: "Retro Pop", src: "/assets/images/ditto/profiles/retropop.png", rotate: "-2deg" },
-  { name: "Bubblegum", src: "/assets/images/ditto/profiles/bubblegum.png", rotate: "1.5deg" },
-  { name: "Midnight", src: "/assets/images/ditto/profiles/midnight.png", rotate: "-1.5deg" },
-  { name: "Hiker", src: "/assets/images/ditto/profiles/hiker.png", rotate: "2deg" },
-  { name: "Hacker", src: "/assets/images/ditto/profiles/hacker.png", rotate: "-2.5deg" },
-  { name: "Clackophile", src: "/assets/images/ditto/profiles/clackophile.png", rotate: "1deg" },
-  { name: "DJ", src: "/assets/images/ditto/profiles/dj.png", rotate: "-1deg" },
-  { name: "Podcast", src: "/assets/images/ditto/profiles/podcast.png", rotate: "3deg" },
-  { name: "Rubik's", src: "/assets/images/ditto/profiles/rubiks.png", rotate: "-3deg" },
-  { name: "Cottage", src: "/assets/images/ditto/profiles/mk-cottage.png", rotate: "2.5deg" },
-  { name: "Synthwave", src: "/assets/images/ditto/profiles/derek.png", rotate: "-1.5deg" },
-  { name: "Cathedral", src: "/assets/images/ditto/profiles/chad.png", rotate: "1deg" },
-  { name: "Halloween", src: "/assets/images/ditto/profiles/alex.png", rotate: "-2deg" },
+const networks = [
+  {
+    name: "Mastodon",
+    color: "#6364ff",
+    ink: "#ffffff",
+    body: <>Follow and reply to accounts on Mastodon and the rest of the Fediverse. Our <TextLink to="https://mostr.pub">Mostr Bridge</TextLink> carries posts both ways.</>,
+    link: { to: "/blog/mostr-fediverse-nostr-bridge", label: "How the bridge works" },
+  },
+  {
+    name: "Bluesky",
+    color: "#0a8cf0",
+    ink: "#ffffff",
+    body: <>Friends on Bluesky opt in with <TextLink to="https://fed.brid.gy/docs">Bridgy Fed</TextLink>, and their posts land in your feed.</>,
+    link: { to: "/blog/follow-bluesky", label: "Follow a Bluesky account" },
+  },
+  {
+    name: "Nostr",
+    color: "#7c52e0",
+    ink: "#ffffff",
+    body: <>Ditto runs on Nostr, an open network of thousands of apps. Your account works in all of them.</>,
+    link: { to: "/blog/comparing-protocols", label: "Compare the networks" },
+  },
 ];
 
-/** Content types Ditto supports. Each has a screenshot image and a link to the corresponding tab on ditto.pub. */
-const contentTypes = [
-  { name: "World", icon: Globe, image: "/assets/images/ditto/content/world.png", href: "https://ditto.pub/world" },
-  { name: "Color Moments", icon: Paintbrush, image: "/assets/images/ditto/content/color-moments.png", href: "https://ditto.pub/colors" },
-  { name: "Emoji Packs", icon: Smile, image: "/assets/images/ditto/content/emoji-packs.png", href: "https://ditto.pub/emojis" },
-  { name: "Books", icon: BookOpen, image: "/assets/images/ditto/content/books.png", href: "https://ditto.pub/books" },
-  { name: "Podcasts", icon: Podcast, image: "/assets/images/ditto/content/podcasts.png", href: "https://ditto.pub/podcasts" },
-  { name: "Music", icon: Music, image: "/assets/images/ditto/content/music.png", href: "https://ditto.pub/music" },
-  { name: "Photos", icon: ImageIcon, image: "/assets/images/ditto/content/photos.png", href: "https://ditto.pub/photos" },
-  { name: "Events", icon: CalendarDays, image: "/assets/images/ditto/content/events.png", href: "https://ditto.pub/events" },
-  { name: "Magic Decks", icon: Puzzle, image: "/assets/images/ditto/content/magic-decks.png", href: "https://ditto.pub/decks" },
-  { name: "Treasures", icon: Map, image: "/assets/images/ditto/content/treasures.png", href: "https://ditto.pub/treasures" },
-  { name: "Webxdc", icon: Gamepad2, image: "/assets/images/ditto/content/webxdc.png", href: "https://ditto.pub/webxdc" },
-  { name: "Follow Packs", icon: Users, image: "/assets/images/ditto/content/follow-packs.png", href: "https://ditto.pub/packs" },
-  { name: "Polls", icon: BarChart3, image: "/assets/images/ditto/content/polls.png", href: "https://ditto.pub/polls" },
-  { name: "Livestreams", icon: Radio, image: "/assets/images/ditto/content/livestreams.png", href: "https://ditto.pub/videos" },
-  { name: "Vines", icon: Video, image: "/assets/images/ditto/content/vines.png", href: "https://ditto.pub/vines" },
-  { name: "Articles", icon: Newspaper, image: "/assets/images/ditto/content/articles.png", href: "https://ditto.pub/articles" },
-  { name: "Posts", icon: MessageSquare, image: "/assets/images/ditto/content/posts.png", href: "https://ditto.pub/" },
+const freedoms = [
+  { icon: Megaphone, color: "#ff4f98", title: "No ads", body: <>Ditto has no ads, no tracking, and no data sales. Grants and donations pay for the work. <TextLink to="/transparency">See our funding</TextLink></> },
+  { icon: ShieldCheck, color: "#2ee66b", title: "You pick the feed", body: <>Follow who you like and choose what shows up. No hidden algorithm ranks your friends. <TextLink to="/ethics">Read our ethics pledge</TextLink></> },
+  { icon: KeyRound, color: "#ffd234", title: "You hold the key", body: <>Sign up without an email or a phone number. Your account is a key that only you hold. <TextLink to="https://about.ditto.pub/learn/what-is-nostr">Learn about keys</TextLink></> },
+  { icon: FolderDown, color: "#19e0ea", title: "You keep your posts", body: <>Download your whole history as a file, and load it onto another server whenever you want. <TextLink to="/blog/ditto-import-export-take-your-history-with-you">See how export works</TextLink></> },
 ];
 
-
+const parade = ["mushie", "pandi", "flammi", "leafy", "catti", "droppi", "crysti", "froggi", "rosey", "owli", "bloomi", "cacti"];
 
 export default function Ditto() {
+  // The color moment in the feed repaints the band around it.
+  const [moment, setMoment] = useState(0);
+
   useSEO({
-    title: "Ditto - Your Content. Your Vibe. Your Rules.",
+    title: "Ditto - Social Media You Can Customize | Soapbox",
     description:
-      "A social platform for people who want to have fun, not feed the Big Tech machine. Open source, decentralized, and entirely yours to customize and build upon.",
+      "Ditto makes the internet fun again. Design your own profile, play games in your feed, and follow friends on Mastodon and Bluesky, with no ads and an account no company can delete.",
     type: "website",
-    image: "/assets/blog/announcing-ditto-2/cover.jpg",
+    image: "/assets/og/ditto.jpg",
     keywords:
-      "ditto, nostr, social media, custom themes, decentralized, open source, fun, self-expression, nostr client, bluesky bridge, mastodon bridge",
+      "ditto, customizable social media, custom profile themes, myspace alternative, social media without ads, nostr app, mastodon, bluesky, virtual pets, open source social media",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: "Ditto",
-      description:
-        "Your content. Your vibe. Your rules. A social platform for people who want to have fun, not feed the Big Tech machine.",
-      applicationCategory: "Social Networking",
-      operatingSystem: "Web",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      author: {
-        "@type": "Organization",
-        name: "Soapbox",
-      },
+      description: "Social media you can fully customize, with games and pets in the feed, friends from Mastodon and Bluesky, and no ads.",
+      applicationCategory: "SocialNetworkingApplication",
+      operatingSystem: "Web, Android, iOS",
+      url: "https://ditto.pub",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@type": "Organization", name: "Soapbox" },
     },
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-50 via-white to-purple-50">
-      <Navigation />
+    <Layout>
+      <ThemeStage />
 
-      {/* ================================================================== */}
-      {/* 1. HERO                                                            */}
-      {/* ================================================================== */}
-      <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
-        {/* Decorative planet */}
-        <img
-          src="/assets/images/ditto/planet.png"
-          alt=""
-          className="absolute -top-10 -right-16 w-[320px] md:w-[420px] lg:w-[500px] opacity-60 pointer-events-none select-none"
-          aria-hidden="true"
-        />
-        <div className="max-w-7xl mx-auto space-y-12 relative z-10">
-          {/* Centered title block */}
-          <div className="text-center space-y-6 max-w-3xl mx-auto">
-            <h1 className="text-8xl md:text-9xl font-display font-bold text-gray-900">
-              <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
-                Ditto
-              </span>
-            </h1>
-
-            <p className="text-2xl md:text-3xl font-display font-semibold text-gray-800">
-              Your content. Your vibe. Your rules.
-            </p>
-
-            <p className="text-lg text-gray-600 leading-relaxed max-w-xl mx-auto">
-              A social platform for people who want to have fun, not feed
-              the Big Tech machine. Open source, decentralized, and entirely
-              yours to customize and build upon.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-violet-600 hover:bg-violet-700 text-white px-8 py-3 text-lg"
-                asChild
-              >
-                <a
-                  href="https://ditto.pub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Launch Ditto
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </a>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="px-8 py-3 text-lg"
-                asChild
-              >
-                <a
-                  href="https://apps.apple.com/us/app/ditto-fun-social-media/id6761851821"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src="/assets/icons/app-store.svg" alt="" className="mr-2 h-5 w-5" />
-                  App Store
-                </a>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="px-8 py-3 text-lg"
-                asChild
-              >
-                <a
-                  href="https://play.google.com/store/apps/details?id=pub.ditto.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src="/assets/icons/google-play.svg" alt="" className="mr-2 h-5 w-5" />
-                  Google Play
-                </a>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="px-8 py-3 text-lg"
-                asChild
-              >
-                <a
-                  href="https://zapstore.dev/apps/pub.ditto.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src="/assets/icons/zapstore.png" alt="" className="mr-2 h-5 w-5 rounded" />
-                  Zapstore
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          {/* First row of app store screenshots (1-4) */}
-          <div className="flex md:grid md:grid-cols-4 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
-            {Array.from({ length: 4 }, (_, i) => (
-              <div
-                key={i}
-                className="rounded-xl overflow-hidden shadow-lg ring-1 ring-black/5 shrink-0 w-[70%] md:w-auto snap-center"
-              >
-                <img
-                  src={`/assets/images/ditto/appstore/${i + 1}.webp`}
-                  alt={`Ditto screenshot ${i + 1}`}
-                  className="w-full h-auto"
-                  width={1080}
-                  height={1920}
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 2. THEME SHOWCASE -- "Express Yourself"                            */}
-      {/* ================================================================== */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              The old internet{" "}
-              <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
-                IS&nbsp;BACK.
-              </span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Create custom themes with colors, background images, and fonts.
-              Share your theme on your profile, browse others' creations, and
-              make your timeline look and feel like <em>you</em>.
-            </p>
-          </div>
-
-          {/* Dynamic collage grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-5">
-            {themes.map((theme, i) => (
-              <div
-                key={theme.name}
-                className={`group rounded-xl overflow-hidden shadow-lg hover:shadow-2xl ring-2 ring-violet-200/60 transition-all duration-300 hover:z-10 hover:scale-[1.03]${i >= 4 ? " hidden sm:block" : ""}`}
-                style={{ transform: `rotate(${theme.rotate})` }}
-              >
-                <img
-                  src={theme.src}
-                  alt={`${theme.name} theme`}
-                  className="w-full aspect-[867/918] object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 3. INFINITE CONTENT TYPES                                          */}
-      {/* ================================================================== */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-violet-50 to-purple-50 overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Infinite Content Types.
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Ditto is a playground. Way more than text posts -- discover
-              articles, short videos, livestreams, polls, games, geocaching,
-              music, and so much more.
-            </p>
-          </div>
-        </div>
-
-        {/* Infinite marquee carousel */}
-        <div className="relative overflow-hidden">
-          {/* Fade edges */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-violet-50 to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-purple-50 to-transparent z-10" />
-
-          <div
-            className="flex gap-5 pb-6 w-max animate-marquee hover:[animation-play-state:paused]"
-            style={{ animationDuration: "80s" }}
-          >
-            {/* Render items twice for seamless loop */}
-            {[...contentTypes, ...contentTypes].map(({ name, image, href }, i) => (
-              <a key={`${name}-${i}`} href={href} target="_blank" rel="noopener noreferrer" className="shrink-0 w-[340px] group">
-                <div className="rounded-xl overflow-hidden shadow-lg group-hover:shadow-2xl transition-all duration-300 bg-white ring-1 ring-black/5 group-hover:ring-violet-300">
-                  <div className="relative aspect-[3/4] bg-gradient-to-br from-violet-100 to-purple-100 overflow-hidden">
-                    <img
-                      src={image}
-                      alt={`${name} in Ditto`}
-                      className="absolute inset-0 w-full h-full object-cover"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.display = "none";
-                      }}
-                    />
-
-                  </div>
-                </div>
-                <p className="mt-3 text-base font-semibold text-gray-900 text-center">{name}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 4. APP STORE SCREENSHOTS (5-8)                                     */}
-      {/* ================================================================== */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex md:grid md:grid-cols-4 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
-            {Array.from({ length: 4 }, (_, i) => (
-              <div
-                key={i}
-                className="rounded-xl overflow-hidden shadow-lg ring-1 ring-black/5 shrink-0 w-[70%] md:w-auto snap-center"
-              >
-                <img
-                  src={`/assets/images/ditto/appstore/${i + 5}.webp`}
-                  alt={`Ditto screenshot ${i + 5}`}
-                  className="w-full h-auto"
-                  width={1080}
-                  height={1920}
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 5. BRIDGE TO THE OPEN WEB                                          */}
-      {/* ================================================================== */}
-      <section
-        className="relative py-24 px-4 sm:px-6 lg:px-8 bg-cover bg-center"
-        style={{ backgroundImage: "url('/assets/ditto-background-galaxy.png')" }}
-      >
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="relative max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-              A Bridge to the{" "}
-              <span className="bg-gradient-to-r from-violet-300 to-purple-300 bg-clip-text text-transparent">
-                Open&nbsp;Web
-              </span>
-            </h2>
-            <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-              Ditto connects three decentralized protocols so your followers
-              can find you no matter what network they're on. One account,
-              three networks, zero lock-in.
-            </p>
-          </div>
-
-          {/* Three protocol cards */}
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {/* Nostr */}
-            <Card className="border-0 shadow-md bg-white overflow-hidden">
-              <div className="h-1.5 bg-violet-600" />
-              <CardContent className="p-8 space-y-4">
-                <div className="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center">
-                  <Shield className="h-6 w-6 text-violet-600" />
-                </div>
-                <h3 className="font-bold text-lg text-gray-900">Nostr</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Your home protocol. Cryptographic keys give you an identity
-                  no one can take away -- no server lock-in, no corporate
-                  gatekeeper. Your posts live across a decentralized network
-                  of relays.
-                </p>
-                <a
-                  href="/blog/comparing-protocols"
-                  className="inline-flex items-center text-sm font-medium text-violet-600 hover:text-violet-800"
-                >
-                  How Nostr compares
-                  <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                </a>
-              </CardContent>
-            </Card>
-
-            {/* Mastodon / Fediverse via Mostr */}
-            <Card className="border-0 shadow-md bg-white overflow-hidden">
-              <div className="h-1.5 bg-[#6364ff]" />
-              <CardContent className="p-8 space-y-4">
-                <div className="w-12 h-12 bg-[#6364ff]/10 rounded-xl flex items-center justify-center">
-                  <Link2 className="h-6 w-6 text-[#6364ff]" />
-                </div>
-                <h3 className="font-bold text-lg text-gray-900">
-                  Mastodon{" "}
-                  <span className="text-sm font-normal text-gray-500">
-                    via Mostr
-                  </span>
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  The{" "}
-                  <a href="https://mostr.pub" target="_blank" rel="noopener noreferrer" className="text-[#6364ff] hover:underline font-medium">Mostr Bridge</a>{" "}
-                  translates between Nostr and ActivityPub in real time.
-                  Follow and interact with users on Mastodon, Pleroma,
-                  Misskey, and the entire Fediverse -- right from Ditto.
-                </p>
-                <a
-                  href="/blog/mostr-fediverse-nostr-bridge"
-                  className="inline-flex items-center text-sm font-medium text-[#6364ff] hover:text-[#4f50cc]"
-                >
-                  Learn about Mostr
-                  <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                </a>
-              </CardContent>
-            </Card>
-
-            {/* Bluesky via Bridgy Fed */}
-            <Card className="border-0 shadow-md bg-white overflow-hidden">
-              <div className="h-1.5 bg-[#0085ff]" />
-              <CardContent className="p-8 space-y-4">
-                <div className="w-12 h-12 bg-[#0085ff]/10 rounded-xl flex items-center justify-center">
-                  <Globe className="h-6 w-6 text-[#0085ff]" />
-                </div>
-                <h3 className="font-bold text-lg text-gray-900">
-                  Bluesky{" "}
-                  <span className="text-sm font-normal text-gray-500">
-                    via Bridgy Fed
-                  </span>
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Bluesky users opt in through{" "}
-                  <a href="https://fed.brid.gy/docs" target="_blank" rel="noopener noreferrer" className="text-[#0085ff] hover:underline font-medium">Bridgy Fed</a>,
-                  and their posts flow into Ditto through the Mostr Bridge.
-                  Follow Bluesky accounts right from your feed -- no extra
-                  apps needed.
-                </p>
-                <a
-                  href="/blog/follow-bluesky"
-                  className="inline-flex items-center text-sm font-medium text-[#0085ff] hover:text-[#006acc]"
-                >
-                  Follow Bluesky users
-                  <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                </a>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* CTA box */}
-          <div className="bg-gradient-to-r from-violet-100/80 to-purple-100/80 rounded-2xl p-8 border border-violet-200 text-center max-w-3xl mx-auto">
-            <h3 className="text-xl font-display font-bold text-gray-900 mb-3">
-              Search Across the Decentralized Web
-            </h3>
-            <p className="text-gray-600 mb-6">
-              Use Mostr.pub to find and connect with anyone on Nostr,
-              Mastodon, or Bluesky.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-violet-600 hover:bg-violet-700 text-white"
-                asChild
-              >
-                <a
-                  href="https://mostr.pub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Search className="mr-2 h-4 w-4" />
-                  Search on Mostr.pub
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="/blog/comparing-protocols">
-                  Compare Protocols
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 6. FUN REQUIRES FREEDOM                                            */}
-      {/* ================================================================== */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4">
-              What makes Ditto different?
-            </h2>
-            <p className="text-xl text-gray-600">
-              Because we think{" "}
-              <strong className="text-violet-600">Fun</strong> requires{" "}
-              <strong className="text-violet-600">Freedom</strong>.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-2 border-violet-100 hover:border-violet-300 transition-colors">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-14 h-14 bg-violet-600 rounded-2xl flex items-center justify-center">
-                  <Shield className="h-7 w-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900">
-                  You own your data
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  We don't control your Ditto account.{" "}
-                  <a href="https://about.ditto.pub/learn/what-is-nostr" target="_blank" rel="noopener noreferrer" className="text-violet-600 hover:underline">Your identity</a>,
-                  your content, your connections -- they belong to you. No
-                  platform lock-in, no hostage data. Leave anytime and take
-                  everything with you.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 border-violet-100 hover:border-violet-300 transition-colors">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-14 h-14 bg-purple-600 rounded-2xl flex items-center justify-center">
-                  <Heart className="h-7 w-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900">
-                  The community owns the project
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Ditto is{" "}
-                  <a href="https://gitlab.com/soapbox-pub/ditto" target="_blank" rel="noopener noreferrer" className="text-violet-600 hover:underline">open source</a>,
-                  free software -- anyone can copy, improve, and build on our
-                  work. Built on the free and open Nostr protocol, the project
-                  belongs to everyone.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 border-violet-100 hover:border-violet-300 transition-colors">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-14 h-14 bg-pink-600 rounded-2xl flex items-center justify-center">
-                  <Zap className="h-7 w-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900">
-                  No Big Tech
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  No central corporation controlling the data. No ads, no data
-                  mining, no tracking, no algorithms you're forced into.
-                  Community servers keep things decentralized. Read our{" "}
-                  <a href="https://soapbox.pub/ethics/" className="text-violet-600 hover:underline">ethics pledge</a>.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 7. MADE FOR HACKING                                                */}
-      {/* ================================================================== */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-violet-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Shakespeare screenshot */}
-            <div className="order-2 lg:order-1">
-              <div className="rounded-2xl shadow-2xl overflow-hidden ring-1 ring-black/5">
-                <img
-                  src="/assets/images/ditto/edit-ditto-in-shakespeare.webp"
-                  alt="Editing Ditto themes in Shakespeare AI"
-                  className="w-full h-auto"
-                  width={1920}
-                  height={1048}
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-            {/* Copy */}
-            <div className="space-y-8 order-1 lg:order-2">
-              <div className="space-y-4">
-                <Badge
-                  variant="secondary"
-                  className="bg-violet-100 text-violet-700 border-violet-200"
-                >
-                  Self-Hosting
-                </Badge>
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900">
-                  Made for{" "}
-                  <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
-                    hacking on.
-                  </span>
-                </h2>
-                <p className="text-lg text-gray-600 leading-relaxed">
-                  Ditto is open source and designed to work with tools like
-                  Shakespeare so you can fully control and customize your
-                  platform beyond themes. Add new features, change your feed,
-                  or completely redesign the UI.
-                </p>
-                <p className="text-lg text-gray-600 leading-relaxed">
-                  Ditto builds to static files. Deploy it on a $5 VPS, GitHub
-                  Pages, Netlify, or a Raspberry Pi in your closet. One config
-                  file. Your domain. Your community.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4">
-                <div className="text-center space-y-2">
-                  <div className="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center mx-auto">
-                    <Server className="h-5 w-5 text-violet-600" />
-                  </div>
-                  <p className="text-xs font-medium text-gray-700">
-                    Static Files
-                  </p>
-                </div>
-                <div className="text-center space-y-2">
-                  <div className="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center mx-auto">
-                    <Wrench className="h-5 w-5 text-violet-600" />
-                  </div>
-                  <p className="text-xs font-medium text-gray-700">
-                    One Config
-                  </p>
-                </div>
-                <div className="text-center space-y-2">
-                  <div className="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center mx-auto">
-                    <Palette className="h-5 w-5 text-violet-600" />
-                  </div>
-                  <p className="text-xs font-medium text-gray-700">
-                    Full Control
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row flex-wrap gap-4">
-                <Button
-                  size="lg"
-                  className="bg-violet-600 hover:bg-violet-700 text-white"
-                  asChild
-                >
-                  <a
-                    href="https://shakespeare.diy/clone?url=https%3A%2F%2Fgitlab.com%2Fsoapbox-pub%2Fditto.git"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Palette className="mr-2 h-4 w-4" />
-                    Edit with Shakespeare
-                  </a>
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-violet-600 border-violet-300 hover:bg-violet-50"
-                  asChild
-                >
-                  <a
-                    href="https://about.ditto.pub/guides/self-hosting"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Self-Hosting Guide
-                    <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <a
-                    href="https://gitlab.com/soapbox-pub/ditto"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Code className="mr-2 h-4 w-4" />
-                    View Source
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 8. FINAL CTA                                                       */}
-      {/* ================================================================== */}
-      <section
-        className="relative py-24 px-4 sm:px-6 lg:px-8 text-white bg-cover bg-center"
-        style={{ backgroundImage: "url('/assets/ditto-background-galaxy.png')" }}
-      >
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="relative max-w-4xl mx-auto text-center space-y-8">
-          <h2 className="text-4xl md:text-5xl font-display font-bold">
-            Ready?
-          </h2>
-          <p className="text-xl opacity-90 max-w-2xl mx-auto">
-            No email. No phone number. Just you and a Nostr key.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button
-              size="lg"
-              variant="secondary"
-              className="px-8 py-3 text-lg bg-white text-violet-600 hover:bg-gray-100"
-              asChild
-            >
-              <a
-                href="https://ditto.pub"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Launch Ditto
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="px-8 py-3 text-lg bg-black/40 border-white text-white hover:bg-white hover:text-violet-600 backdrop-blur-sm"
-              asChild
-            >
-              <a
-                href="https://apps.apple.com/us/app/ditto-fun-social-media/id6761851821"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src="/assets/icons/app-store.svg" alt="" className="mr-2 h-5 w-5" />
-                App Store
-              </a>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="px-8 py-3 text-lg bg-black/40 border-white text-white hover:bg-white hover:text-violet-600 backdrop-blur-sm"
-              asChild
-            >
-              <a
-                href="https://play.google.com/store/apps/details?id=pub.ditto.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src="/assets/icons/google-play.svg" alt="" className="mr-2 h-5 w-5" />
-                Google Play
-              </a>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="px-8 py-3 text-lg bg-black/40 border-white text-white hover:bg-white hover:text-violet-600 backdrop-blur-sm"
-              asChild
-            >
-              <a
-                href="https://zapstore.dev/apps/pub.ditto.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src="/assets/icons/zapstore.png" alt="" className="mr-2 h-5 w-5 rounded" />
-                Get on Zapstore
-              </a>
-            </Button>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm opacity-80">
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2" />
-              AGPL-3.0 Licensed
-            </div>
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2" />
-              Active Development
-            </div>
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2" />
-              Community Driven
-            </div>
-          </div>
-
-          {/* Community Funded */}
-          <div className="max-w-3xl mx-auto pt-8">
-            <div className="rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50/80 via-white to-purple-50/80 p-8 sm:p-10 text-center space-y-5">
-              <div className="flex justify-center">
-                <div className="w-12 h-12 bg-violet-100 rounded-full flex items-center justify-center">
-                  <Heart className="h-6 w-6 text-violet-600" />
-                </div>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-display font-bold text-gray-900">
-                Community Funded, Not Corporate Funded
-              </h3>
-              <p className="text-gray-600 leading-relaxed max-w-xl mx-auto">
-                Ditto is built by <a href="/about" className="text-violet-600 hover:underline font-medium">Soapbox</a>, a team funded entirely by grants and donations. No ads, no data sales, no investors. Everything we build is <a href="/blog/free-software-free-societies" className="text-violet-600 hover:underline font-medium">open source</a> and belongs to the community.
+      <section className="overflow-hidden bg-white text-soap-ink">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28">
+          <div className="mx-auto max-w-7xl">
+            <Heading title="The old internet is back" size="xl">
+              <p>
+                Your page used to look like you. Then Big Tech painted all of them beige and sold the walls to advertisers. Ditto hands you the paint: colors, fonts, wallpaper, music, badges, and a pet.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
-                <Button
-                  variant="outline"
-                  className="text-violet-600 border-violet-300 hover:bg-violet-50"
-                  asChild
-                >
-                  <a href="/transparency">
-                    How we're funded
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </div>
-            </div>
+            </Heading>
           </div>
+        </div>
+        <div className="mt-12"><HomeStreet /></div>
+      </section>
+
+      <section className="overflow-hidden px-5 py-20 text-soap-ink transition-colors duration-700 sm:px-8 sm:py-28" style={{ backgroundColor: MOMENTS[moment].band }}>
+        <div className="mx-auto max-w-7xl">
+          <Heading title="Play with your feed" size="xl">
+            <p>
+              Scroll into a game, a pet, a song, or a fortune. Posts on Ditto are toys, and all five of these work.
+            </p>
+          </Heading>
+          <div className="mt-12"><ToyBox worn={moment} onWear={setMoment} /></div>
         </div>
       </section>
 
-      <Footer />
-    </div>
+      <section className="overflow-hidden bg-soap-mist py-20 text-soap-ink sm:py-28">
+        <div className="px-5 sm:px-8">
+          <div className="mx-auto max-w-7xl">
+            <Heading title="One app, endless entertainment" size="xl">
+              <p>Watch a livestream, hunt for hidden treasure, trade emoji packs, or write a friend a letter with a wax seal.</p>
+            </Heading>
+          </div>
+        </div>
+        <div className="mt-12"><PhoneRow /></div>
+      </section>
+
+      <section className="overflow-hidden bg-soap-pink text-soap-ink">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28">
+          <div className="mx-auto max-w-7xl">
+            <Heading title="Three networks, one party" size="xl">
+              <p>
+                Your friends never picked the same app, so stop choosing between them. Follow people on Mastodon, Bluesky, and Nostr from one account.
+              </p>
+            </Heading>
+          </div>
+        </div>
+        <div className="mt-14"><FriendParty /></div>
+      </section>
+
+      <Band>
+        <ul className="grid gap-x-12 gap-y-12 md:grid-cols-3">
+          {networks.map((n) => (
+            <li key={n.name}>
+              <h3 className="inline-block rounded-full px-6 py-2 font-display text-3xl font-extrabold" style={{ backgroundColor: n.color, color: n.ink }}>{n.name}</h3>
+              <p className="mt-4 text-xl leading-relaxed">{n.body}</p>
+              <TextLink to={n.link.to} className="mt-3 inline-block text-lg">{n.link.label}</TextLink>
+            </li>
+          ))}
+        </ul>
+        <Pills className="mt-12"><Pill to="https://mostr.pub">Find your friends on Mostr</Pill></Pills>
+      </Band>
+
+      <section className="overflow-hidden bg-soap-blue text-white">
+        <div className="px-5 pt-20 sm:px-8 sm:pt-28">
+          <div className="mx-auto max-w-7xl">
+            <Heading title="No company can delete your account" size="xl">
+              <p>
+                Other platforms can lock you out overnight and keep your friends, photos, and name. On Ditto, your account belongs to you. If a server shuts its gates, take the key and go.
+              </p>
+            </Heading>
+          </div>
+        </div>
+        <div className="mt-6"><MovingDay /></div>
+      </section>
+
+      <Band tone="lime">
+        <Heading title="Fun requires freedom" size="xl" />
+        <ul className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2">
+          {freedoms.map(({ icon: Icon, color, title, body }) => (
+            <li key={title} className="flex gap-5">
+              <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-[7px] border-white" style={{ backgroundColor: color }}><Icon className="h-9 w-9" strokeWidth={2.25} /></span>
+              <div className="min-w-0">
+                <h3 className="font-display text-3xl font-bold leading-tight">{title}</h3>
+                <p className="mt-1.5 max-w-md text-lg leading-relaxed">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band tone="mist">
+        <div className="grid items-center gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div>
+            <Heading title="Build your own version of Ditto">
+              <p>
+                Ditto is open source, so you can change more than the wallpaper. Ask <TextLink to="/shakespeare">Shakespeare</TextLink> for a new feature or a whole new design, then publish the result on your own domain for your own community.
+              </p>
+            </Heading>
+            <Pills>
+              <Pill to="https://shakespeare.diy/clone?url=https%3A%2F%2Fgitlab.com%2Fsoapbox-pub%2Fditto.git">Edit Ditto with Shakespeare</Pill>
+              <Pill to="https://about.ditto.pub/guides/self-hosting" look="line">Read the hosting guide</Pill>
+              <Pill to="https://gitlab.com/soapbox-pub/ditto" look="line">View the source code</Pill>
+            </Pills>
+            <p className="mt-6 text-lg">Licensed under the AGPL-3.0.</p>
+          </div>
+          <Shot src="/assets/images/ditto/edit-ditto-in-shakespeare.webp" alt="Editing Ditto themes in Shakespeare" className="border-soap-violet bg-soap-violet" />
+        </div>
+      </Band>
+
+      <section className="overflow-hidden bg-soap-violet px-5 pt-20 text-white sm:px-8 sm:pt-28">
+        <div className="mx-auto max-w-7xl">
+          <Heading title="Claim your corner of the internet" size="xl">
+            <p>Pick a theme, hatch a pet, and invite your friends over. Ditto is free on the web, iPhone, and Android.</p>
+          </Heading>
+          <Pills>
+            <Pill to="https://ditto.pub" look="yellow">Join Ditto</Pill>
+            {stores.map((s) => (
+              <Pill key={s.name} to={s.href} look="white"><img src={s.icon} alt="" className="h-6 w-6 rounded" /> {s.name}</Pill>
+            ))}
+          </Pills>
+        </div>
+        <ul aria-hidden="true" className="-mx-10 mt-14 flex justify-center">
+          {parade.map((name, i) => (
+            <li key={name} className="-mx-3 -mb-5 w-36 shrink-0 motion-safe:animate-[ditto-hop_1.4s_ease-in-out_infinite] sm:-mb-7 sm:w-44" style={{ animationDelay: `${i * -0.23}s` }}>
+              <img src={blobbi(name)} alt="" loading="lazy" className="h-full w-full" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </Layout>
   );
 }

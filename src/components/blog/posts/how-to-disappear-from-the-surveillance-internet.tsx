@@ -114,7 +114,7 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-xl font-semibold italic text-foreground">
               Five million people a day, proving who they are to look at the
@@ -226,7 +226,7 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-gradient-to-br from-orange-50 to-red-50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <p className="text-lg text-foreground m-0">
               Here's what we learned building for people who can't afford to be
@@ -484,10 +484,10 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
 
       {/* Step 1 */}
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-3 text-xl">
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-orange-600 text-white text-sm font-bold">
+              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#c93d10] text-white text-sm font-bold">
                 1
               </span>
               <span className="flex items-center gap-2">
@@ -567,7 +567,7 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-amber-200 bg-amber-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <ShieldCheck className="w-6 h-6 text-amber-700 flex-shrink-0 mt-1" />
@@ -596,7 +596,7 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
 
       {/* Step 1.5 */}
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-3 text-xl">
               <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-orange-400 text-white text-xs font-bold">
@@ -648,10 +648,10 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
 
       {/* Step 2 */}
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-3 text-xl">
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-orange-600 text-white text-sm font-bold">
+              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#c93d10] text-white text-sm font-bold">
                 2
               </span>
               <span className="flex items-center gap-2">
@@ -691,10 +691,10 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
 
       {/* Step 3 */}
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-3 text-xl">
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-orange-600 text-white text-sm font-bold">
+              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#c93d10] text-white text-sm font-bold">
                 3
               </span>
               <span className="flex items-center gap-2">
@@ -825,10 +825,10 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
 
       {/* Step 4 */}
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-3 text-xl">
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-orange-600 text-white text-sm font-bold">
+              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#c93d10] text-white text-sm font-bold">
                 4
               </span>
               <span className="flex items-center gap-2">
@@ -942,7 +942,7 @@ export default function HowToDisappearFromTheSurveillanceInternet() {
       <p>It's all out there. Go own your corner of it.</p>
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-[#c93d10]">
           <ShieldCheck className="w-16 h-16 mx-auto mb-6 text-white opacity-90" />
           <h2 className="text-4xl font-bold text-white mb-6 mt-0">
             Go own your corner of the internet.

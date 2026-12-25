@@ -263,7 +263,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
         Somewhere in the middle of all this, we took our own real swing at
         community. About a year ago we built{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/universes"
+          href="https://github.com/andotherstuff/universes-legacy"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -489,7 +489,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
         <img
           src="/assets/blog/building-an-armada-voyage-to-encrypted-communities/armada-community-relays.png"
           alt="Soapbox Community settings in Armada showing the owner, channels, and the relays the community runs on"
-          className="w-full max-w-md mx-auto rounded-lg"
+          className="w-full max-w-md mx-auto rounded-2xl"
         />
         <figcaption>
           A community is just an owner, some channels, and a handful of relays.
@@ -511,7 +511,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
         <img
           src="/assets/blog/building-an-armada-voyage-to-encrypted-communities/armada-soapbox-community.png"
           alt="The Soapbox Community running in Armada — channels, live conversation, and member list, Discord-style"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption>
           The Soapbox Community, running on Armada and Concord. Familiar
@@ -521,7 +521,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
       </figure>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6 flex gap-4">
             <Sparkles className="w-6 h-6 shrink-0 text-orange-600" />
             <p className="text-lg italic text-foreground m-0">
@@ -557,7 +557,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
         <img
           src="/assets/blog/building-an-armada-voyage-to-encrypted-communities/armada-create-community.png"
           alt="Armada's create-community dialog: 'gather your crew, start an encrypted community'"
-          className="w-full max-w-md mx-auto rounded-lg"
+          className="w-full max-w-md mx-auto rounded-2xl"
         />
         <figcaption>
           Starting a community in Armada. Your key is your membership, and you become the owner.
@@ -565,7 +565,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
       </figure>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-purple-500 bg-purple-50/50">
+        <Card className="bg-soap-mist rounded-2xl">
           <CardContent className="p-6 flex gap-4">
             <ShieldCheck className="w-6 h-6 shrink-0 text-purple-600" />
             <p className="text-lg italic text-foreground m-0">
@@ -614,7 +614,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
         member could strip someone else's roles. Serious bug. It was reported and
         patched the same day (fix{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/armada/-/commit/5a6551127fec11cbf69d27dc140010db72419683"
+          href="https://gitworkshop.dev/soapbox.pub/armada/commit/5a6551127fec11cbf69d27dc140010db72419683"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -690,11 +690,11 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
         <li>
           <strong>Armada</strong> (our chat client built on this):{' '}
           <a
-            href="https://gitlab.com/soapbox-pub/armada"
+            href="https://gitworkshop.dev/soapbox.pub/armada"
             target="_blank"
             rel="noopener noreferrer"
           >
-            gitlab.com/soapbox-pub/armada
+            gitworkshop.dev/soapbox.pub/armada
           </a>
         </li>
       </ul>
@@ -719,7 +719,7 @@ export default function BuildingAnArmadaVoyageToEncryptedCommunities() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="border border-[#ec4899]/40 bg-gradient-to-br from-[#181021] to-[#100b15] transition-shadow hover:shadow-lg hover:shadow-[#ec4899]/20">
+          <Card className="border border-[#ec4899]/40 transition-shadow">
             <CardContent className="p-6 flex items-center gap-4">
               <Users className="w-8 h-8 shrink-0 text-cyan-400" />
               <div>

@@ -1,21 +1,18 @@
 import React, { useState } from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import {
-  ExternalLink,
-  GitBranch,
+  ArrowUpRight,
+  CheckCircle,
+  Contact,
   Edit,
-  Star,
-  StarOff,
   Eye,
   EyeOff,
-  MoreVertical,
-  CheckCircle,
-  XCircle,
-  User,
+  GitBranch,
   Home,
-  Contact
+  MoreVertical,
+  Star,
+  StarOff,
+  User,
+  XCircle,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -23,6 +20,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Pill } from '@/components/site';
 import type { AppSubmission } from '@/hooks/useAppSubmissions';
 import { httpUrl } from '@/lib/utils';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
@@ -34,6 +32,9 @@ import { nip19 } from 'nostr-tools';
 import { toast } from '@/hooks/useToast';
 import { useQueryClient } from '@tanstack/react-query';
 
+// Stand-in colors for apps whose images are gone.
+const plainColors = ['#19e0ea', '#ff4f98', '#a6db3c', '#ffd234'];
+
 interface AppShowcaseCardProps {
   app: AppSubmission;
   onEdit?: (app: AppSubmission) => void;
@@ -41,12 +42,18 @@ interface AppShowcaseCardProps {
   hideApprovalStatus?: boolean; // Hide pending/approval badges
 }
 
+/**
+ * One community app: its screenshot, its icon tied to the person who made it,
+ * and ways to open it. The card is white, so put it on a colored or mist band.
+ */
 export function AppShowcaseCard({ app, onEdit, showModerationControls, hideApprovalStatus }: AppShowcaseCardProps) {
   const { user } = useCurrentUser();
   const { nostr } = useNostr();
   const { mutate: publishEvent, isPending } = useNostrPublish();
   const queryClient = useQueryClient();
   const [imageError, setImageError] = useState(false);
+  const [iconError, setIconError] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
 
   // Get author pubkey from authorNpub field
   const authorPubkey = React.useMemo(() => {
@@ -109,8 +116,8 @@ export function AppShowcaseCard({ app, onEdit, showModerationControls, hideAppro
     navigator.clipboard.writeText(textToCopy);
 
     toast({
-      title: 'Contact Info Copied!',
-      description: `Copied ${info.length} contact method(s) to clipboard`
+      title: 'Contact info copied',
+      description: info.join(', ')
     });
   };
 
@@ -393,7 +400,7 @@ export function AppShowcaseCard({ app, onEdit, showModerationControls, hideAppro
       }
 
       toast({
-        title: 'Success!',
+        title: 'Done',
         description: `App "${app.appName}" ${action}d successfully`
       });
 
@@ -407,278 +414,153 @@ export function AppShowcaseCard({ app, onEdit, showModerationControls, hideAppro
     }
   };
 
+  const plainColor = plainColors[app.appName.length % plainColors.length];
+  const authorName = authorData?.metadata?.name || authorData?.metadata?.display_name || 'Anonymous';
+  const avatar = httpUrl(authorData?.metadata?.picture);
+  const contact = getContactInfo();
+  const roundButton = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[3px] border-soap-ink text-soap-ink outline-none transition-colors hover:border-soap-yellow hover:bg-soap-yellow focus-visible:ring-4 focus-visible:ring-soap-yellow';
+
   return (
-    <Card className="group hover:shadow-lg transition-all duration-300 hover:border-azure-200 h-full flex flex-col">
+    <article className="flex h-full min-w-0 flex-col rounded-[2rem] bg-white p-2 text-soap-ink">
       <div className="relative">
-        {/* App Screenshot */}
-        <a
-          href={websiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-t-lg overflow-hidden cursor-pointer"
-        >
-          <img
-            src={imageError ? '/assets/app-placeholder.svg' : app.screenshotUrl}
-            alt={`${app.appName} screenshot`}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            onError={() => setImageError(true)}
-          />
+        <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-[1.6rem] bg-soap-mist outline-none focus-visible:ring-4 focus-visible:ring-soap-yellow">
+          {imageError || !app.screenshotUrl ? (
+            <span aria-hidden="true" className="flex aspect-video w-full items-center px-7 pb-6 font-display text-4xl font-extrabold leading-none tracking-tight" style={{ backgroundColor: plainColor }}>
+              <span className="line-clamp-2 [overflow-wrap:anywhere]">{app.appName}</span>
+            </span>
+          ) : (
+            <img
+              src={app.screenshotUrl}
+              alt={`${app.appName} screenshot`}
+              loading="lazy"
+              className="aspect-video w-full object-cover object-top transition-opacity group-hover:opacity-90"
+              onError={() => setImageError(true)}
+            />
+          )}
         </a>
 
-        {/* Status Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1">
-          {app.isFeatured && (
-            <Badge className="bg-yellow-500 text-yellow-50">
-              <Star className="w-3 h-3 mr-1" />
-              Featured
-            </Badge>
-          )}
-          {app.isHomepage && isModerator && (
-            <Badge className="bg-blue-500 text-blue-50">
-              <Home className="w-3 h-3 mr-1" />
-              Homepage
-            </Badge>
-          )}
-          {!app.isApproved && !hideApprovalStatus && (
-            <Badge variant="secondary" className="bg-orange-100 text-orange-700 border-orange-200">
-              <span className="w-2 h-2 bg-orange-500 rounded-full mr-1"></span>
-              Pending
-            </Badge>
-          )}
+        {/* Visitors only see that a submission is pending. The rest is for the moderator. */}
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5 font-display text-sm font-bold">
+          {isModerator && app.isFeatured && <span className="rounded-full bg-soap-yellow px-3 py-1">Featured</span>}
+          {isModerator && app.isHomepage && <span className="rounded-full bg-soap-cyan px-3 py-1">Homepage</span>}
+          {!app.isApproved && !hideApprovalStatus && <span className="rounded-full bg-soap-ink px-3 py-1 text-white">Pending</span>}
         </div>
 
-        {/* Actions Menu */}
         {(isOwner || showModerationControls) && (
-          <div className="absolute top-3 right-3">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="secondary" size="sm" className="h-8 w-8 p-0">
-                  <MoreVertical className="w-4 h-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {isOwner && (
-                  <DropdownMenuItem onClick={() => onEdit?.(app)}>
-                    <Edit className="w-4 h-4 mr-2" />
-                    Edit App
+          <DropdownMenu>
+            <DropdownMenuTrigger aria-label={`Manage ${app.appName}`} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white outline-none transition-colors hover:bg-soap-yellow focus-visible:ring-4 focus-visible:ring-soap-yellow">
+              <MoreVertical className="h-5 w-5" aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {isOwner && (
+                <DropdownMenuItem onClick={() => onEdit?.(app)}>
+                  <Edit className="mr-2 h-4 w-4" /> Edit app
+                </DropdownMenuItem>
+              )}
+              {showModerationControls && isModerator && (
+                <>
+                  {(contact?.lightning || contact?.email) && (
+                    <DropdownMenuItem onClick={handleCopyContactInfo}>
+                      <Contact className="mr-2 h-4 w-4" /> Copy contact info
+                    </DropdownMenuItem>
+                  )}
+                  {!app.isApproved && (
+                    <DropdownMenuItem onClick={() => handleModerationAction('approve')} disabled={isPending}>
+                      <CheckCircle className="mr-2 h-4 w-4" /> Approve
+                    </DropdownMenuItem>
+                  )}
+                  {app.isApproved && !app.isFeatured && (
+                    <DropdownMenuItem onClick={() => handleModerationAction('unapprove')} disabled={isPending}>
+                      <XCircle className="mr-2 h-4 w-4" /> Unapprove
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem onClick={() => handleModerationAction(app.isFeatured ? 'unfeature' : 'feature')} disabled={isPending}>
+                    {app.isFeatured ? <><StarOff className="mr-2 h-4 w-4" /> Un-feature</> : <><Star className="mr-2 h-4 w-4" /> Feature</>}
                   </DropdownMenuItem>
-                )}
-                {showModerationControls && isModerator && (
-                  <>
-                    {isHalloweenSubmission && getContactInfo() && (getContactInfo()?.lightning || getContactInfo()?.email) && (
-                      <DropdownMenuItem
-                        onClick={handleCopyContactInfo}
-                      >
-                        <Contact className="w-4 h-4 mr-2" />
-                        View Contact Info
-                      </DropdownMenuItem>
-                    )}
-                    {!app.isApproved && (
-                      <DropdownMenuItem
-                        onClick={() => handleModerationAction('approve')}
-                        disabled={isPending}
-                      >
-                        <CheckCircle className="w-4 h-4 mr-2" />
-                        Approve
-                      </DropdownMenuItem>
-                    )}
-                    {app.isApproved && !app.isFeatured && (
-                      <DropdownMenuItem
-                        onClick={() => handleModerationAction('unapprove')}
-                        disabled={isPending}
-                      >
-                        <XCircle className="w-4 h-4 mr-2" />
-                        Unapprove
-                      </DropdownMenuItem>
-                    )}
-                    <DropdownMenuItem
-                      onClick={() => handleModerationAction(app.isFeatured ? 'unfeature' : 'feature')}
-                      disabled={isPending}
-                    >
-                      {app.isFeatured ? (
-                        <>
-                          <StarOff className="w-4 h-4 mr-2" />
-                          Un-feature
-                        </>
-                      ) : (
-                        <>
-                          <Star className="w-4 h-4 mr-2" />
-                          Feature
-                        </>
-                      )}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => handleModerationAction(app.isHomepage ? 'unhomepage' : 'homepage')}
-                      disabled={isPending}
-                    >
-                      {app.isHomepage ? (
-                        <>
-                          <Home className="w-4 h-4 mr-2" />
-                          Remove from Homepage
-                        </>
-                      ) : (
-                        <>
-                          <Home className="w-4 h-4 mr-2" />
-                          Add to Homepage
-                        </>
-                      )}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => handleModerationAction(app.isHidden ? 'unhide' : 'hide')}
-                      disabled={isPending}
-                    >
-                      {app.isHidden ? (
-                        <>
-                          <Eye className="w-4 h-4 mr-2" />
-                          Unhide
-                        </>
-                      ) : (
-                        <>
-                          <EyeOff className="w-4 h-4 mr-2" />
-                          Hide
-                        </>
-                      )}
-                    </DropdownMenuItem>
-                  </>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+                  <DropdownMenuItem onClick={() => handleModerationAction(app.isHomepage ? 'unhomepage' : 'homepage')} disabled={isPending}>
+                    <Home className="mr-2 h-4 w-4" /> {app.isHomepage ? 'Remove from homepage' : 'Add to homepage'}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleModerationAction(app.isHidden ? 'unhide' : 'hide')} disabled={isPending}>
+                    {app.isHidden ? <><Eye className="mr-2 h-4 w-4" /> Unhide</> : <><EyeOff className="mr-2 h-4 w-4" /> Hide</>}
+                  </DropdownMenuItem>
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
       </div>
 
-      <CardContent className="p-6 flex flex-col flex-1">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-3">
-            {/* App Icon */}
-            <div className="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
-              <img
-                src={app.appIconUrl}
-                alt={`${app.appName} icon`}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.src = '/assets/app-placeholder.svg';
-                }}
-              />
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-1" title={app.appName}>
-                {app.appName.length > 50 ? `${app.appName.slice(0, 50)}...` : app.appName}
-              </h3>
-            </div>
-          </div>
-        </div>
-
-        <p className="text-gray-600 mb-3 line-clamp-3">{app.description}</p>
-
-        {/* Author Information */}
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-6 h-6 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
-            {authorData?.metadata?.picture ? (
-              <img
-                src={authorData.metadata.picture}
-                alt={`${authorData.metadata.name || 'Author'} avatar`}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.style.display = 'none';
-                  target.parentElement!.innerHTML = '<div class="w-full h-full flex items-center justify-center"><svg class="w-3 h-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg></div>';
-                }}
-              />
+      <div className="flex flex-1 flex-col px-3 pb-3 sm:px-4 sm:pb-4">
+        {/* The app and the person who made it, tied together. */}
+        <div className="relative z-10 -mt-9 flex items-center" aria-hidden="true">
+          <span className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-full border-[6px] border-white bg-soap-mist">
+            {iconError || !app.appIconUrl ? (
+              <span className="flex h-full w-full items-center justify-center bg-soap-ink font-display text-2xl font-extrabold text-white">{app.appName.trim().charAt(0).toUpperCase()}</span>
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <User className="w-3 h-3 text-gray-400" />
-              </div>
+              <img src={app.appIconUrl} alt="" loading="lazy" className="h-full w-full object-cover" onError={() => setIconError(true)} />
             )}
-          </div>
-          <span className="text-sm text-gray-600">
-            by{' '}
-            <a
-              href={`https://ditto.pub/${app.authorNpub || nip19.npubEncode(authorPubkey)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-azure hover:text-azure-dark transition-colors hover:underline"
-            >
-              {authorData?.metadata?.name || authorData?.metadata?.display_name || 'Anonymous'}
-            </a>
+          </span>
+          <span className="-ml-1 h-2.5 w-8 bg-soap-blue" />
+          <span className="-ml-1 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-[5px] border-white bg-soap-cyan">
+            {avatar && !avatarError ? (
+              <img src={avatar} alt="" loading="lazy" className="h-full w-full object-cover" onError={() => setAvatarError(true)} />
+            ) : (
+              <User className="h-5 w-5" />
+            )}
           </span>
         </div>
 
-        {/* Tags */}
-        {app.appTags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-4">
-            {app.appTags.slice(0, 3).map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-xs">
-                {tag}
-              </Badge>
-            ))}
-            {app.appTags.length > 3 && (
-              <Badge variant="secondary" className="text-xs">
-                +{app.appTags.length - 3} more
-              </Badge>
-            )}
-          </div>
-        )}
-
-        {/* Spacer to push action links to bottom */}
-        <div className="flex-1"></div>
-
-        {/* Action Links */}
-        <div className="flex items-center gap-2 mt-auto">
+        <h3 className="mt-3 break-words font-display text-2xl font-bold leading-tight" title={app.appName}>
+          {app.appName.length > 50 ? `${app.appName.slice(0, 50)}...` : app.appName}
+        </h3>
+        <p className="mt-1 truncate text-base font-medium">
+          by{' '}
           <a
-            href={`https://shakespeare.diy/clone?url=${encodeURIComponent(app.repositoryUrl)}`}
+            href={`https://ditto.pub/${app.authorNpub || nip19.npubEncode(authorPubkey)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1"
+            className="font-bold text-soap-line underline decoration-2 underline-offset-4 hover:decoration-soap-yellow"
           >
-            <img
-              src="https://user-content.gitlab-static.net/dc700236142edffa7bc9a36aae2802eb0d10433f/68747470733a2f2f616374322e7368616b657370656172652e746f2f62616467652e737667"
-              alt="Edit with Shakespeare"
-              className="h-6 hover:opacity-80 transition-opacity"
-            />
+            {authorName}
           </a>
-          {websiteUrl && (
-            <Button variant="outline" size="sm" asChild>
-              <a
-                href={websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Visit app"
-              >
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </Button>
-          )}
+        </p>
+        <p className="mt-3 line-clamp-3 text-lg leading-snug">{app.description}</p>
+        {app.appTags.length > 0 && (
+          <p className="mt-3 text-base text-muted-foreground">
+            {app.appTags.slice(0, 3).join(', ')}
+            {app.appTags.length > 3 && `, and ${app.appTags.length - 3} more`}
+          </p>
+        )}
+
+        <div className="mt-auto flex items-center gap-2 pt-5">
+          <Pill to={`https://shakespeare.diy/clone?url=${encodeURIComponent(app.repositoryUrl)}`} size="sm" className="mr-auto min-w-0 shrink px-4">
+            Edit in Shakespeare
+          </Pill>
           {app.repositoryUrl.startsWith('nostr://') ? (
-            <Button
-              variant="outline"
-              size="sm"
+            <button
+              type="button"
+              className={roundButton}
+              title="Copy Nostr git URL"
+              aria-label="Copy Nostr git URL"
               onClick={() => {
                 navigator.clipboard.writeText(app.repositoryUrl);
-                toast({
-                  title: 'Copied!',
-                  description: 'Nostr git URL copied to clipboard'
-                });
+                toast({ title: 'Copied', description: 'Nostr git URL copied to clipboard' });
               }}
-              title="Copy Nostr git URL"
             >
-              <GitBranch className="w-4 h-4" />
-            </Button>
+              <GitBranch className="h-5 w-5" aria-hidden="true" />
+            </button>
           ) : repositoryUrl && (
-            <Button variant="outline" size="sm" asChild>
-              <a
-                href={repositoryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="View repository"
-              >
-                <GitBranch className="w-4 h-4" />
-              </a>
-            </Button>
+            <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className={roundButton} title="View repository" aria-label={`${app.appName} source code`}>
+              <GitBranch className="h-5 w-5" aria-hidden="true" />
+            </a>
+          )}
+          {websiteUrl && (
+            <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className={roundButton} title="Visit app" aria-label={`Visit ${app.appName}`}>
+              <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+            </a>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 }

@@ -73,14 +73,14 @@ export default function HowToLoginDivineWithoutInviteCode() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-teal-200 bg-gradient-to-br from-teal-50 to-teal-100/50">
+        <Card className="border-border bg-soap-lime/25">
           <CardHeader>
             <CardTitle className="text-teal-800 text-lg flex items-center gap-2">
               <Zap className="w-5 h-5" />
               The 30-Second Shortcut
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm space-y-3">
+          <CardContent className="text-soap-ink text-sm space-y-3">
             <ol className="space-y-2 ml-4 list-decimal">
               <li>Go to <a href="https://ditto.pub" target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">ditto.pub</a> and sign up to get your <strong>nsec</strong> (Nostr login password).</li>
               <li><strong>Download your nsec</strong> during signup (tap <strong>Save Key</strong>), or copy it later from <strong>Profile Settings → Advanced</strong>.</li>
@@ -138,17 +138,17 @@ export default function HowToLoginDivineWithoutInviteCode() {
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/ditto-signup-1.jpeg"
             alt="Ditto Nostr client homepage on ditto.pub — Sign up button to create a free Nostr account"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/ditto-signup-2.jpeg"
             alt="Ditto Create your Nostr account screen with Generate my key button for the Divine invite-code bypass"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/ditto-signup-3.jpeg"
             alt="Ditto Your Nostr secret key (nsec) screen with the Save Key button — download your nsec to log in to Divine"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
         </div>
       </div>
@@ -168,23 +168,23 @@ export default function HowToLoginDivineWithoutInviteCode() {
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/ditto-signup-4.jpeg"
             alt="Android download notification showing a Ditto nsec .txt file saved successfully — back up your Nostr secret key before logging in to Divine"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/ditto-signup-5.jpeg"
             alt="Ditto Profile Settings page on ditto.pub — where to find your Nostr secret key later"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/ditto-signup-6.jpeg"
             alt="Ditto Advanced Profile Settings screen showing Your Key with copy icon and Back Up Key button to retrieve your nsec for Divine login"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
         </div>
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-amber-200 bg-amber-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <Shield className="w-6 h-6 text-amber-700 flex-shrink-0 mt-1" />
@@ -216,17 +216,17 @@ export default function HowToLoginDivineWithoutInviteCode() {
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/divine-login-step-1.jpeg"
             alt="Divine app welcome screen on iOS — Sign in with a different account button to skip the invite code"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/divine-login-step-2.jpeg"
             alt="Divine app Sign in screen with the Import Nostr key option for logging in without an invite code"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
           <img
             src="/assets/blog/how-to-login-divine-without-invite-code/divine-login-step-3.jpeg"
             alt="Divine app Import your Nostr identity screen — paste your nsec to log in to Divine without an invite code"
-            className="rounded-lg border border-gray-200 shadow-sm w-full"
+            className="rounded-2xl border border-border w-full"
           />
         </div>
       </div>
@@ -255,14 +255,14 @@ export default function HowToLoginDivineWithoutInviteCode() {
 
       <div className="not-prose my-8">
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-green-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-green-800 flex items-center gap-2">
                 <Shield className="w-5 h-5" />
                 Do This
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p>• Save your nsec in a password manager (1Password, Bitwarden, Dashlane)</p>
               <p>• Keep a second backup somewhere offline — written on paper in a safe works</p>
               <p>• Only paste your nsec into apps you trust</p>
@@ -270,14 +270,14 @@ export default function HowToLoginDivineWithoutInviteCode() {
             </CardContent>
           </Card>
 
-          <Card className="border-red-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-red-800 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5" />
                 Never Do This
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p>• Send your nsec in DMs, email, or texts</p>
               <p>• Paste it into a random website that asks for it</p>
               <p>• Store it in a plain-text notes app or Google Doc</p>
@@ -291,7 +291,7 @@ export default function HowToLoginDivineWithoutInviteCode() {
         For the full deep-dive, see our guide on <a href="/blog/managing-nostr-keys">how to store and manage your Nostr private key</a>. And if you eventually decide to start fresh inside Divine instead, we have a separate guide on <a href="/blog/divine-export-your-nostr-keys">how to export your Nostr keys from Divine</a>.
       </p>
 
-      <hr className="my-12 border-gray-200" />
+      <hr className="my-12 border-border" />
 
       <FAQSection
         items={[
@@ -417,7 +417,7 @@ export default function HowToLoginDivineWithoutInviteCode() {
       />
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-teal-600 to-blue-600 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-soap-ink">
           <Key className="w-16 h-16 mx-auto mb-6 text-white opacity-90" />
           <h2 className="text-4xl font-bold text-white mb-6">
             No Invite Code? No Problem.

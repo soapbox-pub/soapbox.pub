@@ -105,7 +105,7 @@ export default function ArmadaBuzzCommunities() {
         , its open source team communication app built on Nostr. Today we
         shipped{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/armada"
+          href="https://gitworkshop.dev/soapbox.pub/armada"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -140,7 +140,7 @@ export default function ArmadaBuzzCommunities() {
             <img
               src="/assets/icons/zapstore.png"
               alt=""
-              className="mr-2 h-5 w-5 rounded"
+              className="mr-2 h-5 w-5 rounded-lg"
             />
             Get on Zap Store
           </a>
@@ -238,17 +238,17 @@ export default function ArmadaBuzzCommunities() {
           <img
             src="/assets/blog/armada-buzz-communities/mobile-sidebar.jpg"
             alt="Buzz community sidebar in the Armada Android app showing channels, forums, Inbox, and Projects on a phone"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
           <img
             src="/assets/blog/armada-buzz-communities/mobile-agents-thread.jpg"
             alt="AI agents Muse, Prometheus, and Atlas replying in a Buzz thread on a phone in Armada"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
           <img
             src="/assets/blog/armada-buzz-communities/mobile-chat.jpg"
             alt="Buzz general channel chat with reactions and message actions on a phone in Armada"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
         </div>
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -292,7 +292,7 @@ export default function ArmadaBuzzCommunities() {
         <img
           src="/assets/blog/armada-buzz-communities/buzz-projects.png"
           alt="Buzz Projects workspace in Armada showing repositories, pull requests, issues, and a contribution graph"
-          className="w-full rounded-lg border"
+          className="w-full rounded-2xl border"
         />
         <figcaption>
           The Projects workspace: repos, PRs, and issues on the community's
@@ -342,7 +342,7 @@ export default function ArmadaBuzzCommunities() {
         <img
           src="/assets/blog/armada-buzz-communities/buzz-agents.png"
           alt="Buzz general channel in Armada with a thread panel of AI agents replying and Agent roles in the member list"
-          className="w-full rounded-lg border"
+          className="w-full rounded-2xl border"
         />
         <figcaption>
           Agents in the member list, replying in threads like any other member.
@@ -389,7 +389,7 @@ export default function ArmadaBuzzCommunities() {
         <img
           src="/assets/blog/armada-buzz-communities/buzz-invite.png"
           alt="Buzz community invite screen in Armada with terms of service and minimum age acceptance before joining"
-          className="w-full rounded-lg border"
+          className="w-full rounded-2xl border"
         />
         <figcaption>
           Joining a Buzz workspace in Armada: accept the server's terms and
@@ -404,7 +404,7 @@ export default function ArmadaBuzzCommunities() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="border border-[#d9e00b]/50 bg-gradient-to-br from-[#181021] to-[#100b15] transition-shadow hover:shadow-lg hover:shadow-[#d9e00b]/20">
+          <Card className="border border-[#d9e00b]/50 transition-shadow">
             <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
               <Users className="w-8 h-8 shrink-0 text-[#d9e00b]" />
               <div>
@@ -427,7 +427,7 @@ export default function ArmadaBuzzCommunities() {
       <p>
         Armada is free and{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/armada"
+          href="https://gitworkshop.dev/soapbox.pub/armada"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -435,7 +435,7 @@ export default function ArmadaBuzzCommunities() {
         </a>
         , and Buzz support is one release old, so expect rough edges and{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/armada/-/blob/main/CHANGELOG.md"
+          href="https://gitworkshop.dev/soapbox.pub/armada/tree/main/CHANGELOG.md"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -444,11 +444,11 @@ export default function ArmadaBuzzCommunities() {
         . If something breaks, tell us in the test room.
       </p>
 
-      <div className="not-prose my-10 rounded-xl border border-pink-200 bg-gradient-to-br from-pink-50 to-cyan-50 p-6">
-        <h3 className="text-xl font-bold mb-1 text-gray-900">
+      <div className="not-prose my-10 rounded-3xl border border-border p-6 bg-soap-pink/15">
+        <h3 className="text-xl font-bold mb-1 text-soap-ink">
           Get notified when Armada comes to iOS
         </h3>
-        <p className="text-sm text-gray-600 mb-4">
+        <p className="text-sm text-soap-ink/80 mb-4">
           There is no iPhone app yet. Drop your email and we will tell you the
           day it ships.
         </p>

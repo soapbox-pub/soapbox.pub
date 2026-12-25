@@ -56,21 +56,21 @@ export function RepostCard({ repostEvent, originalEvent, className }: RepostCard
           
           <div className="flex-1 min-w-0">
             <div className="flex items-center space-x-2">
-              <h3 className="font-semibold text-gray-900 truncate">{originalDisplayName}</h3>
-              <Badge variant="secondary" className="bg-azure-100 text-azure-700 text-xs">
+              <h3 className="font-semibold text-soap-ink truncate">{originalDisplayName}</h3>
+              <Badge variant="secondary" className="bg-soap-mist text-soap-line text-xs">
                 Soapbox
               </Badge>
             </div>
-            <p className="text-sm text-gray-500">{formatDate(originalEvent.created_at)}</p>
+            <p className="text-sm text-soap-ink/80">{formatDate(originalEvent.created_at)}</p>
             {originalAbout && (
-              <p className="text-sm text-gray-600 mt-1 line-clamp-1">{originalAbout}</p>
+              <p className="text-sm text-soap-ink/80 mt-1 line-clamp-1">{originalAbout}</p>
             )}
           </div>
         </div>
       </CardHeader>
       
       <CardContent className="pt-0">
-        <div className="text-gray-900 leading-relaxed">
+        <div className="text-soap-ink leading-relaxed">
           <NoteContent event={originalEvent} />
         </div>
       </CardContent>

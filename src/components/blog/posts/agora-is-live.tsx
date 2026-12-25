@@ -136,7 +136,7 @@ export default function AgoraIsLive() {
         <img
           src="/assets/blog/agora-is-live/agora-team-hackathon.webp"
           alt="The Agora team building the first version of Agora with Leo and Aaron at the HRF AI Hack for Freedom hackathon"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
       </figure>
 
@@ -170,7 +170,7 @@ export default function AgoraIsLive() {
         title="Agora at the Oslo Freedom Forum"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
-        className="rounded-lg"
+        className="rounded-2xl"
       />
 
       <p>
@@ -233,7 +233,7 @@ export default function AgoraIsLive() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "I was kidnapped by the state, you don't need to explain privacy
@@ -251,7 +251,7 @@ export default function AgoraIsLive() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-blue-500 bg-blue-50/50">
+        <Card className="bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "A lot of people ask me for help to create a GoFundMe. You need to
@@ -260,7 +260,7 @@ export default function AgoraIsLive() {
               people will be waiting to create their campaign and willing to
               raise the risks."
             </blockquote>
-            <p className="font-semibold text-blue-700">
+            <p className="font-semibold text-soap-line">
               - Organizer helping people in authoritarian regimes
             </p>
           </CardContent>
@@ -281,7 +281,7 @@ export default function AgoraIsLive() {
         <img
           src="/assets/blog/agora-is-live/wallet-ui.png"
           alt="Agora wallet UI showing separate Public and Private wallet tabs with balance, receive QR, and send flow"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
       </figure>
 
@@ -336,9 +336,9 @@ export default function AgoraIsLive() {
               </div>
             </div>
             <div className="flex gap-3">
-              <Lock className="size-5 mt-0.5 text-indigo-600 shrink-0" />
+              <Lock className="size-5 mt-0.5 text-soap-line shrink-0" />
               <div>
-                <p className="font-semibold text-indigo-700">
+                <p className="font-semibold text-soap-line">
                   BIP-352 (Silent Payments)
                 </p>
                 <p className="font-mono text-xs text-muted-foreground mt-1">
@@ -457,17 +457,17 @@ P_k          = B_spend + t_k * G              # the Taproot output key`}</code><
       <div className="not-prose my-6 overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="border-b-2 border-orange-300">
-              <th className="text-left p-3 bg-orange-50">
+            <tr className="border-b-2 border-border">
+              <th className="text-left p-3 bg-soap-yellow/25">
                 Approach
               </th>
-              <th className="text-left p-3 bg-orange-50">
+              <th className="text-left p-3 bg-soap-yellow/25">
                 Donor privacy
               </th>
-              <th className="text-left p-3 bg-orange-50">
+              <th className="text-left p-3 bg-soap-yellow/25">
                 Server?
               </th>
-              <th className="text-left p-3 bg-orange-50">
+              <th className="text-left p-3 bg-soap-yellow/25">
                 Per-campaign totals?
               </th>
             </tr>
@@ -491,7 +491,7 @@ P_k          = B_spend + t_k * G              # the Taproot output key`}</code><
               </td>
               <td className="p-3 align-top">Yes</td>
             </tr>
-            <tr className="border-b bg-orange-50/40">
+            <tr className="border-b bg-soap-yellow/25">
               <td className="p-3 align-top font-semibold">
                 Static <code>sp1q…</code> per user (Agora SP mode)
               </td>
@@ -584,7 +584,7 @@ P_k          = B_spend + t_k * G              # the Taproot output key`}</code><
         <img
           src="/assets/blog/agora-is-live/palestine-campaigns.webp"
           alt="Agora campaigns submitted by Palestinian activists seeking censorship-resistant Bitcoin funding"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
       </figure>
 

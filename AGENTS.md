@@ -1193,6 +1193,10 @@ To add custom fonts, follow these steps:
 
 The site is light mode only. There is no dark theme, no `.dark` class, and no theme setting in `AppConfig`; do not add `dark:` Tailwind classes. Colors are CSS custom properties in `:root` in `src/index.css`.
 
+### Design system
+
+Read `DESIGN.md` before changing how anything looks. Pages are built from `src/components/site.tsx` and `src/components/network/`. Products and the connections between them live in `src/lib/ecosystem.ts`, which feeds the home page, `/ecosystem`, the footer, product pages, and the end of blog posts.
+
 ### Color Scheme Implementation
 
 When users specify color schemes:

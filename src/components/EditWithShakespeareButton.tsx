@@ -1,25 +1,16 @@
-import React from 'react';
-import { Button } from './ui/button';
-import { ExternalLink } from 'lucide-react';
+import { Pill } from '@/components/site';
 
 interface EditWithShakespeareButtonProps {
   gitUrl: string;
   className?: string;
 }
 
-export function EditWithShakespeareButton({ gitUrl, className = "" }: EditWithShakespeareButtonProps) {
-  const shakespeareUrl = `https://shakespeare.diy/?import=${encodeURIComponent(gitUrl)}`;
-  
+/** Opens a Git repository in Shakespeare. */
+export function EditWithShakespeareButton({ gitUrl, className }: EditWithShakespeareButtonProps) {
   return (
-    <Button
-      asChild
-      variant="outline"
-      className={`bg-gradient-to-r from-shakespeare-blue-50 to-shakespeare-gold-50 border-shakespeare-blue-200 hover:from-shakespeare-blue-100 hover:to-shakespeare-gold-100 hover:border-shakespeare-blue-300 text-shakespeare-navy-700 font-semibold ${className}`}
-    >
-      <a href={shakespeareUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2">
-        🎭 Edit with Shakespeare
-        <ExternalLink className="h-4 w-4" />
-      </a>
-    </Button>
+    <Pill to={`https://shakespeare.diy/?import=${encodeURIComponent(gitUrl)}`} look="line" className={className}>
+      <img src="/assets/logos/shakespeare-logo.png" alt="" className="h-6 w-6 object-contain" />
+      Edit with Shakespeare
+    </Pill>
   );
 }

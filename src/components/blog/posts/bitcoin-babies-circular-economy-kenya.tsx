@@ -103,7 +103,7 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/miale-medical-centre.jpg"
             alt="M.K. Fain with Eve of Bitcoin Babies and a clinician at Miale Medical Centre, a Bitcoin-accepting clinic in Matangi, Kenya"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
@@ -111,12 +111,12 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/matangi-produce-market.jpg"
             alt="A produce market in Matangi, Kenya where merchants accept Bitcoin payments"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
       </div>
-      <p className="not-prose text-center text-sm text-gray-500 -mt-4 mb-8">
+      <p className="not-prose text-center text-sm text-soap-ink/80 -mt-4 mb-8">
         Left: visiting Miale Medical Centre with Eve. Right: a produce market
         in Matangi where merchants accept Bitcoin.
       </p>
@@ -136,10 +136,10 @@ export default function BitcoinBabiesCircularEconomyKenya() {
         <img
           src="/assets/blog/bitcoin-babies-kenya/circular-economy-safari-map.jpg"
           alt="Illustrated Circular Economy Safari map of Matangi, Kenya showing twelve Bitcoin-accepting merchants including BitGlam Fashions, Miale Medical Centre, Wakari Grocery, and Friendly Pharmacy"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           The Circular Economy Safari: a dozen Bitcoin-accepting merchants
           within walking distance of each other.
         </figcaption>
@@ -159,7 +159,7 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/mk-vegetable-merchant.jpg"
             alt="M.K. Fain with a Bitcoin-accepting vegetable merchant at her produce stand in Matangi, Kenya"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
@@ -167,7 +167,7 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/merchant-baby-supplies.jpg"
             alt="A smiling merchant sells diapers and baby supplies for Bitcoin at her shop in Matangi, Kenya"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
@@ -184,10 +184,10 @@ export default function BitcoinBabiesCircularEconomyKenya() {
         <img
           src="/assets/blog/bitcoin-babies-kenya/save-25-percent-essentials-flyer.jpg"
           alt="Flyer at a Matangi shop offering 25% off essentials like bread, fruit, milk, medicine, and diapers when paying with Bitcoin"
-          className="rounded-xl shadow-lg w-full h-auto sm:max-w-md mx-auto"
+          className="rounded-3xl w-full h-auto sm:max-w-md mx-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           Bitcoin discounts on essentials at a participating merchant.
         </figcaption>
       </figure>
@@ -208,7 +208,7 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/bitcoin-accepted-mural.jpg"
             alt="Hand-painted Bitcoin Accepted Here mural on a shop door in Matangi, Kenya"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
@@ -216,7 +216,7 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/salon-bitcoin-accepted.jpg"
             alt="A salon in Matangi, Kenya with Bitcoin Accepted painted on its blue storefront doors"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
@@ -224,7 +224,7 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/bitcoin-preferred-payment-poster.jpg"
             alt="Payment poster at a Matangi shop listing a Blink Lightning address and Machankura number alongside M-Pesa, stating Bitcoin is our preferred option"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
@@ -232,7 +232,7 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/wakari-grocery-poster.jpg"
             alt="Wakari Grocery payment poster in Matangi, Kenya showing a Lightning address QR code next to M-Pesa payment options"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
@@ -248,7 +248,7 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/mk-paying-bitcoin-lightning.jpg"
             alt="M.K. Fain smiling while paying for a Coca-Cola with a Bitcoin Lightning wallet at a shop in Matangi, Kenya"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
@@ -256,12 +256,12 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           <img
             src="/assets/blog/bitcoin-babies-kenya/mk-dan-alex-matangi.jpg"
             alt="M.K. Fain, Dan of Bitcoin Babies, and Alex Gleason giving thumbs up in Matangi, Kenya"
-            className="rounded-xl shadow-lg w-full h-full object-cover"
+            className="rounded-3xl w-full h-full object-cover"
             loading="lazy"
           />
         </figure>
       </div>
-      <p className="not-prose text-center text-sm text-gray-500 -mt-4 mb-8">
+      <p className="not-prose text-center text-sm text-soap-ink/80 -mt-4 mb-8">
         Left: paying for a Coke over Lightning. Right: with Dan from Bitcoin
         Babies in Matangi.
       </p>
@@ -300,17 +300,17 @@ export default function BitcoinBabiesCircularEconomyKenya() {
           href="https://agora.spot/bitcoinbabies/bitcoin-babies-the-sovereign-mother"
           target="_blank"
           rel="noopener noreferrer"
-          className="group block overflow-hidden rounded-xl border border-border/70 bg-card no-underline shadow-sm transition-all hover:shadow-lg motion-safe:hover:-translate-y-0.5"
+          className="group block overflow-hidden rounded-3xl border border-border/70 bg-card no-underline transition-all motion-safe:hover:-translate-y-0.5"
         >
           {/* Campaign cover, as it appears on Agora */}
-          <div className="relative w-full bg-gradient-to-br from-orange-500/15 via-orange-500/5 to-secondary">
+          <div className="relative w-full bg-soap-yellow/25">
             <img
               src="/assets/blog/bitcoin-babies-kenya/agora-campaign-banner.jpg"
               alt="The Bitcoin Babies team and mothers posing in front of The Sovereign Mother campaign banner"
               className="w-full h-auto"
               loading="lazy"
             />
-            <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+            <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
               <span>🇰🇪</span>
               <span>Kenya</span>
             </div>
@@ -350,13 +350,13 @@ export default function BitcoinBabiesCircularEconomyKenya() {
               <img
                 src="/assets/blog/bitcoin-babies-kenya/agora-campaign-qr.png"
                 alt="QR code linking to the Bitcoin Babies campaign on Agora"
-                className="h-32 w-32 rounded-lg border border-border/60 bg-white p-1.5"
+                className="h-32 w-32 rounded-2xl border border-border/60 bg-white p-1.5"
                 loading="lazy"
               />
               <span className="text-center text-xs text-muted-foreground">
                 Scan to donate
               </span>
-              <span className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF6A00] px-4 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#e55f00]">
+              <span className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FF6A00] px-4 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#e55f00]">
                 Donate on Agora
                 <ExternalLink className="h-4 w-4" />
               </span>

@@ -41,16 +41,16 @@ export default function AnnouncingTreasures() {
 
       {/* Problem/Solution section with visual cards */}
       <div className="not-prose my-12">
-        <h2 className="text-3xl font-bold text-gray-900 mb-8">Geocaching is Overdue for an Update</h2>
+        <h2 className="text-3xl font-bold text-soap-ink mb-8">Geocaching is Overdue for an Update</h2>
         <div className="grid md:grid-cols-2 gap-8 mb-8">
-          <Card className="border-red-200 bg-red-50/50">
+          <Card className="border-border bg-soap-yellow/25">
             <CardHeader>
               <CardTitle className="text-red-800 flex items-center">
                 <Shield className="w-5 h-5 mr-2" />
                 The Problem with Centralized Platforms
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-2">
                 <li>• Pay-to-play paywalls restrict access</li>
                 <li>• Premium-only caches create inequality</li>
@@ -61,14 +61,14 @@ export default function AnnouncingTreasures() {
             </CardContent>
           </Card>
 
-          <Card className="border-emerald-200 bg-emerald-50/50">
+          <Card className="border-border bg-soap-lime/25">
             <CardHeader>
               <CardTitle className="text-emerald-800 flex items-center">
                 <Globe className="w-5 h-5 mr-2" />
                 The Decentralized Solution
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-2">
                 <li>• Open protocol enables innovation</li>
                 <li>• Community-driven development</li>
@@ -81,19 +81,19 @@ export default function AnnouncingTreasures() {
         </div>
       </div>
 
-      <hr className="my-12 border-t border-gray-300" />
+      <hr className="my-12 border-t border-border" />
 
       <div className="not-prose mb-12 text-center">
         <div className="mb-6">
-          <Badge variant="secondary" className="mb-4 bg-emerald-50 text-emerald-700 border-emerald-200">
+          <Badge variant="secondary" className="mb-4 bg-soap-lime/25 text-emerald-700 border-border">
             <Zap className="w-3 h-3 mr-1" />
             Now Live
           </Badge>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-soap-ink mb-4">
             The Future of Geocaching is
             <span className="text-emerald-600"> Decentralized</span>
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+          </h2>
+          <p className="text-xl text-soap-ink/80 max-w-3xl mx-auto mb-8">
             Join the world's first decentralized geocaching platform built on Nostr. Hide treasures, explore the world, and connect with adventurers worldwide—all without paywalls or platform lock-in.
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function AnnouncingTreasures() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
           <Button
             size="lg"
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 text-lg"
+            className="bg-soap-ink hover:bg-soap-ink text-white px-8 py-3 text-lg"
             asChild
           >
             <a href="https://treasures.to/" target="_blank" rel="noopener noreferrer">
@@ -113,7 +113,7 @@ export default function AnnouncingTreasures() {
           <Button
             variant="outline"
             size="lg"
-            className="border-emerald-600 text-emerald-700 hover:bg-emerald-50 px-8 py-3 text-lg"
+            className="border-emerald-600 text-emerald-700 hover:bg-soap-yellow px-8 py-3 text-lg"
             asChild
           >
             <a href="https://gitlab.com/chad.curtis/treasures" target="_blank" rel="noopener noreferrer">
@@ -129,20 +129,20 @@ export default function AnnouncingTreasures() {
 
       {/* Features showcase with screenshots */}
       <div className="not-prose my-12">
-        <h3 className="text-2xl font-bold text-gray-900 mb-8">Core Geocaching Features</h3>
+        <h3 className="text-2xl font-bold text-soap-ink mb-8">Core Geocaching Features</h3>
 
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           {/* Explore treasures feature */}
           <div className="order-2 lg:order-1">
-            <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-8">
+            <div className="rounded-2xl p-8 bg-soap-lime/25">
               <h4 className="text-xl font-semibold text-emerald-900 mb-4 flex items-center">
                 <MapPin className="w-5 h-5 mr-2" />
                 Discover & Explore Treasures
               </h4>
-              <p className="text-gray-700 mb-6">
+              <p className="text-soap-ink mb-6">
                 Find geocaches hidden by other users around the world with our intuitive list and map views. Search by location, difficulty, or browse nearby treasures to start your adventure.
               </p>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soap-ink">
                 <li>• Interactive map with custom markers</li>
                 <li>• Search by location or geocache name</li>
                 <li>• Filter by difficulty and terrain</li>
@@ -155,7 +155,7 @@ export default function AnnouncingTreasures() {
               <img
                 src="/assets/blog/announcing-treasures/treasures-explore.png"
                 alt="Treasures Explore Screen"
-                className="w-full h-auto rounded-2xl shadow-xl"
+                className="w-full h-auto rounded-2xl"
               />
             </div>
           </div>
@@ -168,20 +168,20 @@ export default function AnnouncingTreasures() {
               <img
                 src="/assets/blog/announcing-treasures/treasures-map.png"
                 alt="Treasures Interactive Map"
-                className="w-full h-auto rounded-2xl shadow-xl"
+                className="w-full h-auto rounded-2xl"
               />
             </div>
           </div>
           <div>
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8">
-              <h4 className="text-xl font-semibold text-blue-900 mb-4 flex items-center">
+            <div className="rounded-2xl p-8 bg-soap-mist">
+              <h4 className="text-xl font-semibold text-soap-line mb-4 flex items-center">
                 <Globe className="w-5 h-5 mr-2" />
                 Interactive Map Experience
               </h4>
-              <p className="text-gray-700 mb-6">
+              <p className="text-soap-ink mb-6">
                 Navigate the world of geocaching with our beautiful interactive map. View cache details, get directions, and explore new areas to find your next adventure.
               </p>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soap-ink">
                 <li>• Real-time treasure map visualization</li>
                 <li>• Detailed cache previews and info</li>
                 <li>• Location-based search functionality</li>
@@ -194,15 +194,15 @@ export default function AnnouncingTreasures() {
         <div className="grid lg:grid-cols-2 gap-12 mb-8">
           {/* Profile and logging feature */}
           <div className="order-2 lg:order-1">
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8">
+            <div className="rounded-2xl p-8 bg-soap-mist">
               <h4 className="text-xl font-semibold text-purple-900 mb-4 flex items-center">
                 <Users className="w-5 h-5 mr-2" />
                 Profile & Adventure Logging
               </h4>
-              <p className="text-gray-700 mb-6">
+              <p className="text-soap-ink mb-6">
                 Track your geocaching journey with detailed profiles and adventure logs. Record your finds, create caches, and connect with the global treasure hunting community.
               </p>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soap-ink">
                 <li>• Personal geocaching profile</li>
                 <li>• Find and DNF logging system</li>
                 <li>• QR code verification for authenticity</li>
@@ -215,7 +215,7 @@ export default function AnnouncingTreasures() {
               <img
                 src="/assets/blog/announcing-treasures/treasures-profile.png"
                 alt="Treasures User Profile"
-                className="w-full h-auto rounded-2xl shadow-xl"
+                className="w-full h-auto rounded-2xl"
               />
             </div>
           </div>
@@ -256,76 +256,76 @@ export default function AnnouncingTreasures() {
 
       {/* Decentralized benefits section */}
       <div className="not-prose my-12">
-        <h3 className="text-2xl font-bold text-gray-900 mb-8">Decentralized & Open Architecture</h3>
+        <h3 className="text-2xl font-bold text-soap-ink mb-8">Decentralized & Open Architecture</h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-emerald-100/50">
+          <Card className="border-border bg-soap-lime/25">
             <CardHeader>
               <CardTitle className="text-emerald-800 text-lg flex items-center">
                 <Globe className="w-5 h-5 mr-2" />
                 Nostr Protocol
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Built on decentralized network with no central authority or censorship
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
-              <CardTitle className="text-blue-800 text-lg flex items-center">
+              <CardTitle className="text-soap-line text-lg flex items-center">
                 <Shield className="w-5 h-5 mr-2" />
                 True Data Ownership
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Your geocaching data belongs to you, never locked in to any platform
             </CardContent>
           </Card>
 
-          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
               <CardTitle className="text-purple-800 text-lg flex items-center">
                 <Users className="w-5 h-5 mr-2" />
                 Open Source
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Fully open-source under AGPL v3 license for community development
             </CardContent>
           </Card>
 
-          <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50">
+          <Card className="border-border bg-soap-yellow/25">
             <CardHeader>
               <CardTitle className="text-orange-800 text-lg flex items-center">
                 <Zap className="w-5 h-5 mr-2" />
                 No Registration Barriers
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Login with Nostr keypair, no personal data required
             </CardContent>
           </Card>
 
-          <Card className="border-green-200 bg-gradient-to-br from-green-50 to-green-100/50">
+          <Card className="border-border bg-soap-lime/25">
             <CardHeader>
               <CardTitle className="text-green-800 text-lg flex items-center">
                 <MapPin className="w-5 h-5 mr-2" />
                 Fully Free
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               All features available without subscription fees or premium tiers
             </CardContent>
           </Card>
 
-          <Card className="border-indigo-200 bg-gradient-to-br from-indigo-50 to-indigo-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
-              <CardTitle className="text-indigo-800 text-lg flex items-center">
+              <CardTitle className="text-soap-line text-lg flex items-center">
                 <Smartphone className="w-5 h-5 mr-2" />
                 Cross-Platform
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Works on any device with modern web browser support
             </CardContent>
           </Card>
@@ -340,7 +340,7 @@ export default function AnnouncingTreasures() {
 
       {/* Treasures CTA */}
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-emerald-600 to-emerald-800 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-soap-ink">
           <h2 className="text-4xl font-bold text-white mb-6">Start Your Adventure Today</h2>
           <p className="text-xl text-emerald-100 mb-8 max-w-3xl mx-auto">
             Ready to experience the future of geocaching? Join the decentralized treasure hunting revolution and discover hidden treasures around the world—completely free, forever.
@@ -349,7 +349,7 @@ export default function AnnouncingTreasures() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
             <Button
               size="lg"
-              className="bg-white text-emerald-700 hover:bg-emerald-50 px-8 py-4 text-lg font-semibold"
+              className="bg-white text-emerald-700 hover:bg-soap-yellow px-8 py-4 text-lg font-semibold"
               asChild
             >
               <a href="https://treasures.to/" target="_blank" rel="noopener noreferrer">

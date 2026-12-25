@@ -69,7 +69,7 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Lock className="h-6 w-6 text-orange-500" />
+        <Lock className="h-6 w-6 text-orange-700" />
         Do You Own Your Code With Goose?
       </h2>
 
@@ -82,7 +82,7 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Unlock className="h-6 w-6 text-green-500" />
+        <Unlock className="h-6 w-6 text-green-700" />
         Goose and Shakespeare: Two Solid Open Source Choices
       </h2>
 
@@ -95,7 +95,7 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <DollarSign className="h-6 w-6 text-yellow-500" />
+        <DollarSign className="h-6 w-6 text-yellow-700" />
         Shakespeare vs Goose: Pricing
       </h2>
 
@@ -108,50 +108,50 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Bitcoin className="h-6 w-6 text-orange-500" />
+        <Bitcoin className="h-6 w-6 text-orange-700" />
         Shakespeare vs Goose: Payment Options
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <Terminal className="h-5 w-5 text-gray-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <Terminal className="h-5 w-5 text-soap-ink/80" />
                   Goose
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Free to use (tool itself)
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Pay AI providers directly
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Wide payment flexibility via providers
                   </li>
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-700" />
                   Shakespeare
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Card payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Pay-per-use credits
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bitcoin payments
                   </li>
                 </ul>
@@ -166,7 +166,7 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Code className="h-6 w-6 text-purple-500" />
+        <Code className="h-6 w-6 text-purple-700" />
         Shakespeare vs Goose: AI Choice
       </h2>
 
@@ -175,7 +175,7 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Server className="h-6 w-6 text-blue-500" />
+        <Server className="h-6 w-6 text-soap-line" />
         Shakespeare vs Goose: Local LLM Support
       </h2>
 
@@ -188,15 +188,15 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <Server className="h-6 w-6 text-blue-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <Server className="h-6 w-6 text-soap-line" />
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Why Use a Local AI Model?
               </h3>
             </div>
-            <p className="text-gray-700 m-0">
+            <p className="text-soap-ink m-0">
               If you're wondering why someone would want to vibe code using a local model, in short, they offer far more privacy, more customization, and an end to recurring costs.
             </p>
           </CardContent>
@@ -204,7 +204,7 @@ export default function ShakespeareVsGoose() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Download className="h-6 w-6 text-green-500" />
+        <Download className="h-6 w-6 text-green-700" />
         Shakespeare vs Goose: Import and Export Existing Projects
       </h2>
 
@@ -218,12 +218,12 @@ export default function ShakespeareVsGoose() {
 
       <div className="not-prose my-8">
         <p className="text-sm text-muted-foreground mb-4">
-          If you need help setting up GitHub with Shakespeare and have never used it before, take a few minutes with this handy guide: <Link to="/blog/shakespeare-version-control" className="text-azure hover:text-azure-600 underline">A Non-Technical Guide to Setting Up GitHub To Back Up Your Projects in Shakespeare</Link>
+          If you need help setting up GitHub with Shakespeare and have never used it before, take a few minutes with this handy guide: <Link to="/blog/shakespeare-version-control" className="text-soap-line hover:text-soap-line underline">A Non-Technical Guide to Setting Up GitHub To Back Up Your Projects in Shakespeare</Link>
         </p>
       </div>
 
       <h2 className="flex items-center gap-2">
-        <GitBranch className="h-6 w-6 text-indigo-500" />
+        <GitBranch className="h-6 w-6 text-soap-line" />
         Shakespeare vs Goose: Git Integration
       </h2>
 
@@ -236,15 +236,15 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <Terminal className="h-6 w-6 text-yellow-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Note to Non-Technical Vibe Coders
               </h3>
             </div>
-            <p className="text-gray-700 m-0">
+            <p className="text-soap-ink m-0">
               Setting up GitHub for backups with both Goose and Shakespeare will be confusing to those who are completely unfamiliar. Goose leans toward a more complicated setup with GitHub requiring you enter both an access token and command; while this appears to be a mere few steps, non-technical users may get confused here.
             </p>
           </CardContent>
@@ -252,7 +252,7 @@ export default function ShakespeareVsGoose() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Rocket className="h-6 w-6 text-orange-500" />
+        <Rocket className="h-6 w-6 text-orange-700" />
         Shakespeare vs Goose: Deployment Options
       </h2>
 
@@ -261,26 +261,26 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <Rocket className="h-6 w-6 text-green-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Shakespeare Deployment Options
               </h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">nsite</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Shakespeare Deploy</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Netlify</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Vercel</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Cloudflare</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Deno Deploy</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">GitHub Pages</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">GitLab Pages</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Custom Provider</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">nsite</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Shakespeare Deploy</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Netlify</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Vercel</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Cloudflare</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Deno Deploy</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">GitHub Pages</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">GitLab Pages</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Custom Provider</Badge>
             </div>
-            <p className="text-gray-700 mt-4 mb-0">
+            <p className="text-soap-ink mt-4 mb-0">
               Shakespeare is better suited for beginners who just want to get their projects online quickly. Goose is better for technical users who want to customize every aspect of their deployment process.
             </p>
           </CardContent>
@@ -288,7 +288,7 @@ export default function ShakespeareVsGoose() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Globe className="h-6 w-6 text-purple-500" />
+        <Globe className="h-6 w-6 text-purple-700" />
         Shakespeare vs Goose: Nostr Support
       </h2>
 
@@ -301,7 +301,7 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <EyeOff className="h-6 w-6 text-green-500" />
+        <EyeOff className="h-6 w-6 text-green-700" />
         Shakespeare vs Goose: Project Privacy
       </h2>
 
@@ -310,37 +310,37 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Terminal className="h-6 w-6 text-gray-600" />
+        <Terminal className="h-6 w-6 text-soap-ink/80" />
         Who Should Choose Goose?
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-gray-200">
+        <Card className="border-border">
           <CardContent className="p-6">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Choose Goose if you:</h3>
-            <ul className="space-y-2 text-gray-600">
+            <h3 className="text-xl font-bold text-soap-ink mb-4">Choose Goose if you:</h3>
+            <ul className="space-y-2 text-soap-ink/80">
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Are comfortable with technical tools and setup
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Want maximum control over every aspect of your projects
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Don't mind handling configuration and setup yourself
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Value having the most powerful and flexible options
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Are already familiar with development concepts
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Want to run AI completely locally for maximum privacy
               </li>
             </ul>
@@ -354,32 +354,32 @@ export default function ShakespeareVsGoose() {
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Choose Shakespeare if you:</h3>
-            <ul className="space-y-2 text-gray-600">
+            <h3 className="text-xl font-bold text-soap-ink mb-4">Choose Shakespeare if you:</h3>
+            <ul className="space-y-2 text-soap-ink/80">
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Want an easy-to-use, guided experience
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Are new to coding or AI-assisted development or have no knowledge of coding at all
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Prefer tools that handle technical setup for you
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Value accessibility and user-friendliness
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Want to get started quickly without technical hurdles
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                <CheckCircle className="h-4 w-4 text-green-700 flex-shrink-0" />
                 Still care about privacy and open source principles
               </li>
             </ul>
@@ -388,7 +388,7 @@ export default function ShakespeareVsGoose() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Shield className="h-6 w-6 text-blue-500" />
+        <Shield className="h-6 w-6 text-soap-line" />
         The Bottom Line
       </h2>
 
@@ -405,12 +405,12 @@ export default function ShakespeareVsGoose() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <Zap className="h-12 w-12 text-purple-600" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to try Shakespeare?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -420,7 +420,7 @@ export default function ShakespeareVsGoose() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Try Shakespeare
@@ -444,12 +444,12 @@ export default function ShakespeareVsGoose() {
       <h2>Related Reading</h2>
 
       <ul>
-        <li><Link to="/blog/shakespeare-vs-lovable" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Lovable</Link></li>
-        <li><Link to="/blog/shakespeare-vs-replit" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Replit</Link></li>
-        <li><Link to="/blog/our-stance-on-ai" className="text-azure hover:text-azure-600 underline">Really Open AI</Link></li>
-        <li><Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">Free Software: Free Societies</Link></li>
-        <li><Link to="/blog/build-without-coding" className="text-azure hover:text-azure-600 underline">Build Anything Without Coding: AI's Revolution is For Everyone</Link></li>
-        <li><Link to="/blog/shakespeare-local-ai-model" className="text-azure hover:text-azure-600 underline">How to Use a Local AI Model with Shakespeare</Link></li>
+        <li><Link to="/blog/shakespeare-vs-lovable" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Lovable</Link></li>
+        <li><Link to="/blog/shakespeare-vs-replit" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Replit</Link></li>
+        <li><Link to="/blog/our-stance-on-ai" className="text-soap-line hover:text-soap-line underline">Really Open AI</Link></li>
+        <li><Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">Free Software: Free Societies</Link></li>
+        <li><Link to="/blog/build-without-coding" className="text-soap-line hover:text-soap-line underline">Build Anything Without Coding: AI's Revolution is For Everyone</Link></li>
+        <li><Link to="/blog/shakespeare-local-ai-model" className="text-soap-line hover:text-soap-line underline">How to Use a Local AI Model with Shakespeare</Link></li>
       </ul>
     </article>
   );

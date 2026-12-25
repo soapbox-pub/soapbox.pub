@@ -146,7 +146,7 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
             <img
               src="/assets/icons/zapstore.png"
               alt=""
-              className="mr-2 h-5 w-5 rounded"
+              className="mr-2 h-5 w-5 rounded-lg"
             />
             Get on Zap Store
           </a>
@@ -213,7 +213,7 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
         Soapbox shut down our company Signal and moved all internal chat to
         Armada, and we run a{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/armada"
+          href="https://gitworkshop.dev/soapbox.pub/armada"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -227,7 +227,7 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
         <img
           src="/assets/blog/armada-open-source-encrypted-discord-alternative/desktop-dark.webp"
           alt="Armada desktop app, an open source encrypted Discord alternative, showing channels, threads, a voice message, bots, and member roles in dark theme"
-          className="w-full rounded-lg border"
+          className="w-full rounded-2xl border"
         />
         <figcaption>
           An encrypted community in Armada on desktop: channels, threads,
@@ -302,17 +302,17 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
           <img
             src="/assets/blog/armada-open-source-encrypted-discord-alternative/mobile-create-community.webp"
             alt="Create encrypted community screen in Armada, a decentralized encrypted chat app that signs you up without email or phone number"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
           <img
             src="/assets/blog/armada-open-source-encrypted-discord-alternative/mobile-community-relays.webp"
             alt="Armada community settings showing channels and the multiple independent relays an encrypted community runs on"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
           <img
             src="/assets/blog/armada-open-source-encrypted-discord-alternative/mobile-invite.webp"
             alt="Inviting people to an encrypted Armada community with a shareable invite link on Android"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
         </div>
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -439,7 +439,7 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
         <img
           src="/assets/blog/armada-open-source-encrypted-discord-alternative/desktop-light.webp"
           alt="Armada light theme showing an encrypted community channel with custom emoji picker, GIFs, reactions, and threaded replies"
-          className="w-full rounded-lg border"
+          className="w-full rounded-2xl border"
         />
         <figcaption>
           The same community in light theme, with the custom emoji picker
@@ -510,7 +510,7 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
         conveniences are still catching up, so expect occasional rough
         edges. Being this early has an upside: the{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/armada/-/blob/main/CHANGELOG.md"
+          href="https://gitworkshop.dev/soapbox.pub/armada/tree/main/CHANGELOG.md"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -530,17 +530,17 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
           <img
             src="/assets/blog/armada-open-source-encrypted-discord-alternative/mobile-voice-video.webp"
             alt="Voice chat and video calls in the Armada Android app, an encrypted Discord alternative"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
           <img
             src="/assets/blog/armada-open-source-encrypted-discord-alternative/mobile-gif-emoji.webp"
             alt="GIF keyboard and custom emoji in the Armada mobile app"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
           <img
             src="/assets/blog/armada-open-source-encrypted-discord-alternative/mobile-bots-commands.webp"
             alt="Slash commands and bots in Armada, like Discord bots but on an open protocol"
-            className="w-full rounded-lg border"
+            className="w-full rounded-2xl border"
           />
         </div>
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -632,7 +632,7 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="border border-[#ec4899]/50 bg-gradient-to-br from-[#181021] to-[#100b15] transition-shadow hover:shadow-lg hover:shadow-[#ec4899]/20">
+          <Card className="border border-[#ec4899]/50 transition-shadow">
             <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
               <MessagesSquare className="w-8 h-8 shrink-0 text-[#ec4899]" />
               <div>
@@ -677,18 +677,18 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
             <img
               src="/assets/icons/zapstore.png"
               alt=""
-              className="mr-2 h-5 w-5 rounded"
+              className="mr-2 h-5 w-5 rounded-lg"
             />
             Get on Zap Store
           </a>
         </Button>
       </div>
 
-      <div className="not-prose my-10 rounded-xl border border-pink-200 bg-gradient-to-br from-pink-50 to-cyan-50 p-6">
-        <h3 className="text-xl font-bold mb-1 text-gray-900">
+      <div className="not-prose my-10 rounded-3xl border border-border p-6 bg-soap-pink/15">
+        <h3 className="text-xl font-bold mb-1 text-soap-ink">
           Get notified when Armada comes to iOS
         </h3>
-        <p className="text-sm text-gray-600 mb-4">
+        <p className="text-sm text-soap-ink/80 mb-4">
           There is no iPhone app yet. Drop your email and we will tell you the
           day it ships.
         </p>

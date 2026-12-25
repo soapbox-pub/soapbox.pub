@@ -1,4 +1,4 @@
-import React from 'react';
+import { cn } from '@/lib/utils';
 
 interface YouTubeEmbedProps {
   src: string;
@@ -6,13 +6,15 @@ interface YouTubeEmbedProps {
   className?: string;
 }
 
-export function YouTubeEmbed({ src, title, className = "" }: YouTubeEmbedProps) {
+export function YouTubeEmbed({ src, title, className }: YouTubeEmbedProps) {
   return (
-    <div className={`relative w-full aspect-video mb-8 ${className}`}>
+    <div className={cn('relative mb-8 aspect-video w-full overflow-hidden rounded-[1.25rem] bg-soap-ink sm:rounded-[1.75rem]', className)}>
       <iframe
         src={src}
         title={title}
-        className="absolute inset-0 w-full h-full rounded-lg"
+        loading="lazy"
+        // In blog posts, .prose gives iframes margins of their own.
+        className="absolute inset-0 !m-0 h-full w-full"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
       />

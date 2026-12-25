@@ -50,7 +50,7 @@ export default function LoomlyZapierNostrBridge() {
       <img
         src="/assets/blog/loomly-zapier-nostr-bridge/step-1.png"
         alt="Set a trigger for when a post in a custom channel requires manual publishing in Loomly"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <h3>Step 2: Loomly Post Conversion</h3>
@@ -64,7 +64,7 @@ export default function LoomlyZapierNostrBridge() {
       <img
         src="/assets/blog/loomly-zapier-nostr-bridge/step-2.png"
         alt="How to configure the Zapier code block to convert Loomly post data to Nostr format"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <p>Note: you could probably use this same workflow to any publishing tool that has a Zapier integration! We discuss Loomly here because it's what our team uses, however we encourage the community to explore what other tools work with this system!</p>
@@ -77,7 +77,7 @@ export default function LoomlyZapierNostrBridge() {
       <img
         src="/assets/blog/loomly-zapier-nostr-bridge/step-3.png"
         alt="Signing the event with your Nostr private key (nsec) in Zapier"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <h3>Step 4: Nostr Event Publishing to Relays</h3>
@@ -86,7 +86,7 @@ export default function LoomlyZapierNostrBridge() {
       <img
         src="/assets/blog/loomly-zapier-nostr-bridge/step-4.png"
         alt="Publishing the signed Nostr event to relays using Alby's API in Zapier"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <p>The final two code snippets are not specific to Loomly, and could actually be used to publish Nostr events in response to any trigger. We encourage the community to take this code and expand on it for their own needs!</p>
@@ -101,7 +101,7 @@ export default function LoomlyZapierNostrBridge() {
       <img
         src="/assets/blog/loomly-zapier-nostr-bridge/loomly-to-nostr-example.png"
         alt="Zapier Workflow Configuration"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <h2>Security Considerations 🚨</h2>
@@ -132,15 +132,15 @@ export default function LoomlyZapierNostrBridge() {
 
       <p>If you implement this solution or build upon it, we'd love to hear about your experience. The Nostr ecosystem grows stronger when we share practical solutions to real problems.</p>
 
-      <div className="bg-blue-50 border border-blue-200 p-6 rounded-lg my-8 flex flex-col items-center text-center">
-        <h3 className="text-blue-800 mt-0">Get Involved</h3>
-        <p className="text-blue-700 mb-0">Have questions about implementing this bridge? Want to contribute improvements?</p>
+      <div className="bg-soap-mist border border-border p-6 rounded-2xl my-8 flex flex-col items-center text-center">
+        <h3 className="text-soap-line mt-0">Get Involved</h3>
+        <p className="text-soap-line mb-0">Have questions about implementing this bridge? Want to contribute improvements?</p>
         <p><strong>Join the conversation on Nostr!</strong></p>
         <a
           href="https://ditto.pub/@soapbox@ditto.pub"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center px-4 py-4 text-sm font-medium text-white bg-blue-600 rounded-lg shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          className="inline-flex items-center px-4 py-4 text-sm font-medium text-white bg-soap-line rounded-2xl hover:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
         >
           Follow Soapbox on Nostr
         </a>

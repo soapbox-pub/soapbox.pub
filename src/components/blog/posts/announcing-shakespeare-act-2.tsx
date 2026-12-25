@@ -53,7 +53,7 @@ function FeaturedAppsSection() {
       <div className="not-prose my-8">
         <div className="text-center py-12">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading showcase apps...</p>
+          <p className="text-soap-ink/80">Loading showcase apps...</p>
         </div>
       </div>
     );
@@ -63,11 +63,11 @@ function FeaturedAppsSection() {
     return (
       <div className="not-prose my-8">
         <div className="text-center py-12">
-          <p className="text-gray-600 mb-6">
+          <p className="text-soap-ink/80 mb-6">
             Be the first to build something amazing with Shakespeare and submit it to our showcase!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white" asChild>
+            <Button size="lg" className="text-white bg-[#6b41cf]" asChild>
               <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                 Start Building
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -105,12 +105,12 @@ function FeaturedAppsSection() {
           const colors = getTagColor(app.appTags);
 
           return (
-            <Card key={app.pubkey + app.created_at} className={`group hover:shadow-xl transition-all duration-300 border-2 hover:${colors.border}`}>
+            <Card key={app.pubkey + app.created_at} className={`group border-2 hover:${colors.border}`}>
               <div className="relative overflow-hidden rounded-t-lg">
                 <img
                   src={app.screenshotUrl}
                   alt={`${app.appName} screenshot`}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-48 object-cover transition-transform duration-300"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.src = '/assets/images/default-app-screenshot.png';
@@ -118,7 +118,7 @@ function FeaturedAppsSection() {
                 />
                 <div className="absolute top-3 left-3">
                   {app.isFeatured && (
-                    <Badge className="bg-yellow-500 text-yellow-50">
+                    <Badge className="bg-[#c93d10] text-yellow-50">
                       <Star className="w-3 h-3 mr-1" />
                       Featured
                     </Badge>
@@ -127,7 +127,7 @@ function FeaturedAppsSection() {
               </div>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                  <div className="w-10 h-10 rounded-2xl overflow-hidden bg-soap-mist flex-shrink-0">
                     <img
                       src={app.appIconUrl}
                       alt={`${app.appName} icon`}
@@ -138,11 +138,11 @@ function FeaturedAppsSection() {
                       }}
                     />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900">
+                  <h3 className="text-xl font-bold text-soap-ink">
                     {app.appName.length > 20 ? `${app.appName.slice(0, 20)}...` : app.appName}
                   </h3>
                 </div>
-                <p className="text-gray-600 mb-4">
+                <p className="text-soap-ink/80 mb-4">
                   {app.description.length > 120 ? `${app.description.slice(0, 120)}...` : app.description}
                 </p>
                 <div className="flex gap-2">
@@ -170,10 +170,10 @@ function FeaturedAppsSection() {
       </div>
 
       <div className="text-center mt-8">
-        <p className="text-lg text-gray-600 mb-6">
+        <p className="text-lg text-soap-ink/80 mb-6">
           These are just a few examples. Shakespeare can build virtually any web application you can imagine.
         </p>
-        <Button size="lg" className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white" asChild>
+        <Button size="lg" className="text-white bg-[#6b41cf]" asChild>
           <a href="/showcase">
             View More in Showcase
             <ArrowRight className="ml-2 h-5 w-5" />
@@ -206,7 +206,7 @@ export default function AnnouncingShakespeareAct2() {
       </p>
 
       <p>
-        Shakespeare uses <a href="/tools#mkstack" className="text-blue-600 underline hover:text-blue-800">MKStack</a> under the hood to make sure all projects can work with the decentralized <a href="/blog/nostr101" className="text-blue-600 underline hover:text-blue-800">Nostr protocol</a> for total user freedom and censorship resistance.
+        Shakespeare uses <a href="/tools#mkstack" className="text-soap-line underline hover:text-soap-line">MKStack</a> under the hood to make sure all projects can work with the decentralized <a href="/blog/nostr101" className="text-soap-line underline hover:text-soap-line">Nostr protocol</a> for total user freedom and censorship resistance.
       </p>
 
       <h2>Act II: Total User Freedom</h2>
@@ -217,7 +217,7 @@ export default function AnnouncingShakespeareAct2() {
 
       <h3>AI Provider Choice</h3>
       <p>
-        Unlike other tools that lock you into their AI models, Shakespeare Act 2 supports <strong>any AI provider</strong>. Bring your own API keys for OpenAI, Anthropic, Routstr, PayPerQ, and more, run and connect to your own model locally, or use our pay-per-use Shakespeare AI services. Learn more about <a href="/blog/shakespeare-configuring-ai-providers" className="text-blue-600 underline hover:text-blue-800">configuring AI providers</a>, <a href="/blog/shakespeare-ai-model-selection" className="text-blue-600 underline hover:text-blue-800">choosing the right AI model</a>, and <a href="/blog/shakespeare-local-ai-model" className="text-blue-600 underline hover:text-blue-800">using local AI models</a> for your projects.
+        Unlike other tools that lock you into their AI models, Shakespeare Act 2 supports <strong>any AI provider</strong>. Bring your own API keys for OpenAI, Anthropic, Routstr, PayPerQ, and more, run and connect to your own model locally, or use our pay-per-use Shakespeare AI services. Learn more about <a href="/blog/shakespeare-configuring-ai-providers" className="text-soap-line underline hover:text-soap-line">configuring AI providers</a>, <a href="/blog/shakespeare-ai-model-selection" className="text-soap-line underline hover:text-soap-line">choosing the right AI model</a>, and <a href="/blog/shakespeare-local-ai-model" className="text-soap-line underline hover:text-soap-line">using local AI models</a> for your projects.
       </p>
 
       <div className="not-prose my-8">
@@ -235,14 +235,14 @@ export default function AnnouncingShakespeareAct2() {
 
       <div className="not-prose my-8">
         <div className="space-y-6">
-          <Card className="border-l-4 border-green-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-green-100 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">1</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">1</div>
                 <div>
                   <h4 className="font-semibold mb-2">Code Editor</h4>
                   <p className="text-sm text-muted-foreground mb-3">
-                    Complete control over your project files. Review and edit the code without leaving your web browser. See our guide on <a href="/blog/shakespeare-editing-code" className="text-blue-600 underline hover:text-blue-800">editing code in Shakespeare</a> for more details.
+                    Complete control over your project files. Review and edit the code without leaving your web browser. See our guide on <a href="/blog/shakespeare-editing-code" className="text-soap-line underline hover:text-soap-line">editing code in Shakespeare</a> for more details.
                   </p>
                   <div className="not-prose my-4">
                     <img
@@ -255,14 +255,14 @@ export default function AnnouncingShakespeareAct2() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-blue-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-blue-100 rounded-full p-2 text-blue-600 font-bold text-sm min-w-[2rem] text-center">2</div>
+                <div className="bg-soap-mist rounded-full p-2 text-soap-line font-bold text-sm min-w-[2rem] text-center">2</div>
                 <div>
                   <h4 className="font-semibold mb-2">Git Integration</h4>
                   <p className="text-sm text-muted-foreground mb-3">
-                    Use any Git provider you prefer. GitHub, GitLab, or custom providers. Import existing repositories, track changes, and push and pull updates wherever you want. Learn more about <a href="/blog/shakespeare-version-control" className="text-blue-600 underline hover:text-blue-800">using version control in Shakespeare</a>.
+                    Use any Git provider you prefer. GitHub, GitLab, or custom providers. Import existing repositories, track changes, and push and pull updates wherever you want. Learn more about <a href="/blog/shakespeare-version-control" className="text-soap-line underline hover:text-soap-line">using version control in Shakespeare</a>.
                   </p>
                   <div className="not-prose my-4">
                     <img
@@ -275,10 +275,10 @@ export default function AnnouncingShakespeareAct2() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-purple-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-purple-100 rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">3</div>
+                <div className="bg-soap-mist rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">3</div>
                 <div>
                   <h4 className="font-semibold mb-2">Preview and Building</h4>
                   <p className="text-sm text-muted-foreground mb-3">
@@ -295,14 +295,14 @@ export default function AnnouncingShakespeareAct2() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-orange-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-orange-100 rounded-full p-2 text-orange-600 font-bold text-sm min-w-[2rem] text-center">4</div>
+                <div className="bg-soap-yellow/25 rounded-full p-2 text-orange-600 font-bold text-sm min-w-[2rem] text-center">4</div>
                 <div>
                   <h4 className="font-semibold mb-2">Deploy and Export</h4>
                   <p className="text-sm text-muted-foreground mb-3">
-                    Use our built-in, free, deployment service or export your complete project and deploy anywhere you choose. No lock-in. No restrictions. No hosting costs. Check out our guide on <a href="/blog/shakespeare-deploying-sharing-projects" className="text-blue-600 underline hover:text-blue-800">deploying and sharing your Shakespeare projects</a>.
+                    Use our built-in, free, deployment service or export your complete project and deploy anywhere you choose. No lock-in. No restrictions. No hosting costs. Check out our guide on <a href="/blog/shakespeare-deploying-sharing-projects" className="text-soap-line underline hover:text-soap-line">deploying and sharing your Shakespeare projects</a>.
                   </p>
                   <div className="not-prose my-4">
                     <img
@@ -320,7 +320,7 @@ export default function AnnouncingShakespeareAct2() {
       <h2>Advancing Web Technology</h2>
 
         <p>
-          Shakespeare Act 2 achieves true user freedom through key technological advances that eliminate centralized services. All your project files are stored locally in your browser using <strong>IndexedDB with LightningFS</strong>, while <strong>isomorphic-git</strong> handles Git operations entirely client-side—including cloning, pushing, and pulling from any provider or even <strong>Nostr Git URLs</strong> (nostr://). This makes it easy to <a href="/blog/shakespeare-importing-existing-projects" className="text-blue-600 underline hover:text-blue-800">import existing projects</a> from any Git repository. Shakespeare connects directly to AI providers with no middleman, using a configurable HTTP proxy only when needed for CORS.
+          Shakespeare Act 2 achieves true user freedom through key technological advances that eliminate centralized services. All your project files are stored locally in your browser using <strong>IndexedDB with LightningFS</strong>, while <strong>isomorphic-git</strong> handles Git operations entirely client-side—including cloning, pushing, and pulling from any provider or even <strong>Nostr Git URLs</strong> (nostr://). This makes it easy to <a href="/blog/shakespeare-importing-existing-projects" className="text-soap-line underline hover:text-soap-line">import existing projects</a> from any Git repository. Shakespeare connects directly to AI providers with no middleman, using a configurable HTTP proxy only when needed for CORS.
         </p>
 
         <p>
@@ -343,117 +343,117 @@ export default function AnnouncingShakespeareAct2() {
 
       <div className="not-prose my-6">
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse border border-gray-300 text-sm">
+          <table className="w-full border-collapse border border-border text-sm">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="border border-gray-300 p-3 text-left">Feature</th>
-                <th className="border border-gray-300 p-3 text-left">Lovable</th>
-                <th className="border border-gray-300 p-3 text-left">Replit</th>
-                <th className="border border-gray-300 p-3 text-left">Cursor</th>
-                <th className="border border-gray-300 p-3 text-left">v0</th>
-                <th className="border border-gray-300 p-3 text-left">Base44</th>
-                <th className="border border-gray-300 p-3 text-left font-bold">🎭 Shakespeare</th>
+              <tr className="bg-soap-mist">
+                <th className="border border-border p-3 text-left">Feature</th>
+                <th className="border border-border p-3 text-left">Lovable</th>
+                <th className="border border-border p-3 text-left">Replit</th>
+                <th className="border border-border p-3 text-left">Cursor</th>
+                <th className="border border-border p-3 text-left">v0</th>
+                <th className="border border-border p-3 text-left">Base44</th>
+                <th className="border border-border p-3 text-left font-bold">🎭 Shakespeare</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Source Code</td>
-                <td className="border border-gray-300 p-3">Proprietary</td>
-                <td className="border border-gray-300 p-3">Proprietary</td>
-                <td className="border border-gray-300 p-3">Proprietary</td>
-                <td className="border border-gray-300 p-3">Proprietary</td>
-                <td className="border border-gray-300 p-3">Proprietary</td>
-                <td className="border border-gray-300 p-3 font-bold">🗽 Open source</td>
+                <td className="border border-border p-3 font-medium">Source Code</td>
+                <td className="border border-border p-3">Proprietary</td>
+                <td className="border border-border p-3">Proprietary</td>
+                <td className="border border-border p-3">Proprietary</td>
+                <td className="border border-border p-3">Proprietary</td>
+                <td className="border border-border p-3">Proprietary</td>
+                <td className="border border-border p-3 font-bold">🗽 Open source</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Pricing</td>
-                <td className="border border-gray-300 p-3">$20-200/month</td>
-                <td className="border border-gray-300 p-3">$25/month</td>
-                <td className="border border-gray-300 p-3">$20/month</td>
-                <td className="border border-gray-300 p-3">Free tier + usage</td>
-                <td className="border border-gray-300 p-3">Subscription</td>
-                <td className="border border-gray-300 p-3 font-bold">Pay-per-use or&nbsp;free</td>
+                <td className="border border-border p-3 font-medium">Pricing</td>
+                <td className="border border-border p-3">$20-200/month</td>
+                <td className="border border-border p-3">$25/month</td>
+                <td className="border border-border p-3">$20/month</td>
+                <td className="border border-border p-3">Free tier + usage</td>
+                <td className="border border-border p-3">Subscription</td>
+                <td className="border border-border p-3 font-bold">Pay-per-use or&nbsp;free</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Payment Options</td>
-                <td className="border border-gray-300 p-3">USD only</td>
-                <td className="border border-gray-300 p-3">USD only</td>
-                <td className="border border-gray-300 p-3">USD only</td>
-                <td className="border border-gray-300 p-3">USD only</td>
-                <td className="border border-gray-300 p-3">USD only</td>
-                <td className="border border-gray-300 p-3 font-bold">USD or Bitcoin</td>
+                <td className="border border-border p-3 font-medium">Payment Options</td>
+                <td className="border border-border p-3">USD only</td>
+                <td className="border border-border p-3">USD only</td>
+                <td className="border border-border p-3">USD only</td>
+                <td className="border border-border p-3">USD only</td>
+                <td className="border border-border p-3">USD only</td>
+                <td className="border border-border p-3 font-bold">USD or Bitcoin</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">AI Choice</td>
-                <td className="border border-gray-300 p-3">Limited selection</td>
-                <td className="border border-gray-300 p-3">Limited selection</td>
-                <td className="border border-gray-300 p-3">Large selection</td>
-                <td className="border border-gray-300 p-3">Limited selection</td>
-                <td className="border border-gray-300 p-3">Limited selection</td>
-                <td className="border border-gray-300 p-3 font-bold">🗽 Any Provider/model</td>
+                <td className="border border-border p-3 font-medium">AI Choice</td>
+                <td className="border border-border p-3">Limited selection</td>
+                <td className="border border-border p-3">Limited selection</td>
+                <td className="border border-border p-3">Large selection</td>
+                <td className="border border-border p-3">Limited selection</td>
+                <td className="border border-border p-3">Limited selection</td>
+                <td className="border border-border p-3 font-bold">🗽 Any Provider/model</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Local LLM Support</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3 font-bold">✅ Yes</td>
+                <td className="border border-border p-3 font-medium">Local LLM Support</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3 font-bold">✅ Yes</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Import Existing Projects</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">✅ Yes</td>
-                <td className="border border-gray-300 p-3">✅ Yes</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3 font-bold">✅ Yes</td>
+                <td className="border border-border p-3 font-medium">Import Existing Projects</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">✅ Yes</td>
+                <td className="border border-border p-3">✅ Yes</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3 font-bold">✅ Yes</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Project Export</td>
-                <td className="border border-gray-300 p-3">Limited</td>
-                <td className="border border-gray-300 p-3">✅ Yes</td>
-                <td className="border border-gray-300 p-3">✅ Yes</td>
-                <td className="border border-gray-300 p-3">Copy code</td>
-                <td className="border border-gray-300 p-3">Limited</td>
-                <td className="border border-gray-300 p-3 font-bold">✅ Yes</td>
+                <td className="border border-border p-3 font-medium">Project Export</td>
+                <td className="border border-border p-3">Limited</td>
+                <td className="border border-border p-3">✅ Yes</td>
+                <td className="border border-border p-3">✅ Yes</td>
+                <td className="border border-border p-3">Copy code</td>
+                <td className="border border-border p-3">Limited</td>
+                <td className="border border-border p-3 font-bold">✅ Yes</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Git Integration</td>
-                <td className="border border-gray-300 p-3">Github only</td>
-                <td className="border border-gray-300 p-3">✅ Yes</td>
-                <td className="border border-gray-300 p-3">✅ Yes</td>
-                <td className="border border-gray-300 p-3">Github only</td>
-                <td className="border border-gray-300 p-3">Basic Git</td>
-                <td className="border border-gray-300 p-3 font-bold">✅ Yes</td>
+                <td className="border border-border p-3 font-medium">Git Integration</td>
+                <td className="border border-border p-3">Github only</td>
+                <td className="border border-border p-3">✅ Yes</td>
+                <td className="border border-border p-3">✅ Yes</td>
+                <td className="border border-border p-3">Github only</td>
+                <td className="border border-border p-3">Basic Git</td>
+                <td className="border border-border p-3 font-bold">✅ Yes</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Deployment Options</td>
-                <td className="border border-gray-300 p-3">Paid</td>
-                <td className="border border-gray-300 p-3">Paid</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3 font-bold"> ✅ Free</td>
+                <td className="border border-border p-3 font-medium">Deployment Options</td>
+                <td className="border border-border p-3">Paid</td>
+                <td className="border border-border p-3">Paid</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3 font-bold"> ✅ Free</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Nostr Support</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3 font-bold">✅ Yes</td>
+                <td className="border border-border p-3 font-medium">Nostr Support</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3 font-bold">✅ Yes</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 p-3 font-medium">Project Privacy</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3">❌ No</td>
-                <td className="border border-gray-300 p-3 font-bold">✅ Private unless you share</td>
+                <td className="border border-border p-3 font-medium">Project Privacy</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3">❌ No</td>
+                <td className="border border-border p-3 font-bold">✅ Private unless you share</td>
               </tr>
             </tbody>
           </table>
@@ -461,9 +461,9 @@ export default function AnnouncingShakespeareAct2() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Try Shakespeare Act 2 Now
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -473,7 +473,7 @@ export default function AnnouncingShakespeareAct2() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Launch Shakespeare Act 2
@@ -483,7 +483,7 @@ export default function AnnouncingShakespeareAct2() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-purple-200 text-purple-700 hover:bg-purple-50"
+                className="border-border text-purple-700 hover:bg-soap-yellow"
               >
                 <a href="https://github.com/soapbox-pub/shakespeare" target="_blank" rel="noopener noreferrer">
                   View Source Code
@@ -496,7 +496,7 @@ export default function AnnouncingShakespeareAct2() {
 
       <div className="not-prose my-12">
         <div className="text-center mb-8">
-          <h3 className="text-2xl font-bold text-gray-900 mb-4">
+          <h3 className="text-2xl font-bold text-soap-ink mb-4">
             Want to learn more?
           </h3>
           <p className="text-lg text-muted-foreground">

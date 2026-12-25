@@ -33,14 +33,14 @@ export default function AnnouncingDitto2() {
   return (
     <article className="prose prose-lg max-w-none">
       {/* ── Press release header ── */}
-      <div className="not-prose text-center space-y-2 mb-10 pb-8 border-b border-gray-200">
-        <p className="text-sm font-semibold tracking-widest uppercase text-gray-500">
+      <div className="not-prose text-center space-y-2 mb-10 pb-8 border-b border-border">
+        <p className="text-sm font-semibold tracking-widest uppercase text-soap-ink/80">
           For Immediate Release
         </p>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-soap-ink/80">
           March 11, 2026 &middot; Houston, TX
         </p>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-soap-ink/80">
           Contact: M.K. Fain, CPO &middot;{' '}
           <a href="mailto:contact@soapbox.pub" className="text-violet-600 hover:underline">
             contact@soapbox.pub
@@ -76,7 +76,7 @@ export default function AnnouncingDitto2() {
           it's all here, and it's 100% free, open source, and yours to own.
         </p>
       </blockquote>
-      <p className="text-right text-gray-500 -mt-4">&mdash; M.K. Fain, CPO at Soapbox</p>
+      <p className="text-right text-soap-ink/80 -mt-4">&mdash; M.K. Fain, CPO at Soapbox</p>
 
       <h2>What's New in Ditto</h2>
 
@@ -165,7 +165,7 @@ export default function AnnouncingDitto2() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src="/assets/icons/zapstore.png" alt="" className="inline h-4 w-4 mr-0.5 -mt-0.5 rounded" />Zapstore
+          <img src="/assets/icons/zapstore.png" alt="" className="inline h-4 w-4 mr-0.5 -mt-0.5 rounded-lg" />Zapstore
         </a>
         , with iOS coming soon. Learn more at{' '}
         <a
@@ -192,9 +192,9 @@ export default function AnnouncingDitto2() {
       </p>
 
       {/* ── Boilerplate ── */}
-      <div className="not-prose mt-12 pt-8 border-t border-gray-200">
-        <h3 className="text-lg font-bold text-gray-900 mb-3">About Soapbox</h3>
-        <p className="text-gray-600 leading-relaxed">
+      <div className="not-prose mt-12 pt-8 border-t border-border">
+        <h3 className="text-lg font-bold text-soap-ink mb-3">About Soapbox</h3>
+        <p className="text-soap-ink/80 leading-relaxed">
           Soapbox creates open source software to empower communities, inspire
           creativity, and promote freedom. We believe copying is not theft, and
           that the best technology belongs to everyone. Learn more at{' '}
@@ -221,7 +221,7 @@ export default function AnnouncingDitto2() {
           <button
             key={i}
             onClick={() => openLightbox(shot.src, shot.alt)}
-            className="group rounded-lg overflow-hidden shadow-sm hover:shadow-lg ring-1 ring-gray-200 hover:ring-violet-300 transition-all cursor-zoom-in"
+            className="group rounded-2xl overflow-hidden ring-1 ring-gray-200 hover:ring-violet-300 transition-all cursor-zoom-in"
           >
             <img
               src={shot.src}
@@ -243,7 +243,7 @@ export default function AnnouncingDitto2() {
             <img
               src={lightbox.src}
               alt={lightbox.caption}
-              className="max-h-[85vh] w-auto rounded-lg shadow-2xl"
+              className="max-h-[85vh] w-auto rounded-2xl"
             />
             <p className="text-white/80 text-sm mt-3">
               {lightbox.caption}
@@ -252,7 +252,7 @@ export default function AnnouncingDitto2() {
         </div>
       )}
 
-      <p className="not-prose text-center text-gray-400 text-2xl mt-8">###</p>
+      <p className="not-prose text-center text-soap-ink/70 text-2xl mt-8">###</p>
     </article>
   );
 }

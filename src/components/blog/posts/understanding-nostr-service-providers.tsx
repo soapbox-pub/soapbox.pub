@@ -41,28 +41,28 @@ export default function UnderstandingNostrServiceProviders() {
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-8">
         <div className="flex flex-wrap gap-2 mb-4">
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className="bg-soap-mist text-soap-line">
             🔧 NSPs
           </Badge>
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className="bg-soap-mist text-purple-800">
             🤖 AI Services
           </Badge>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-soap-lime/25 text-green-800">
             🗽 Decentralized
           </Badge>
-          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+          <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800">
             🛠️ Developer Guide
           </Badge>
         </div>
       </div>
 
       <p className="text-xl leading-relaxed text-muted-foreground mb-8">
-        Nostr Service Providers (NSPs) represent a revolutionary approach to AI services, bringing the power of decentralization to artificial intelligence. Whether you're using <a href="/blog/announcing-shakespeare" className="text-blue-600 hover:underline">Shakespeare</a> to build websites or looking to create your own NSP, this guide will help you understand everything you need to know about this groundbreaking technology.
+        Nostr Service Providers (NSPs) represent a revolutionary approach to AI services, bringing the power of decentralization to artificial intelligence. Whether you're using <a href="/blog/announcing-shakespeare" className="text-soap-line hover:underline">Shakespeare</a> to build websites or looking to create your own NSP, this guide will help you understand everything you need to know about this groundbreaking technology.
       </p>
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-purple-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
               <h3 className="text-xl font-bold mb-4 text-purple-700">
                 🎭 Try Shakespeare with NSPs
@@ -72,7 +72,7 @@ export default function UnderstandingNostrServiceProviders() {
               </p>
               <Button
                 asChild
-                className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                className="w-full bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Visit shakespeare.diy →
@@ -81,9 +81,9 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
-              <h3 className="text-xl font-bold mb-4 text-blue-700">
+              <h3 className="text-xl font-bold mb-4 text-soap-line">
                 📚 Read Shakespeare Announcement
               </h3>
               <p className="text-muted-foreground mb-4">
@@ -92,7 +92,7 @@ export default function UnderstandingNostrServiceProviders() {
               <Button
                 asChild
                 variant="outline"
-                className="w-full border-blue-200 text-blue-700 hover:bg-blue-50"
+                className="w-full border-border text-soap-line hover:bg-soap-yellow"
               >
                 <a href="/blog/announcing-shakespeare">
                   Read Announcement →
@@ -110,14 +110,14 @@ export default function UnderstandingNostrServiceProviders() {
       </p>
 
       <p>
-        NSPs were originally created to power <a href="/blog/announcing-shakespeare" className="text-blue-600 hover:underline">Shakespeare</a>, our AI-powered website builder, but their potential extends far beyond web development. Each NSP offers unique capabilities, from different AI models to specialized tools for specific use cases, creating a competitive marketplace where innovation thrives.
+        NSPs were originally created to power <a href="/blog/announcing-shakespeare" className="text-soap-line hover:underline">Shakespeare</a>, our AI-powered website builder, but their potential extends far beyond web development. Each NSP offers unique capabilities, from different AI models to specialized tools for specific use cases, creating a competitive marketplace where innovation thrives.
       </p>
 
       <h3>How NSPs Differ from Traditional AI Services</h3>
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-red-200">
+          <Card className="border-border">
             <CardContent className="p-6">
               <h4 className="font-semibold mb-3 text-red-700">❌ Traditional AI Services</h4>
               <ul className="text-sm space-y-2 text-muted-foreground">
@@ -131,7 +131,7 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-green-200">
+          <Card className="border-border">
             <CardContent className="p-6">
               <h4 className="font-semibold mb-3 text-green-700">✅ Nostr Service Providers</h4>
               <ul className="text-sm space-y-2 text-muted-foreground">
@@ -150,17 +150,17 @@ export default function UnderstandingNostrServiceProviders() {
       <h2>For Shakespeare Users: Choosing the Right NSP</h2>
 
       <p>
-        When using <a href="https://shakespeare.diy" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Shakespeare</a> to build websites, you'll need to choose an NSP to power your AI conversations. Each NSP offers different capabilities, pricing models, and specializations. Here's what you need to know to make the best choice for your projects.
+        When using <a href="https://shakespeare.diy" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">Shakespeare</a> to build websites, you'll need to choose an NSP to power your AI conversations. Each NSP offers different capabilities, pricing models, and specializations. Here's what you need to know to make the best choice for your projects.
       </p>
 
       <h3>Key Factors to Consider</h3>
 
       <div className="not-prose my-8">
         <div className="space-y-6">
-          <Card className="border-l-4 border-blue-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-blue-100 rounded-full p-2 text-blue-600 font-bold text-sm min-w-[2rem] text-center">🤖</div>
+                <div className="bg-soap-mist rounded-full p-2 text-soap-line font-bold text-sm min-w-[2rem] text-center">🤖</div>
                 <div>
                   <h3 className="font-semibold mb-2">AI Model and Capabilities</h3>
                   <p className="text-sm text-muted-foreground">
@@ -171,10 +171,10 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-green-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-green-100 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">💰</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">💰</div>
                 <div>
                   <h3 className="font-semibold mb-2">Pricing Model</h3>
                   <p className="text-sm text-muted-foreground">
@@ -185,10 +185,10 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-purple-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-purple-100 rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">🛠️</div>
+                <div className="bg-soap-mist rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">🛠️</div>
                 <div>
                   <h3 className="font-semibold mb-2">Available Tools and Frameworks</h3>
                   <p className="text-sm text-muted-foreground">
@@ -199,10 +199,10 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-orange-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-orange-100 rounded-full p-2 text-orange-600 font-bold text-sm min-w-[2rem] text-center">⚡</div>
+                <div className="bg-soap-yellow/25 rounded-full p-2 text-orange-600 font-bold text-sm min-w-[2rem] text-center">⚡</div>
                 <div>
                   <h3 className="font-semibold mb-2">Performance and Reliability</h3>
                   <p className="text-sm text-muted-foreground">
@@ -213,10 +213,10 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-red-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-red-100 rounded-full p-2 text-red-600 font-bold text-sm min-w-[2rem] text-center">🌍</div>
+                <div className="bg-soap-yellow/25 rounded-full p-2 text-red-600 font-bold text-sm min-w-[2rem] text-center">🌍</div>
                 <div>
                   <h3 className="font-semibold mb-2">Geographic Location and Compliance</h3>
                   <p className="text-sm text-muted-foreground">
@@ -233,13 +233,13 @@ export default function UnderstandingNostrServiceProviders() {
 
       <div className="not-prose my-8">
         <div className="space-y-4">
-          <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
+          <Card className="border-border bg-soap-mist">
             <CardContent className="p-6">
               <div className="flex items-start justify-between">
                 <div>
                   <h4 className="font-semibold mb-2 text-purple-700">🚀 MKStack NSP (Recommended)</h4>
                   <p className="text-sm text-muted-foreground mb-3">
-                    The flagship NSP that brings the full power of the <a href="/tools/mkstack" className="text-blue-600 hover:underline">MKStack framework</a> to Shakespeare. Offers comprehensive Nostr development capabilities with 50+ NIPs, React components, TypeScript support, and instant deployment.
+                    The flagship NSP that brings the full power of the <a href="/tools/mkstack" className="text-soap-line hover:underline">MKStack framework</a> to Shakespeare. Offers comprehensive Nostr development capabilities with 50+ NIPs, React components, TypeScript support, and instant deployment.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <Badge variant="outline" className="text-xs">Claude Sonnet 4</Badge>
@@ -251,7 +251,7 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
+          <Card className="border-border bg-soap-lime/25">
             <CardContent className="p-6">
               <div className="flex items-start justify-between">
                 <div>
@@ -272,9 +272,9 @@ export default function UnderstandingNostrServiceProviders() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-blue-200">
+        <Card className="border-dashed border-2 border-border">
           <CardContent className="p-6 text-center">
-            <h3 className="text-lg font-semibold mb-3 text-blue-700">
+            <h3 className="text-lg font-semibold mb-3 text-soap-line">
               🔍 Discover More NSPs
             </h3>
             <p className="text-muted-foreground mb-4">
@@ -310,7 +310,7 @@ export default function UnderstandingNostrServiceProviders() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-green-200">
+          <Card className="border-border">
             <CardContent className="p-6">
               <h4 className="font-semibold mb-3 text-green-700">💼 Business Opportunities</h4>
               <ul className="text-sm space-y-2 text-muted-foreground">
@@ -322,9 +322,9 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200">
+          <Card className="border-border">
             <CardContent className="p-6">
-              <h4 className="font-semibold mb-3 text-blue-700">🚀 Technical Innovation</h4>
+              <h4 className="font-semibold mb-3 text-soap-line">🚀 Technical Innovation</h4>
               <ul className="text-sm space-y-2 text-muted-foreground">
                 <li>• Experiment with cutting-edge AI models</li>
                 <li>• Create specialized development tools</li>
@@ -343,7 +343,7 @@ export default function UnderstandingNostrServiceProviders() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-purple-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <h4 className="font-semibold mb-3 text-purple-700">🛠️ Core Technologies</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
@@ -379,16 +379,16 @@ export default function UnderstandingNostrServiceProviders() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h4 className="font-semibold mb-3 text-blue-900">📚 MKStack NSP Resources</h4>
+            <h4 className="font-semibold mb-3 text-soap-line">📚 MKStack NSP Resources</h4>
             <p className="text-sm text-muted-foreground mb-4">
               Access the complete source code, documentation, and protocol specification for building your own NSP.
             </p>
             <div className="space-y-3">
               <Button
                 asChild
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
+                className="w-full bg-soap-line"
               >
                 <a href="https://gitlab.com/soapbox-pub/mkstack-nsp" target="_blank" rel="noopener noreferrer">
                   📦 View Source Code on GitLab
@@ -398,7 +398,7 @@ export default function UnderstandingNostrServiceProviders() {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-blue-200 text-blue-700 hover:bg-blue-50"
+                  className="border-border text-soap-line hover:bg-soap-yellow"
                 >
                   <a href="/tools/mkstack" rel="noopener noreferrer">
                     🛠️ Explore MKStack Framework
@@ -407,7 +407,7 @@ export default function UnderstandingNostrServiceProviders() {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-blue-200 text-blue-700 hover:bg-blue-50"
+                  className="border-border text-soap-line hover:bg-soap-yellow"
                 >
                   <a href="/showcase" rel="noopener noreferrer">
                     🎨 View Example Projects
@@ -427,7 +427,7 @@ export default function UnderstandingNostrServiceProviders() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Card className="border-purple-200">
+          <Card className="border-border">
             <CardContent className="p-4">
               <h4 className="font-semibold mb-2 text-purple-700">🎨 Design-Focused NSP</h4>
               <p className="text-sm text-muted-foreground">
@@ -436,7 +436,7 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-green-200">
+          <Card className="border-border">
             <CardContent className="p-4">
               <h4 className="font-semibold mb-2 text-green-700">🛒 E-commerce NSP</h4>
               <p className="text-sm text-muted-foreground">
@@ -445,16 +445,16 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200">
+          <Card className="border-border">
             <CardContent className="p-4">
-              <h4 className="font-semibold mb-2 text-blue-700">📱 Mobile-First NSP</h4>
+              <h4 className="font-semibold mb-2 text-soap-line">📱 Mobile-First NSP</h4>
               <p className="text-sm text-muted-foreground">
                 Specialize in creating mobile-optimized applications with PWA capabilities and mobile-specific features.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-orange-200">
+          <Card className="border-border">
             <CardContent className="p-4">
               <h4 className="font-semibold mb-2 text-orange-700">🎮 Gaming NSP</h4>
               <p className="text-sm text-muted-foreground">
@@ -463,7 +463,7 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-red-200">
+          <Card className="border-border">
             <CardContent className="p-4">
               <h4 className="font-semibold mb-2 text-red-700">📊 Data Visualization NSP</h4>
               <p className="text-sm text-muted-foreground">
@@ -472,9 +472,9 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-indigo-200">
+          <Card className="border-border">
             <CardContent className="p-4">
-              <h4 className="font-semibold mb-2 text-indigo-700">🌍 Multi-Language NSP</h4>
+              <h4 className="font-semibold mb-2 text-soap-line">🌍 Multi-Language NSP</h4>
               <p className="text-sm text-muted-foreground">
                 Specialize in internationalization with support for multiple languages, RTL layouts, and localization features.
               </p>
@@ -498,7 +498,7 @@ export default function UnderstandingNostrServiceProviders() {
       </ul>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-gray-200">
+        <Card className="border-dashed border-2 border-border">
           <CardContent className="p-6">
             <h4 className="font-semibold mb-3">📋 Protocol Specification</h4>
             <p className="text-sm text-muted-foreground mb-4">
@@ -525,7 +525,7 @@ export default function UnderstandingNostrServiceProviders() {
 
       <div className="not-prose my-8">
         <div className="space-y-4">
-          <Card className="border-l-4 border-green-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <h4 className="font-semibold mb-2">💰 Revenue Streams</h4>
               <ul className="text-sm space-y-1 text-muted-foreground">
@@ -537,7 +537,7 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-red-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <h4 className="font-semibold mb-2">💸 Operating Costs</h4>
               <ul className="text-sm space-y-1 text-muted-foreground">
@@ -549,7 +549,7 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-blue-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <h4 className="font-semibold mb-2">🎯 Competitive Advantages</h4>
               <ul className="text-sm space-y-1 text-muted-foreground">
@@ -578,9 +578,9 @@ export default function UnderstandingNostrServiceProviders() {
       </ul>
 
       <div className="not-prose my-8">
-        <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               🌟 Join the NSP Revolution
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -590,7 +590,7 @@ export default function UnderstandingNostrServiceProviders() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                className="bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   🎭 Try Shakespeare
@@ -600,7 +600,7 @@ export default function UnderstandingNostrServiceProviders() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-purple-200 text-purple-700 hover:bg-purple-50"
+                className="border-border text-purple-700 hover:bg-soap-yellow"
               >
                 <a href="https://gitlab.com/soapbox-pub/mkstack-nsp" target="_blank" rel="noopener noreferrer">
                   🛠️ Build Your NSP
@@ -619,13 +619,13 @@ export default function UnderstandingNostrServiceProviders() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-purple-200">
+          <Card className="border-border">
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold mb-3 text-purple-700">
                 👤 For Users
               </h3>
               <ol className="text-sm space-y-2 text-muted-foreground">
-                <li>1. Visit <a href="https://shakespeare.diy" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">shakespeare.diy</a></li>
+                <li>1. Visit <a href="https://shakespeare.diy" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">shakespeare.diy</a></li>
                 <li>2. Connect your Nostr identity</li>
                 <li>3. Browse available NSPs</li>
                 <li>4. Start building your first website</li>
@@ -634,14 +634,14 @@ export default function UnderstandingNostrServiceProviders() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200">
+          <Card className="border-border">
             <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-3 text-blue-700">
+              <h3 className="text-lg font-semibold mb-3 text-soap-line">
                 👨‍💻 For Developers
               </h3>
               <ol className="text-sm space-y-2 text-muted-foreground">
-                <li>1. Study the <a href="https://gitlab.com/soapbox-pub/mkstack-nsp/-/blob/main/NIP.md" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">protocol specification</a></li>
-                <li>2. Fork the <a href="https://gitlab.com/soapbox-pub/mkstack-nsp" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">MKStack NSP</a></li>
+                <li>1. Study the <a href="https://gitlab.com/soapbox-pub/mkstack-nsp/-/blob/main/NIP.md" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">protocol specification</a></li>
+                <li>2. Fork the <a href="https://gitlab.com/soapbox-pub/mkstack-nsp" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">MKStack NSP</a></li>
                 <li>3. Set up your development environment</li>
                 <li>4. Customize for your specialization</li>
                 <li>5. Deploy and advertise your NSP</li>
@@ -656,9 +656,9 @@ export default function UnderstandingNostrServiceProviders() {
       <p className="text-sm text-muted-foreground text-center">
         <em>
           NSPs are part of the broader Nostr ecosystem that's building a more open, decentralized internet.
-          Learn more about our other projects including <a href="/blog/announcing-shakespeare" className="text-blue-600 hover:underline">Shakespeare</a>,
-          <a href="/tools/mkstack" className="text-blue-600 hover:underline"> MKStack</a>, and
-          <a href="/ditto" className="text-blue-600 hover:underline"> Ditto</a>.
+          Learn more about our other projects including <a href="/blog/announcing-shakespeare" className="text-soap-line hover:underline">Shakespeare</a>,
+          <a href="/tools/mkstack" className="text-soap-line hover:underline"> MKStack</a>, and
+          <a href="/ditto" className="text-soap-line hover:underline"> Ditto</a>.
         </em>
       </p>
     </article>

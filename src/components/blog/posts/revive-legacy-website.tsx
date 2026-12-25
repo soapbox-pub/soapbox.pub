@@ -48,16 +48,16 @@ export default function ReviveLegacyWebsite() {
         <div className="mb-6">
           <Badge
             variant="secondary"
-            className="mb-4 bg-violet-50 text-violet-700 border-violet-200"
+            className="mb-4 bg-soap-mist text-violet-700 border-border"
           >
             <RefreshCw className="w-3 h-3 mr-1" />
             Tutorial
           </Badge>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-soap-ink mb-4">
             Revive Your Legacy
             <span className="text-violet-600"> Website</span>
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+          </h2>
+          <p className="text-xl text-soap-ink/80 max-w-3xl mx-auto mb-8">
             Transform your old website from a static archive into a dynamic,
             Nostr-powered hub. Breathe new life into legacy content with
             AI-powered modernization and live decentralized feeds.
@@ -94,20 +94,20 @@ export default function ReviveLegacyWebsite() {
       </p>
 
       <div className="not-prose my-12">
-        <div className="bg-gray-900 rounded-lg p-6 text-white">
+        <div className="bg-soap-ink rounded-2xl p-6 text-white">
           <div className="flex items-center mb-4">
             <Terminal className="w-5 h-5 mr-2 text-green-400" />
             <span className="text-green-400 font-mono text-sm">Terminal</span>
           </div>
           <div className="space-y-3">
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">
                 npm install -g @getstacks/stacks
               </span>
             </div>
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">stacks mkstack</span>
             </div>
           </div>
@@ -145,18 +145,18 @@ export default function ReviveLegacyWebsite() {
 
       {/* Target audience showcase */}
       <div className="not-prose my-12">
-        <h3 className="text-2xl font-bold text-gray-900 mb-8">
+        <h3 className="text-2xl font-bold text-soap-ink mb-8">
           Perfect for Every Use Case
         </h3>
         <div className="grid md:grid-cols-3 gap-6">
-          <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
-              <CardTitle className="text-blue-800 text-lg flex items-center">
+              <CardTitle className="text-soap-line text-lg flex items-center">
                 <Sparkles className="w-5 h-5 mr-2" />
                 Creators & Artists
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• Revive old blogs and portfolios</li>
                 <li>• Showcase work with modern design</li>
@@ -166,14 +166,14 @@ export default function ReviveLegacyWebsite() {
             </CardContent>
           </Card>
 
-          <Card className="border-green-200 bg-gradient-to-br from-green-50 to-green-100/50">
+          <Card className="border-border bg-soap-lime/25">
             <CardHeader>
               <CardTitle className="text-green-800 text-lg flex items-center">
                 <Globe className="w-5 h-5 mr-2" />
                 Community Organizers
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• Modernize group homepages</li>
                 <li>• Live event calendars</li>
@@ -183,14 +183,14 @@ export default function ReviveLegacyWebsite() {
             </CardContent>
           </Card>
 
-          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
               <CardTitle className="text-purple-800 text-lg flex items-center">
                 <Zap className="w-5 h-5 mr-2" />
                 Business Owners
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• Update static business sites</li>
                 <li>• Fresh, responsive design</li>
@@ -285,9 +285,9 @@ export default function ReviveLegacyWebsite() {
         <img
           src="/assets/blog/revive-legacy-website/example-integrations.png"
           alt="Screenshot of the revived Soapbox.pub website"
-          className="rounded-lg shadow-lg border border-gray-200 mx-auto"
+          className="rounded-2xl border border-border mx-auto"
         />
-        <p className="text-sm text-gray-600 mt-2 text-center">
+        <p className="text-sm text-soap-ink/80 mt-2 text-center">
           The revived Soapbox.pub, showcasing dynamic Nostr content
         </p>
       </div>
@@ -301,14 +301,14 @@ export default function ReviveLegacyWebsite() {
       </p>
 
       <div className="not-prose my-12">
-        <div className="bg-gray-900 rounded-lg p-6 text-white">
+        <div className="bg-soap-ink rounded-2xl p-6 text-white">
           <div className="flex items-center mb-4">
             <Terminal className="w-5 h-5 mr-2 text-green-400" />
             <span className="text-green-400 font-mono text-sm">Terminal</span>
           </div>
           <div className="space-y-3">
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">
                 npm install -g @getstacks/stacks
               </span>
@@ -325,14 +325,14 @@ export default function ReviveLegacyWebsite() {
       </p>
 
       <div className="not-prose my-12">
-        <div className="bg-gray-900 rounded-lg p-6 text-white">
+        <div className="bg-soap-ink rounded-2xl p-6 text-white">
           <div className="flex items-center mb-4">
             <Terminal className="w-5 h-5 mr-2 text-green-400" />
             <span className="text-green-400 font-mono text-sm">Terminal</span>
           </div>
           <div className="space-y-3">
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">stacks mkstack</span>
             </div>
           </div>
@@ -369,7 +369,7 @@ export default function ReviveLegacyWebsite() {
         <img
           src="/assets/blog/revive-legacy-website/directory.png"
           alt="Directory, including structure of the old website"
-          className="mx-auto rounded-lg shadow-lg"
+          className="mx-auto rounded-2xl"
         />
       </div>
 
@@ -387,8 +387,8 @@ export default function ReviveLegacyWebsite() {
       </p>
       <p>To rebuild your homepage:</p>
       <div className="not-prose my-6">
-        <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
-          <p className="text-blue-800 italic">
+        <div className="bg-soap-mist p-4 rounded-2xl">
+          <p className="text-soap-line italic">
             "Use the file /old-site/index.html as the content for the main
             homepage. Apply the new modern design to it."
           </p>
@@ -397,8 +397,8 @@ export default function ReviveLegacyWebsite() {
 
       <p>To create a multi-page site:</p>
       <div className="not-prose my-6">
-        <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
-          <p className="text-blue-800 italic">
+        <div className="bg-soap-mist p-4 rounded-2xl">
+          <p className="text-soap-line italic">
             "Create an 'About' page using the content from /old-site/about.html
             and a 'Contact' page using the content from /old-site/contact.html."
           </p>
@@ -407,8 +407,8 @@ export default function ReviveLegacyWebsite() {
 
       <p>To migrate a blog from Markdown files:</p>
       <div className="not-prose my-6">
-        <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
-          <p className="text-blue-800 italic">
+        <div className="bg-soap-mist p-4 rounded-2xl">
+          <p className="text-soap-line italic">
             "Take all the markdown files located in the /old-site/posts/
             directory and create a new 'Blog' section. Each file should become a
             separate blog post, and please create a main page that lists all of
@@ -419,8 +419,8 @@ export default function ReviveLegacyWebsite() {
 
       <p>To build a gallery from your old images:</p>
       <div className="not-prose my-6">
-        <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
-          <p className="text-blue-800 italic">
+        <div className="bg-soap-mist p-4 rounded-2xl">
+          <p className="text-soap-line italic">
             "Find all the JPG images inside the /old-site/gallery/ folder and
             create a new 'Gallery' page displaying them in a responsive grid."
           </p>
@@ -431,8 +431,8 @@ export default function ReviveLegacyWebsite() {
         <strong>Let Dork have full creative control:</strong>
       </p>
       <div className="not-prose my-6">
-        <div className="bg-gradient-to-r from-blue-100 to-indigo-100 border-l-4 border-blue-500 p-4 rounded-r-lg">
-          <p className="text-blue-900 font-semibold italic">
+        <div className="p-4 rounded-2xl bg-soap-mist">
+          <p className="text-soap-line font-semibold italic">
             "Use all of the content from the /old-site/ directory and build a
             completely new modern website."
           </p>
@@ -477,7 +477,7 @@ export default function ReviveLegacyWebsite() {
       </p>
       <p>To add your Nostr profile:</p>
       <div className="not-prose my-6">
-        <div className="bg-violet-50 border-l-4 border-violet-400 p-4 rounded-r-lg">
+        <div className="bg-soap-mist p-4 rounded-2xl">
           <p className="text-violet-800 italic">
             "On the 'About' page, add my Nostr profile card. My pubkey is
             npub1yourpubkeygoeshere...."
@@ -486,7 +486,7 @@ export default function ReviveLegacyWebsite() {
       </div>
       <p>To display your latest short notes:</p>
       <div className="not-prose my-6">
-        <div className="bg-violet-50 border-l-4 border-violet-400 p-4 rounded-r-lg">
+        <div className="bg-soap-mist p-4 rounded-2xl">
           <p className="text-violet-800 italic">
             "On the homepage, right below the main welcome message, add a list
             of my 5 most recent Nostr notes."
@@ -496,7 +496,7 @@ export default function ReviveLegacyWebsite() {
 
       <p>To create a self-updating blog:</p>
       <div className="not-prose my-6">
-        <div className="bg-violet-50 border-l-4 border-violet-400 p-4 rounded-r-lg">
+        <div className="bg-soap-mist p-4 rounded-2xl">
           <p className="text-violet-800 italic">
             "Create a new page called 'Blog' and display my 10 most recent
             long-form articles from Nostr. List them with the title, a brief
@@ -507,7 +507,7 @@ export default function ReviveLegacyWebsite() {
 
       <p>To build a live photo gallery:</p>
       <div className="not-prose my-6">
-        <div className="bg-violet-50 border-l-4 border-violet-400 p-4 rounded-r-lg">
+        <div className="bg-soap-mist p-4 rounded-2xl">
           <p className="text-violet-800 italic">
             "I need a new page at /gallery. Create a photo grid showing the
             latest 12 images from my Nostr image posts that are tagged with
@@ -518,7 +518,7 @@ export default function ReviveLegacyWebsite() {
 
       <p>To list your upcoming events:</p>
       <div className="not-prose my-6">
-        <div className="bg-violet-50 border-l-4 border-violet-400 p-4 rounded-r-lg">
+        <div className="bg-soap-mist p-4 rounded-2xl">
           <p className="text-violet-800 italic">
             "On the sidebar of the homepage, add a list of my 3 upcoming
             calendar events from Nostr."
@@ -530,7 +530,7 @@ export default function ReviveLegacyWebsite() {
         <strong>Let Dork have full creative control:</strong>
       </p>
       <div className="not-prose my-6">
-        <div className="bg-gradient-to-r from-violet-100 to-purple-100 border-l-4 border-violet-500 p-4 rounded-r-lg">
+        <div className="p-4 rounded-2xl bg-soap-mist">
           <p className="text-violet-900 font-semibold italic">
             "Fully integrate Nostr into my website, adding the latest notes,
             latest articles, latest calendar events, and full social
@@ -559,9 +559,9 @@ export default function ReviveLegacyWebsite() {
             <img
               src="/assets/blog/revive-legacy-website/before-homepage.png"
               alt="Legacy website homepage - outdated design from early 2000s"
-              className="rounded-lg shadow-lg border border-gray-200"
+              className="rounded-2xl border border-border"
             />
-            <p className="text-sm text-gray-600 mt-2 text-center">
+            <p className="text-sm text-soap-ink/80 mt-2 text-center">
               Classic homepage stuck in time
             </p>
           </div>
@@ -569,9 +569,9 @@ export default function ReviveLegacyWebsite() {
             <img
               src="/assets/blog/revive-legacy-website/before-content.png"
               alt="Legacy website content page - static HTML with manual updates"
-              className="rounded-lg shadow-lg border border-gray-200"
+              className="rounded-2xl border border-border"
             />
-            <p className="text-sm text-gray-600 mt-2 text-center">
+            <p className="text-sm text-soap-ink/80 mt-2 text-center">
               Static content requiring manual updates
             </p>
           </div>
@@ -610,9 +610,9 @@ export default function ReviveLegacyWebsite() {
             <img
               src="/assets/blog/revive-legacy-website/after-homepage.png"
               alt="Modern website homepage with sleek design and live Nostr feeds"
-              className="rounded-lg shadow-lg border border-gray-200"
+              className="rounded-2xl border border-border"
             />
-            <p className="text-sm text-gray-600 mt-2 text-center">
+            <p className="text-sm text-soap-ink/80 mt-2 text-center">
               Modern homepage with live Nostr integration
             </p>
           </div>
@@ -620,9 +620,9 @@ export default function ReviveLegacyWebsite() {
             <img
               src="/assets/blog/revive-legacy-website/after-content.png"
               alt="Dynamic website content with auto-updating feeds and responsive design"
-              className="rounded-lg shadow-lg border border-gray-200"
+              className="rounded-2xl border border-border"
             />
-            <p className="text-sm text-gray-600 mt-2 text-center">
+            <p className="text-sm text-soap-ink/80 mt-2 text-center">
               Dynamic content with auto-updating feeds
             </p>
           </div>
@@ -673,7 +673,7 @@ export default function ReviveLegacyWebsite() {
 
       {/* Call to action */}
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-violet-600 to-purple-800 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-[#6b41cf]">
           <h2 className="text-4xl font-bold text-white mb-6">
             Revive Your Website Today
           </h2>
@@ -686,7 +686,7 @@ export default function ReviveLegacyWebsite() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
             <Button
               size="lg"
-              className="bg-white text-violet-700 hover:bg-violet-50 px-8 py-4 text-lg font-semibold"
+              className="bg-white text-violet-700 hover:bg-soap-yellow px-8 py-4 text-lg font-semibold"
               asChild
             >
               <a

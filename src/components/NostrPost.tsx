@@ -159,16 +159,16 @@ export function NostrPost({ event, className, showBadge = true, maxHeight }: Nos
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center space-x-2">
-                <h3 className="font-semibold text-gray-900 truncate">{displayName}</h3>
+                <h3 className="font-semibold text-soap-ink truncate">{displayName}</h3>
                 {showBadge && (
-                  <Badge variant="secondary" className="bg-azure-100 text-azure-700 text-xs">
+                  <Badge variant="secondary" className="bg-soap-mist text-soap-line text-xs">
                     Soapbox
                   </Badge>
                 )}
               </div>
-              <p className="text-sm text-gray-500">{formatDate(displayEvent.created_at)}</p>
+              <p className="text-sm text-soap-ink/80">{formatDate(displayEvent.created_at)}</p>
               {about && (
-                <p className="text-sm text-gray-600 mt-1 line-clamp-1">{about}</p>
+                <p className="text-sm text-soap-ink/80 mt-1 line-clamp-1">{about}</p>
               )}
             </div>
           </div>
@@ -194,7 +194,7 @@ export function NostrPost({ event, className, showBadge = true, maxHeight }: Nos
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="w-full mt-2 text-azure hover:text-azure-600"
+                className="w-full mt-2 text-soap-line hover:text-soap-line"
               >
                 {isExpanded ? 'Show less' : 'Read more'}
                 <ChevronDown className={cn("ml-2 h-4 w-4 transition-transform", isExpanded && "rotate-180")} />
@@ -230,16 +230,16 @@ export function NostrPost({ event, className, showBadge = true, maxHeight }: Nos
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center space-x-2">
-              <h3 className="font-semibold text-gray-900 truncate">{displayName}</h3>
+              <h3 className="font-semibold text-soap-ink truncate">{displayName}</h3>
               {showBadge && (
-                <Badge variant="secondary" className="bg-azure-100 text-azure-700 text-xs">
+                <Badge variant="secondary" className="bg-soap-mist text-soap-line text-xs">
                   Soapbox
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-gray-500">{formatDate(event.created_at)}</p>
+            <p className="text-sm text-soap-ink/80">{formatDate(event.created_at)}</p>
             {about && (
-              <p className="text-sm text-gray-600 mt-1 line-clamp-1">{about}</p>
+              <p className="text-sm text-soap-ink/80 mt-1 line-clamp-1">{about}</p>
             )}
           </div>
 
@@ -271,7 +271,7 @@ export function NostrPost({ event, className, showBadge = true, maxHeight }: Nos
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="w-full mt-2 text-azure hover:text-azure-600"
+                className="w-full mt-2 text-soap-line hover:text-soap-line"
               >
                 {isExpanded ? 'Show less' : 'Read more'}
                 <ChevronDown className={cn("ml-2 h-4 w-4 transition-transform", isExpanded && "rotate-180")} />

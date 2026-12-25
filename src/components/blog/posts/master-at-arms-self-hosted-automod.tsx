@@ -34,7 +34,7 @@ export const meta: BlogPostMeta = {
 };
 
 const codeBlock =
-  'bg-gray-100 text-gray-800 p-4 rounded-lg text-sm overflow-x-auto';
+  'bg-soap-mist text-soap-ink p-4 rounded-2xl text-sm overflow-x-auto';
 
 const tocLink =
   'block cursor-pointer py-1 text-blue-600 hover:text-blue-800 hover:underline';
@@ -49,7 +49,7 @@ function Warning({
 }) {
   return (
     <div className="not-prose my-8">
-      <Card className="border-2 border-orange-200 bg-orange-50">
+      <Card className="border-2 border-border bg-soap-yellow/25">
         <CardContent className="flex items-start gap-3 p-6">
           <AlertTriangle className="mt-1 h-6 w-6 flex-shrink-0 text-orange-600" />
           <div className="space-y-2">
@@ -71,31 +71,31 @@ export default function MasterAtArmsSelfHostedAutomod() {
         <div className="mb-4 flex flex-wrap gap-2">
           <Badge
             variant="secondary"
-            className="bg-pink-100 text-pink-800"
+            className="bg-soap-pink/15 text-pink-800"
           >
             🛡️ Moderation
           </Badge>
           <Badge
             variant="secondary"
-            className="bg-orange-100 text-orange-800"
+            className="bg-soap-yellow/25 text-orange-800"
           >
             🚢 Armada
           </Badge>
           <Badge
             variant="secondary"
-            className="bg-blue-100 text-blue-800"
+            className="bg-soap-mist text-soap-line"
           >
             ⚡ Nostr
           </Badge>
           <Badge
             variant="secondary"
-            className="bg-green-100 text-green-800"
+            className="bg-soap-lime/25 text-green-800"
           >
             🔐 E2EE
           </Badge>
           <Badge
             variant="secondary"
-            className="bg-purple-100 text-purple-800"
+            className="bg-soap-mist text-purple-800"
           >
             🔧 Self-hosting
           </Badge>
@@ -103,9 +103,9 @@ export default function MasterAtArmsSelfHostedAutomod() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-gray-200 bg-gray-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h3 className="mb-4 text-lg font-bold text-gray-900">
+            <h3 className="mb-4 text-lg font-bold text-soap-ink">
               🧭 What is in this post
             </h3>
             <div className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm md:grid-cols-2">
@@ -700,7 +700,7 @@ delete_spam_messages = true`}
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="border border-[#ec4899]/50 bg-gradient-to-br from-[#181021] to-[#100b15] transition-shadow hover:shadow-lg hover:shadow-[#ec4899]/20">
+          <Card className="border border-[#ec4899]/50 transition-shadow">
             <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
               <ShieldCheck className="w-8 h-8 shrink-0 text-[#ec4899]" />
               <div>

@@ -63,7 +63,9 @@ function discoverRoutes() {
       .filter(file => file.endsWith('.tsx'));
 
     blogFiles.forEach(file => {
-      const postSlug = file.replace('.tsx', '');
+      // A post's address is the slug in its metadata, which can differ from its filename.
+      const source = fs.readFileSync(path.join(blogDir, file), 'utf8');
+      const postSlug = source.match(/"?slug"?:\s*['"]([^'"]+)['"]/)?.[1] ?? file.replace('.tsx', '');
       routes.add(`/blog/${postSlug}`);
     });
 

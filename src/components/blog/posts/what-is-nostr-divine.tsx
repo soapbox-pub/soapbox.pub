@@ -90,42 +90,42 @@ export default function WhatIsNostrDivine() {
       <div className="not-prose my-8 overflow-x-auto">
         <table className="w-full border-collapse">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-300 px-4 py-3 text-left">Feature</th>
-              <th className="border border-gray-300 px-4 py-3 text-left">Big Tech Platforms</th>
-              <th className="border border-gray-300 px-4 py-3 text-left">Nostr</th>
+            <tr className="bg-soap-mist">
+              <th className="border border-border px-4 py-3 text-left">Feature</th>
+              <th className="border border-border px-4 py-3 text-left">Big Tech Platforms</th>
+              <th className="border border-border px-4 py-3 text-left">Nostr</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td className="border border-gray-300 px-4 py-3 font-semibold">Identity Ownership</td>
-              <td className="border border-gray-300 px-4 py-3">Company owns your account</td>
-              <td className="border border-gray-300 px-4 py-3 bg-green-50">You own your cryptographic keys</td>
+              <td className="border border-border px-4 py-3 font-semibold">Identity Ownership</td>
+              <td className="border border-border px-4 py-3">Company owns your account</td>
+              <td className="border border-border px-4 py-3 bg-soap-lime/25">You own your cryptographic keys</td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3 font-semibold">Data Control</td>
-              <td className="border border-gray-300 px-4 py-3">Locked in corporate databases</td>
-              <td className="border border-gray-300 px-4 py-3 bg-green-50">Stored on relays you choose</td>
+              <td className="border border-border px-4 py-3 font-semibold">Data Control</td>
+              <td className="border border-border px-4 py-3">Locked in corporate databases</td>
+              <td className="border border-border px-4 py-3 bg-soap-lime/25">Stored on relays you choose</td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3 font-semibold">Censorship</td>
-              <td className="border border-gray-300 px-4 py-3">Can ban you entirely</td>
-              <td className="border border-gray-300 px-4 py-3 bg-green-50">Cannot be banned from network</td>
+              <td className="border border-border px-4 py-3 font-semibold">Censorship</td>
+              <td className="border border-border px-4 py-3">Can ban you entirely</td>
+              <td className="border border-border px-4 py-3 bg-soap-lime/25">Cannot be banned from network</td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3 font-semibold">Platform Switching</td>
-              <td className="border border-gray-300 px-4 py-3">Start over on each platform</td>
-              <td className="border border-gray-300 px-4 py-3 bg-green-50">One identity across all apps</td>
+              <td className="border border-border px-4 py-3 font-semibold">Platform Switching</td>
+              <td className="border border-border px-4 py-3">Start over on each platform</td>
+              <td className="border border-border px-4 py-3 bg-soap-lime/25">One identity across all apps</td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3 font-semibold">Algorithm Control</td>
-              <td className="border border-gray-300 px-4 py-3">Corporate-controlled feed</td>
-              <td className="border border-gray-300 px-4 py-3 bg-green-50">You decide what you see</td>
+              <td className="border border-border px-4 py-3 font-semibold">Algorithm Control</td>
+              <td className="border border-border px-4 py-3">Corporate-controlled feed</td>
+              <td className="border border-border px-4 py-3 bg-soap-lime/25">You decide what you see</td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3 font-semibold">Monetization</td>
-              <td className="border border-gray-300 px-4 py-3">Platform takes a cut</td>
-              <td className="border border-gray-300 px-4 py-3 bg-green-50">Direct tips via Bitcoin</td>
+              <td className="border border-border px-4 py-3 font-semibold">Monetization</td>
+              <td className="border border-border px-4 py-3">Platform takes a cut</td>
+              <td className="border border-border px-4 py-3 bg-soap-lime/25">Direct tips via Bitcoin</td>
             </tr>
           </tbody>
         </table>
@@ -256,7 +256,7 @@ export default function WhatIsNostrDivine() {
         <a href="/blog/divine-open-source-tech">Learn more about the open source technology behind Divine</a> and how MKStack enables rapid development of production-ready Nostr applications.
       </p>
 
-      <hr className="my-12 border-gray-200" />
+      <hr className="my-12 border-border" />
 
       <FAQSection
         items={[

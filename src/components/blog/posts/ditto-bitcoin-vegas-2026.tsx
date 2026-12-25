@@ -42,20 +42,20 @@ export default function DittoBitcoinVegas2026() {
   return (
     <article className="prose prose-lg max-w-none">
       {/* ── Press release header ── */}
-      <div className="not-prose text-center space-y-2 mb-10 pb-8 border-b border-gray-200">
-        <p className="text-sm font-semibold tracking-widest uppercase text-gray-500">
+      <div className="not-prose text-center space-y-2 mb-10 pb-8 border-b border-border">
+        <p className="text-sm font-semibold tracking-widest uppercase text-soap-ink/80">
           For Immediate Release
         </p>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-soap-ink/80">
           April 20, 2026 &middot; Bitcoin Vegas Conference
         </p>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-soap-ink/80">
           Media contact: M.K. Fain, CPO &middot;{' '}
           <a href="mailto:contact@soapbox.pub" className="text-violet-600 hover:underline">
             contact@soapbox.pub
           </a>
         </p>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-soap-ink/80">
           Spokesperson: Derek Ross, Developer Relations &middot; Available for interviews at Bitcoin 2026
         </p>
         <div className="mt-4" data-print-hide>
@@ -135,7 +135,7 @@ export default function DittoBitcoinVegas2026() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src="/assets/icons/zapstore.png" alt="" className="mr-2 h-5 w-5 rounded" />
+            <img src="/assets/icons/zapstore.png" alt="" className="mr-2 h-5 w-5 rounded-lg" />
             Zapstore
           </a>
         </Button>
@@ -149,7 +149,7 @@ export default function DittoBitcoinVegas2026() {
           that making software is a form of art. Especially with AI.
         </p>
       </blockquote>
-      <p className="text-right text-gray-500 -mt-4">
+      <p className="text-right text-soap-ink/80 -mt-4">
         &mdash; Alex Gleason, Founder of Soapbox
       </p>
 
@@ -238,9 +238,9 @@ export default function DittoBitcoinVegas2026() {
         hello.
       </p>
 
-      <div className="not-prose bg-gray-50 rounded-lg p-6 my-6 border border-gray-200">
+      <div className="not-prose bg-soap-mist rounded-2xl p-6 my-6 border border-border">
         <p className="font-semibold text-lg mb-3">NosVegas Event Details</p>
-        <ul className="space-y-1 text-gray-700 text-base">
+        <ul className="space-y-1 text-soap-ink text-base">
           <li><strong>Date:</strong> Tuesday, April 28, 2026</li>
           <li><strong>Time:</strong> 7:00 PM &ndash; 1:00 AM</li>
           <li>
@@ -258,9 +258,9 @@ export default function DittoBitcoinVegas2026() {
       </div>
 
       {/* ── Boilerplate ── */}
-      <div className="not-prose mt-12 pt-8 border-t border-gray-200">
-        <h3 className="text-lg font-bold text-gray-900 mb-3">About Soapbox</h3>
-        <p className="text-gray-600 leading-relaxed mb-3">
+      <div className="not-prose mt-12 pt-8 border-t border-border">
+        <h3 className="text-lg font-bold text-soap-ink mb-3">About Soapbox</h3>
+        <p className="text-soap-ink/80 leading-relaxed mb-3">
           Soapbox was founded by Alex Gleason, former Head of Engineering at
           Truth Social. The company builds open source tools for the
           decentralized web, funded by grants and donations from organizations
@@ -275,7 +275,7 @@ export default function DittoBitcoinVegas2026() {
           </a>
           .
         </p>
-        <p className="text-gray-500 text-sm">
+        <p className="text-soap-ink/80 text-sm">
           <strong>Interview requests:</strong> Derek Ross (Developer Relations) is
           available for interviews at Bitcoin 2026. Contact{' '}
           <a href="mailto:derekross@soapbox.pub" className="text-violet-600 hover:underline">
@@ -298,7 +298,7 @@ export default function DittoBitcoinVegas2026() {
             <button
               key={i}
               onClick={() => openLightbox(shot.src, shot.alt)}
-              className="group rounded-lg overflow-hidden shadow-sm hover:shadow-lg ring-1 ring-gray-200 hover:ring-violet-300 transition-all cursor-zoom-in"
+              className="group rounded-2xl overflow-hidden ring-1 ring-gray-200 hover:ring-violet-300 transition-all cursor-zoom-in"
             >
               <img
                 src={shot.src}
@@ -342,7 +342,7 @@ export default function DittoBitcoinVegas2026() {
             <img
               src={lightbox.src}
               alt={lightbox.caption}
-              className="max-h-[85vh] w-auto rounded-lg shadow-2xl"
+              className="max-h-[85vh] w-auto rounded-2xl"
             />
             <p className="text-white/80 text-sm mt-3">
               {lightbox.caption}
@@ -351,7 +351,7 @@ export default function DittoBitcoinVegas2026() {
         </div>
       )}
 
-      <p className="not-prose text-center text-gray-400 text-2xl mt-8">###</p>
+      <p className="not-prose text-center text-soap-ink/70 text-2xl mt-8">###</p>
     </article>
   );
 }

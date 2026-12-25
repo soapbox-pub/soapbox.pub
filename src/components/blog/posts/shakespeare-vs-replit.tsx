@@ -69,12 +69,12 @@ export default function ShakespeareVsReplit() {
 
       <div className="not-prose my-8">
         <p className="text-sm text-muted-foreground mb-4">
-          Learn more: <Link to="/blog/our-stance-on-ai" className="text-azure hover:text-azure-600 underline">Really Open AI</Link>
+          Learn more: <Link to="/blog/our-stance-on-ai" className="text-soap-line hover:text-soap-line underline">Really Open AI</Link>
         </p>
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Lock className="h-6 w-6 text-orange-500" />
+        <Lock className="h-6 w-6 text-orange-700" />
         Do You Own Your Code With Replit?
       </h2>
 
@@ -87,15 +87,15 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <GitBranch className="h-6 w-6 text-blue-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <GitBranch className="h-6 w-6 text-soap-line" />
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 GitLab: An Alternative to GitHub
               </h3>
             </div>
-            <p className="text-gray-700 m-0">
+            <p className="text-soap-ink m-0">
               As an added bonus, we allow you to use GitLab rather than give you GitHub as your only option. Most builders give you GitHub for syncing your projects, very few give you GitLab as an option. While GitHub has long been the industry standard for version control and collaboration, some have expressed concerns about Microsoft's acquisition of it and how the GitHub CEO stepped down as the organization became more folded into the Big Tech company. If you share this concern, GitLab would be a great choice for you.
             </p>
           </CardContent>
@@ -103,7 +103,7 @@ export default function ShakespeareVsReplit() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Unlock className="h-6 w-6 text-green-500" />
+        <Unlock className="h-6 w-6 text-green-700" />
         Open Source Keeps You Free
       </h2>
 
@@ -111,7 +111,7 @@ export default function ShakespeareVsReplit() {
         Never forget that Replit can, and will, ban you. That's something Shakespeare won't do and none of our tools at Soapbox will do that to you. So while you may own your code in Replit, you may lose access to it at a moment's notice.
       </p>
 
-      <blockquote className="border-l-4 border-red-500 pl-6 my-8 italic text-gray-700 bg-red-50 py-4 rounded-r-lg">
+      <blockquote className="pl-6 my-8 italic text-soap-ink bg-soap-yellow/25 py-4 rounded-2xl">
         "A ban from Replit means you cannot log into your account and all Replit App will have been deleted."
         <footer className="text-sm mt-2 not-italic text-muted-foreground">— Replit Policy</footer>
       </blockquote>
@@ -121,7 +121,7 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <DollarSign className="h-6 w-6 text-yellow-500" />
+        <DollarSign className="h-6 w-6 text-yellow-700" />
         Replit vs. Shakespeare Pricing
       </h2>
 
@@ -134,50 +134,50 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Bitcoin className="h-6 w-6 text-orange-500" />
+        <Bitcoin className="h-6 w-6 text-orange-700" />
         Replit vs. Shakespeare: Payment Options
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <XCircle className="h-5 w-5 text-red-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <XCircle className="h-5 w-5 text-red-700" />
                   Replit
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Card payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bank account
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     No Bitcoin
                   </li>
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-700" />
                   Shakespeare
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Card payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Currency choice
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bitcoin payments
                   </li>
                 </ul>
@@ -188,7 +188,7 @@ export default function ShakespeareVsReplit() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Code className="h-6 w-6 text-purple-500" />
+        <Code className="h-6 w-6 text-purple-700" />
         Replit vs. Shakespeare: AI Choice
       </h2>
 
@@ -197,16 +197,16 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Server className="h-6 w-6 text-blue-500" />
+        <Server className="h-6 w-6 text-soap-line" />
         Replit vs. Shakespeare: Local LLM Support
       </h2>
 
       <p>
-        Replit can use models such as Llama, Mistral, Qwen, and Deepseek through its integrations, primarily via OpenRouter. Shakespeare supports local LLMs through Ollama, GPT-OSS, DeepSeek R1, and Gemma 3. Working with a local LLM is the most private way to work with an AI provider. Here's <Link to="/blog/shakespeare-local-ai-model" className="text-azure hover:text-azure-600 underline">a guide we wrote to help you get started</Link>.
+        Replit can use models such as Llama, Mistral, Qwen, and Deepseek through its integrations, primarily via OpenRouter. Shakespeare supports local LLMs through Ollama, GPT-OSS, DeepSeek R1, and Gemma 3. Working with a local LLM is the most private way to work with an AI provider. Here's <Link to="/blog/shakespeare-local-ai-model" className="text-soap-line hover:text-soap-line underline">a guide we wrote to help you get started</Link>.
       </p>
 
       <h2 className="flex items-center gap-2">
-        <GitBranch className="h-6 w-6 text-green-500" />
+        <GitBranch className="h-6 w-6 text-green-700" />
         Replit vs. Shakespeare: Import and Export Existing Projects
       </h2>
 
@@ -215,7 +215,7 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <GitBranch className="h-6 w-6 text-indigo-500" />
+        <GitBranch className="h-6 w-6 text-soap-line" />
         Replit vs. Shakespeare: Git Integration
       </h2>
 
@@ -224,29 +224,29 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Rocket className="h-6 w-6 text-orange-500" />
+        <Rocket className="h-6 w-6 text-orange-700" />
         Replit vs. Shakespeare: Deployment Options
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <Rocket className="h-6 w-6 text-green-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Shakespeare Deployment Options
               </h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">nsite</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Shakespeare Deploy</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Netlify</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Vercel</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Cloudflare</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Deno Deploy</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">GitHub Pages</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">GitLab Pages</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Custom Provider</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">nsite</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Shakespeare Deploy</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Netlify</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Vercel</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Cloudflare</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Deno Deploy</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">GitHub Pages</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">GitLab Pages</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Custom Provider</Badge>
             </div>
           </CardContent>
         </Card>
@@ -257,7 +257,7 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Globe className="h-6 w-6 text-purple-500" />
+        <Globe className="h-6 w-6 text-purple-700" />
         Replit vs. Shakespeare: Nostr Support
       </h2>
 
@@ -266,7 +266,7 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <EyeOff className="h-6 w-6 text-red-500" />
+        <EyeOff className="h-6 w-6 text-red-700" />
         Replit vs. Shakespeare: Project Privacy
       </h2>
 
@@ -274,7 +274,7 @@ export default function ShakespeareVsReplit() {
         Replit can't come close to Shakespeare in privacy. Replit collects your location and device information and much more as evidenced in its Privacy Policy.
       </p>
 
-      <blockquote className="border-l-4 border-red-500 pl-6 my-8 italic text-gray-700 bg-red-50 py-4 rounded-r-lg">
+      <blockquote className="pl-6 my-8 italic text-soap-ink bg-soap-yellow/25 py-4 rounded-2xl">
         "Content published in public Apps may be used by Replit for improving the Service, including but not limited to developing or training large language models, both during and after the term of this agreement."
         <footer className="text-sm mt-2 not-italic text-muted-foreground">— Replit Terms of Service</footer>
       </blockquote>
@@ -284,7 +284,7 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Shield className="h-6 w-6 text-blue-500" />
+        <Shield className="h-6 w-6 text-soap-line" />
         How We're Answering the Most Common GenAI Problems
       </h2>
 
@@ -305,7 +305,7 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Users className="h-6 w-6 text-green-500" />
+        <Users className="h-6 w-6 text-green-700" />
         AI Must Be Used to Advance Development in Collaboration with Others
       </h2>
 
@@ -322,12 +322,12 @@ export default function ShakespeareVsReplit() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <Zap className="h-12 w-12 text-purple-600" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to try Shakespeare?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -337,7 +337,7 @@ export default function ShakespeareVsReplit() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Try Shakespeare
@@ -361,11 +361,11 @@ export default function ShakespeareVsReplit() {
       <h2>Related Reading</h2>
 
       <ul>
-        <li><Link to="/blog/our-stance-on-ai" className="text-azure hover:text-azure-600 underline">Really Open AI</Link></li>
-        <li><Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">Free Software: Free Societies</Link></li>
-        <li><Link to="/blog/build-without-coding" className="text-azure hover:text-azure-600 underline">Build Anything Without Coding: AI's Revolution is For Everyone</Link></li>
-        <li><Link to="/blog/shakespeare-local-ai-model" className="text-azure hover:text-azure-600 underline">How to Use a Local AI Model with Shakespeare</Link></li>
-        <li><Link to="/blog/announcing-shakespeare-act-2" className="text-azure hover:text-azure-600 underline">Shakespeare Act 2: Build Freely</Link></li>
+        <li><Link to="/blog/our-stance-on-ai" className="text-soap-line hover:text-soap-line underline">Really Open AI</Link></li>
+        <li><Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">Free Software: Free Societies</Link></li>
+        <li><Link to="/blog/build-without-coding" className="text-soap-line hover:text-soap-line underline">Build Anything Without Coding: AI's Revolution is For Everyone</Link></li>
+        <li><Link to="/blog/shakespeare-local-ai-model" className="text-soap-line hover:text-soap-line underline">How to Use a Local AI Model with Shakespeare</Link></li>
+        <li><Link to="/blog/announcing-shakespeare-act-2" className="text-soap-line hover:text-soap-line underline">Shakespeare Act 2: Build Freely</Link></li>
       </ul>
     </article>
   );

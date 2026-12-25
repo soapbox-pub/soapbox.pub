@@ -64,7 +64,7 @@ export default function DivineExportYourNostrKeys() {
   return (
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-12">
-        <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-6">
+        <div className="bg-soap-yellow/25 border-2 border-border rounded-2xl p-6">
           <div className="flex items-start gap-4">
             <AlertTriangle className="w-8 h-8 text-red-600 flex-shrink-0 mt-1" />
             <div>
@@ -107,14 +107,14 @@ export default function DivineExportYourNostrKeys() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-teal-200 bg-gradient-to-br from-teal-50 to-teal-100/50">
+        <Card className="border-border bg-soap-lime/25">
           <CardHeader>
             <CardTitle className="text-teal-800 text-lg flex items-center gap-2">
               <Smartphone className="w-5 h-5" />
               Divine Mobile App Key Export
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm space-y-3">
+          <CardContent className="text-soap-ink text-sm space-y-3">
             <p><strong>How to Export Your Key:</strong></p>
             <ol className="space-y-2 text-xs ml-4 list-decimal">
               <li>Open Divine and go to <strong>Settings</strong></li>
@@ -127,12 +127,12 @@ export default function DivineExportYourNostrKeys() {
               <img
                 src="/assets/blog/managing-nostr-keys/nostr-keys-divine-mobile-1.png"
                 alt="Divine app Settings screen showing Key Management option to export your Nostr private key"
-                className="rounded-lg border border-teal-200 shadow-sm"
+                className="rounded-2xl border border-border"
               />
               <img
                 src="/assets/blog/managing-nostr-keys/nostr-keys-divine-mobile-2.png"
                 alt="Divine Nostr Keys screen with Backup Your Key section and Copy My Private Key (nsec) button"
-                className="rounded-lg border border-teal-200 shadow-sm"
+                className="rounded-2xl border border-border"
               />
             </div>
             <p className="text-xs text-teal-700 mt-2">
@@ -155,14 +155,14 @@ export default function DivineExportYourNostrKeys() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-teal-200 bg-gradient-to-br from-teal-50 to-teal-100/50">
+        <Card className="border-border bg-soap-lime/25">
           <CardHeader>
             <CardTitle className="text-teal-800 text-lg flex items-center gap-2">
               <Shield className="w-5 h-5" />
               Divine Login Key Export
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm space-y-3">
+          <CardContent className="text-soap-ink text-sm space-y-3">
             <p><strong>Key Features:</strong></p>
             <ul className="space-y-1 text-xs ml-4">
               <li>• <strong>No Extensions Needed:</strong> Sign in without browser extensions—Divine manages your key so you can focus on the apps</li>
@@ -184,16 +184,16 @@ export default function DivineExportYourNostrKeys() {
               <img
                 src="/assets/blog/managing-nostr-keys/nostr-keys-divine-login-1.png"
                 alt="Divine Login landing page at login.divine.video — email and password Nostr key management"
-                className="rounded-lg border border-teal-200 shadow-sm"
+                className="rounded-2xl border border-border"
               />
               <img
                 src="/assets/blog/managing-nostr-keys/nostr-keys-divine-login-2.png"
                 alt="Divine Login Security Settings page with Copy to Clipboard option to export your Nostr nsec"
-                className="rounded-lg border border-teal-200 shadow-sm"
+                className="rounded-2xl border border-border"
               />
             </div>
 
-            <div className="mt-4 p-3 bg-orange-100 border border-orange-200 rounded-lg">
+            <div className="mt-4 p-3 bg-soap-yellow/25 border border-border rounded-2xl">
               <p className="text-xs text-orange-800">
                 <strong>Security Note:</strong> Never share your private key. Anyone with this key controls your Nostr identity. Only export your key when you need to back it up or use it in another trusted app.
               </p>
@@ -217,14 +217,14 @@ export default function DivineExportYourNostrKeys() {
 
       <div className="not-prose my-12">
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-green-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-green-800 flex items-center gap-2">
                 <Shield className="w-5 h-5" />
                 Recommended Storage
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p>• <strong>Password Manager:</strong> Use 1Password, Bitwarden, or Dashlane for encrypted storage</p>
               <p>• <strong>Paper Backup:</strong> Write it down and store in a fireproof safe or safety deposit box</p>
               <p>• <strong>Multiple Locations:</strong> Keep copies in different physical locations</p>
@@ -233,14 +233,14 @@ export default function DivineExportYourNostrKeys() {
             </CardContent>
           </Card>
 
-          <Card className="border-red-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-red-800 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5" />
                 Never Do This
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p>• Store in unencrypted text files or notes apps</p>
               <p>• Send through email, messaging apps, or social media</p>
               <p>• Store in cloud storage (Google Drive, Dropbox, etc.)</p>
@@ -268,7 +268,7 @@ export default function DivineExportYourNostrKeys() {
       </ul>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200 bg-orange-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <Key className="w-6 h-6 text-orange-600 flex-shrink-0 mt-1" />
@@ -304,7 +304,7 @@ export default function DivineExportYourNostrKeys() {
       </p>
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-teal-600 to-blue-600 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-soap-ink">
           <Key className="w-16 h-16 mx-auto mb-6 text-white opacity-90" />
           <h2 className="text-4xl font-bold text-white mb-6">
             Take Control of Your Identity
@@ -328,7 +328,7 @@ export default function DivineExportYourNostrKeys() {
         </div>
       </div>
 
-      <hr className="my-12 border-gray-200" />
+      <hr className="my-12 border-border" />
 
       <FAQSection
         items={[

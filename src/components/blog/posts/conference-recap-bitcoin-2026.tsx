@@ -92,10 +92,10 @@ export default function ConferenceRecapBitcoin2026() {
         <img
           src="/assets/blog/conference-recap-bitcoin-2026/derek-zap-open-source.jpg"
           alt="The Open Source Stage TVs showing a live PubPay zap leaderboard with Derek Ross's note 'Ditto.pub has themes!' next to the upcoming 'Verifiable Smart Contracts with Simplicity' panel"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           Live zap leaderboard on the Open Source Stage, powered by PubPay.
         </figcaption>
       </figure>
@@ -383,10 +383,10 @@ export default function ConferenceRecapBitcoin2026() {
         <img
           src="/assets/blog/conference-recap-bitcoin-2026/hotstyle-takeover.jpg"
           alt="Live Rabbit Hole Recap recording at the PubKey Hotstyle Takeover, with panelists on a throne-style stage and confetti dollar bills covering the floor"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           Live <em>Rabbit Hole Recap</em> taping at the PubKey Hotstyle
           Takeover.
         </figcaption>
@@ -691,10 +691,10 @@ export default function ConferenceRecapBitcoin2026() {
         <img
           src="/assets/blog/conference-recap-bitcoin-2026/derek-rockstar-mike.jpg"
           alt="Derek Ross, Mike Tidwell, and Rockstar Dev backstage at the Vibe Coding on Bitcoin panel holding an uncut sheet of US dollar bills"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           Backstage at the Vibe Coding on Bitcoin panel — Derek Ross,
           Mike Tidwell (ZBD), and Rockstar Dev (BTCPayServer).
         </figcaption>
@@ -834,10 +834,10 @@ export default function ConferenceRecapBitcoin2026() {
         <img
           src="/assets/blog/conference-recap-bitcoin-2026/soapbox-nosvegas-sponsor.jpg"
           alt="Sponsor wall at NosVegas 2.0 featuring Layer3.press, OpenAgents, and Soapbox logos against the venue's purple-and-stars decor"
-          className="rounded-xl shadow-lg w-full h-auto sm:max-w-md mx-auto"
+          className="rounded-3xl w-full h-auto sm:max-w-md mx-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           Soapbox on the NosVegas 2.0 sponsor wall, alongside Layer3.press
           and OpenAgents.
         </figcaption>
@@ -975,10 +975,10 @@ export default function ConferenceRecapBitcoin2026() {
         <img
           src="/assets/blog/conference-recap-bitcoin-2026/openmike-noa-stage.jpg"
           alt="OpenMike and Noa Gruman on the Genesis Stage discussing Value for Value and music on Nostr"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           OpenMike and Noa Gruman on the Genesis Stage talking Value for
           Value and music on Nostr.
         </figcaption>
@@ -1044,10 +1044,10 @@ export default function ConferenceRecapBitcoin2026() {
           <img
             src="/assets/blog/conference-recap-bitcoin-2026/noa-gruman.jpeg"
             alt="PubPay leaderboard for Noa Gruman at NosVegas 2.0 showing 374,349 sats across 37 zaps"
-            className="rounded-xl shadow-lg w-full h-auto"
+            className="rounded-3xl w-full h-auto"
             loading="lazy"
           />
-          <figcaption className="text-center text-sm text-gray-500 mt-2">
+          <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
             Noa Gruman — 374,349 sats / 37 zaps
           </figcaption>
         </figure>
@@ -1055,10 +1055,10 @@ export default function ConferenceRecapBitcoin2026() {
           <img
             src="/assets/blog/conference-recap-bitcoin-2026/abel-james.jpeg"
             alt="PubPay leaderboard for Abel James at NosVegas 2.0 showing 507,122 sats across 34 zaps"
-            className="rounded-xl shadow-lg w-full h-auto"
+            className="rounded-3xl w-full h-auto"
             loading="lazy"
           />
-          <figcaption className="text-center text-sm text-gray-500 mt-2">
+          <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
             Abel James — 507,122 sats / 34 zaps
           </figcaption>
         </figure>
@@ -1066,10 +1066,10 @@ export default function ConferenceRecapBitcoin2026() {
           <img
             src="/assets/blog/conference-recap-bitcoin-2026/the-higher-low.jpeg"
             alt="PubPay leaderboard for The Higher Low at NosVegas 2.0 showing 129,270 sats across 38 zaps"
-            className="rounded-xl shadow-lg w-full h-auto"
+            className="rounded-3xl w-full h-auto"
             loading="lazy"
           />
-          <figcaption className="text-center text-sm text-gray-500 mt-2">
+          <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
             The Higher Low — 129,270 sats / 38 zaps
           </figcaption>
         </figure>
@@ -1077,10 +1077,10 @@ export default function ConferenceRecapBitcoin2026() {
           <img
             src="/assets/blog/conference-recap-bitcoin-2026/sara-jade.jpeg"
             alt="PubPay leaderboard for Sara Jade at NosVegas 2.0 showing 566,644 sats across 77 zaps"
-            className="rounded-xl shadow-lg w-full h-auto"
+            className="rounded-3xl w-full h-auto"
             loading="lazy"
           />
-          <figcaption className="text-center text-sm text-gray-500 mt-2">
+          <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
             Sara Jade — 566,644 sats / 77 zaps
           </figcaption>
         </figure>
@@ -1088,10 +1088,10 @@ export default function ConferenceRecapBitcoin2026() {
 
       <p>The numbers speak for themselves:</p>
 
-      <div className="not-prose my-6 overflow-x-auto rounded-lg border border-gray-200">
+      <div className="not-prose my-6 overflow-x-auto rounded-2xl border border-border">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50">
-            <tr className="border-b border-gray-200">
+          <thead className="bg-soap-mist">
+            <tr className="border-b border-border">
               <th className="text-left p-3">Artist</th>
               <th className="text-right p-3">Total Sats</th>
               <th className="text-right p-3">Zaps</th>
@@ -1099,31 +1099,31 @@ export default function ConferenceRecapBitcoin2026() {
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b border-gray-200">
+            <tr className="border-b border-border">
               <td className="p-3 font-semibold">Noa Gruman</td>
               <td className="p-3 text-right">374,349</td>
               <td className="p-3 text-right">37</td>
               <td className="p-3 text-right">$291.99</td>
             </tr>
-            <tr className="border-b border-gray-200">
+            <tr className="border-b border-border">
               <td className="p-3 font-semibold">Abel James</td>
               <td className="p-3 text-right">507,122</td>
               <td className="p-3 text-right">34</td>
               <td className="p-3 text-right">$395.55</td>
             </tr>
-            <tr className="border-b border-gray-200">
+            <tr className="border-b border-border">
               <td className="p-3 font-semibold">The Higher Low</td>
               <td className="p-3 text-right">129,270</td>
               <td className="p-3 text-right">38</td>
               <td className="p-3 text-right">$100.83</td>
             </tr>
-            <tr className="border-b border-gray-200">
+            <tr className="border-b border-border">
               <td className="p-3 font-semibold">Sara Jade</td>
               <td className="p-3 text-right">566,644</td>
               <td className="p-3 text-right">77</td>
               <td className="p-3 text-right">$441.98</td>
             </tr>
-            <tr className="bg-gray-50 font-bold">
+            <tr className="bg-soap-mist font-bold">
               <td className="p-3">Total</td>
               <td className="p-3 text-right">1,577,385</td>
               <td className="p-3 text-right">186</td>
@@ -1131,7 +1131,7 @@ export default function ConferenceRecapBitcoin2026() {
             </tr>
           </tbody>
         </table>
-        <p className="text-xs text-gray-500 px-3 py-2">
+        <p className="text-xs text-soap-ink/80 px-3 py-2">
           USD equivalents calculated at ~$78,000 / BTC at the time of the
           event.
         </p>
@@ -1256,10 +1256,10 @@ export default function ConferenceRecapBitcoin2026() {
         <img
           src="/assets/blog/conference-recap-bitcoin-2026/derek-will-alex.jpg"
           alt="Alex Li, Derek Ross, and William Casarin on the HRF Freedom Goes Up Stage during the Protecting Free Speech with Nostr panel"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           Alex Li (HRF), Derek Ross (Soapbox), and William Casarin (Damus)
           on the HRF Freedom Goes Up Stage.
         </figcaption>
@@ -1384,10 +1384,10 @@ export default function ConferenceRecapBitcoin2026() {
         <img
           src="/assets/blog/conference-recap-bitcoin-2026/derek-panel.jpeg"
           alt="Derek Ross on the Genesis Stage at Bitcoin 2026 in front of an 'AI + Bitcoin + Nostr = Freedom Tech Stack' panel banner"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
-        <figcaption className="text-center text-sm text-gray-500 mt-2">
+        <figcaption className="text-center text-sm text-soap-ink/80 mt-2">
           On the Genesis Stage closing out the week.
         </figcaption>
       </figure>

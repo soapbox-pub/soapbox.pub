@@ -46,7 +46,7 @@ export default function CodingDoesntDie() {
 
       <p>Not evolves. Dies.</p>
 
-      <blockquote className="border-l-4 border-red-500 pl-6 my-8 italic text-gray-700">
+      <blockquote className="pl-6 my-8 italic text-soap-ink bg-soap-mist rounded-2xl">
         "I think by the end of this year you don't even bother doing coding. The AI will just create the binary directly. And the AI can create a much more efficient binary than can be done by any compiler."
         <footer className="text-sm mt-2 not-italic">— <a href="https://timesofindia.indiatimes.com/technology/tech-news/elon-musk-gives-less-than-a-year-to-coding-as-a-profession-says-there-is-no/articleshow/128244238.cms" target="_blank" rel="noopener noreferrer">Elon Musk, February 2026</a></footer>
       </blockquote>
@@ -125,7 +125,7 @@ export default function CodingDoesntDie() {
         Musk's prediction accelerates this. If AI generates binary directly from intent, the producer role doesn't disappear — it becomes the <em>only</em> role. Vision. Judgment. Knowing when the output matches the intention and when it's subtly, dangerously wrong.
       </p>
 
-      <blockquote className="border-l-4 border-blue-500 pl-6 my-8 italic text-gray-700">
+      <blockquote className="pl-6 my-8 italic text-soap-ink bg-soap-mist rounded-2xl">
         "I'm frankly exhausted by the end of the day... it's a deeply intellectual exercise."
         <footer className="text-sm mt-2 not-italic">— <a href="https://www.deeplearning.ai/the-batch/issue-288/" target="_blank" rel="noopener noreferrer">Andrew Ng</a>, criticizing the term but capturing the truth</footer>
       </blockquote>
@@ -139,40 +139,40 @@ export default function CodingDoesntDie() {
       <p>Not technical ones. Human ones.</p>
 
       <div className="not-prose my-8">
-        <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-8">
             <div className="flex items-center gap-3 mb-6">
               <Brain className="h-8 w-8 text-purple-600" />
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+              <h3 className="text-2xl font-bold">
                 The 3 C's of the Post-Code World
               </h3>
             </div>
             <div className="space-y-6">
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0">
-                  <Lightbulb className="h-6 w-6 text-yellow-500 mt-1" />
+                  <Lightbulb className="h-6 w-6 text-yellow-700 mt-1" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900 text-lg">Creativity</p>
-                  <p className="text-gray-600">AI can generate. It can't originate. It remixes what exists. It doesn't see what's missing. Your ability to imagine what doesn't exist yet — that's not automatable. That's the spark. AI is an incredible amplifier. But amplifiers need a signal.</p>
+                  <p className="font-semibold text-soap-ink text-lg">Creativity</p>
+                  <p className="text-soap-ink/80">AI can generate. It can't originate. It remixes what exists. It doesn't see what's missing. Your ability to imagine what doesn't exist yet — that's not automatable. That's the spark. AI is an incredible amplifier. But amplifiers need a signal.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0">
-                  <Brain className="h-6 w-6 text-red-500 mt-1" />
+                  <Brain className="h-6 w-6 text-red-700 mt-1" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900 text-lg">Critical Thinking</p>
-                  <p className="text-gray-600">AI will give you confident answers. Beautifully formatted, syntactically perfect, completely wrong answers. The <a href="https://techcrunch.com/2025/05/14/170-apps-built-with-lovable-exposed-user-data/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">Lovable security scandal</a> proved this — 170 apps shipped with exposed user data because vibes met production without judgment.</p>
+                  <p className="font-semibold text-soap-ink text-lg">Critical Thinking</p>
+                  <p className="text-soap-ink/80">AI will give you confident answers. Beautifully formatted, syntactically perfect, completely wrong answers. The <a href="https://techcrunch.com/2025/05/14/170-apps-built-with-lovable-exposed-user-data/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">Lovable security scandal</a> proved this — 170 apps shipped with exposed user data because vibes met production without judgment.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0">
-                  <MessageCircle className="h-6 w-6 text-blue-500 mt-1" />
+                  <MessageCircle className="h-6 w-6 text-soap-line mt-1" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900 text-lg">Communication</p>
-                  <p className="text-gray-600">This is the sleeper skill. The people who can clearly articulate what they want — to humans and to machines — will run circles around everyone else. In Musk's world of imagination-to-software, the quality of the imagination isn't what matters most. It's the quality of the articulation.</p>
+                  <p className="font-semibold text-soap-ink text-lg">Communication</p>
+                  <p className="text-soap-ink/80">This is the sleeper skill. The people who can clearly articulate what they want — to humans and to machines — will run circles around everyone else. In Musk's world of imagination-to-software, the quality of the imagination isn't what matters most. It's the quality of the articulation.</p>
                 </div>
               </div>
             </div>
@@ -235,12 +235,12 @@ export default function CodingDoesntDie() {
       <p><strong>Keep thinking.</strong></p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <Zap className="h-12 w-12 text-purple-600" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Keep thinking. Keep building.
             </h3>
             <p className="text-muted-foreground mb-2">
@@ -253,7 +253,7 @@ export default function CodingDoesntDie() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Try Shakespeare

@@ -110,7 +110,7 @@ export default function WhyBitcoinFreedomRail() {
           src="/assets/blog/why-bitcoin-freedom-rail/agora-athens.jpg"
           alt="The ancient Agora of Athens, Greece"
           loading="lazy"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
           The ancient Agora of Athens. I took this photo on the trip. There
@@ -318,7 +318,7 @@ export default function WhyBitcoinFreedomRail() {
           src="/assets/blog/why-bitcoin-freedom-rail/roman-forum.jpg"
           alt="The Roman Forum in Rome, Italy"
           loading="lazy"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
           The Roman Forum. Rome's agora. Every civilization builds a public

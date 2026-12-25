@@ -53,15 +53,15 @@ export default function ShakespeareVersionControl() {
 
       {/* What is Version Control */}
       <div className="not-prose mb-12">
-        <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-8">
             <div className="flex items-center gap-3 mb-6">
-              <GitBranch className="h-8 w-8 text-blue-600" />
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <GitBranch className="h-8 w-8 text-soap-line" />
+              <h3 className="text-2xl font-bold">
                 What is Version Control? What is Git?
               </h3>
             </div>
-            <p className="text-gray-700 text-lg leading-relaxed">
+            <p className="text-soap-ink text-lg leading-relaxed">
               Version control is like having a time machine for your code. It tracks every change you make to your project, allowing you to see what changed, when it changed, and who changed it. Git is the most popular version control system - think of it as a super-powered "undo" button that can save snapshots of your entire project at different points in time. If something breaks, you can easily go back to a working version. It also lets multiple people work on the same project without stepping on each other's toes.
             </p>
           </CardContent>
@@ -70,15 +70,15 @@ export default function ShakespeareVersionControl() {
 
       {/* Built-in Version Control */}
       <div className="not-prose mb-12">
-        <Card className="border-green-200">
+        <Card className="border-border">
           <CardContent className="p-8">
             <div className="flex items-center gap-3 mb-6">
               <RotateCcw className="h-8 w-8 text-green-600" />
-              <h3 className="text-2xl font-bold text-gray-900">
+              <h3 className="text-2xl font-bold text-soap-ink">
                 1. Using Shakespeare's Built-in Version Control
               </h3>
             </div>
-            <p className="text-gray-600 mb-6">
+            <p className="text-soap-ink/80 mb-6">
               Roll back to existing versions by clicking the <strong>…</strong> menu in the project chat pane → <strong>Rollback</strong>
             </p>
 
@@ -86,21 +86,21 @@ export default function ShakespeareVersionControl() {
               <img
                 src="/assets/images/shakespeare-screenshots/rollback-example.png"
                 alt="Shakespeare rollback interface showing the three dots menu with rollback option"
-                className="rounded-lg w-full max-w-4xl mx-auto"
+                className="rounded-2xl w-full max-w-4xl mx-auto"
               />
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+            <div className="bg-soap-mist border border-border rounded-2xl p-6">
               <div className="flex items-start gap-3">
-                <Terminal className="h-6 w-6 text-blue-600 mt-1" />
+                <Terminal className="h-6 w-6 text-soap-line mt-1" />
                 <div>
-                  <p className="font-semibold text-blue-900 mb-2">
+                  <p className="font-semibold text-soap-line mb-2">
                     💡 Pro tip: Advanced Git Users
                   </p>
-                  <p className="text-blue-800 mb-4">
+                  <p className="text-soap-line mb-4">
                     If you are an experienced git user, you can also speak to Shakespeare in the chat to give it git commands, or use git in the built-in terminal!
                   </p>
-                  <p className="text-sm text-blue-700">
+                  <p className="text-sm text-soap-line">
                     <strong>To access the terminal:</strong> click the code icon in the top right of the preview pane, then the terminal icon
                   </p>
                 </div>
@@ -111,7 +111,7 @@ export default function ShakespeareVersionControl() {
               <img
                 src="/assets/images/shakespeare-screenshots/git-commands-in-terminal.png"
                 alt="Shakespeare terminal interface showing git commands being executed"
-                className="rounded-lg w-full max-w-4xl mx-auto"
+                className="rounded-2xl w-full max-w-4xl mx-auto"
               />
             </div>
           </CardContent>
@@ -120,33 +120,33 @@ export default function ShakespeareVersionControl() {
 
       {/* Connecting to GitHub and GitLab */}
       <div className="not-prose mb-12">
-        <Card className="border-purple-200">
+        <Card className="border-border">
           <CardContent className="p-8">
             <div className="flex items-center gap-3 mb-6">
               <Github className="h-8 w-8 text-purple-600" />
-              <h3 className="text-2xl font-bold text-gray-900">
+              <h3 className="text-2xl font-bold text-soap-ink">
                 2. Connecting to GitHub and GitLab
               </h3>
             </div>
-            <p className="text-gray-600 mb-8">
+            <p className="text-soap-ink/80 mb-8">
               A benefit of connecting to GitHub or GitLab is that others can easily improve your projects, and you can easily sync your projects across devices by pushing and pulling.
             </p>
 
             {/* GitHub Section */}
             <div className="mb-12">
               <div className="flex items-center gap-3 mb-6">
-                <Github className="h-6 w-6 text-gray-900" />
-                <h4 className="text-xl font-bold text-gray-900">GitHub</h4>
+                <Github className="h-6 w-6 text-soap-ink" />
+                <h4 className="text-xl font-bold text-soap-ink">GitHub</h4>
               </div>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-purple-100 text-purple-800 border-purple-300 mt-1">1</Badge>
+                  <Badge variant="secondary" className="bg-soap-mist text-purple-800 border-border mt-1">1</Badge>
                   <div className="flex-1">
-                    <p className="text-gray-600">
+                    <p className="text-soap-ink/80">
                       First log in to GitHub on Shakespeare: (settings → Git settings → connect GitHub)
                     </p>
-                    <p className="text-sm text-blue-600 hover:underline mt-1">
+                    <p className="text-sm text-soap-line hover:underline mt-1">
                       <a href="https://shakespeare.diy/settings/git" target="_blank" rel="noopener noreferrer">
                         https://shakespeare.diy/settings/git
                       </a>
@@ -158,16 +158,16 @@ export default function ShakespeareVersionControl() {
                   <img
                     src="/assets/images/shakespeare-screenshots/connect-github-account.png"
                     alt="Shakespeare settings page showing GitHub connection option"
-                    className="rounded-lg w-full max-w-4xl mx-auto"
+                    className="rounded-2xl w-full max-w-4xl mx-auto"
                   />
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-purple-100 text-purple-800 border-purple-300 mt-1">2</Badge>
+                  <Badge variant="secondary" className="bg-soap-mist text-purple-800 border-border mt-1">2</Badge>
                   <div className="flex-1">
-                    <p className="text-gray-600">
+                    <p className="text-soap-ink/80">
                       Then you have to create a new project in GitHub:
-                      <a href="https://github.com/new" className="text-blue-600 hover:underline ml-1" target="_blank" rel="noopener noreferrer">
+                      <a href="https://github.com/new" className="text-soap-line hover:underline ml-1" target="_blank" rel="noopener noreferrer">
                         https://github.com/new
                       </a>
                     </p>
@@ -178,12 +178,12 @@ export default function ShakespeareVersionControl() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-purple-100 text-purple-800 border-purple-300 mt-1">3</Badge>
+                  <Badge variant="secondary" className="bg-soap-mist text-purple-800 border-border mt-1">3</Badge>
                   <div className="flex-1">
-                    <p className="text-gray-600 mb-2">
+                    <p className="text-soap-ink/80 mb-2">
                       Then copy the HTTPS clone URL (make sure you get the HTTPS and NOT the SSH!)
                     </p>
-                    <p className="text-sm text-gray-500 font-mono bg-gray-100 p-2 rounded">
+                    <p className="text-sm text-soap-ink/80 font-mono bg-soap-mist p-2 rounded-lg">
                       Example: https://github.com/marykatefain/fantastic-couscous.git
                     </p>
                   </div>
@@ -193,13 +193,13 @@ export default function ShakespeareVersionControl() {
                   <img
                     src="/assets/images/shakespeare-screenshots/github-copy-https-cone.png"
                     alt="GitHub repository page showing how to copy the HTTPS clone URL"
-                    className="rounded-lg w-full max-w-4xl mx-auto"
+                    className="rounded-2xl w-full max-w-4xl mx-auto"
                   />
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-purple-100 text-purple-800 border-purple-300 mt-1">4</Badge>
-                  <p className="text-gray-600">
+                  <Badge variant="secondary" className="bg-soap-mist text-purple-800 border-border mt-1">4</Badge>
+                  <p className="text-soap-ink/80">
                     Then in Shakespeare click the <strong>…</strong> menu in the chat pane → <strong>Repository</strong>
                   </p>
                 </div>
@@ -208,20 +208,20 @@ export default function ShakespeareVersionControl() {
                   <img
                     src="/assets/images/shakespeare-screenshots/click-repository.png"
                     alt="Shakespeare chat pane showing the three dots menu with repository option"
-                    className="rounded-lg w-full max-w-4xl mx-auto"
+                    className="rounded-2xl w-full max-w-4xl mx-auto"
                   />
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-purple-100 text-purple-800 border-purple-300 mt-1">5</Badge>
-                  <p className="text-gray-600">
+                  <Badge variant="secondary" className="bg-soap-mist text-purple-800 border-border mt-1">5</Badge>
+                  <p className="text-soap-ink/80">
                     Then paste the git URL you copied and click <strong>"Save"</strong>
                   </p>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-purple-100 text-purple-800 border-purple-300 mt-1">6</Badge>
-                  <p className="text-gray-600">
+                  <Badge variant="secondary" className="bg-soap-mist text-purple-800 border-border mt-1">6</Badge>
+                  <p className="text-soap-ink/80">
                     Then click <strong>"Push"</strong> to push your Shakespeare work to GitHub
                   </p>
                 </div>
@@ -230,7 +230,7 @@ export default function ShakespeareVersionControl() {
                   <img
                     src="/assets/images/shakespeare-screenshots/push-repository.png"
                     alt="Shakespeare repository settings showing push button to sync changes"
-                    className="rounded-lg w-full max-w-4xl mx-auto"
+                    className="rounded-2xl w-full max-w-4xl mx-auto"
                   />
                 </div>
               </div>
@@ -240,24 +240,24 @@ export default function ShakespeareVersionControl() {
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-6">
                 <GitlabIcon className="h-6 w-6 text-orange-600" />
-                <h4 className="text-xl font-bold text-gray-900">GitLab</h4>
+                <h4 className="text-xl font-bold text-soap-ink">GitLab</h4>
               </div>
 
-              <p className="text-gray-600 mb-6">
+              <p className="text-soap-ink/80 mb-6">
                 Same as GitHub, except you need to login with <strong>"Create a new token"</strong> first:
               </p>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-orange-100 text-orange-800 border-orange-300 mt-1">1</Badge>
+                  <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800 border-border mt-1">1</Badge>
                   <div className="flex-1">
-                    <p className="text-gray-600 mb-2">
+                    <p className="text-soap-ink/80 mb-2">
                       Create a new token here:
-                      <a href="https://gitlab.com/-/user_settings/personal_access_tokens" className="text-blue-600 hover:underline ml-1" target="_blank" rel="noopener noreferrer">
+                      <a href="https://gitlab.com/-/user_settings/personal_access_tokens" className="text-soap-line hover:underline ml-1" target="_blank" rel="noopener noreferrer">
                         https://gitlab.com/-/user_settings/personal_access_tokens
                       </a>
                     </p>
-                    <ul className="text-sm text-gray-500 list-disc list-inside space-y-1">
+                    <ul className="text-sm text-soap-ink/80 list-disc list-inside space-y-1">
                       <li>Set a long expiration for smoothest experience</li>
                       <li>Scope: read_repository, write_repository</li>
                     </ul>
@@ -268,16 +268,16 @@ export default function ShakespeareVersionControl() {
                   <img
                     src="/assets/images/shakespeare-screenshots/create-new-token-gitlab.png"
                     alt="GitLab personal access token creation page showing required scopes"
-                    className="rounded-lg w-full max-w-4xl mx-auto"
+                    className="rounded-2xl w-full max-w-4xl mx-auto"
                   />
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-orange-100 text-orange-800 border-orange-300 mt-1">2</Badge>
+                  <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800 border-border mt-1">2</Badge>
                   <div className="flex-1">
-                    <p className="text-gray-600">
+                    <p className="text-soap-ink/80">
                       Add the token to Shakespeare under settings → Git settings → GitLab:
-                      <a href="https://shakespeare.diy/settings/git" className="text-blue-600 hover:underline ml-1" target="_blank" rel="noopener noreferrer">
+                      <a href="https://shakespeare.diy/settings/git" className="text-soap-line hover:underline ml-1" target="_blank" rel="noopener noreferrer">
                         https://shakespeare.diy/settings/git
                       </a>
                     </p>
@@ -288,16 +288,16 @@ export default function ShakespeareVersionControl() {
                   <img
                     src="/assets/images/shakespeare-screenshots/add-token-to-shakepseare.png"
                     alt="Shakespeare settings page showing GitLab token input field"
-                    className="rounded-lg w-full max-w-4xl mx-auto"
+                    className="rounded-2xl w-full max-w-4xl mx-auto"
                   />
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-orange-100 text-orange-800 border-orange-300 mt-1">3</Badge>
+                  <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800 border-border mt-1">3</Badge>
                   <div className="flex-1">
-                    <p className="text-gray-600 mb-2">
+                    <p className="text-soap-ink/80 mb-2">
                       Create new blank project in GitLab here:
-                      <a href="https://gitlab.com/projects/new#blank_project" className="text-blue-600 hover:underline ml-1" target="_blank" rel="noopener noreferrer">
+                      <a href="https://gitlab.com/projects/new#blank_project" className="text-soap-line hover:underline ml-1" target="_blank" rel="noopener noreferrer">
                         https://gitlab.com/projects/new#blank_project
                       </a>
                     </p>
@@ -308,12 +308,12 @@ export default function ShakespeareVersionControl() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-orange-100 text-orange-800 border-orange-300 mt-1">4</Badge>
+                  <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800 border-border mt-1">4</Badge>
                   <div className="flex-1">
-                    <p className="text-gray-600 mb-2">
+                    <p className="text-soap-ink/80 mb-2">
                       Copy the clone with HTTPS link (make sure it's not the SSH one!)
                     </p>
-                    <p className="text-sm text-gray-500 font-mono bg-gray-100 p-2 rounded">
+                    <p className="text-sm text-soap-ink/80 font-mono bg-soap-mist p-2 rounded-lg">
                       Ex. https://gitlab.com/marykatefain/testing.git
                     </p>
                   </div>
@@ -323,13 +323,13 @@ export default function ShakespeareVersionControl() {
                   <img
                     src="/assets/images/shakespeare-screenshots/copy-gitlab-url.png"
                     alt="GitLab repository page showing how to copy the HTTPS clone URL"
-                    className="rounded-lg w-full max-w-4xl mx-auto"
+                    className="rounded-2xl w-full max-w-4xl mx-auto"
                   />
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Badge variant="secondary" className="bg-orange-100 text-orange-800 border-orange-300 mt-1">5</Badge>
-                  <p className="text-gray-600">
+                  <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800 border-border mt-1">5</Badge>
+                  <p className="text-soap-ink/80">
                     Add as the repository URL and click <strong>Push</strong> to sync your changes (same as GitHub)
                   </p>
                 </div>
@@ -341,17 +341,17 @@ export default function ShakespeareVersionControl() {
 
       {/* Nostr Git */}
       <div className="not-prose mb-12">
-        <Card className="border-violet-200">
+        <Card className="border-border">
           <CardContent className="p-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="h-8 w-8 bg-gradient-to-r from-violet-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+              <div className="h-8 w-8 rounded-full flex items-center justify-center text-white font-bold bg-[#6b41cf]">
                 N
               </div>
-              <h3 className="text-2xl font-bold text-gray-900">
+              <h3 className="text-2xl font-bold text-soap-ink">
                 3. Using Nostr Git
               </h3>
             </div>
-            <p className="text-gray-600 mb-6">
+            <p className="text-soap-ink/80 mb-6">
               Under the repository settings, you can also push to Nostr to back up your repository without needing a GitLab or GitHub account (note: must be logged in to Nostr)
             </p>
 
@@ -359,16 +359,16 @@ export default function ShakespeareVersionControl() {
               <img
                 src="/assets/images/shakespeare-screenshots/push-to-nostr.png"
                 alt="Shakespeare repository settings showing Nostr Git push option"
-                className="rounded-lg w-full max-w-4xl mx-auto"
+                className="rounded-2xl w-full max-w-4xl mx-auto"
               />
             </div>
 
-            <p className="text-gray-600 mb-4">
+            <p className="text-soap-ink/80 mb-4">
               Then you will have a Nostr git URL you can use to share or import your project across devices:
             </p>
 
-            <div className="bg-violet-50 border border-violet-200 rounded-lg p-4 mb-6">
-              <p className="text-sm text-gray-500 font-mono break-all">
+            <div className="bg-soap-mist border border-border rounded-2xl p-4 mb-6">
+              <p className="text-sm text-soap-ink/80 font-mono break-all">
                 Example: nostr://npub1jvnpg4c6ljadf5t6ry0w9q0rnm4mksde87kglkrc993z46c39axsgq89sc/git.shakespeare.diy/design-craftsman
               </p>
             </div>
@@ -377,7 +377,7 @@ export default function ShakespeareVersionControl() {
               <img
                 src="/assets/images/shakespeare-screenshots/nostr-git-url.png"
                 alt="Shakespeare showing generated Nostr Git URL for sharing projects"
-                className="rounded-lg w-full max-w-4xl mx-auto"
+                className="rounded-2xl w-full max-w-4xl mx-auto"
               />
             </div>
           </CardContent>
@@ -385,10 +385,10 @@ export default function ShakespeareVersionControl() {
       </div>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🎭</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to Build with Shakespeare?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -399,7 +399,7 @@ export default function ShakespeareVersionControl() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                  className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
                 >
                   <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                     🎭 Try Shakespeare
@@ -409,7 +409,7 @@ export default function ShakespeareVersionControl() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-purple-200 text-purple-700 hover:bg-purple-50 font-semibold px-8 py-3"
+                  className="border-border text-purple-700 hover:bg-soap-yellow font-semibold px-8 py-3"
                 >
                   <a href="/shakespeare-resources">
                     📚 More Resources

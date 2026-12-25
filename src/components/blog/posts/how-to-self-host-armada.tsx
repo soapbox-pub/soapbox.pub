@@ -66,7 +66,7 @@ export default function HowToSelfHostArmada() {
         loop
         controls
         playsInline
-        className="w-full rounded-lg"
+        className="w-full rounded-2xl"
       />
 
       <p className="lead">
@@ -98,9 +98,9 @@ export default function HowToSelfHostArmada() {
       </ol>
 
       <div className="not-prose my-8">
-        <Card className="border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-cyan-50">
+        <Card className="border-2 border-border bg-soap-mist">
           <CardContent className="p-6">
-            <pre className="bg-gray-100 text-gray-800 p-4 rounded-lg text-sm overflow-x-auto">
+            <pre className="bg-soap-mist text-soap-ink p-4 rounded-2xl text-sm overflow-x-auto">
               <code>{`curl -fsSL https://armada.buzz/install.sh | sudo sh`}</code>
             </pre>
           </CardContent>
@@ -141,9 +141,9 @@ export default function HowToSelfHostArmada() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-cyan-50">
+        <Card className="border-2 border-border bg-soap-mist">
           <CardContent className="p-6">
-            <pre className="bg-gray-100 text-gray-800 p-4 rounded-lg text-sm overflow-x-auto">
+            <pre className="bg-soap-mist text-soap-ink p-4 rounded-2xl text-sm overflow-x-auto">
               <code>{`sudo apt upgrade   # Debian, Ubuntu
 sudo dnf upgrade   # Fedora`}</code>
             </pre>
@@ -185,7 +185,7 @@ sudo dnf upgrade   # Fedora`}</code>
 
       <hr />
 
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-soap-ink/80">
         <em>
           Updated October 12, 2026 with new instructions for Armada Stack.
           Thanks to Derek Ross for the original guide.

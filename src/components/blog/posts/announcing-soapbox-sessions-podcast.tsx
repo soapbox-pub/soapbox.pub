@@ -41,16 +41,16 @@ export default function AnnouncingSoapboxSessionsPodcast() {
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-8">
         <div className="flex flex-wrap gap-2 mb-4">
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className="bg-soap-mist text-purple-800">
             🎙️ Podcast
           </Badge>
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className="bg-soap-mist text-soap-line">
             🗽 Nostr
           </Badge>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-soap-lime/25 text-green-800">
             🤖 AI
           </Badge>
-          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+          <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800">
             ⚡ Weekly
           </Badge>
         </div>
@@ -61,12 +61,12 @@ export default function AnnouncingSoapboxSessionsPodcast() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-gray-200 bg-gradient-to-br from-gray-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
-            <h3 className="text-xl font-bold mb-4 text-gray-700">
+            <h3 className="text-xl font-bold mb-4 text-soap-ink">
               Hosted by Heather Larson & Derek Ross
             </h3>
-            <div className="aspect-video rounded-lg overflow-hidden bg-gradient-to-br from-purple-100 to-blue-100 flex items-center justify-center">
+            <div className="aspect-video rounded-2xl overflow-hidden flex items-center justify-center bg-soap-mist">
               <img
               src="/assets/blog/announcing-soapbox-sessions-podcast/heather-and-derek.png"
               alt="Heather and Derek from Vegas conference"
@@ -84,11 +84,11 @@ export default function AnnouncingSoapboxSessionsPodcast() {
       </p>
 
       <p>
-        Generative AI reached a <a href="https://www.visualcapitalist.com/sp/taa02-charted-ai-adoption/" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">39%</a> adoption rate in only two years—a milestone that took the Internet nearly five years and personal computing almost 12.
+        Generative AI reached a <a href="https://www.visualcapitalist.com/sp/taa02-charted-ai-adoption/" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">39%</a> adoption rate in only two years—a milestone that took the Internet nearly five years and personal computing almost 12.
       </p>
 
       <p>
-        Unlike Nostr, the world of AI is full of hype and far more people are interested in and aware of it. It's moving faster than Nostr, or really, anything in world right now. This makes it worth our focus, especially since Soapbox offers a conversational AI builder that works seamlessly with Nostr. <a href="/shakespeare" className="text-azure-600 hover:underline">Shakespeare</a> helps you build websites and apps with conversational AI while helping you stay away from platform lock-in. You never need to give an email to use it, just Nostr.
+        Unlike Nostr, the world of AI is full of hype and far more people are interested in and aware of it. It's moving faster than Nostr, or really, anything in world right now. This makes it worth our focus, especially since Soapbox offers a conversational AI builder that works seamlessly with Nostr. <a href="/shakespeare" className="text-soap-line hover:underline">Shakespeare</a> helps you build websites and apps with conversational AI while helping you stay away from platform lock-in. You never need to give an email to use it, just Nostr.
       </p>
 
       <p>
@@ -96,25 +96,25 @@ export default function AnnouncingSoapboxSessionsPodcast() {
       </p>
 
       <p>
-        We want to help you learn what's out there and available to you. It's probably easier for you to build than you think. Our conversational AI-builder, <a href="/showcase" className="text-azure-600 hover:underline">Shakespeare</a>, is brand new. But it's already helping people build websites and apps to solve problems or support their interests.
+        We want to help you learn what's out there and available to you. It's probably easier for you to build than you think. Our conversational AI-builder, <a href="/showcase" className="text-soap-line hover:underline">Shakespeare</a>, is brand new. But it's already helping people build websites and apps to solve problems or support their interests.
       </p>
 
       <h2>Listen on Nostr</h2>
 
       <p>
-        Now that we're entering an age of being able to build with AI and absolutely no writing of code, we decided to see if we could launch a podcast with a podcasting app we built ourselves. The result is <a href="https://podstr.org" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">Podstr</a>, an app Derek Ross built using <a href="/mkstack" className="text-azure-600 hover:underline">MKStack</a>.
+        Now that we're entering an age of being able to build with AI and absolutely no writing of code, we decided to see if we could launch a podcast with a podcasting app we built ourselves. The result is <a href="https://podstr.org" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">Podstr</a>, an app Derek Ross built using <a href="/mkstack" className="text-soap-line hover:underline">MKStack</a>.
       </p>
 
       <p>
-        To listen to Soapbox Sessions, you can give Podstr a spin or visit our dedicated podcast site at <a href="https://sessions.soapbox.pub/" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">sessions.soapbox.pub</a>. For the best experience, sign up for Nostr and log in. Then you can comment and become part of our community. Empowering communities to form, grow, and thrive in the decentralized web is one of the key goals of our mission.
+        To listen to Soapbox Sessions, you can give Podstr a spin or visit our dedicated podcast site at <a href="https://sessions.soapbox.pub/" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">sessions.soapbox.pub</a>. For the best experience, sign up for Nostr and log in. Then you can comment and become part of our community. Empowering communities to form, grow, and thrive in the decentralized web is one of the key goals of our mission.
       </p>
 
       <p>
-        Soapbox Sessions is also available via <a href="https://sessions.soapbox.pub/rss.xml" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">RSS</a> and <a href="https://youtu.be/c_LxrSyMpSI" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">YouTube</a>.
+        Soapbox Sessions is also available via <a href="https://sessions.soapbox.pub/rss.xml" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">RSS</a> and <a href="https://youtu.be/c_LxrSyMpSI" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">YouTube</a>.
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-red-200">
+        <Card className="border-border">
           <CardContent className="p-6 text-center">
             <h3 className="text-xl font-bold mb-4 text-red-700">
               📺 Watch on YouTube
@@ -125,7 +125,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
             <div className="space-y-3">
               <Button
                 asChild
-                className="w-full bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700"
+                className="w-full bg-[#c93d10]"
               >
                 <a href="https://youtu.be/c_LxrSyMpSI" target="_blank" rel="noopener noreferrer">
                   🎬 Watch Episode 1 →
@@ -134,7 +134,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
               <Button
                 asChild
                 variant="outline"
-                className="w-full border-red-200 text-red-700 hover:bg-red-50"
+                className="w-full border-border text-red-700 hover:bg-soap-yellow"
               >
                 <a href="https://www.youtube.com/@SoapboxTechnology" target="_blank" rel="noopener noreferrer">
                   Subscribe to Channel →
@@ -146,11 +146,11 @@ export default function AnnouncingSoapboxSessionsPodcast() {
       </div>
 
       <p>
-        Soapbox Sessions is self-hosted and we use Podcasting 2.0 technology like wallet splits, or value time splits. This means that if people send value to our podcast in the form of a payment, it can be split between our hosts, Soapbox, <a href="https://ainsleycostello.com/" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">Ainsley Costello</a> who recorded our intro, and our charity of choice, The Human Rights Foundation (HRF). This will help us cover server costs, pay Ainsley, and help HRF!
+        Soapbox Sessions is self-hosted and we use Podcasting 2.0 technology like wallet splits, or value time splits. This means that if people send value to our podcast in the form of a payment, it can be split between our hosts, Soapbox, <a href="https://ainsleycostello.com/" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">Ainsley Costello</a> who recorded our intro, and our charity of choice, The Human Rights Foundation (HRF). This will help us cover server costs, pay Ainsley, and help HRF!
       </p>
 
       <p className="italic">
-        Learn about this idea in <a href="https://value4value.info/pieces/" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">Podcasting 2.0</a> and about <a href="https://podcastindex-org.github.io/docs-api/#get-/recent/soundbites" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">Value Time Splits for developers</a>.
+        Learn about this idea in <a href="https://value4value.info/pieces/" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">Podcasting 2.0</a> and about <a href="https://podcastindex-org.github.io/docs-api/#get-/recent/soundbites" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">Value Time Splits for developers</a>.
       </p>
 
       <h2>Weekly Nostr News Plus Building The Decentralized Future</h2>
@@ -160,7 +160,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
       </p>
 
       <p>
-        You'll hear about Derek's adventures, from "purple pilling" a member of the <a href="https://bitcoinmagazine.com/conference/a-bitcoiner-must-be-on-nostr" className="text-azure-600 hover:underline" target="_blank" rel="noopener noreferrer">Swiss Parliament</a> to some of the crazy things he and Heather have done together—like putting on a conference in Austin plus an independent music show at the infamous Antone's venue there.
+        You'll hear about Derek's adventures, from "purple pilling" a member of the <a href="https://bitcoinmagazine.com/conference/a-bitcoiner-must-be-on-nostr" className="text-soap-line hover:underline" target="_blank" rel="noopener noreferrer">Swiss Parliament</a> to some of the crazy things he and Heather have done together—like putting on a conference in Austin plus an independent music show at the infamous Antone's venue there.
       </p>
 
       <p>
@@ -169,7 +169,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-purple-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
               <h3 className="text-xl font-bold mb-4 text-purple-700">
                 🎧 Listen to Soapbox Sessions
@@ -179,7 +179,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
               </p>
               <Button
                 asChild
-                className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                className="w-full bg-[#6b41cf]"
               >
                 <a href="https://sessions.soapbox.pub/" target="_blank" rel="noopener noreferrer">
                   🎙️ Listen Now →
@@ -188,7 +188,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
             </CardContent>
           </Card>
 
-          <Card className="border-green-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
               <h3 className="text-xl font-bold mb-4 text-green-700">
                 🛠️ Build with Our Tools
@@ -199,7 +199,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
               <Button
                 asChild
                 variant="outline"
-                className="w-full border-green-200 text-green-700 hover:bg-green-50"
+                className="w-full border-border text-green-700 hover:bg-soap-yellow"
               >
                 <a href="/tools">
                   View All Tools →
@@ -211,10 +211,10 @@ export default function AnnouncingSoapboxSessionsPodcast() {
       </div>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-blue-200">
+        <Card className="border-dashed border-2 border-border">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🎙️</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to Join the Decentralized Future?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -225,7 +225,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                  className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
                 >
                   <a href="https://sessions.soapbox.pub/" target="_blank" rel="noopener noreferrer">
                     🎙️ Listen Now
@@ -235,7 +235,7 @@ export default function AnnouncingSoapboxSessionsPodcast() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-purple-200 text-purple-700 hover:bg-purple-50 font-semibold px-8 py-3"
+                  className="border-border text-purple-700 hover:bg-soap-yellow font-semibold px-8 py-3"
                 >
                   <a href="https://www.youtube.com/@SoapboxTechnology" target="_blank" rel="noopener noreferrer">
                     🎬 Subscribe on YouTube

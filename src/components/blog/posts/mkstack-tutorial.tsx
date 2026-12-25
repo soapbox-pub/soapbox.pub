@@ -48,16 +48,16 @@ export default function MKStackTutorial() {
         <div className="mb-6">
           <Badge
             variant="secondary"
-            className="mb-4 bg-violet-50 text-violet-700 border-violet-200"
+            className="mb-4 bg-soap-mist text-violet-700 border-border"
           >
             <Code className="w-3 h-3 mr-1" />
             Step-by-Step Guide
           </Badge>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-soap-ink mb-4">
             Nostr Vibe Coding
             <span className="text-violet-600"> Tutorial</span>
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+          </h2>
+          <p className="text-xl text-soap-ink/80 max-w-3xl mx-auto mb-8">
             Turn your ideas into reality using simple prompts, smart templates
             called Stacks, and AI tools that handle the hard parts for you. No
             setup, no stress, just imagination and creation.
@@ -73,7 +73,7 @@ export default function MKStackTutorial() {
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
-            className="rounded-lg shadow-lg"
+            className="rounded-2xl"
           ></iframe>
         </div>
       </div>
@@ -119,18 +119,18 @@ export default function MKStackTutorial() {
 
       {/* MKStack features */}
       <div className="not-prose my-12">
-        <h3 className="text-2xl font-bold text-gray-900 mb-8">
+        <h3 className="text-2xl font-bold text-soap-ink mb-8">
           MKStack Technical Stack
         </h3>
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50">
+          <Card className="border-border bg-soap-yellow/25">
             <CardHeader>
               <CardTitle className="text-orange-800 text-lg flex items-center">
                 <Globe className="w-5 h-5 mr-2" />
                 Nostr Integration
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• Nostrbook MCP for protocol handling</li>
                 <li>• Nostrify for network synchronization</li>
@@ -140,14 +140,14 @@ export default function MKStackTutorial() {
             </CardContent>
           </Card>
 
-          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
               <CardTitle className="text-purple-800 text-lg flex items-center">
                 <Smartphone className="w-5 h-5 mr-2" />
                 Modern Design System
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700">
+            <CardContent className="text-soap-ink">
               <ul className="space-y-1 text-sm">
                 <li>• React 18 with TypeScript</li>
                 <li>• ShadCN UI components</li>
@@ -185,14 +185,14 @@ export default function MKStackTutorial() {
       </p>
 
       <div className="not-prose my-12">
-        <div className="bg-gray-900 rounded-lg p-6 text-white">
+        <div className="bg-soap-ink rounded-2xl p-6 text-white">
           <div className="flex items-center mb-4">
             <Terminal className="w-5 h-5 mr-2 text-green-400" />
             <span className="text-green-400 font-mono text-sm">Terminal</span>
           </div>
           <div className="space-y-3">
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">
                 curl -o-
                 https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh
@@ -200,27 +200,27 @@ export default function MKStackTutorial() {
               </span>
             </div>
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">\. "$HOME/.nvm/nvm.sh"</span>
             </div>
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">nvm install 22</span>
             </div>
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">
                 node -v # Should print "v22.17.0".
               </span>
             </div>
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">
                 nvm current # Should print "v22.17.0".
               </span>
             </div>
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">
                 npm -v # Should print "10.9.2".
               </span>
@@ -247,20 +247,20 @@ export default function MKStackTutorial() {
 
       {/* Installation steps */}
       <div className="not-prose my-12">
-        <div className="bg-gray-900 rounded-lg p-6 text-white">
+        <div className="bg-soap-ink rounded-2xl p-6 text-white">
           <div className="flex items-center mb-4">
             <Terminal className="w-5 h-5 mr-2 text-green-400" />
             <span className="text-green-400 font-mono text-sm">Terminal</span>
           </div>
           <div className="space-y-3">
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">
                 npm install -g @getstacks/stacks
               </span>
             </div>
             <div className="font-mono text-sm">
-              <span className="text-gray-400">$</span>{" "}
+              <span className="text-soap-ink/70">$</span>{" "}
               <span className="text-yellow-400">stacks mkstack</span>
             </div>
           </div>
@@ -289,7 +289,7 @@ export default function MKStackTutorial() {
         <img
           src="/assets/blog/mkstack_tutorial/stack-mkstack.png"
           alt="Stack MKStack Overview"
-          className="mx-auto rounded-lg shadow-lg"
+          className="mx-auto rounded-2xl"
         />
       </div>
 
@@ -310,7 +310,7 @@ export default function MKStackTutorial() {
         <img
           src="/assets/blog/mkstack_tutorial/start-dork.png"
           alt="Start Dork AI Agent"
-          className="mx-auto rounded-lg shadow-lg"
+          className="mx-auto rounded-2xl"
         />
       </div>
 
@@ -386,7 +386,7 @@ export default function MKStackTutorial() {
         <img
           src="/assets/blog/mkstack_tutorial/local-dev.png"
           alt="Local Development Server"
-          className="mx-auto rounded-lg shadow-lg"
+          className="mx-auto rounded-2xl"
         />
       </div>
 
@@ -409,10 +409,10 @@ export default function MKStackTutorial() {
 
       {/* Git workflow */}
       <div className="not-prose my-12">
-        <h3 className="text-2xl font-bold text-gray-900 mb-8">
+        <h3 className="text-2xl font-bold text-soap-ink mb-8">
           Safe Git Workflow
         </h3>
-        <div className="bg-gray-900 rounded-lg p-6 text-white">
+        <div className="bg-soap-ink rounded-2xl p-6 text-white">
           <div className="flex items-center mb-4">
             <Terminal className="w-5 h-5 mr-2 text-green-400" />
             <span className="text-green-400 font-mono text-sm">
@@ -421,16 +421,16 @@ export default function MKStackTutorial() {
           </div>
           <div className="space-y-4">
             <div>
-              <p className="text-gray-300 text-sm mb-2">
+              <p className="text-white/85 text-sm mb-2">
                 Stage and commit your changes:
               </p>
               <div className="font-mono text-sm space-y-1">
                 <div>
-                  <span className="text-gray-400">$</span>{" "}
+                  <span className="text-soap-ink/70">$</span>{" "}
                   <span className="text-yellow-400">git add .</span>
                 </div>
                 <div>
-                  <span className="text-gray-400">$</span>{" "}
+                  <span className="text-soap-ink/70">$</span>{" "}
                   <span className="text-yellow-400">
                     git commit -m "working user profiles"
                   </span>
@@ -438,19 +438,19 @@ export default function MKStackTutorial() {
               </div>
             </div>
             <div>
-              <p className="text-gray-300 text-sm mb-2">
+              <p className="text-white/85 text-sm mb-2">
                 Reset to last commit if something breaks:
               </p>
               <div className="font-mono text-sm space-y-1">
                 <div>
-                  <span className="text-gray-400">$</span>{" "}
+                  <span className="text-soap-ink/70">$</span>{" "}
                   <span className="text-red-400">git reset --hard</span>
                 </div>
                 <p className="text-orange-400 text-xs mt-1">
                   ⚠️ This deletes all uncommitted work!
                 </p>
                 <div className="mt-2">
-                  <span className="text-gray-400">$</span>{" "}
+                  <span className="text-soap-ink/70">$</span>{" "}
                   <span className="text-red-400">git clean -f -d</span>
                 </div>
                 <p className="text-orange-400 text-xs mt-1">
@@ -563,7 +563,7 @@ export default function MKStackTutorial() {
         <img
           src="/assets/blog/mkstack_tutorial/publishing.png"
           alt="Publishing Process Overview"
-          className="mx-auto rounded-lg shadow-lg"
+          className="mx-auto rounded-2xl"
         />
       </div>
 
@@ -579,43 +579,43 @@ export default function MKStackTutorial() {
 
       {/* Production deployment showcase */}
       <div className="not-prose my-12">
-        <h3 className="text-2xl font-bold text-gray-900 mb-8">
+        <h3 className="text-2xl font-bold text-soap-ink mb-8">
           Deploy to Production
         </h3>
         <div className="grid md:grid-cols-3 gap-6">
-          <Card className="border-green-200 bg-gradient-to-br from-green-50 to-green-100/50">
+          <Card className="border-border bg-soap-lime/25">
             <CardHeader>
               <CardTitle className="text-green-800 text-lg flex items-center">
                 <Zap className="w-5 h-5 mr-2" />
                 One Command Deploy
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Run <code>npm run deploy</code> and your app goes live
               automatically
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
-              <CardTitle className="text-blue-800 text-lg flex items-center">
+              <CardTitle className="text-soap-line text-lg flex items-center">
                 <Globe className="w-5 h-5 mr-2" />
                 Blossom Storage
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Your app is uploaded to decentralized Blossom servers
             </CardContent>
           </Card>
 
-          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
               <CardTitle className="text-purple-800 text-lg flex items-center">
                 <Unlock className="w-5 h-5 mr-2" />
                 Nostr Integration
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm">
+            <CardContent className="text-soap-ink text-sm">
               Published to Nostr relays with generated key pair
             </CardContent>
           </Card>
@@ -640,7 +640,7 @@ export default function MKStackTutorial() {
 
       {/* Call to action */}
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-violet-600 to-purple-800 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-[#6b41cf]">
           <h2 className="text-4xl font-bold text-white mb-6">
             Start Vibe Coding Today
           </h2>
@@ -653,7 +653,7 @@ export default function MKStackTutorial() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
             <Button
               size="lg"
-              className="bg-white text-violet-700 hover:bg-violet-50 px-8 py-4 text-lg font-semibold"
+              className="bg-white text-violet-700 hover:bg-soap-yellow px-8 py-4 text-lg font-semibold"
               asChild
             >
               <a

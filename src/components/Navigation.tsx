@@ -1,285 +1,207 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Search, Wrench, Gamepad2, Newspaper, Info, type LucideIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import { SoapboxLogo } from "@/components/SoapboxLogo";
 import { SearchDropdown } from "@/components/SearchDropdown";
+import { ProductDot, ProductLink } from "@/components/network/Connections";
+import { getProduct, type ProductId } from "@/lib/ecosystem";
+import { cn } from "@/lib/utils";
 
-/** Nav links: internal paths ("/ditto") or external URLs ("https://…"). */
-interface NavItem {
+interface Group {
   label: string;
-  to: string;
-  logo?: string;
-  icon?: LucideIcon;
+  products: ProductId[];
+  more: Array<{ label: string; to: string }>;
 }
 
-const navLinks: NavItem[] = [
-  { label: "Ditto", to: "/ditto", logo: "/ditto-logo-transparent.png" },
-  { label: "Agora", to: "/agora", logo: "/assets/media-kit/logos/agora-logo.svg" },
-  { label: "Armada", to: "/armada", logo: "/assets/media-kit/logos/armada-logo.svg" },
-  { label: "Shakespeare", to: "/shakespeare", logo: "/assets/logos/shakespeare-logo.png" },
-  { label: "Mostr", to: "https://mostr.pub", logo: "/assets/toolbox/mostr-icon.svg" },
-  { label: "Toolbox", to: "/toolbox", icon: Wrench },
-  { label: "Toybox", to: "/toybox", icon: Gamepad2 },
-  { label: "Updates", to: "/blog", icon: Newspaper },
-  { label: "About Soapbox", to: "/about", icon: Info },
+const groups: Group[] = [
+  {
+    label: "Apps",
+    products: ["din", "npanel", "ditto", "armada", "agora", "mostr"],
+    more: [
+      { label: "Toybox, our small apps", to: "/toybox" },
+      { label: "Showcase, made by the community", to: "/showcase" },
+    ],
+  },
+  {
+    label: "Build",
+    products: ["shakespeare", "mkstack", "nostrhub", "nostrbook", "nostrify", "stacks"],
+    more: [
+      { label: "Toolbox, all our developer tools", to: "/toolbox" },
+      { label: "Shakespeare guides", to: "/shakespeare-resources" },
+    ],
+  },
+];
+
+const links = [
+  { label: "Ecosystem", to: "/ecosystem" },
+  { label: "Blog", to: "/blog" },
+  { label: "About", to: "/about" },
+];
+
+const aboutLinks = [
+  { label: "How we're funded", to: "/transparency" },
+  { label: "Ethics pledge", to: "/ethics" },
+  { label: "Get involved", to: "/get-involved" },
+  { label: "Media kit", to: "/media-kit" },
 ];
 
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const location = useLocation();
+  const [open, setOpen] = useState<string | null>(null); // a group's label, "menu", or "search"
+  const [query, setQuery] = useState("");
+  const { pathname } = useLocation();
   const navigate = useNavigate();
+  const nav = useRef<HTMLElement>(null);
+  const input = useRef<HTMLInputElement>(null);
 
-  const searchRef = useRef<HTMLDivElement>(null);
-  const mobileSearchRef = useRef<HTMLDivElement>(null);
-  const desktopInputRef = useRef<HTMLInputElement>(null);
-  const navRef = useRef<HTMLElement>(null);
+  const close = () => setOpen(null);
+  const toggle = (name: string) => setOpen((now) => (now === name ? null : name));
 
-  const openSearch = () => {
-    setIsOpen(false);
-    setSearchOpen(true);
-  };
+  useEffect(() => setOpen(null), [pathname]);
 
-  const closeSearch = () => {
-    setSearchOpen(false);
-    setSearchQuery("");
-  };
-
-  // Global Cmd/Ctrl+K shortcut to toggle search.
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setSearchOpen((open) => !open);
+        setOpen((now) => (now === "search" ? null : "search"));
       }
-      if (e.key === "Escape") {
-        setSearchOpen(false);
-        setIsOpen(false);
-      }
+      if (e.key === "Escape") setOpen(null);
     };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    const onDown = (e: MouseEvent) => {
+      if (!nav.current?.contains(e.target as Node)) setOpen(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
   }, []);
 
-  // Focus the desktop input whenever search opens.
   useEffect(() => {
-    if (searchOpen) {
-      desktopInputRef.current?.focus();
-    } else {
-      setSearchQuery("");
-    }
-  }, [searchOpen]);
+    if (open === "search") input.current?.focus();
+    else setQuery("");
+  }, [open]);
 
-  // Close the dropdown when clicking outside the search area.
-  useEffect(() => {
-    if (!searchOpen) return;
-    const onClick = (e: MouseEvent) => {
-      const target = e.target as Node;
-      const insideDesktop = searchRef.current?.contains(target);
-      const insideMobile = mobileSearchRef.current?.contains(target);
-      if (!insideDesktop && !insideMobile) {
-        setSearchOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
-  }, [searchOpen]);
+  const active = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
+  const bar = "inline-flex h-11 items-center gap-1 rounded-full px-4 font-display text-[1.05rem] font-bold outline-none transition-colors focus-visible:ring-4 focus-visible:ring-soap-yellow";
 
-  // Close the menu when clicking anywhere outside the nav.
-  useEffect(() => {
-    if (!isOpen) return;
-    const onClick = (e: MouseEvent) => {
-      if (!navRef.current?.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
-  }, [isOpen]);
-
-  const onSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = searchQuery.trim();
-    if (!trimmed) return;
-    setSearchOpen(false);
-    navigate(`/search?q=${encodeURIComponent(trimmed)}`);
+  const productRow = (id: ProductId) => {
+    const p = getProduct(id);
+    return (
+      <li key={id}>
+        <ProductLink product={p} className="group flex items-center gap-3 rounded-full p-1.5 pr-5 outline-none transition-colors hover:bg-soap-yellow focus-visible:bg-soap-yellow">
+          <ProductDot product={p} size={52} rim={p.color === "#ffffff" ? "#0a8cf0" : "#ffffff"} />
+          <span className="min-w-0">
+            <span className="flex items-center gap-1 font-display text-lg font-bold leading-tight">
+              {p.name}
+              {!p.to && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+            </span>
+            <span className="block text-[0.95rem] leading-tight text-soap-ink/75">{p.what}</span>
+          </span>
+        </ProductLink>
+      </li>
+    );
   };
 
-  const isActive = (path: string) => {
-    if (path === "/blog") {
-      return location.pathname === "/blog" || location.pathname.startsWith("/blog/");
-    }
-    return location.pathname === path || location.pathname.startsWith(path + "/");
-  };
-
-  /** Renders every nav link (internal or external) with the given row classes. */
-  const renderNavLinks = (baseClass: string) =>
-    navLinks.map((link) => {
-      const Icon = link.icon;
-      const external = link.to.startsWith("http");
-      const className = `${baseClass} transition-colors ${
-        !external && isActive(link.to)
-          ? 'text-azure bg-azure-50'
-          : 'text-gray-600 hover:text-azure hover:bg-gray-50'
-      }`;
-      const content = (
-        <>
-          {link.logo && (
-            <img src={link.logo} alt="" className="h-5 w-5 object-contain" />
-          )}
-          {Icon && <Icon className="h-5 w-5" />}
-          {link.label}
-        </>
-      );
-      if (external) {
-        return (
-          <a
-            key={link.label}
-            href={link.to}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={className}
-            onClick={() => setIsOpen(false)}
-          >
-            {content}
-          </a>
-        );
-      }
-      return (
-        <Link
-          key={link.label}
-          to={link.to}
-          className={className}
-          onClick={() => setIsOpen(false)}
-        >
-          {content}
-        </Link>
-      );
-    });
+  const group = groups.find((g) => g.label === open);
 
   return (
-    <nav ref={navRef} className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <SoapboxLogo size={32} />
-            <span className="font-display font-bold text-xl text-gray-900">Soapbox</span>
-          </Link>
+    <nav ref={nav} aria-label="Main" className="sticky top-0 z-50 bg-white px-5 text-soap-ink sm:px-8" data-print-hide>
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-2">
+        <Link to="/" className="mr-auto flex items-center gap-2.5 rounded-full outline-none focus-visible:ring-4 focus-visible:ring-soap-yellow">
+          <SoapboxLogo size={38} />
+          <span className="font-display text-[1.65rem] font-extrabold tracking-tight">Soapbox</span>
+        </Link>
 
-          {/* Search + hamburger menu (used at every screen size) */}
-          <div className="flex items-center gap-1">
-            {/* Inline expanding search on larger screens */}
-            <div ref={searchRef} className="relative hidden sm:block">
-              <form
-                onSubmit={onSearchSubmit}
-                className={`flex items-center rounded-md border bg-white/60 text-gray-500 transition-all duration-200 ${
-                  searchOpen
-                    ? 'w-64 border-azure px-3'
-                    : 'w-9 border-gray-200 hover:border-azure hover:text-azure'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
-                  aria-label="Search"
-                  className={`flex h-9 shrink-0 items-center justify-center ${
-                    searchOpen ? 'pr-2' : 'w-9'
-                  }`}
-                >
-                  <Search className="h-4 w-4" />
-                </button>
-                {searchOpen && (
-                  <input
-                    ref={desktopInputRef}
-                    type="text"
-                    placeholder="Search..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-9 w-full min-w-0 bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400"
-                  />
-                )}
-              </form>
-
-              {/* Results dropdown anchored under the input */}
-              {searchOpen && (
-                <div className="absolute right-0 top-full mt-2 w-96 max-w-[calc(100vw-2rem)] rounded-lg border bg-white shadow-lg">
-                  <SearchDropdown query={searchQuery} onClose={closeSearch} />
-                </div>
-              )}
-            </div>
-
-            {/* Mobile search button (opens the full-width dropdown below) */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => (searchOpen ? closeSearch() : openSearch())}
-              aria-label="Search"
-              className="p-2 sm:hidden"
-            >
-              <Search className="h-6 w-6" />
-            </Button>
-
-            {/* Hamburger */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label="Menu"
-              className="p-2"
-            >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
-
-          {/* Menu dropdown on larger screens: anchored under the hamburger, not full-width */}
-          {isOpen && (
-            <div className="hidden sm:block absolute right-0 top-full mt-2 w-56 rounded-lg border bg-white shadow-lg py-2 divide-y divide-gray-100">
-              {renderNavLinks("flex items-center gap-2.5 px-4 py-2 text-sm font-medium")}
-            </div>
-          )}
+        <div className="hidden items-center lg:flex">
+          {groups.map((g) => (
+            <button key={g.label} type="button" aria-expanded={open === g.label} onClick={() => toggle(g.label)} className={cn(bar, open === g.label ? "bg-soap-yellow" : "hover:bg-soap-mist")}>
+              {g.label}
+              <ChevronDown className={cn("h-4 w-4 transition-transform", open === g.label && "rotate-180")} strokeWidth={3} aria-hidden="true" />
+            </button>
+          ))}
+          {links.map((l) => (
+            <Link key={l.to} to={l.to} aria-current={active(l.to) ? "page" : undefined} className={cn(bar, active(l.to) ? "bg-soap-mist" : "hover:bg-soap-mist")}>
+              {l.label}
+            </Link>
+          ))}
         </div>
 
+        <button type="button" aria-label="Search" aria-expanded={open === "search"} onClick={() => toggle("search")} className={cn(bar, "w-11 justify-center px-0", open === "search" ? "bg-soap-yellow" : "hover:bg-soap-mist")}>
+          <Search className="h-5 w-5" strokeWidth={3} />
+        </button>
+        <Link to="/din" className={cn(bar, "hidden bg-soap-ink px-5 text-white hover:bg-soap-yellow hover:text-soap-ink sm:inline-flex")}>
+          Try DinOS
+        </Link>
+        <button type="button" aria-label="Menu" aria-expanded={open === "menu"} onClick={() => toggle("menu")} className={cn(bar, "w-11 justify-center bg-soap-mist px-0 lg:hidden", open === "menu" && "bg-soap-yellow")}>
+          {open === "menu" ? <X className="h-6 w-6" strokeWidth={3} /> : <Menu className="h-6 w-6" strokeWidth={3} />}
+        </button>
       </div>
 
-      {/* Mobile search dropdown -- hangs from the nav, full width */}
-      {searchOpen && (
-        <div className="sm:hidden absolute left-0 right-0 top-full z-50" ref={mobileSearchRef}>
-          <div className="bg-white border-t shadow-lg">
-            <form onSubmit={onSearchSubmit} className="flex items-center gap-2 border-b px-4 py-3">
-              <Search className="h-5 w-5 shrink-0 text-gray-400" />
-              <input
-                autoFocus
-                type="text"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8 w-full bg-transparent text-base text-gray-700 outline-none placeholder:text-gray-400"
-              />
-              <button type="button" onClick={closeSearch} aria-label="Close search">
-                <X className="h-5 w-5 text-gray-400" />
-              </button>
-            </form>
-            <SearchDropdown query={searchQuery} onClose={closeSearch} />
+      {group && (
+        <div className="absolute inset-x-0 top-full hidden border-t-[6px] border-soap-yellow bg-white px-8 lg:block">
+          <div className="mx-auto max-w-7xl pb-9 pt-7">
+            <ul className="grid grid-cols-3 gap-x-8 gap-y-3">{group.products.map(productRow)}</ul>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t-[3px] border-soap-mist pt-5">
+              {group.more.map((m) => (
+                <Link key={m.to} to={m.to} className="font-bold underline decoration-soap-blue decoration-[3px] underline-offset-4 hover:decoration-soap-yellow">{m.label}</Link>
+              ))}
+            </div>
           </div>
         </div>
       )}
 
-      {/* Mobile menu -- full-width overlay on small screens */}
-      {isOpen && (
-        <div className="sm:hidden absolute left-0 right-0 top-full z-50">
-          <div className="px-4 pt-2 pb-3 space-y-1 bg-white border-t shadow-lg">
-            {renderNavLinks("flex items-center gap-2.5 px-3 py-2 rounded-md text-base font-medium")}
-            <button
-              type="button"
-              onClick={openSearch}
-              className="flex w-full items-center gap-2 px-3 py-2 rounded-md text-base font-medium text-gray-600 transition-colors hover:text-azure hover:bg-gray-50"
+      {open === "search" && (
+        <div className="absolute inset-x-0 top-full border-t-[6px] border-soap-yellow bg-white">
+          <div className="mx-auto max-w-3xl px-5 py-6 sm:px-8">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const q = query.trim();
+                if (!q) return;
+                close();
+                navigate(`/search?q=${encodeURIComponent(q)}`);
+              }}
+              className="flex items-center gap-3 rounded-full border-[3px] border-soap-ink px-5"
             >
-              <Search className="h-5 w-5" />
-              Search
-            </button>
+              <Search className="h-5 w-5 shrink-0" strokeWidth={3} aria-hidden="true" />
+              <input
+                ref={input}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search the site"
+                aria-label="Search the site"
+                className="h-12 w-full min-w-0 bg-transparent text-lg font-medium outline-none placeholder:text-soap-ink/60"
+              />
+            </form>
+            <SearchDropdown query={query} onClose={close} />
+          </div>
+        </div>
+      )}
+
+      {open === "menu" && (
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-t-[6px] border-soap-yellow bg-white lg:hidden">
+          <div className="grid gap-8 px-4 pb-10 pt-6 sm:grid-cols-2 sm:px-8">
+            {groups.map((g) => (
+              <div key={g.label}>
+                <h2 className="mb-2 px-1.5 font-display text-2xl font-extrabold">{g.label}</h2>
+                <ul className="grid gap-1">{g.products.map(productRow)}</ul>
+                <div className="mt-3 grid gap-2 px-1.5">
+                  {g.more.map((m) => (
+                    <Link key={m.to} to={m.to} className="py-1 font-bold underline decoration-soap-blue decoration-[3px] underline-offset-4">{m.label}</Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div className="sm:col-span-2">
+              <h2 className="mb-2 px-1.5 font-display text-2xl font-extrabold">Soapbox</h2>
+              <ul className="grid grid-cols-2 gap-x-4 px-1.5">
+                {[...links, ...aboutLinks].map((l) => (
+                  <li key={l.to}><Link to={l.to} className="block py-2.5 text-lg font-bold">{l.label}</Link></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       )}

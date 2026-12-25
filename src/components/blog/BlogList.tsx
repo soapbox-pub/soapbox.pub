@@ -8,14 +8,12 @@ interface BlogListProps {
 export function BlogList({ posts }: BlogListProps) {
   if (posts.length === 0) {
     return (
-      <div className="text-center py-12">
-        <p className="text-muted-foreground">No blog posts found.</p>
-      </div>
+      <p className="py-10 text-2xl font-semibold">No posts match that. Try another word.</p>
     );
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <BlogCard key={post.slug} post={post} />
       ))}

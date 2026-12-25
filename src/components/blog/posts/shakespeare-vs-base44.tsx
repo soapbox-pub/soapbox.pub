@@ -64,15 +64,15 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-red-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <AlertTriangle className="h-6 w-6 text-orange-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 TL;DR
               </h3>
             </div>
-            <p className="text-gray-700 m-0">
+            <p className="text-soap-ink m-0">
               You may own your code to the front-end of an app you build with Base44, but when you try to leave the platform, you can't take the back-end infrastructure with you.
             </p>
           </CardContent>
@@ -84,11 +84,11 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <p>
-        For a shortcut, read our evaluation of which AI tools are truly open: <a href="https://reallyopen.ai/" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">reallyopen.ai</a>
+        For a shortcut, read our evaluation of which AI tools are truly open: <a href="https://reallyopen.ai/" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">reallyopen.ai</a>
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Lock className="h-6 w-6 text-orange-500" />
+        <Lock className="h-6 w-6 text-orange-700" />
         Do You Own Your Code With Base44?
       </h2>
 
@@ -101,66 +101,66 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <DollarSign className="h-6 w-6 text-yellow-500" />
+        <DollarSign className="h-6 w-6 text-yellow-700" />
         Base44 vs. Shakespeare: Pricing
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-red-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <XCircle className="h-5 w-5 text-red-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <XCircle className="h-5 w-5 text-red-700" />
                   Base44
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     5 messages/day free
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     25 messages/month limit
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     $16-$160/month plans
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     GitHub requires $40/mo minimum
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     Credits don't roll over
                   </li>
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-700" />
                   Shakespeare
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Pay only for what you use
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     No artificial message limits
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bring your own API keys
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Git access always free
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Backup to GitLab and Nostr
                   </li>
                 </ul>
@@ -179,58 +179,58 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Bitcoin className="h-6 w-6 text-orange-500" />
+        <Bitcoin className="h-6 w-6 text-orange-700" />
         Base44 vs. Shakespeare: Payment Options
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <XCircle className="h-5 w-5 text-red-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <XCircle className="h-5 w-5 text-red-700" />
                   Base44
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Card payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Google Pay
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bank transfers
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     No Bitcoin/Lightning
                   </li>
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-700" />
                   Shakespeare
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Card payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bitcoin payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Lightning payments
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Permissionless, no intermediaries
                   </li>
                 </ul>
@@ -245,7 +245,7 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Code className="h-6 w-6 text-purple-500" />
+        <Code className="h-6 w-6 text-purple-700" />
         Base44 vs. Shakespeare: AI Choice
       </h2>
 
@@ -258,7 +258,7 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Server className="h-6 w-6 text-blue-500" />
+        <Server className="h-6 w-6 text-soap-line" />
         Base44 vs. Shakespeare: Local LLM Support
       </h2>
 
@@ -267,42 +267,42 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <p>
-        Shakespeare supports local LLMs for users who want maximum privacy. Run models on your own hardware and keep everything local. Here's <Link to="/blog/shakespeare-local-ai-model" className="text-azure hover:text-azure-600 underline">a guide we wrote to help you get started with local AI in Shakespeare</Link>.
+        Shakespeare supports local LLMs for users who want maximum privacy. Run models on your own hardware and keep everything local. Here's <Link to="/blog/shakespeare-local-ai-model" className="text-soap-line hover:text-soap-line underline">a guide we wrote to help you get started with local AI in Shakespeare</Link>.
       </p>
 
       <h2 className="flex items-center gap-2">
-        <GitBranch className="h-6 w-6 text-green-500" />
+        <GitBranch className="h-6 w-6 text-green-700" />
         Base44 vs. Shakespeare: Import and Export Existing Projects
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-red-200 bg-gradient-to-br from-red-50 to-orange-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <FileWarning className="h-6 w-6 text-red-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Base44 Export Restrictions
               </h3>
             </div>
-            <ul className="space-y-2 text-gray-700 mb-0">
+            <ul className="space-y-2 text-soap-ink mb-0">
               <li className="flex items-center gap-2">
-                <XCircle className="h-4 w-4 text-red-500 flex-shrink-0" />
+                <XCircle className="h-4 w-4 text-red-700 flex-shrink-0" />
                 Can't import code
               </li>
               <li className="flex items-center gap-2">
-                <XCircle className="h-4 w-4 text-red-500 flex-shrink-0" />
+                <XCircle className="h-4 w-4 text-red-700 flex-shrink-0" />
                 Can't upload zip files
               </li>
               <li className="flex items-center gap-2">
-                <XCircle className="h-4 w-4 text-red-500 flex-shrink-0" />
+                <XCircle className="h-4 w-4 text-red-700 flex-shrink-0" />
                 No Git without subscription
               </li>
               <li className="flex items-center gap-2">
-                <XCircle className="h-4 w-4 text-red-500 flex-shrink-0" />
+                <XCircle className="h-4 w-4 text-red-700 flex-shrink-0" />
                 Zip export requires $40/mo+ plan
               </li>
               <li className="flex items-center gap-2">
-                <XCircle className="h-4 w-4 text-red-500 flex-shrink-0" />
+                <XCircle className="h-4 w-4 text-red-700 flex-shrink-0" />
                 GitHub requires $40/mo+ plan
               </li>
             </ul>
@@ -319,7 +319,7 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Rocket className="h-6 w-6 text-orange-500" />
+        <Rocket className="h-6 w-6 text-orange-700" />
         Base44 vs. Shakespeare: Deployment Options
       </h2>
 
@@ -328,24 +328,24 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <Rocket className="h-6 w-6 text-green-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Shakespeare Deployment Options
               </h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">nsite</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Netlify</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Cloudflare</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Deno Deploy</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Railway</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Vercel</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Custom Infrastructure</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">nsite</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Netlify</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Cloudflare</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Deno Deploy</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Railway</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Vercel</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Custom Infrastructure</Badge>
             </div>
-            <p className="text-gray-700 mt-4 mb-0">
+            <p className="text-soap-ink mt-4 mb-0">
               Full visibility and control. Deploy wherever makes sense for your project.
             </p>
           </CardContent>
@@ -353,7 +353,7 @@ export default function ShakespeareVsBase44() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Globe className="h-6 w-6 text-purple-500" />
+        <Globe className="h-6 w-6 text-purple-700" />
         Base44 vs. Shakespeare: Nostr Support
       </h2>
 
@@ -366,7 +366,7 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <EyeOff className="h-6 w-6 text-red-500" />
+        <EyeOff className="h-6 w-6 text-red-700" />
         Base44 vs. Shakespeare: Project Privacy
       </h2>
 
@@ -374,12 +374,12 @@ export default function ShakespeareVsBase44() {
         Base44 has access to users' code, data, and chat interactions within its platform. While Base44 states they do not use your inputs to train public AI models, a 2025 security flaw exposed potential risks of unauthorized access to user data and accounts. Their Terms of Service explicitly states they share user data with third parties for operational purposes but they don't sell your personal information.
       </p>
 
-      <blockquote className="border-l-4 border-green-500 pl-6 my-8 italic text-gray-700 bg-green-50 py-4 rounded-r-lg">
+      <blockquote className="pl-6 my-8 italic text-soap-ink bg-soap-lime/25 py-4 rounded-2xl">
         Shakespeare prioritizes your privacy. You can build without surveillance, keep your projects private, and never worry about your data being sold to advertisers.
       </blockquote>
 
       <h2 className="flex items-center gap-2">
-        <Shield className="h-6 w-6 text-blue-500" />
+        <Shield className="h-6 w-6 text-soap-line" />
         The Bottom Line
       </h2>
 
@@ -392,12 +392,12 @@ export default function ShakespeareVsBase44() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <Zap className="h-12 w-12 text-purple-600" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to build something you actually own?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -407,7 +407,7 @@ export default function ShakespeareVsBase44() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Try Shakespeare
@@ -431,12 +431,12 @@ export default function ShakespeareVsBase44() {
       <h2>Related Reading</h2>
 
       <ul>
-        <li><a href="https://reallyopen.ai/" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Really Open AI - Our evaluation of which AI tools are truly open</a></li>
-        <li><Link to="/blog/shakespeare-vs-lovable" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Lovable</Link></li>
-        <li><Link to="/blog/shakespeare-vs-replit" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Replit</Link></li>
-        <li><Link to="/blog/our-stance-on-ai" className="text-azure hover:text-azure-600 underline">Really Open AI</Link></li>
-        <li><Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">Free Software: Free Societies</Link></li>
-        <li><Link to="/blog/shakespeare-local-ai-model" className="text-azure hover:text-azure-600 underline">How to Use a Local AI Model with Shakespeare</Link></li>
+        <li><a href="https://reallyopen.ai/" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Really Open AI - Our evaluation of which AI tools are truly open</a></li>
+        <li><Link to="/blog/shakespeare-vs-lovable" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Lovable</Link></li>
+        <li><Link to="/blog/shakespeare-vs-replit" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Replit</Link></li>
+        <li><Link to="/blog/our-stance-on-ai" className="text-soap-line hover:text-soap-line underline">Really Open AI</Link></li>
+        <li><Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">Free Software: Free Societies</Link></li>
+        <li><Link to="/blog/shakespeare-local-ai-model" className="text-soap-line hover:text-soap-line underline">How to Use a Local AI Model with Shakespeare</Link></li>
       </ul>
     </article>
   );

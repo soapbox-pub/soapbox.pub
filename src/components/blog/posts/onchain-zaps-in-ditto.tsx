@@ -460,10 +460,10 @@ export default function OnchainZapsInDitto() {
       </p>
 
       <div className="not-prose my-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="relative bg-muted/40 rounded-lg p-6 pt-10">
+        <div className="relative bg-muted/40 rounded-2xl p-6 pt-10">
           <span
             aria-hidden="true"
-            className="absolute top-1 left-4 text-6xl leading-none font-serif text-orange-500/70 select-none"
+            className="absolute top-1 left-4 text-6xl leading-none font-serif text-orange-700 select-none"
           >
             &ldquo;
           </span>
@@ -474,10 +474,10 @@ export default function OnchainZapsInDitto() {
             Citizen in Gaza
           </p>
         </div>
-        <div className="relative bg-muted/40 rounded-lg p-6 pt-10">
+        <div className="relative bg-muted/40 rounded-2xl p-6 pt-10">
           <span
             aria-hidden="true"
-            className="absolute top-1 left-4 text-6xl leading-none font-serif text-orange-500/70 select-none"
+            className="absolute top-1 left-4 text-6xl leading-none font-serif text-orange-700 select-none"
           >
             &ldquo;
           </span>
@@ -526,16 +526,16 @@ export default function OnchainZapsInDitto() {
       </p>
 
       <figure className="not-prose my-12 relative">
-        <div className="relative bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl px-8 py-12 md:px-16 md:py-16 text-center overflow-hidden">
+        <div className="relative rounded-2xl px-8 py-12 md:px-16 md:py-16 text-center overflow-hidden bg-soap-yellow/25">
           <span
             aria-hidden="true"
-            className="absolute top-2 left-6 text-9xl leading-none font-serif text-orange-500/20 select-none pointer-events-none"
+            className="absolute top-2 left-6 text-9xl leading-none font-serif text-orange-700 select-none pointer-events-none"
           >
             &ldquo;
           </span>
           <span
             aria-hidden="true"
-            className="absolute bottom-[-2.5rem] right-6 text-9xl leading-none font-serif text-orange-500/20 select-none pointer-events-none"
+            className="absolute bottom-[-2.5rem] right-6 text-9xl leading-none font-serif text-orange-700 select-none pointer-events-none"
           >
             &rdquo;
           </span>

@@ -67,7 +67,7 @@ export default function AnnouncingSoapboxBeV10() {
 cd /opt/pleroma
       <p>git remote add soapbox https://gitlab.com/soapbox-pub/soapbox.git git fetch soapbox --tags git checkout -b soapbox soapbox-v1.0.0</p>
       <p>MIX_ENV=prod mix deps.get MIX_ENV=prod mix compile</p>
-      <h1>As root</h1>
+      <h2>As root</h2>
 systemctl restart pleroma
       </code></pre>
       <strong>Note:</strong> Only the source version of Pleroma is supported.

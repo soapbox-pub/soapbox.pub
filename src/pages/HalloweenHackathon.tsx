@@ -1,44 +1,69 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-
-import { Trophy, Code, Skull, Ghost, Candy } from 'lucide-react';
-import { HalloweenSubmissionForm } from '@/components/HalloweenSubmissionForm';
+import { Loader2 } from 'lucide-react';
+import { Layout } from '@/components/Layout';
+import { Band, Heading, Pill } from '@/components/site';
+import { PageHero } from '@/components/network/PageHero';
+import { NetworkField, productNode, type FieldEdge, type FieldNode } from '@/components/network/NetworkField';
 import { AppShowcaseCard } from '@/components/AppShowcaseCard';
+import { HalloweenSubmissionForm } from '@/components/HalloweenSubmissionForm';
+import { SEO } from '@/components/SEO';
 import { useHalloweenSubmissions, useHalloweenSubmissionsWithContacts, type HalloweenSubmission } from '@/hooks/useHalloweenSubmissions';
 import type { AppSubmission } from '@/hooks/useAppSubmissions';
-import { Layout } from '@/components/Layout';
-import { SEO } from '@/components/SEO';
+
+const prizes = [
+  { id: 'design', name: 'Design Excellence', what: 'The best-looking Halloween design', color: '#ed4c18' },
+  { id: 'function', name: 'Functional Innovation', what: 'The best technical work', color: '#7c52e0' },
+  { id: 'judges-choice', name: "Judge's Choice", what: 'The overall favorite', color: '#0668c4' },
+];
+
+const prizeText = (
+  <span className="text-center font-gothic leading-[0.95] text-white">
+    <span className="block text-[8cqw]">87,000</span>
+    <span className="block text-[5cqw]">sats</span>
+  </span>
+);
+
+/** Three prizes, all for apps built with Shakespeare. */
+const prizeNodes: FieldNode[] = [
+  { id: 'far-a', x: 20, y: 470, r: 54, color: '#ffd234' },
+  { id: 'far-b', x: 950, y: 420, r: 62, color: '#ed4c18' },
+  { id: 'design', x: 250, y: 205, r: 158, color: prizes[0].color, label: prizes[0].name, rim: true, inside: prizeText },
+  { id: 'function', x: 740, y: 200, r: 152, color: prizes[1].color, label: prizes[1].name, rim: true, inside: prizeText },
+  { id: 'judges-choice', x: 700, y: 625, r: 150, color: prizes[2].color, label: prizes[2].name, rim: true, inside: prizeText },
+  productNode('shakespeare', 370, 545, 122),
+];
+const prizeEdges: FieldEdge[] = [
+  { a: 'far-a', b: 'shakespeare', far: true },
+  { a: 'far-b', b: 'function', far: true },
+  ...prizes.map((p) => ({ a: 'shakespeare', b: p.id })),
+];
+
+function Cards({ apps, moderator, hideStatus = true }: { apps: AppSubmission[]; moderator: boolean; hideStatus?: boolean }) {
+  return (
+    <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {apps.map((app) => <AppShowcaseCard key={app.id} app={app} showModerationControls={moderator} hideApprovalStatus={hideStatus} />)}
+    </div>
+  );
+}
 
 export default function HalloweenHackathon() {
-  const { data: submissions, isLoading: isLoadingSubmissions } = useHalloweenSubmissions();
+  const { data: submissions, isLoading } = useHalloweenSubmissions();
   const { data: submissionsWithContacts, isModerator } = useHalloweenSubmissionsWithContacts();
 
-  // Function to scroll to submissions section after successful submission
   const scrollToSubmissions = () => {
-    const submissionsSection = document.getElementById('submissions-section');
-    if (submissionsSection) {
-      submissionsSection.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
+    document.getElementById('submissions-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  // Convert Halloween submissions to AppSubmission format
-  const convertToAppSubmission = (submission: HalloweenSubmission): AppSubmission => ({
+  // The card treats winners as featured apps.
+  const toAppSubmission = (submission: HalloweenSubmission): AppSubmission => ({
     ...submission,
-    isFeatured: submission.isWinner, // Winners are considered "featured"
-    isHomepage: false, // Halloween apps don't appear on homepage
+    isFeatured: submission.isWinner,
+    isHomepage: false,
   });
 
-  // Filter submissions for display - show ALL submissions by default, only filter out hidden ones
-  const visibleSubmissions = submissions?.filter(s => !s.isHidden) || [];
-  const winnerSubmissions = visibleSubmissions.filter(s => s.isWinner).map(convertToAppSubmission);
-  const regularSubmissions = visibleSubmissions.filter(s => !s.isWinner).map(convertToAppSubmission);
-
-  // Moderator view: only show hidden Halloween apps (for management purposes)
-  const hiddenSubmissions = isModerator ? submissionsWithContacts?.filter(s => s.isHidden).map(convertToAppSubmission) || [] : [];
+  const visible = submissions?.filter((s) => !s.isHidden) ?? [];
+  const winners = visible.filter((s) => s.isWinner);
+  const others = visible.filter((s) => !s.isWinner).map(toAppSubmission);
+  const hidden = isModerator ? submissionsWithContacts?.filter((s) => s.isHidden).map(toAppSubmission) ?? [] : [];
 
   return (
     <Layout>
@@ -49,263 +74,71 @@ export default function HalloweenHackathon() {
         image="/assets/halloween/Halloween-cover.png"
       />
 
-      {/* Hero Section with Background Image */}
-      <section
-        className="relative min-h-screen bg-cover bg-center bg-no-repeat text-white"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://gardenerspath.com/wp-content/uploads/2025/09/Spooky-Plants-for-Halloween-Feature.jpg')`
-        }}
+      <PageHero
+        tone="night"
+        title={<span className="font-gothic text-[4.25rem] font-normal tracking-wide text-[#ff7a2f] sm:text-8xl xl:text-[7rem]">Halloween Hackathon</span>}
+        actions={<><Pill to="#submissions-section" look="yellow">See the apps</Pill><Pill to="/shakespeare" look="white">About Shakespeare</Pill></>}
+        art={<NetworkField width={960} height={800} nodes={prizeNodes} edges={prizeEdges} farLine="#4a3a5c" lineWidth={28} lively labels labelClassName="text-xs sm:text-base" />}
       >
-        {/* Animated Halloween Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-10 text-4xl animate-bounce opacity-30">🎃</div>
-          <div className="absolute top-32 right-20 text-3xl animate-pulse opacity-30">👻</div>
-          <div className="absolute bottom-40 left-20 text-4xl animate-bounce delay-1000 opacity-30">🦇</div>
-          <div className="absolute bottom-20 right-10 text-3xl animate-pulse delay-500 opacity-30">💀</div>
-          <div className="absolute top-1/2 left-1/4 text-3xl animate-bounce delay-700 opacity-30">🕷️</div>
-          <div className="absolute top-1/3 right-1/3 text-2xl animate-pulse delay-300 opacity-30">🕸️</div>
-        </div>
+        <p>In 2025 we asked people to build spooky apps with Shakespeare, with a prize of 87,000 sats (Bitcoin's smallest unit) in each of three categories.</p>
+      </PageHero>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="text-center space-y-8 mb-16">
-            <div className="flex items-center justify-center space-x-4 mb-6">
-              <Skull className="w-12 h-12 text-orange-400" />
-              <span className="bg-orange-600 text-white text-lg px-4 py-2 rounded-full font-semibold font-gothic tracking-widest text-shadow-dark border-2 border-orange-300/30">
-                Monthly Challenge
-              </span>
-              <Ghost className="w-12 h-12 text-purple-400" />
-            </div>
-
-            <h1 className="font-gothic text-6xl md:text-8xl font-bold bg-gradient-to-r from-orange-400 via-red-500 to-purple-600 bg-clip-text text-transparent text-shadow-gothic tracking-wider">
-              Halloween Hackathon
-            </h1>
-
-            <p className="text-2xl md:text-3xl font-medium text-orange-200 text-shadow-spooky font-gothic tracking-wide">
-              Build Spooky Apps with Shakespeare
+      <div id="submissions-section" className="scroll-mt-[72px]">
+        {isLoading ? (
+          <Band tone="yellow">
+            <p className="flex items-center gap-4 font-display text-3xl font-bold" role="status">
+              <Loader2 className="h-9 w-9 animate-spin motion-reduce:animate-none" aria-hidden="true" /> Loading the apps
             </p>
+          </Band>
+        ) : (
+          <>
+            {winners.length > 0 && (
+              <Band tone="orange">
+                <Heading title="The winners" />
+                {prizes.map((prize) => {
+                  const apps = winners.filter((w) => w.winnerCategory === prize.id).map(toAppSubmission);
+                  if (apps.length === 0) return null;
+                  return (
+                    <div key={prize.id} className="mt-14">
+                      <h3 className="font-display text-3xl font-extrabold sm:text-4xl">{prize.name}</h3>
+                      <p className="mt-1 text-2xl font-medium">{prize.what}</p>
+                      <Cards apps={apps} moderator={isModerator} />
+                    </div>
+                  );
+                })}
+              </Band>
+            )}
 
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Create Halloween-themed applications and compete for <span className="text-orange-400 font-bold">87,000 sats each</span> across three prize categories.
-            </p>
+            {others.length > 0 && (
+              <Band tone="yellow">
+                <Heading title={winners.length > 0 ? 'The other entries' : `${others.length} spooky apps`} />
+                <Cards apps={others} moderator={isModerator} />
+              </Band>
+            )}
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 max-w-5xl mx-auto">
-              <div className="text-center bg-black/50 backdrop-blur-sm rounded-lg p-6 border border-orange-500">
-                <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Trophy className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-gothic text-xl text-white mb-2">Design Excellence</h3>
-                <div className="text-3xl font-bold text-orange-400">87,000 sats</div>
-                <p className="text-gray-300 text-sm mt-2">Most visually stunning Halloween design</p>
-              </div>
-              <div className="text-center bg-black/50 backdrop-blur-sm rounded-lg p-6 border border-purple-500">
-                <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Code className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-gothic text-xl text-white mb-2">Functional Innovation</h3>
-                <div className="text-3xl font-bold text-purple-400">87,000 sats</div>
-                <p className="text-gray-300 text-sm mt-2">Best technical implementation</p>
-              </div>
-              <div className="text-center bg-black/50 backdrop-blur-sm rounded-lg p-6 border border-red-500">
-                <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Skull className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-gothic text-xl text-white mb-2">Judge's Choice</h3>
-                <div className="text-3xl font-bold text-red-400">87,000 sats</div>
-                <p className="text-gray-300 text-sm mt-2">Overall favorite</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            {visible.length === 0 && (
+              <Band tone="yellow">
+                <Heading title="No apps to show">
+                  <p>We couldn't find any entries on this relay right now.</p>
+                </Heading>
+              </Band>
+            )}
 
-      {/* Submission Form Section */}
-      <section className="relative bg-black text-white py-20 overflow-hidden">
-        {/* Halloween Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {/* Floating Halloween elements */}
-          <div className="absolute top-10 left-10 text-6xl animate-bounce opacity-20">🎃</div>
-          <div className="absolute top-20 right-20 text-5xl animate-pulse opacity-20">👻</div>
-          <div className="absolute bottom-20 left-20 text-5xl animate-bounce delay-1000 opacity-20">🦇</div>
-          <div className="absolute bottom-10 right-10 text-6xl animate-pulse delay-500 opacity-20">💀</div>
-          <div className="absolute top-1/2 left-1/4 text-4xl animate-bounce delay-700 opacity-20">🕷️</div>
-          <div className="absolute top-1/3 right-1/3 text-4xl animate-pulse delay-300 opacity-20">🕸️</div>
-          <div className="absolute top-2/3 left-1/2 text-5xl animate-bounce delay-200 opacity-20">🍭</div>
-          <div className="absolute top-1/4 left-3/4 text-4xl animate-pulse delay-800 opacity-20">⚰️</div>
+            {hidden.length > 0 && (
+              <Band tone="mist">
+                <Heading title={`Hidden apps (${hidden.length})`}>
+                  <p>Only moderators can see these. You can unhide them from a card's menu.</p>
+                </Heading>
+                <Cards apps={hidden} moderator hideStatus={false} />
+              </Band>
+            )}
+          </>
+        )}
+      </div>
 
-          {/* Gradient overlays for depth */}
-          <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-black via-transparent to-transparent"></div>
-          <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-
-          {/* Subtle pattern overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-900/5 via-purple-900/5 to-red-900/5"></div>
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="flex items-center justify-center space-x-4 mb-6">
-              <Skull className="w-10 h-10 text-orange-400 animate-pulse hidden sm:block" />
-              <span className="bg-gradient-to-r from-orange-600 to-red-600 text-white text-lg px-6 py-3 rounded-full font-bold shadow-lg hidden sm:inline-block font-gothic tracking-widest text-shadow-dark border-2 border-orange-300/30">
-                🎃 Submit Your Creation 🎃
-              </span>
-              <Ghost className="w-10 h-10 text-purple-400 animate-pulse hidden sm:block" />
-            </div>
-
-            <h2 className="font-gothic text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-orange-400 via-red-500 to-purple-600 bg-clip-text text-transparent text-shadow-gothic tracking-wider">
-              Enter the Hackathon
-            </h2>
-
-            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Ready to compete for <span className="text-orange-400 font-bold">87,000 sats</span> in prizes?
-              Submit your spooky Shakespeare creation and it will appear in the submissions below! 👻
-            </p>
-
-            <div className="flex justify-center space-x-6 mt-8">
-              <div className="flex items-center space-x-2 text-orange-300">
-                <Candy className="w-5 h-5" />
-                <span className="text-sm font-medium">Design Excellence</span>
-              </div>
-              <div className="flex items-center space-x-2 text-purple-300">
-                <Code className="w-5 h-5" />
-                <span className="text-sm font-medium">Innovation</span>
-              </div>
-              <div className="flex items-center space-x-2 text-red-300">
-                <Trophy className="w-5 h-5" />
-                <span className="text-sm font-medium">Judge's Choice</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Submission Form */}
-          <div className="max-w-4xl mx-auto">
-            <HalloweenSubmissionForm onSuccess={scrollToSubmissions} />
-          </div>
-        </div>
-      </section>
-
-      {/* Spooky Submissions Section */}
-      <section id="submissions-section" className="bg-gradient-to-r from-orange-600 via-red-600 to-purple-700 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-gothic text-4xl font-bold mb-4 text-shadow-spooky tracking-wide">
-              Community Submissions 🕸️
-            </h2>
-          </div>
-
-          {isLoadingSubmissions ? (
-            <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto"></div>
-              <p className="text-orange-100 mt-4">Loading spooky submissions...</p>
-            </div>
-          ) : (
-            <div className="space-y-8">
-              {/* Winners Section */}
-              {winnerSubmissions.length > 0 && (
-                <div className="mb-12">
-                  <h3 className="font-gothic text-2xl font-bold text-center mb-8 text-yellow-300 text-shadow-spooky tracking-wide">
-                    🏆 Winners! 🏆
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {winnerSubmissions.map((submission) => (
-                      <AppShowcaseCard
-                        key={submission.id}
-                        app={submission}
-                        showModerationControls={isModerator}
-                        hideApprovalStatus={true}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* All Submissions */}
-              {regularSubmissions.length > 0 && (
-                <div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {regularSubmissions.map((submission) => (
-                      <AppShowcaseCard
-                        key={submission.id}
-                        app={submission}
-                        showModerationControls={isModerator}
-                        hideApprovalStatus={true}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Empty State */}
-              {visibleSubmissions.length === 0 && (
-                <div className="text-center py-12 space-y-4">
-                  <div className="text-6xl">🎃</div>
-                  <h3 className="font-gothic text-2xl font-bold text-white text-shadow-spooky tracking-wide">
-                    No Submissions Yet!
-                  </h3>
-                  <p className="text-orange-100 max-w-md mx-auto">
-                    Be the first to submit your spooky Shakespeare creation!
-                  </p>
-                </div>
-              )}
-
-              {/* Moderator View - Only show if there are hidden Halloween apps */}
-              {isModerator && hiddenSubmissions.length > 0 && (
-                <div className="mt-12 border-t border-orange-400 pt-12">
-                  <div className="bg-red-900/30 border border-red-400 rounded-lg p-4 mb-8">
-                    <h3 className="font-bold text-red-300 mb-2">🛡️ Hidden Halloween Apps ({hiddenSubmissions.length})</h3>
-                    <p className="text-red-200 text-sm">
-                      Halloween apps that have been hidden from public view. These can be unhidden if needed.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {hiddenSubmissions.map((submission) => (
-                      <AppShowcaseCard
-                        key={submission.id}
-                        app={submission}
-                        showModerationControls={true}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
-
-
-
-
-
-      {/* Call to Action */}
-      <section className="bg-gray-900 text-white py-16">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="font-gothic text-4xl font-bold mb-6 text-shadow-spooky tracking-wide">
-            Ready to Build Something Spooky? 👻
-          </h2>
-          <p className="text-xl mb-8 text-orange-100">
-            Join our first monthly theme challenge and show what you can create with Shakespeare!
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              size="lg"
-              className="bg-orange-600 hover:bg-orange-700 text-white text-lg px-8 py-4"
-              onClick={() => document.getElementById('submission-form')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              <Candy className="w-5 h-5 mr-2" />
-              Submit Your App
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              asChild
-              className="border-orange-400 text-orange-400 hover:bg-orange-400 hover:text-black text-lg px-8 py-4"
-            >
-              <Link to="/shakespeare">
-                Start Building with Shakespeare
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <Band tone="violet">
+        <HalloweenSubmissionForm onSuccess={scrollToSubmissions} />
+      </Band>
     </Layout>
   );
 }

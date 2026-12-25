@@ -44,6 +44,8 @@ export interface BlogPostMeta {
   featured?: boolean;
   tags?: string[];
   hidden?: boolean;
+  /** The post draws its own header and full-width bands, so the page adds only "Read next". */
+  wide?: boolean;
   /**
    * SEO keywords for this post (comma-separated when used as a meta tag).
    * Merged with site-wide defaults by `extractSEOData`.

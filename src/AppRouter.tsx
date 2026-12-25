@@ -3,6 +3,8 @@ import { ScrollToTop } from "./components/ScrollToTop";
 
 import Index from "./pages/Index";
 import About from "./pages/About";
+import Din from "./pages/Din";
+import Ecosystem from "./pages/Ecosystem";
 import GetInvolved from "./pages/GetInvolved";
 import Agora from "./pages/Agora";
 import Armada from "./pages/Armada";
@@ -43,6 +45,9 @@ export function AppRouter() {
         {/* Old mockup URL for the now-live home page */}
         <Route path="/home-mockup" element={<Navigate to="/" replace />} />
         <Route path="/about" element={<About />} />
+        <Route path="/din" element={<Din />} />
+        <Route path="/dinos" element={<Navigate to="/din" replace />} />
+        <Route path="/ecosystem" element={<Ecosystem />} />
         <Route path="/get-involved" element={<GetInvolved />} />
         <Route path="/tools" element={<Navigate to="/toolbox" replace />} />
         {/* Primary routes for promoted tools */}
@@ -70,6 +75,7 @@ export function AppRouter() {
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/author/:slug" element={<AuthorPage />} />
         <Route path="/blog/is-it-your-community-or-not" element={<Navigate to="/blog/how-to-self-host-armada" replace />} />
+        <Route path="/blog/prompt-better-projects" element={<Navigate to="/blog/how-to-prompt-better-projects" replace />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/shakespeare-resources" element={<ShakespeareResources />} />
         <Route path="/shakespeare-community" element={<ShakespeareCommunity />} />

@@ -11,13 +11,13 @@ export function SoapboxPostsSection() {
 
   if (isLoading) {
     return (
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-soap-mist">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-soap-ink mb-6">
               Latest Posts from Soapbox
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-soap-ink/80 max-w-3xl mx-auto">
               Stay updated with the latest insights and updates directly from the Soapbox team on Nostr.
             </p>
           </div>
@@ -54,13 +54,13 @@ export function SoapboxPostsSection() {
 
   if (error || !posts || posts.length === 0) {
     return (
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-soap-mist">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-soap-ink mb-6">
               Latest Posts from Soapbox
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-soap-ink/80 max-w-3xl mx-auto">
               Stay updated with the latest insights and updates directly from the Soapbox team on Nostr.
             </p>
           </div>
@@ -83,13 +83,13 @@ export function SoapboxPostsSection() {
   }
 
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-soap-mist">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-soap-ink mb-6">
             Latest Posts from Soapbox
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-soap-ink/80 max-w-3xl mx-auto">
             Stay updated with the latest insights and updates directly from the Soapbox team on Nostr.
           </p>
         </div>

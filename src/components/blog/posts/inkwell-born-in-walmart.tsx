@@ -65,9 +65,9 @@ export default function InkwellBornInWalmart() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-purple-500">
+        <Card className="bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
-            <p className="text-sm bg-gray-100 p-4 rounded italic">
+            <p className="text-sm bg-soap-mist p-4 rounded-lg italic">
               "I want a simple and elegant writing app to publish blogs on Nostr. Nothing else, just writing."
             </p>
           </CardContent>
@@ -87,7 +87,7 @@ export default function InkwellBornInWalmart() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-green-50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <h4 className="font-semibold mb-3 text-green-800">
               The Result: Inkwell
@@ -95,7 +95,7 @@ export default function InkwellBornInWalmart() {
             <p className="text-green-700 text-sm mb-4">
               A simple, elegant markdown editor that publishes directly to Nostr. No accounts to create. No platforms to trust. Just write and publish.
             </p>
-            <Button asChild variant="outline" className="border-green-600 text-green-700 hover:bg-green-100">
+            <Button asChild variant="outline" className="border-green-600 text-green-700 hover:bg-soap-yellow">
               <a href="https://inkwell.shakespeare.wtf" target="_blank" rel="noopener noreferrer">
                 Try Inkwell
                 <ExternalLink className="w-4 h-4 ml-2" />
@@ -109,7 +109,7 @@ export default function InkwellBornInWalmart() {
         <img
           src="/assets/blog/inkwell/inkwell-landing.png"
           alt="Inkwell landing page - Write beautifully. Publish freely."
-          className="rounded-lg shadow-lg w-full"
+          className="rounded-2xl w-full"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           Inkwell's landing page - simple and focused
@@ -122,14 +122,14 @@ export default function InkwellBornInWalmart() {
             <img
               src="/assets/blog/inkwell/inkwell-mobile-landing.png"
               alt="Inkwell mobile landing page"
-              className="rounded-lg shadow-lg w-full"
+              className="rounded-2xl w-full"
             />
           </figure>
           <figure>
             <img
               src="/assets/blog/inkwell/inkwell-mobile-editor.png"
               alt="Inkwell mobile editor"
-              className="rounded-lg shadow-lg w-full"
+              className="rounded-2xl w-full"
             />
           </figure>
         </div>
@@ -154,7 +154,7 @@ export default function InkwellBornInWalmart() {
         <img
           src="/assets/blog/inkwell/inkwell-editor.png"
           alt="Inkwell editor interface with markdown formatting toolbar"
-          className="rounded-lg shadow-lg w-full"
+          className="rounded-2xl w-full"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           The clean, distraction-free editor with formatting toolbar
@@ -177,19 +177,19 @@ export default function InkwellBornInWalmart() {
 
       <div className="not-prose my-8">
         <div className="grid md:grid-cols-3 gap-4">
-          <Card className="border-gray-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
               <div className="text-3xl mb-2">$3</div>
               <p className="text-sm text-muted-foreground">Total cost to build</p>
             </CardContent>
           </Card>
-          <Card className="border-gray-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
               <div className="text-3xl mb-2">~1 hr</div>
               <p className="text-sm text-muted-foreground">Build time</p>
             </CardContent>
           </Card>
-          <Card className="border-gray-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
               <div className="text-3xl mb-2">0</div>
               <p className="text-sm text-muted-foreground">Lines of code I wrote</p>
@@ -221,7 +221,7 @@ export default function InkwellBornInWalmart() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-purple-200 bg-purple-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
             <h4 className="font-semibold mb-3 text-purple-800">
               Prompting Tip
@@ -248,7 +248,7 @@ export default function InkwellBornInWalmart() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">Write beautifully. Publish freely.</div>
             <p className="text-muted-foreground mb-6">
@@ -258,7 +258,7 @@ export default function InkwellBornInWalmart() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#6b41cf]"
               >
                 <a href="https://inkwell.shakespeare.wtf" target="_blank" rel="noopener noreferrer">
                   Try Inkwell

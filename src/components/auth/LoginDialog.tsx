@@ -185,7 +185,7 @@ const LoginDialog: React.FC<LoginDialogProps> = ({ isOpen, onClose, onLogin, onS
                   placeholder='bunker://'
                 />
                 {bunkerUri && !bunkerUri.startsWith('bunker://') && (
-                  <p className='text-red-500 text-xs'>URI must start with bunker://</p>
+                  <p className='text-red-700 text-xs'>URI must start with bunker://</p>
                 )}
               </div>
 
@@ -200,7 +200,7 @@ const LoginDialog: React.FC<LoginDialogProps> = ({ isOpen, onClose, onLogin, onS
           </Tabs>
 
           <div className='text-center text-sm'>
-            <p className='text-gray-600'>
+            <p className='text-soap-ink/80'>
               Don't have an account?{' '}
               <button
                 onClick={handleSignupClick}

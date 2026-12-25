@@ -41,13 +41,13 @@ export default function AnnouncingShakespeareDirect() {
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-8">
         <div className="flex flex-wrap gap-2 mb-4">
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className="bg-soap-mist text-purple-800">
             🎬 Video
           </Badge>
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className="bg-soap-mist text-soap-line">
             🎭 Shakespeare
           </Badge>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-soap-lime/25 text-green-800">
             Showcase
           </Badge>
         </div>
@@ -58,12 +58,12 @@ export default function AnnouncingShakespeareDirect() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Watch Shakespeare Direct
             </h3>
-            <div className="aspect-video rounded-lg overflow-hidden shadow-xl">
+            <div className="aspect-video rounded-2xl overflow-hidden">
               <iframe
                 className="w-full h-full"
                 src="https://www.youtube.com/embed/tSmTxbpIiJ4"
@@ -77,7 +77,7 @@ export default function AnnouncingShakespeareDirect() {
             <div className="mt-6">
               <Button
                 asChild
-                className="bg-red-600 hover:bg-red-700 text-white"
+                className="bg-[#c93d10] hover:bg-soap-ink text-white"
               >
                 <a href="https://youtu.be/tSmTxbpIiJ4" target="_blank" rel="noopener noreferrer">
                   Watch on YouTube →
@@ -107,7 +107,7 @@ export default function AnnouncingShakespeareDirect() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-green-200 bg-green-50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-8 text-center">
             <h3 className="text-3xl font-bold mb-4 text-green-700">
               Ready to Build Your Idea?
@@ -118,7 +118,7 @@ export default function AnnouncingShakespeareDirect() {
             <Button
               asChild
               size="lg"
-              className="w-full sm:w-auto px-8 py-6 text-lg bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700"
+              className="w-full sm:w-auto px-8 py-6 text-lg bg-soap-ink"
             >
               <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                 Start Building with Shakespeare →

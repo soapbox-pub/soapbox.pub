@@ -148,7 +148,7 @@ export default function VenezuelaEarthquakeReliefBitcoin() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "I need to set up a crowdfunder, but going through relatives abroad
@@ -198,7 +198,7 @@ export default function VenezuelaEarthquakeReliefBitcoin() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "Foreign aid and big NGOs matter, but they were never going to
@@ -234,16 +234,16 @@ export default function VenezuelaEarthquakeReliefBitcoin() {
               href={campaign.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card no-underline shadow-sm transition-all hover:-translate-y-1 hover:border-orange-400 hover:shadow-xl"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card no-underline transition-all hover:-translate-y-1 hover:border-orange-400"
             >
               <div className="relative aspect-[16/9] overflow-hidden">
                 <img
                   src={campaign.image}
                   alt={campaign.imageAlt}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-300"
                 />
-                <div className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-white shadow-md">
+                <div className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#c93d10] text-white">
                   <Icon className="h-5 w-5" />
                 </div>
               </div>
@@ -262,7 +262,7 @@ export default function VenezuelaEarthquakeReliefBitcoin() {
                   {campaign.description}
                 </p>
 
-                <span className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-orange-600">
+                <span className="mt-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#c93d10] px-4 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-soap-ink">
                   Donate now
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -281,7 +281,7 @@ export default function VenezuelaEarthquakeReliefBitcoin() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "This is a chance for the world to see Bitcoin as borderless money.

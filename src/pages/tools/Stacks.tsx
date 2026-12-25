@@ -1,15 +1,71 @@
-import { ArrowRight, Brain, Zap, Share2, Download, Search, GitBranch, Users, Terminal, PlayCircle, Package } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { SupportCard } from "@/components/SupportCard";
+import type { ReactNode } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
+import { Layout } from "@/components/Layout";
+import { Band, Heading, Panel, Pill, Pills, StepLine, TextLink } from "@/components/site";
+import { PageHero } from "@/components/network/PageHero";
+import { ConnectsTo } from "@/components/network/Connections";
+import { NetworkField, productNode, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
 import { FeaturedStacks } from "@/components/FeaturedStacks";
+import { SupportCard } from "@/components/SupportCard";
 import { useSEO } from "@/hooks/useSEO";
+import { cn } from "@/lib/utils";
+
+const MKSTACK_NADDR = "naddr1qvzqqqrhl5pzqprpljlvcnpnw3pejvkkhrc3y6wvmd7vjuad0fg2ud3dky66gaxaqqrk66mnw3skx6c4g6ltw";
+const MKSTACK_URL = `https://getstacks.dev/stack/${MKSTACK_NADDR}`;
+
+function Terminal({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("min-w-0 space-y-1.5 break-words rounded-[1.5rem] bg-soap-ink p-5 font-mono text-base leading-relaxed text-white sm:p-6", className)}>
+      {children}
+    </div>
+  );
+}
+
+const Cmd = ({ children }: { children: ReactNode }) => <div className="text-soap-lime">{children}</div>;
+const Say = ({ children }: { children: ReactNode }) => <div className="text-white/75">{children}</div>;
+
+/** Stacks installs MKStack, and MKStack comes with Nostrify and looks things up in Nostrbook. */
+const heroNodes: FieldNode[] = [
+  { id: "d0", x: 40, y: 640, r: 80, color: "#ffd234" },
+  { id: "d1", x: 520, y: 60, r: 56, color: "#19e0ea" },
+  { id: "d2", x: 930, y: 420, r: 62, color: "#ff4f98" },
+  { ...productNode("stacks", 265, 330, 170), to: undefined },
+  productNode("mkstack", 610, 440, 118),
+  productNode("nostrify", 810, 190, 92),
+  productNode("nostrbook", 800, 680, 92),
+];
+const heroEdges: FieldEdge[] = [
+  { a: "d0", b: "stacks", far: true },
+  { a: "d1", b: "stacks", far: true },
+  { a: "d2", b: "nostrify", far: true },
+  { a: "stacks", b: "mkstack" },
+  { a: "mkstack", b: "nostrify" },
+  { a: "mkstack", b: "nostrbook" },
+];
+
+/** What lands in your folder when you run `stacks mkstack`. */
+const parts = [
+  { name: "Nostr login", body: "Sign-in with a browser extension (NIP-07) and account switching.", color: "#ff4f98" },
+  { name: "Nostrbook", body: "The protocol's documentation, which your AI can query while it works.", color: "#ffd234" },
+  { name: "Context files", body: "Notes that tell AI agents how the codebase is laid out and what it needs.", color: "#19e0ea" },
+  { name: "Dork", body: "An AI agent that writes code, answers questions about dependencies, and helps you deploy.", color: "#a6db3c" },
+  { name: "Deploy command", body: "npm run deploy publishes your app to NostrDeploy.com.", color: "#7c52e0" },
+];
+
+const files = [
+  { name: "stack.json", body: "Describes the template: its dependencies, configuration, and structure." },
+  { name: "agent.json", body: "Sets up AI agents that understand the project and its requirements." },
+  { name: "CONTEXT.md", body: "Gives those agents background knowledge and good habits for this kind of project." },
+  { name: "kind 30717", body: "The Nostr event that carries it all. Its naddr is the address you share." },
+];
+
+const providers = [
+  { name: "OpenRouter", what: "Many AI models through a single API", how: <>Get a key at <TextLink to="https://openrouter.ai/settings/keys">openrouter.ai</TextLink></> },
+  { name: "PayPerQ", what: "Pay for each query", how: <>OpenAI-compatible API at <TextLink to="https://ppq.ai/">ppq.ai</TextLink></> },
+  { name: "Routstr", what: "Bitcoin Lightning payments", how: <>Pay anonymously with Cashu tokens at <TextLink to="https://www.routstr.com/">routstr.com</TextLink></> },
+];
 
 export default function Stacks() {
-  // Set custom SEO for Stacks page
   useSEO({
     title: 'Stacks - AI-First Development Templates on Nostr | Decentralized Code Sharing',
     description: 'Discover and share AI-powered development templates on Nostr. Build applications faster with decentralized project templates, built-in AI assistance, and censorship-resistant sharing.',
@@ -42,656 +98,247 @@ export default function Stacks() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50">
-      <Navigation />
+    <Layout>
+      <PageHero
+        tone="violet"
+        title="Stacks"
+        actions={
+          <>
+            <Pill to="https://getstacks.dev/" look="yellow">Explore Stacks <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+            <Pill to="https://youtu.be/a2UGh6F0Mbg?si=cNrkdwAtiVSy5Keu" look="white"><Play className="h-5 w-5 fill-current" aria-hidden="true" /> Watch a demo</Pill>
+          </>
+        }
+        art={<NetworkField width={940} height={800} nodes={heroNodes} edges={heroEdges} farLine="rgba(0,0,0,0.28)" lineWidth={30} lively labels labelClassName="text-sm sm:text-base" />}
+      >
+        <p>
+          Start a project with one command. Stacks installs a ready-made template with an AI agent inside, and
+          lets anyone publish a template of their own.
+        </p>
+      </PageHero>
 
-      {/* Hero Section */}
-      <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 border-emerald-200">
-                  🤖 AI-First Development
-                </Badge>
-                <h1 className="text-5xl md:text-6xl font-display font-bold text-gray-900">
-                  <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                    Stacks
-                  </span>
-                </h1>
-                <p className="text-2xl font-medium text-gray-700">
-                  AI-First Development Templates on Nostr
-                </p>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  A decentralized template-sharing platform built on Nostr, designed specifically to jumpstart AI development. 
-                  Publish AI-first project templates, quickly bootstrap working apps, and deploy functional applications in minutes.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 text-lg" asChild>
-                  <a href="https://getstacks.dev/" target="_blank" rel="noopener noreferrer">
-                    Explore Stacks
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </a>
-                </Button>
-                <Button size="lg" variant="outline" className="px-8 py-3 text-lg" asChild>
-                  <a href="https://youtu.be/a2UGh6F0Mbg?si=cNrkdwAtiVSy5Keu" target="_blank" rel="noopener noreferrer">
-                  <PlayCircle className="mr-2 h-5 w-5" />
-                  Watch Demo
-                  </a>
-                </Button>
-              </div>
-
-              {/* Quick Start */}
-              <div className="bg-gray-900 rounded-lg p-4 font-mono text-sm">
-                <div className="text-gray-400 mb-2">Quick Start:</div>
-                <div className="text-green-400">$ npm install -g @getstacks/stacks</div>
-                <div className="text-green-400">$ stacks mkstack</div>
-              </div>
-
-              <div className="flex items-center space-x-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                  Nostr Protocol
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                  Censorship Resistant
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                  AI-Powered
-                </div>
-              </div>
-            </div>
-
-            <div className="relative">
-              {/* Video Embed */}
-              <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border">
-                <div className="aspect-video bg-gray-100">
-                  <iframe 
-                    width="100%" 
-                    height="100%" 
-                    src="https://www.youtube.com/embed/QyBtU0cmIb0?start=2" 
-                    title="Stacks: AI-First Development on Nostr"
-                    frameBorder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowFullScreen
-                    className="rounded-t-2xl"
-                  ></iframe>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-lg font-semibold mb-2">Stacks: AI-First Development</h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                    See how Stacks enables rapid AI development with decentralized templates and built-in AI assistance.
-                  </p>
-                  <Button className="w-full bg-emerald-600 hover:bg-emerald-700" asChild>
-                    <a href="https://www.youtube.com/watch?v=QyBtU0cmIb0&t=2s" target="_blank" rel="noopener noreferrer">
-                      <PlayCircle className="mr-2 h-4 w-4" />
-                      Watch on YouTube
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MkStack Prominent Feature */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-violet-50 via-white to-purple-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="bg-violet-100 text-violet-700 border-violet-200 mb-4">
-              ⭐ Featured Stack
-            </Badge>
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Try Building a Nostr App with <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">MKStack</span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Want to see Stacks in action? Check out MKStack, a Nostr template that demonstrates the power of AI-first development on Nostr.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-            <div className="space-y-8">
-              <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-gray-900">What's Inside MKStack?</h3>
-                <div className="space-y-4">
-                  <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-violet-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Package className="h-4 w-4 text-violet-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">Nostrbook MCP Integration</h4>
-                      <p className="text-gray-600">Queryable documentation that supercharges AI workflows with Nostr protocol knowledge.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Users className="h-4 w-4 text-purple-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">Built-in Nostr Login</h4>
-                      <p className="text-gray-600">Complete authentication system with NIP-07 browser signing and account management.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Brain className="h-4 w-4 text-blue-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">Context Files</h4>
-                      <p className="text-gray-600">Structured project context that helps AI agents understand your codebase and requirements.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Quick Start Commands */}
-              <div className="space-y-4">
-                <h3 className="text-xl font-bold text-gray-900">Quick Start</h3>
-                <div className="bg-gray-900 rounded-lg p-6 space-y-3 overflow-hidden">
-                  <div className="text-gray-400 text-sm">Add MKStack to your collection:</div>
-                  <div className="font-mono text-green-400 text-sm break-all">
-                    $ stacks add naddr1qvzqqqrhl5pzqprpljlvcnpnw3pejvkkhrc3y6wvmd7vjuad0fg2ud3dky66gaxaqqrk66mnw3skx6c4g6ltw
-                  </div>
-                  <div className="text-gray-400 text-sm">Create a new project:</div>
-                  <div className="font-mono text-green-400 text-sm">$ stacks mkstack</div>
-                  <div className="text-gray-400 text-sm">Tell Dork what to build:</div>
-                  <div className="font-mono text-white text-sm break-words">"Please build a NIP-28 group chat app with Nostr login"</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative">
-              <Card className="bg-white shadow-xl border-2 border-violet-200">
-                <CardContent className="p-8">
-                  <div className="text-center space-y-6">
-                    <div className="w-20 h-20 bg-gradient-to-r from-violet-600 to-purple-600 rounded-3xl flex items-center justify-center mx-auto">
-                      <Zap className="h-10 w-10 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">MKStack Template</h3>
-                      <p className="text-gray-600">The complete framework for building Nostr applications with AI assistance</p>
-                    </div>
-                    <div className="grid grid-cols-3 gap-4 text-center">
-                      <div>
-                        <div className="text-2xl font-bold text-violet-600">50+</div>
-                        <div className="text-xs text-gray-600">NIPs Supported</div>
-                      </div>
-                      <div>
-                        <div className="text-2xl font-bold text-purple-600">8 Min</div>
-                        <div className="text-xs text-gray-600">Avg Build Time</div>
-                      </div>
-                      <div>
-                        <div className="text-2xl font-bold text-blue-600">AI-First</div>
-                        <div className="text-xs text-gray-600">Development</div>
-                      </div>
-                    </div>
-                    <div className="space-y-3">
-                      <Button className="w-full bg-violet-600 hover:bg-violet-700" asChild>
-                        <a href="https://getstacks.dev/stack/naddr1qvzqqqrhl5pzqprpljlvcnpnw3pejvkkhrc3y6wvmd7vjuad0fg2ud3dky66gaxaqqrk66mnw3skx6c4g6ltw" target="_blank" rel="noopener noreferrer">
-                          <Download className="mr-2 h-4 w-4" />
-                          Get MKStack
-                        </a>
-                      </Button>
-                      <Button variant="outline" className="w-full" asChild>
-                        <a href="/mkstack">
-                          Learn More
-                          <ArrowRight className="ml-2 h-4 w-4" />
-                        </a>
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How Stacks Works */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              How Stacks Works
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              From template discovery to deployment, powered by Nostr's decentralized infrastructure.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="border-2 hover:border-emerald-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center mb-4">
-                  <Share2 className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>Decentralized on Nostr</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Stacks are shared via Nostr events, meaning they're portable, censorship-resistant, and social. Templates can't be removed or censored.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full mr-3"></div>
-                    Kind 30717 events
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full mr-3"></div>
-                    Permanent availability
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full mr-3"></div>
-                    Global distribution
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-emerald-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-teal-600 rounded-xl flex items-center justify-center mb-4">
-                  <Brain className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>AI-Powered Development</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Built-in AI agent "Dork" helps generate boilerplate code, answer questions about dependencies, and guide deployments.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-teal-600 rounded-full mr-3"></div>
-                    Context-aware AI
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-teal-600 rounded-full mr-3"></div>
-                    Code generation
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-teal-600 rounded-full mr-3"></div>
-                    Deployment guidance
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-emerald-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center mb-4">
-                  <Terminal className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>Simple CLI Interface</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Install the Stacks CLI once and access any template with a simple command. No complex setup or configuration needed.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-3"></div>
-                    npm install -g @getstacks/stacks
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-3"></div>
-                    stacks add [naddr]
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-3"></div>
-                    stacks [alias]
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Popular Templates */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-emerald-50 to-teal-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Featured Stacks
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              From simple websites to complex applications and even game ROMs - explore the variety of templates available on Stacks.
-            </p>
-          </div>
-
-          <FeaturedStacks />
-        </div>
-      </section>
-
-      {/* Getting Started Steps */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Get Started in 3 Steps
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              From installation to deployment - build and share AI-powered applications in minutes.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-12">
-            <div className="text-center space-y-6">
-              <div className="w-20 h-20 bg-emerald-600 rounded-3xl flex items-center justify-center mx-auto shadow-lg">
-                <Download className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold">Install & Add</h3>
-              <p className="text-gray-600">
-                Install Stacks CLI globally and add any template using its naddr identifier. 
-                View your collection with <code className="bg-gray-100 px-2 py-1 rounded">stacks list</code>.
+      <Band>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
+          <div className="min-w-0">
+            <Heading title="Start with a working app">
+              <p>
+                A stack is a project template made for building with AI. Templates are shared over Nostr, an
+                open network, and you can go from one to a deployed app in minutes.
               </p>
-              <div className="bg-gray-900 rounded-lg p-4 text-left font-mono text-sm text-white overflow-hidden">
-                <div className="text-green-400 break-words">$ npm install -g @getstacks/stacks</div>
-                <div className="text-green-400 mt-1 break-words">$ stacks add [naddr]</div>
-                <div className="text-gray-400 mt-1">$ stacks list</div>
-              </div>
-            </div>
-
-            <div className="text-center space-y-6">
-              <div className="w-20 h-20 bg-teal-600 rounded-3xl flex items-center justify-center mx-auto shadow-lg">
-                <Terminal className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold">Run & Build</h3>
-              <p className="text-gray-600">
-                Run any stack to create a project in your current directory. Use Dork AI agent 
-                to help build your app with natural language prompts.
-              </p>
-              <div className="bg-gray-900 rounded-lg p-4 text-left font-mono text-sm text-white overflow-hidden">
-                <div className="text-green-400">$ stacks [alias]</div>
-                <div className="text-gray-400 mt-1 break-words">Enter project name: my-app</div>
-                <div className="text-blue-400 mt-1 break-words">&lt;o_o&gt; Dork: What do you need?</div>
-              </div>
-            </div>
-
-            <div className="text-center space-y-6">
-              <div className="w-20 h-20 bg-green-600 rounded-3xl flex items-center justify-center mx-auto shadow-lg">
-                <Zap className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold">Deploy</h3>
-              <p className="text-gray-600">
-                Deploy your application instantly with built-in NostrDeploy.com integration. 
-                Your app goes live with just one command.
-              </p>
-              <div className="bg-gray-900 rounded-lg p-4 text-left font-mono text-sm text-white overflow-hidden">
-                <div className="text-green-400">$ npm run dev</div>
-                <div className="text-green-400 mt-1">$ npm run deploy</div>
-                <div className="text-blue-400 mt-1 break-words">🚀 Deployed to nostrdeploy.com!</div>
-              </div>
-            </div>
+            </Heading>
+            <Terminal className="mt-8">
+              <Say>Quick start:</Say>
+              <Cmd>$ npm install -g @getstacks/stacks</Cmd>
+              <Cmd>$ stacks mkstack</Cmd>
+            </Terminal>
           </div>
-        </div>
-      </section>
-
-      {/* AI Provider Configuration */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-indigo-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-gray-900">Configure Your AI Provider</h3>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Stacks supports multiple AI providers to power Dork's code generation and assistance. 
-              Configure your preferred provider to get started with AI-powered development.
-            </p>
-            
-            <div className="bg-gray-900 rounded-lg p-6 max-w-2xl mx-auto overflow-hidden">
-              <div className="text-gray-400 text-sm mb-2">Configure your AI provider:</div>
-              <div className="font-mono text-green-400 text-sm break-words">$ stacks configure</div>
-              <div className="text-gray-400 text-sm mt-2">Choose "AI Provider" and follow the prompts</div>
+          <div>
+            <div className="aspect-video overflow-hidden rounded-[1.75rem] border-[8px] border-soap-violet bg-soap-violet">
+              <iframe
+                src="https://www.youtube.com/embed/QyBtU0cmIb0?start=2"
+                title="Alex Gleason: The State of Decentralized Social Media"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full rounded-[1.1rem] border-0"
+              />
             </div>
-
-            <div className="grid md:grid-cols-3 gap-6 mt-8">
-              <div className="bg-white rounded-lg p-6 shadow-md border">
-                <h4 className="font-semibold text-gray-900 mb-2">OpenRouter</h4>
-                <p className="text-sm text-gray-600 mb-3">Access to multiple AI models through a single API</p>
-                <div className="text-xs text-gray-500">
-                  Get your API key from openrouter.ai/settings/keys
-                </div>
-              </div>
-              
-              <div className="bg-white rounded-lg p-6 shadow-md border">
-                <h4 className="font-semibold text-gray-900 mb-2">PayPerQ</h4>
-                <p className="text-sm text-gray-600 mb-3">Pay-per-query AI service with competitive pricing</p>
-                <div className="text-xs text-gray-500">
-                  OpenAI-compatible API at ppq.ai
-                </div>
-              </div>
-              
-              <div className="bg-white rounded-lg p-6 shadow-md border">
-                <h4 className="font-semibold text-gray-900 mb-2">Routstr</h4>
-                <p className="text-sm text-gray-600 mb-3">Bitcoin Lightning payments with Cashu tokens</p>
-                <div className="text-xs text-gray-500">
-                  Use Cashu tokens for anonymous payments
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8">
-              <Button variant="outline" asChild>
-                <a href="https://getstacks.dev/docs/providers" target="_blank" rel="noopener noreferrer">
-                  View All Supported Providers
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stacks Protocol */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-blue-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Built on the Stacks Protocol
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              The Stacks Protocol defines how project templates and AI agents are structured, shared, and consumed on the Nostr network.
+            <p className="mt-4 text-lg">
+              Alex Gleason on the state of decentralized social media.{" "}
+              <TextLink to="https://www.youtube.com/watch?v=QyBtU0cmIb0&t=2s">Watch on YouTube</TextLink>
             </p>
           </div>
-
-          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-            <div className="space-y-8">
-              <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-gray-900">Protocol Components</h3>
-                <div className="space-y-4">
-                  <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <GitBranch className="h-4 w-4 text-blue-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">stack.json</h4>
-                      <p className="text-gray-600">Metadata for project templates including dependencies, configuration, and structure.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Brain className="h-4 w-4 text-purple-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">agent.json</h4>
-                      <p className="text-gray-600">Configuration for AI agents that understand your project structure and requirements.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Package className="h-4 w-4 text-green-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">CONTEXT.md</h4>
-                      <p className="text-gray-600">Project context that provides AI agents with domain knowledge and best practices.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Share2 className="h-4 w-4 text-orange-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">Nostr Integration</h4>
-                      <p className="text-gray-600">Published as kind 30717 events with unique naddr identifiers for decentralized discovery.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative">
-              <Card className="bg-white shadow-xl border">
-                <CardContent className="p-8">
-                  <div className="space-y-6">
-                    <div className="text-center">
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">Publish Your Own Stack</h3>
-                      <p className="text-gray-600">Share your templates with the world</p>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="bg-gray-900 rounded-lg p-4 font-mono text-sm overflow-hidden">
-                        <div className="text-gray-400 mb-2">Create your stack.json:</div>
-                        <div className="text-green-400">$ stacks init</div>
-                        <div className="text-gray-400 mt-2 mb-2">Publish to Nostr:</div>
-                        <div className="text-green-400">$ stacks publish</div>
-                      </div>
-                      <div className="text-center">
-                        <Button className="w-full bg-blue-600 hover:bg-blue-700" asChild>
-                          <a href="https://getstacks.dev/publish" target="_blank" rel="noopener noreferrer">
-                            <Share2 className="mr-2 h-4 w-4" />
-                            Publish Your Stack
-                          </a>
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
         </div>
-      </section>
+      </Band>
 
-      {/* Ecosystem */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Part of the Nostr Development Ecosystem
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Stacks works alongside other powerful tools to provide the complete Nostr development experience.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="bg-gradient-to-br from-violet-50 to-purple-50 border-2 border-violet-200 hover:shadow-xl transition-shadow">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-violet-600 rounded-2xl mx-auto mb-6 flex items-center justify-center">
-                  <Package className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">Nostrify</h3>
-                <p className="text-gray-600 mb-6">
-                  Bring your projects to life on Nostr with simple tools for relays, storage, signers, moderation policies, and more.
-                </p>
-                <Button variant="outline" className="w-full" asChild>
-                  <a href="/tools/nostrify" target="_blank" rel="noopener noreferrer">
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-200 hover:shadow-xl transition-shadow">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-blue-600 rounded-2xl mx-auto mb-6 flex items-center justify-center">
-                  <Brain className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">Nostrbook MCP</h3>
-                <p className="text-gray-600 mb-6">
-                  A comprehensive registry of Nostr documentation. Structured, detailed knowledge about Nostr for both humans and AI.
-                </p>
-                <Button variant="outline" className="w-full" asChild>
-                  <a href="/tools/nostrbook" target="_blank" rel="noopener noreferrer">
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-gradient-to-br from-emerald-50 to-green-50 border-2 border-emerald-200 hover:shadow-xl transition-shadow">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-emerald-600 rounded-2xl mx-auto mb-6 flex items-center justify-center">
-                  <Zap className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">Dork AI Agent</h3>
-                <p className="text-gray-600 mb-6">
-                  Built-in AI assistant that helps generate code, answer questions about dependencies, and guide deployments.
-                </p>
-                <Button variant="outline" className="w-full" disabled>
-                  <Terminal className="mr-2 h-4 w-4" />
-                  Built into Stacks
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-emerald-600 to-teal-600 text-white">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          <h2 className="text-4xl md:text-5xl font-display font-bold">
-            Start Building with AI-First Development
-          </h2>
-          <p className="text-xl opacity-90 max-w-2xl mx-auto">
-            Join developers worldwide using Stacks to build the next generation of applications with AI assistance and decentralized infrastructure.
+      <Band tone="ink">
+        <Heading title="One command, a whole project">
+          <p>
+            MKStack, our starter kit for Nostr apps, is the stack to try first. It supports more than 50 of
+            the protocol's specs, and an app takes 8 minutes to build on average. This is what you get.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button size="lg" className="bg-white text-emerald-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold" asChild>
-              <a href="https://getstacks.dev/" target="_blank" rel="noopener noreferrer">
-                <Search className="mr-2 h-5 w-5" />
-                Explore Stacks
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-emerald-600 px-8 py-3 text-lg font-semibold" asChild>
-              <a href="https://getstacks.dev/stack/naddr1qvzqqqrhl5pzqprpljlvcnpnw3pejvkkhrc3y6wvmd7vjuad0fg2ud3dky66gaxaqqrk66mnw3skx6c4g6ltw" target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2 h-5 w-5" />
-                Try MKStack
-              </a>
-            </Button>
+        </Heading>
+
+        <div className="mt-14 grid lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,6fr)]">
+          <div className="relative z-10 self-center rounded-[2rem] bg-soap-violet px-6 py-8 font-mono text-2xl font-bold text-white sm:text-3xl lg:py-14 xl:text-4xl">
+            $ stacks mkstack
           </div>
+          {/* The rows beside this are equal in height, so each line ends level with a dot. */}
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="hidden h-full w-full overflow-visible lg:block">
+            {parts.map((p, i) => (
+              <path key={p.name} d={`M-8 50L108 ${((i + 0.5) / parts.length) * 100}`} stroke="#ffffff" strokeWidth={14} vectorEffect="non-scaling-stroke" />
+            ))}
+          </svg>
+          <ul className="max-lg:pl-4 max-lg:pt-8 lg:grid lg:auto-rows-fr">
+            {parts.map((p, i) => (
+              <li key={p.name} className="relative flex items-center gap-5 py-4 lg:gap-7">
+                <span aria-hidden="true" className={cn("absolute left-[21px] w-[10px] bg-white lg:hidden", i === 0 ? "-top-8" : "top-0", i === parts.length - 1 ? "bottom-1/2" : "bottom-0")} />
+                <span aria-hidden="true" className="relative h-[52px] w-[52px] shrink-0 rounded-full border-[6px] border-white lg:h-[72px] lg:w-[72px] lg:border-[8px]" style={{ backgroundColor: p.color }} />
+                <div className="min-w-0">
+                  <h3 className="font-display text-2xl font-bold leading-tight">{p.name}</h3>
+                  <p className="mt-1 text-lg leading-snug">{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <div className="flex items-center justify-center space-x-8 text-sm opacity-90">
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-              Open Source
+        <Panel tone="violet" className="mt-14">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center">
+            <div>
+              <h3 className="font-display text-3xl font-extrabold leading-tight">Get MKStack</h3>
+              <p className="mt-3 text-lg leading-relaxed">Add it to your collection, create a project, and tell Dork what to build.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Pill to={MKSTACK_URL} look="yellow">Get MKStack <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+                <Pill to="/mkstack" look="white">About MKStack</Pill>
+              </div>
             </div>
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-              Decentralized
-            </div>
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-              AI-Powered
-            </div>
+            <Terminal>
+              <Say>Add MKStack to your collection:</Say>
+              <Cmd><span className="break-all">$ stacks add {MKSTACK_NADDR}</span></Cmd>
+              <Say>Create a new project:</Say>
+              <Cmd>$ stacks mkstack</Cmd>
+              <Say>Tell Dork what to build:</Say>
+              <div>"Please build a NIP-28 group chat app with Nostr login"</div>
+            </Terminal>
           </div>
-        </div>
-      </section>
+        </Panel>
+      </Band>
 
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-3xl mx-auto">
-          <SupportCard />
-        </div>
-      </section>
+      <Band tone="yellow">
+        <Heading title="Install, build, deploy">
+          <p>You install the command line tool once. After that, any template is one short command away.</p>
+        </Heading>
+        <StepLine
+          className="mt-14 md:[&_h3]:mt-1"
+          steps={[
+            {
+              mark: "1",
+              color: "#ff4f98",
+              title: "Install and add",
+              body: (
+                <>
+                  <p>Install the Stacks CLI, then add a template by its naddr, the address it has on Nostr.</p>
+                  <Terminal className="mt-4">
+                    <Cmd>$ npm install -g @getstacks/stacks</Cmd>
+                    <Cmd>$ stacks add [naddr]</Cmd>
+                    <Cmd>$ stacks list</Cmd>
+                  </Terminal>
+                </>
+              ),
+            },
+            {
+              mark: "2",
+              color: "#19e0ea",
+              title: "Run and build",
+              body: (
+                <>
+                  <p>Run a stack to create a project where you are. Then ask Dork for the features you want.</p>
+                  <Terminal className="mt-4">
+                    <Cmd>$ stacks [alias]</Cmd>
+                    <Say>Enter project name: my-app</Say>
+                    <div className="text-soap-cyan">&lt;o_o&gt; Dork: What do you need?</div>
+                  </Terminal>
+                </>
+              ),
+            },
+            {
+              mark: "3",
+              color: "#a6db3c",
+              title: "Deploy",
+              body: (
+                <>
+                  <p>Check it on your computer, then publish it through NostrDeploy.com with one more command.</p>
+                  <Terminal className="mt-4">
+                    <Cmd>$ npm run dev</Cmd>
+                    <Cmd>$ npm run deploy</Cmd>
+                    <div className="text-soap-cyan">Deployed to nostrdeploy.com!</div>
+                  </Terminal>
+                </>
+              ),
+            },
+          ]}
+        />
+      </Band>
 
-      <Footer />
-    </div>
+      <Band tone="mist">
+        <Heading title="Community stacks">
+          <p>There are templates for simple websites, complex applications, and even game ROMs.</p>
+        </Heading>
+        <div className="mt-12"><FeaturedStacks /></div>
+      </Band>
+
+      <Band tone="pink">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div>
+            <Heading title="Censorship-resistant templates">
+              <p>
+                Stacks are published as Nostr events, so they're copied across many servers. They stay
+                available, go wherever Nostr goes, and can't be removed by a company. The Stacks Protocol says what's in one.
+              </p>
+            </Heading>
+            <dl className="mt-10 space-y-6">
+              {files.map((f) => (
+                <div key={f.name} className="grid gap-x-8 gap-y-1 sm:grid-cols-[220px_minmax(0,1fr)]">
+                  <dt className="font-mono text-2xl font-bold">{f.name}</dt>
+                  <dd className="text-lg leading-relaxed">{f.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <Panel tone="white" className="self-end">
+            <h3 className="font-display text-3xl font-extrabold leading-tight">Publish your own</h3>
+            <Terminal className="mt-5">
+              <Say>Create your stack.json:</Say>
+              <Cmd>$ stacks init</Cmd>
+              <Say>Publish to Nostr:</Say>
+              <Cmd>$ stacks publish</Cmd>
+            </Terminal>
+            <Pill to="https://getstacks.dev/publish" className="mt-6">Publish your stack <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+          </Panel>
+        </div>
+      </Band>
+
+      <Band>
+        <Heading title="Choose your AI provider">
+          <p>Dork works with several AI providers. You set yours up from the command line.</p>
+        </Heading>
+        <Terminal className="mt-8 max-w-2xl">
+          <Cmd>$ stacks configure</Cmd>
+          <Say>Choose "AI Provider" and follow the prompts</Say>
+        </Terminal>
+        <ul className="mt-10 border-t-[6px] border-soap-ink text-lg leading-snug">
+          {providers.map((p) => (
+            <li key={p.name} className="grid gap-x-8 gap-y-1 border-b-[6px] border-soap-ink py-6 md:grid-cols-3 md:items-baseline">
+              <h3 className="font-display text-3xl font-extrabold">{p.name}</h3>
+              <p>{p.what}</p>
+              <p>{p.how}</p>
+            </li>
+          ))}
+        </ul>
+        <Pills><Pill to="https://getstacks.dev/docs/providers" look="line">See all the providers <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill></Pills>
+      </Band>
+
+      <ConnectsTo id="stacks" tone="blue">
+        <p>
+          Stacks installs MKStack, and MKStack brings two more of our projects along:{" "}
+          <TextLink to="/tools/nostrify">Nostrify</TextLink>, the library that handles relays, storage, and
+          signing, and <TextLink to="/tools/nostrbook">Nostrbook</TextLink>, the documentation its AI agent
+          reads. <TextLink to="/ecosystem">See the whole map</TextLink>.
+        </p>
+      </ConnectsTo>
+
+      <Band tone="cyan">
+        <Heading title="Browse and publish stacks" size="xl">
+          <p>Stacks is open source, and the templates live on Nostr.</p>
+        </Heading>
+        <Pills>
+          <Pill to="https://getstacks.dev/">Explore Stacks <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+          <Pill to={MKSTACK_URL} look="line">Try MKStack</Pill>
+        </Pills>
+      </Band>
+
+      <Band className="py-10 sm:py-14">
+        <SupportCard />
+      </Band>
+    </Layout>
   );
 }

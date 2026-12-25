@@ -121,6 +121,18 @@ function getType(route) {
   return 'page';
 }
 
+/** Slugs of posts marked `hidden: true`, which are reachable only by their address. */
+function hiddenSlugs() {
+  const dir = path.join(projectRoot, 'src/components/blog/posts');
+  return new Set(
+    fs.readdirSync(dir)
+      .map((file) => fs.readFileSync(path.join(dir, file), 'utf8'))
+      .filter((source) => /^\s*"?hidden"?:\s*true/m.test(source))
+      .map((source) => source.match(/^\s*"?slug"?:\s*["']([^"']+)["']/m)?.[1])
+      .filter(Boolean),
+  );
+}
+
 function main() {
   console.log('🔎 Generating search index...');
 
@@ -132,7 +144,8 @@ function main() {
     process.exit(0);
   }
 
-  const routes = discoverRoutes();
+  const hidden = hiddenSlugs();
+  const routes = discoverRoutes().filter((route) => !hidden.has(route.replace(/^\/blog\//, '')));
   const records = [];
   let missing = 0;
 

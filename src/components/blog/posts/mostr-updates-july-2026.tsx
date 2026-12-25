@@ -222,7 +222,7 @@ export default function MostrUpdatesJuly2026() {
       </ul>
 
       <div className="not-prose my-10">
-        <div className="rounded-xl border bg-card shadow-sm p-5 space-y-4">
+        <div className="rounded-3xl border bg-card p-5 space-y-4">
           <div className="flex items-center gap-3">
             <img
               src="/assets/avatars/alex.png"
@@ -243,13 +243,13 @@ export default function MostrUpdatesJuly2026() {
           <img
             src="/assets/blog/mostr-updates-july-2026/claim-username.png"
             alt="The Mostr claim your username page: become @you@mostr.pub on the Fediverse and a verified you@mostr.pub on Nostr, owned by your Nostr keys"
-            className="rounded-lg border w-full"
+            className="rounded-2xl border w-full"
           />
           <a
             href="https://ditto.pub/nevent1qgsqgc0uhmxycvm5gwvn944c7yfxnnxm0nyh8tt62zhrvtd3xkj8fhgqyp7px3qjyaqsxcutgxucljgh5tlpe4uem2kf5a5srcfwvkvujhjfkl8lerp"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-azure hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-medium text-soap-line hover:underline"
           >
             View post on Ditto &rarr;
           </a>
@@ -325,7 +325,7 @@ export default function MostrUpdatesJuly2026() {
       </p>
 
       <div className="not-prose my-10">
-        <div className="rounded-xl border bg-card shadow-sm p-5 space-y-4">
+        <div className="rounded-3xl border bg-card p-5 space-y-4">
           <div className="flex items-center gap-3">
             <img
               src="/assets/avatars/alex.png"
@@ -348,19 +348,19 @@ export default function MostrUpdatesJuly2026() {
             <img
               src="/assets/blog/mostr-updates-july-2026/nostr-client-dm.png"
               alt="Nostr client showing a NIP-04 encrypted DM conversation with a Fediverse user bridged by Mostr"
-              className="rounded-lg border w-full"
+              className="rounded-2xl border w-full"
             />
             <img
               src="/assets/blog/mostr-updates-july-2026/pleroma-chats.png"
               alt="Pleroma Chats screen showing the bridged Nostr DM arriving from Alex Gleason seconds after it was sent"
-              className="rounded-lg border w-full"
+              className="rounded-2xl border w-full"
             />
           </div>
           <a
             href="https://ditto.pub/nevent1qgsqgc0uhmxycvm5gwvn944c7yfxnnxm0nyh8tt62zhrvtd3xkj8fhgqyz98n3hgd2m4s9nsuucrma2xqv9ehjqw007umx47fmdcr8aev9x5zlzsyl7"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-azure hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-medium text-soap-line hover:underline"
           >
             View post on Ditto &rarr;
           </a>
@@ -394,7 +394,7 @@ export default function MostrUpdatesJuly2026() {
       </p>
 
       <div className="not-prose my-10">
-        <div className="rounded-xl border bg-gradient-to-br from-purple-500/10 via-azure/10 to-fuchsia-500/10 p-8 text-center space-y-4">
+        <div className="rounded-3xl border p-8 text-center space-y-4 bg-soap-mist">
           <p className="text-2xl font-bold text-foreground">
             Become @you@mostr.pub
           </p>
@@ -406,7 +406,7 @@ export default function MostrUpdatesJuly2026() {
             href="https://mostr.pub/username"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-lg bg-azure px-8 py-3 font-semibold text-white hover:bg-azure/90 transition-colors"
+            className="inline-block rounded-2xl bg-soap-line px-8 py-3 font-semibold text-white hover:bg-azure/90 transition-colors"
           >
             Reserve your username on Mostr today!
           </a>

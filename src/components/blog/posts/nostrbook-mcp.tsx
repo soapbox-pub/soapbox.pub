@@ -122,7 +122,7 @@ export default function NostrbookMcp() {
       <p>Together with Nostrbook MCP, these tools give you everything you need to start building scalable, user-friendly, and standards-compliant Nostr applications.</p>
 
       <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-        <a href="https://nostrbook.dev" className="inline-flex items-center justify-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">
+        <a href="https://nostrbook.dev" className="inline-flex items-center justify-center rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">
           Try Nostrbook Now!
         </a>
       </div>

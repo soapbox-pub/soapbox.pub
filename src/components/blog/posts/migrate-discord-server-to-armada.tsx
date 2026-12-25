@@ -163,7 +163,7 @@ export default function MigrateDiscordServerToArmada() {
         <img
           src="/assets/blog/migrate-discord-server-to-armada/import-button.png"
           alt="Import a Discord server button in Armada's Discover page, the entry point for Discord server migration"
-          className="mx-auto max-w-md w-full rounded-lg border shadow-md"
+          className="mx-auto max-w-md w-full rounded-2xl border"
           loading="lazy"
         />
       </figure>
@@ -180,7 +180,7 @@ export default function MigrateDiscordServerToArmada() {
         <img
           src="/assets/blog/migrate-discord-server-to-armada/connect-discord.png"
           alt="Armada Discord import wizard connect step with the Connect Discord button for OAuth sign-in"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
       </figure>
@@ -195,7 +195,7 @@ export default function MigrateDiscordServerToArmada() {
         <img
           src="/assets/blog/migrate-discord-server-to-armada/pick-server.png"
           alt="Pick a server step in the Armada Discord migration wizard listing Discord servers you manage"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
       </figure>
@@ -213,7 +213,7 @@ export default function MigrateDiscordServerToArmada() {
         <img
           src="/assets/blog/migrate-discord-server-to-armada/install-bot.png"
           alt="Install the bridge bot step during Discord server migration to Armada"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
       </figure>
@@ -240,7 +240,7 @@ export default function MigrateDiscordServerToArmada() {
         <img
           src="/assets/blog/migrate-discord-server-to-armada/review-channels.png"
           alt="Armada Discord import review step with per-channel bridge and history toggles, role mapping, and a not-imported list"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
       </figure>
@@ -261,7 +261,7 @@ export default function MigrateDiscordServerToArmada() {
         <img
           src="/assets/blog/migrate-discord-server-to-armada/review-consent.png"
           alt="Encryption warning and consent checkbox before importing a Discord server to Armada"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
       </figure>
@@ -279,7 +279,7 @@ export default function MigrateDiscordServerToArmada() {
         <img
           src="/assets/blog/migrate-discord-server-to-armada/importing-progress.png"
           alt="Live progress screen while migrating a Discord server to Armada, showing channels, roles, bridges, and history messages"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
       </figure>
@@ -295,7 +295,7 @@ export default function MigrateDiscordServerToArmada() {
         <img
           src="/assets/blog/migrate-discord-server-to-armada/import-done.png"
           alt="Discord server migration to Armada complete, with channel, bridge, history, and emoji counts"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
       </figure>
@@ -449,11 +449,11 @@ export default function MigrateDiscordServerToArmada() {
         </Button>
       </div>
 
-      <div className="not-prose my-10 rounded-xl bg-gray-950 text-gray-100 border border-gray-800 p-6 sm:p-8">
+      <div className="not-prose my-10 rounded-3xl bg-soap-ink text-white/85 border border-gray-800 p-6 sm:p-8">
         <h2 className="text-2xl font-bold mb-3 text-white">
           How to Self-host a Bridge
         </h2>
-        <p className="text-gray-300 mb-4">
+        <p className="text-white/85 mb-4">
           Everything above runs on our hosted bridge at bridge.armada.buzz,
           but the{' '}
           <a
@@ -467,14 +467,14 @@ export default function MigrateDiscordServerToArmada() {
           and you can run your own. The simplest setup bridges one Discord
           channel to one Armada channel with Docker:
         </p>
-        <ol className="list-decimal list-inside space-y-2 text-gray-300 mb-4">
+        <ol className="list-decimal list-inside space-y-2 text-white/85 mb-4">
           <li>
             Create a Discord application and bot, enable the Message Content
             intent, and invite the bot to your server.
           </li>
           <li>Clone the repo and create a <code className="text-pink-300">.env</code> file:</li>
         </ol>
-        <pre className="bg-black/60 border border-gray-800 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-4">
+        <pre className="bg-black/60 border border-gray-800 rounded-2xl p-4 text-sm text-white/85 overflow-x-auto mb-4">
           <code>{`BRIDGE_MASTER_SECRET=  # openssl rand -hex 32
 BRIDGE_PRIMARY_KEY=    # an nsec for the bridge's identity
 BRIDGE_INVITE_URL=     # invite link to your Armada community
@@ -482,12 +482,12 @@ DISCORD_TOKEN=         # your bot token
 DISCORD_GUILD_ID=      # your Discord server ID
 DISCORD_CHANNEL_ID=    # the channel to bridge`}</code>
         </pre>
-        <ol className="list-decimal list-inside space-y-2 text-gray-300 mb-4" start={3}>
+        <ol className="list-decimal list-inside space-y-2 text-white/85 mb-4" start={3}>
           <li>
             Run <code className="text-pink-300">docker compose up --build</code>.
           </li>
         </ol>
-        <p className="text-gray-300">
+        <p className="text-white/85">
           The repo also contains the full portal (the import wizard, Discord
           OAuth, and a multi-bridge dashboard) if you want to run the whole
           thing: it needs Postgres, a Discord client ID and secret, and Bun.

@@ -52,16 +52,16 @@ export default function ShakespeareAIModelSelection() {
 
       <div className="not-prose mb-8">
         <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className="bg-soap-mist text-purple-800">
             🤖 40+ Models
           </Badge>
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className="bg-soap-mist text-soap-line">
             🎭 Shakespeare Models
           </Badge>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-soap-lime/25 text-green-800">
             💡 Smart Strategies
           </Badge>
-          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+          <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800">
             🎯 Project Matching
           </Badge>
         </div>
@@ -75,7 +75,7 @@ export default function ShakespeareAIModelSelection() {
 
       <div className="not-prose my-8">
         <div className="space-y-6">
-          <Card className="border-2 border-yellow-200 bg-gradient-to-br from-yellow-50 to-amber-50">
+          <Card className="border-2 border-border bg-soap-yellow/25">
             <CardContent className="p-8">
               <div className="flex items-start space-x-4">
                 <div className="text-4xl">🏆</div>
@@ -114,7 +114,7 @@ export default function ShakespeareAIModelSelection() {
                     </div>
                   </div>
 
-                  <div className="mt-4 p-3 bg-yellow-100 rounded-lg">
+                  <div className="mt-4 p-3 bg-soap-yellow/25 rounded-2xl">
                     <p className="text-sm text-yellow-800">
                       <strong>Cost consideration:</strong> Premium pricing, but worth it for high-stakes projects
                     </p>
@@ -124,7 +124,7 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
+          <Card className="border-2 border-border bg-soap-mist">
             <CardContent className="p-8">
               <div className="flex items-start space-x-4">
                 <div className="text-4xl">💎</div>
@@ -163,7 +163,7 @@ export default function ShakespeareAIModelSelection() {
                     </div>
                   </div>
 
-                  <div className="mt-4 p-3 bg-green-100 rounded-lg">
+                  <div className="mt-4 p-3 bg-soap-lime/25 rounded-2xl">
                     <p className="text-sm text-green-800">
                       <strong>Cost advantage:</strong> Often 60-80% less expensive than Claude with comparable results
                     </p>
@@ -179,9 +179,9 @@ export default function ShakespeareAIModelSelection() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-blue-200">
+          <Card className="border-border">
             <CardContent className="p-6">
-              <h3 className="text-xl font-bold mb-4 text-blue-700">
+              <h3 className="text-xl font-bold mb-4 text-soap-line">
                 🌐 OpenRouter - The All-in-One Solution
               </h3>
               <p className="text-sm text-muted-foreground mb-3">
@@ -198,7 +198,7 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-green-200">
+          <Card className="border-border">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold mb-4 text-green-700">
                 🤖 OpenAI GPT Models - The Versatile Option
@@ -216,7 +216,7 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-orange-200 md:col-span-2">
+          <Card className="border-border md:col-span-2">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold mb-4 text-orange-700">
                 💻 Local Models (via Ollama) - The Privacy Champion
@@ -254,7 +254,7 @@ export default function ShakespeareAIModelSelection() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <Card className="border-l-4 border-green-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-4">
               <h4 className="font-semibold mb-2 text-green-700">Simple Landing Pages</h4>
               <p className="text-sm font-medium mb-2">Recommended: GLM 4.5</p>
@@ -266,9 +266,9 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-blue-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-4">
-              <h4 className="font-semibold mb-2 text-blue-700">Professional Websites</h4>
+              <h4 className="font-semibold mb-2 text-soap-line">Professional Websites</h4>
               <p className="text-sm font-medium mb-2">Recommended: Claude Sonnet 4.5</p>
               <ul className="space-y-1 text-xs">
                 <li>• Professional code quality</li>
@@ -279,7 +279,7 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-purple-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-4">
               <h4 className="font-semibold mb-2 text-purple-700">E-commerce Sites</h4>
               <p className="text-sm font-medium mb-2">Recommended: Claude Sonnet 4.5</p>
@@ -292,7 +292,7 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-orange-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-4">
               <h4 className="font-semibold mb-2 text-orange-700">Personal Projects & Learning</h4>
               <p className="text-sm font-medium mb-2">Recommended: Local models or Z.ai GLM 4.5</p>
@@ -304,7 +304,7 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-red-500 md:col-span-2 lg:col-span-2">
+          <Card className="md:col-span-2 lg:col-span-2 bg-soap-mist rounded-2xl">
             <CardContent className="p-4">
               <h4 className="font-semibold mb-2 text-red-700">Prototypes & MVPs</h4>
               <p className="text-sm font-medium mb-2">Recommended: GLM 4.5</p>
@@ -328,9 +328,9 @@ export default function ShakespeareAIModelSelection() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="border-2 border-blue-200">
+          <Card className="border-2 border-border">
             <CardContent className="p-6">
-              <h3 className="text-lg font-bold mb-4 text-blue-800">
+              <h3 className="text-lg font-bold mb-4 text-soap-line">
                 🎯 The Optimal Setup
               </h3>
               <ul className="space-y-2 text-sm">
@@ -341,7 +341,7 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-green-200">
+          <Card className="border-2 border-border">
             <CardContent className="p-6">
               <h3 className="text-lg font-bold mb-4 text-green-800">
                 💰 Budget-Conscious Approach
@@ -354,7 +354,7 @@ export default function ShakespeareAIModelSelection() {
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-purple-200">
+          <Card className="border-2 border-border">
             <CardContent className="p-6">
               <h3 className="text-lg font-bold mb-4 text-purple-800">
                 ⭐ Premium Quality Approach
@@ -369,7 +369,7 @@ export default function ShakespeareAIModelSelection() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-orange-200 bg-orange-50">
+        <Card className="border-dashed border-2 border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <h3 className="text-lg font-bold mb-4 text-orange-800">
               🔄 Smart Switching Strategies - Example
@@ -399,9 +399,9 @@ export default function ShakespeareAIModelSelection() {
       <h2>The Bottom Line</h2>
 
       <div className="not-prose my-8">
-        <Card className="border-2 border-purple-200">
+        <Card className="border-2 border-border">
           <CardContent className="p-8">
-            <h3 className="text-2xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent text-center">
+            <h3 className="text-2xl font-bold mb-6 text-center">
               🎯 Smart Model Selection Strategy
             </h3>
             <div className="space-y-4">
@@ -423,10 +423,10 @@ export default function ShakespeareAIModelSelection() {
       </div>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🎭</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to Build with Shakespeare?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -437,7 +437,7 @@ export default function ShakespeareAIModelSelection() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                  className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
                 >
                   <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                     🎭 Try Shakespeare
@@ -447,7 +447,7 @@ export default function ShakespeareAIModelSelection() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-purple-200 text-purple-700 hover:bg-purple-50 font-semibold px-8 py-3"
+                  className="border-border text-purple-700 hover:bg-soap-yellow font-semibold px-8 py-3"
                 >
                   <a href="/shakespeare-resources">
                     📚 More Resources

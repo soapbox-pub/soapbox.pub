@@ -93,7 +93,7 @@ const SOAPBOX_APPS: Array<{
     icon: '/assets/toolbox/ditto-icon.png',
     screenshot: '/assets/media-kit/screenshots/ditto/desktop-2.webp',
     alt: 'Ditto Nostr homebase showing a profile with a custom theme, media grid, and feed',
-    accent: 'from-violet-500 to-purple-600',
+    accent: 'bg-[#6b41cf]',
   },
   {
     name: 'Armada',
@@ -104,7 +104,7 @@ const SOAPBOX_APPS: Array<{
     icon: '/assets/armada/icon.png',
     screenshot: '/assets/media-kit/screenshots/armada/desktop-2.webp',
     alt: 'Armada encrypted community chat on Nostr with channels, reactions, and a member list',
-    accent: 'from-pink-500 to-purple-600',
+    accent: 'bg-[#6b41cf]',
     readMore: {
       href: '/blog/armada-buzz-communities',
       label: 'How Armada works with Buzz',
@@ -525,12 +525,12 @@ export default function BestNostrApps() {
       <div className="not-prose my-8 overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-300 px-4 py-3 text-left">App</th>
-              <th className="border border-gray-300 px-4 py-3 text-left">
+            <tr className="bg-soap-mist">
+              <th className="border border-border px-4 py-3 text-left">App</th>
+              <th className="border border-border px-4 py-3 text-left">
                 Platforms
               </th>
-              <th className="border border-gray-300 px-4 py-3 text-left">
+              <th className="border border-border px-4 py-3 text-left">
                 Best for
               </th>
             </tr>
@@ -538,7 +538,7 @@ export default function BestNostrApps() {
           <tbody>
             {COMPARISON.map((row) => (
               <tr key={row.name}>
-                <td className="border border-gray-300 px-4 py-3 font-semibold">
+                <td className="border border-border px-4 py-3 font-semibold">
                   <a
                     href={row.href}
                     target="_blank"
@@ -548,10 +548,10 @@ export default function BestNostrApps() {
                     {row.name}
                   </a>
                 </td>
-                <td className="border border-gray-300 px-4 py-3">
+                <td className="border border-border px-4 py-3">
                   {row.platforms}
                 </td>
-                <td className="border border-gray-300 px-4 py-3">
+                <td className="border border-border px-4 py-3">
                   {row.bestFor}
                 </td>
               </tr>
@@ -580,7 +580,7 @@ export default function BestNostrApps() {
           }) => (
             <div
               key={name}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1"
             >
               <a
                 href={href}
@@ -592,16 +592,16 @@ export default function BestNostrApps() {
                   src={screenshot}
                   alt={alt}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-top transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </a>
               <div className="relative px-6">
                 <div
-                  className={`absolute -top-7 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${accent} p-[3px] shadow-lg ring-4 ring-card`}
+                  className={`absolute -top-7 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full ${accent} p-[4px]`}
                 >
                   {icon ? (
-                    <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-[13px] bg-white">
+                    <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white">
                       <img
                         src={icon}
                         alt={`${name} logo`}
@@ -683,7 +683,7 @@ export default function BestNostrApps() {
         <a href="/blog/nostr101">Nostr 101 guide</a>.
       </p>
 
-      <hr className="my-12 border-gray-200" />
+      <hr className="my-12 border-border" />
 
       <FAQSection
         items={[
@@ -809,7 +809,7 @@ export default function BestNostrApps() {
         </li>
       </ul>
 
-      <div className="not-prose my-8 rounded-2xl bg-gradient-to-br from-violet-50 to-purple-100 p-6 sm:p-8">
+      <div className="not-prose my-8 rounded-2xl p-6 sm:p-8 bg-soap-mist">
         <h3 className="mb-3 text-2xl font-bold text-foreground">
           New to Nostr? Start with Ditto
         </h3>
@@ -824,7 +824,7 @@ export default function BestNostrApps() {
             href="https://ditto.pub"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-6 py-3 text-base font-semibold text-white no-underline transition-colors duration-150 hover:bg-violet-700 active:bg-violet-800"
+            className="inline-flex items-center gap-1 rounded-2xl bg-[#6b41cf] px-6 py-3 text-base font-semibold text-white no-underline transition-colors duration-150 hover:bg-soap-ink active:bg-soap-ink"
           >
             Try Ditto <span aria-hidden="true">&rarr;</span>
           </a>
@@ -832,14 +832,14 @@ export default function BestNostrApps() {
             href="https://apps.apple.com/us/app/ditto-fun-social-media/id6761851821"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border-2 border-violet-600 bg-white px-6 py-3 text-base font-semibold text-violet-600 no-underline transition-colors duration-150 hover:bg-violet-600 hover:text-white active:bg-violet-700"
+            className="inline-flex items-center gap-2 rounded-2xl border-2 border-violet-600 bg-white px-6 py-3 text-base font-semibold text-violet-600 no-underline transition-colors duration-150 hover:bg-soap-ink hover:text-white active:bg-soap-ink"
           >
             <img src="/assets/icons/app-store.svg" alt="" className="h-5 w-5" />
             App Store
           </a>
           <a
             href="/blog/nostr101"
-            className="inline-flex items-center gap-2 rounded-lg border-2 border-violet-600 bg-white px-6 py-3 text-base font-semibold text-violet-600 no-underline transition-colors duration-150 hover:bg-violet-600 hover:text-white active:bg-violet-700"
+            className="inline-flex items-center gap-2 rounded-2xl border-2 border-violet-600 bg-white px-6 py-3 text-base font-semibold text-violet-600 no-underline transition-colors duration-150 hover:bg-soap-ink hover:text-white active:bg-soap-ink"
           >
             Read Nostr 101
           </a>

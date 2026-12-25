@@ -89,7 +89,7 @@ export function NoteContent({
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
+              className="text-soap-line hover:underline"
             >
               {url}
             </a>
@@ -117,7 +117,7 @@ export function NoteContent({
               <Link 
                 key={`nostr-${keyCounter++}`}
                 to={`/${nostrId}`}
-                className="text-blue-500 hover:underline"
+                className="text-soap-line hover:underline"
               >
                 {fullMatch}
               </Link>
@@ -134,7 +134,7 @@ export function NoteContent({
           <Link 
             key={`hashtag-${keyCounter++}`}
             to={`/t/${tag}`}
-            className="text-blue-500 hover:underline"
+            className="text-soap-line hover:underline"
           >
             {hashtag}
           </Link>

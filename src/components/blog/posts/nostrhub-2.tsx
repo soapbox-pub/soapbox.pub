@@ -183,10 +183,10 @@ export default function NostrHub2() {
       </p>
 
       <div className="not-prose my-10">
-        <div className="relative bg-muted/40 rounded-lg p-6 pt-10">
+        <div className="relative bg-muted/40 rounded-2xl p-6 pt-10">
           <span
             aria-hidden="true"
-            className="absolute top-1 left-4 text-6xl leading-none font-serif text-purple-500/60 select-none"
+            className="absolute top-1 left-4 text-6xl leading-none font-serif text-purple-700 select-none"
           >
             &ldquo;
           </span>
@@ -228,7 +228,7 @@ export default function NostrHub2() {
 
       <div className="not-prose my-8 aspect-video">
         <iframe
-          className="w-full h-full rounded-lg"
+          className="w-full h-full rounded-2xl"
           src="https://www.youtube.com/embed/fCQoukZvvFo"
           title="Osho on democracy and meritocracy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -237,10 +237,10 @@ export default function NostrHub2() {
       </div>
 
       <div className="not-prose my-10">
-        <div className="relative bg-muted/40 rounded-lg p-6 pt-10">
+        <div className="relative bg-muted/40 rounded-2xl p-6 pt-10">
           <span
             aria-hidden="true"
-            className="absolute top-1 left-4 text-6xl leading-none font-serif text-purple-500/60 select-none"
+            className="absolute top-1 left-4 text-6xl leading-none font-serif text-purple-700 select-none"
           >
             &ldquo;
           </span>
@@ -390,7 +390,7 @@ export default function NostrHub2() {
       <p>
         These experiments inspired us to create{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/armada"
+          href="https://gitworkshop.dev/soapbox.pub/armada"
           target="_blank"
           rel="noopener noreferrer"
         >

@@ -1,1288 +1,738 @@
-import { useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUpRight, Check, Copy, Download, Link2 } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { ExternalLink, Users, Mail, Copy, Check, Download, Calendar, Globe, FileText, X, ChevronDown, Link2 } from "lucide-react";
-import { FaGithub, FaGitlab, FaLinkedin, FaTwitter, FaGlobe } from "react-icons/fa";
+import { Band, Heading, Panel, Pill, Pills, Shot, StepLine, TextLink, type Tone } from "@/components/site";
+import { PageHero } from "@/components/network/PageHero";
+import { NetworkField, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
+import { ProductDot } from "@/components/network/Connections";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useSEO } from "@/hooks/useSEO";
-import { getAllPosts } from "@/lib/blog/utils";
+import { formatDate, getAllPosts } from "@/lib/blog/utils";
+import { getProduct, type ProductId } from "@/lib/ecosystem";
+import { cn } from "@/lib/utils";
 
-interface Presentation {
-  title: string;
-  description: string;
-  location: string;
-  date: string;
-  url: string;
-  videoUrl?: string;
-  imageUrl?: string;
-}
+const EMAIL = "contact@soapbox.pub";
+
+const sections = [
+  { id: "press-release", label: "Press release" },
+  { id: "guests", label: "Guests" },
+  { id: "media-coverage", label: "Coverage" },
+  { id: "media-assets", label: "Photos" },
+  { id: "logos", label: "Logos" },
+  { id: "screenshots", label: "Screenshots" },
+  { id: "company-background", label: "Timeline" },
+  { id: "contact", label: "Contact" },
+];
+
+/** Room for the site header and the jump list when a link lands on a section. */
+const landing = "scroll-mt-[128px]";
 
 interface MediaAsset {
   url: string;
+  /** Full caption, for the large view and alt text. */
   caption: string;
+  /** Caption under the thumbnail, where the place is already in the heading. */
+  short?: string;
   credit?: string;
 }
+
+interface Guest {
+  id: string;
+  name: string;
+  title: string;
+  photo: string;
+  png: string;
+  jpg: string;
+  focus?: string;
+  tone: Tone;
+  bio: string;
+  links: Array<{ label: string; href: string }>;
+  talk: { title: string; event: string; where: string; href: string; embed: string };
+}
+
+const guests: Guest[] = [
+  {
+    id: "alex-gleason",
+    name: "Alex Gleason",
+    title: "CEO & Co-Founder",
+    photo: "/assets/avatars/alex-headshot-new.jpg",
+    png: "/assets/avatars/alex-headshot-new.png",
+    jpg: "/assets/avatars/alex-headshot-new.jpg",
+    tone: "pink",
+    bio: "Alex has more than a decade of experience building social platforms, and is one of the foremost experts on decentralized social protocols, including Nostr and the Fediverse. He was the head of engineering at Truth Social from 2022 to 2023, and has built some of the largest communities on the decentralized web.",
+    links: [
+      { label: "Nostr", href: "https://ditto.pub/@alex@gleasonator.dev" },
+      { label: "Website", href: "https://alexgleason.me" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/alex-gleason-9743832b3/" },
+      { label: "GitHub", href: "https://github.com/alexgleason" },
+      { label: "GitLab", href: "https://gitlab.com/alexgleason" },
+    ],
+    talk: {
+      title: "The Mostr Bridge",
+      event: "Nostr World: Asia",
+      where: "Tokyo, Japan, November 2023",
+      href: "https://www.youtube.com/watch?v=075wrIJ1vHg",
+      embed: "https://www.youtube.com/embed/075wrIJ1vHg",
+    },
+  },
+  {
+    id: "mk-fain",
+    name: "MK Fain",
+    title: "Chief Strategy Officer & Co-Founder",
+    photo: "/assets/avatars/mk-headshot.jpg",
+    png: "/assets/avatars/mk-headshot.png",
+    jpg: "/assets/avatars/mk-headshot.jpg",
+    tone: "white",
+    bio: "M. K. is a passionate advocate for digital freedom with a track record for building spaces for silenced groups online. In 2019 she founded Spinster, the largest women's community on the decentralized web. She is the former Communications Director for the Women's Liberation Front, and her work has been profiled in outlets such as the Atlantic and Vice.",
+    links: [
+      { label: "Nostr", href: "https://ditto.pub/@mk@ditto.pub" },
+      { label: "Website", href: "https://marykatefain.com/" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/marykatefain/" },
+      { label: "X (Twitter)", href: "https://x.com/mkay_fain" },
+      { label: "GitHub", href: "https://github.com/marykatefain" },
+      { label: "GitLab", href: "https://gitlab.com/marykatefain" },
+    ],
+    talk: {
+      title: "A Dictator's Worst Nightmare: Digital Tools of Empowerment",
+      event: "Nostr vs. the Fediverse",
+      where: "September 2024",
+      href: "https://www.youtube.com/watch?v=jD-CD8RC5UU",
+      embed: "https://www.youtube.com/embed/jD-CD8RC5UU?si=UK_-YxHe5sW-stXs",
+    },
+  },
+  {
+    id: "derek-ross",
+    name: "Derek Ross",
+    title: "Developer Relations",
+    photo: "/assets/avatars/derek-headshot.jpg",
+    png: "/assets/avatars/derek-headshot.png",
+    jpg: "/assets/avatars/derek-headshot.jpg",
+    focus: "38% 30%",
+    tone: "lime",
+    bio: "Derek Ross wears many hats, reflected by his many nicknames in the Nostr space. Called \"The Nostr Evangelist\" in all seriousness and, jokingly, \"The Nostr CEO,\" no one loves the open source protocol of Nostr more than Derek. He builds up Nostr through education, evangelism, and making useful applications.",
+    links: [
+      { label: "Nostr", href: "https://ditto.pub/@derekross@grownostr.org" },
+      { label: "Website", href: "https://derekross.me" },
+      { label: "X (Twitter)", href: "https://x.com/GrowNostrOrg" },
+      { label: "GitHub", href: "https://github.com/derekross" },
+      { label: "GitLab", href: "https://gitlab.com/derekross" },
+    ],
+    talk: {
+      title: "Nostr for Beginners",
+      event: "Nostr World: Riga",
+      where: "Riga, Latvia, 2024",
+      href: "https://www.youtube.com/watch?v=NVm_jGdwTjQ",
+      embed: "https://www.youtube.com/embed/NVm_jGdwTjQ",
+    },
+  },
+];
+
+const FORBES_CRISIS = "https://www.forbes.com/sites/digital-assets/2026/07/16/when-the-financial-system-cant-reach-people-in-crisis-bitcoin-can/";
+const TECHCRUNCH = "https://techcrunch.com/2025/07/16/jack-dorsey-pumps-10m-into-a-nonprofit-focused-on-open-source-social-media/";
+
+const coverage = [
+  { outlet: "Forbes", headline: "When The Financial System Can't Reach People In Crisis, Bitcoin Can", href: FORBES_CRISIS },
+  { outlet: "Forbes", headline: "How Freedom Tech Is Pushing Back Against Digital Authoritarianism", href: "https://www.forbes.com/sites/digital-assets/2026/06/04/how-freedom-tech-is-pushing-back-against-digital-authoritarianism/" },
+  { outlet: "Associated Press", headline: "World Liberty Congress Launches Agora at Oslo Freedom Forum to Power Global Support for Human Rights Movements", href: "https://apnews.com/press-release/pr-newswire/world-liberty-congress-launches-agora-at-oslo-freedom-forum-to-power-global-support-for-human-rights-movements-8ac37ef4848992ef07a67acb9c1ff370" },
+  { outlet: "Nerds.xyz", headline: "Ditto wants to bring back the weird customizable internet people actually loved", href: "https://nerds.xyz/2026/05/ditto-decentralized-social-platform/" },
+  { outlet: "USA Today", headline: "Shakespeare AI: Alex Gleason's Open-Source Alternative for AI Web Building", href: "https://www.usatoday.com/story/special/contributor-content/2026/02/01/shakespeare-ai-alex-gleasons-open-source-alternative-for-ai-web-building/88464569007/" },
+  { outlet: "TechCrunch", headline: "Jack Dorsey pumps $10M into a nonprofit focused on open source social media", href: TECHCRUNCH },
+  { outlet: "Associated Press", headline: "Shakespeare Launches as Open Source Competitor to AI Site Builders", href: "https://apnews.com/press-release/pr-newswire/shakespeare-launches-as-open-source-competitor-to-ai-site-builders-c7a4c938e6dd710df4d76c4cd9500999" },
+  { outlet: "Bitcoin Magazine", headline: "Are You Even a Bitcoiner If You're Not on Nostr?", href: "https://bitcoinmagazine.com/conference/a-bitcoiner-must-be-on-nostr" },
+];
+
+/** Photos sorted by where they were taken. */
+const photoGroups: Array<{ place: string; credit?: string; photos: MediaAsset[] }> = [
+  {
+    place: "BTC++ Nairobi, June 2026",
+    credit: "BTC++",
+    photos: [
+      { url: "/assets/media-kit/alex-presents-nairobi-btc++-june-2026.jpg", short: "Alex Gleason presents", caption: "Alex Gleason presents at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/alex-presents-nairobi-btc++-june-2026-2.jpg", short: "Alex Gleason presents", caption: "Alex Gleason presents at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/alex-presents-nairobi-btc++-june-2026-3.jpg", short: "Alex Gleason presents", caption: "Alex Gleason presents at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/alex-presents-agora-nairobi-btc++-june-2026-2.jpg", short: "Alex Gleason presents Agora", caption: "Alex Gleason presents Agora at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/mk-presents-nairobi-btc++-june-2026.jpg", short: "MK Fain presents", caption: "MK Fain presents at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/sam-presents-nairobi-btc++-june-2026.jpg", short: "Sam presents", caption: "Sam presents at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/shantaram-presents-nairobi-btc++-june-2026.jpg", short: "Shantaram presents", caption: "Shantaram presents at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/alex-judge-hackathon-nairobi-btc++-june-2026-2.jpg", short: "Alex Gleason judging the hackathon", caption: "Alex Gleason judging the hackathon at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/alex-judge-hackathon-nairobi-btc++-june-2026-3.jpg", short: "Alex Gleason judging the hackathon", caption: "Alex Gleason judging the hackathon at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/alex-judge-sam-and-shantaram-hackathon-nairobi-btc++-june-2026.jpg", short: "Alex Gleason, Sam, and Shantaram judging the hackathon", caption: "Alex Gleason, Sam, and Shantaram judging the hackathon at BTC++ Nairobi, June 2026" },
+      { url: "/assets/media-kit/alex-awards-hackathon-prize-nairobi-btc++-june-2026.jpg", short: "Alex Gleason awards a hackathon prize", caption: "Alex Gleason awards a hackathon prize at BTC++ Nairobi, June 2026" },
+    ],
+  },
+  {
+    place: "Agora in Kenya and Oslo, 2026",
+    photos: [
+      { url: "/assets/media-kit/alex-and-mk-meet-bitcoin-babies-kenya-june-2026-agora.jpg", caption: "Alex Gleason and MK Fain meet with Bitcoin Babies in Kenya, June 2026" },
+      { url: "/assets/media-kit/mk-with-bitcoin-babies-merchants-kenya-june-2026-agora.jpg", caption: "MK Fain with Bitcoin Babies merchants in Kenya, June 2026" },
+      { url: "/assets/media-kit/agora-presented-at-oslo-freedom-forum-by-leopoldo-lopez-may-2026.jpg", caption: "Agora presented at Oslo Freedom Forum by Leopoldo López, May 2026" },
+      { url: "/assets/media-kit/working-on-agora-at-oslo-freedom-forum-may-2026.jpg", caption: "Working on Agora at Oslo Freedom Forum, May 2026" },
+    ],
+  },
+  {
+    place: "SatsConf Brazil, November 2025",
+    photos: [
+      { url: "/assets/press/satsconf-brazil-2025/shakespeare-workshop.jpeg", short: "Shakespeare workshop", caption: "Shakespeare workshop at SatsConf Brazil, November 2025" },
+      { url: "/assets/press/satsconf-brazil-2025/shakespare-workshop.jpeg", short: "Attendees learning Shakespeare", caption: "Attendees learning Shakespeare at SatsConf Brazil, November 2025" },
+      { url: "/assets/press/satsconf-brazil-2025/alex-workshop-room.jpeg", short: "Alex Gleason presenting", caption: "Alex Gleason presenting at SatsConf Brazil, November 2025" },
+      { url: "/assets/press/satsconf-brazil-2025/alex-sam-workshop.jpeg", short: "Alex Gleason with a workshop attendee", caption: "Alex Gleason with workshop attendee at SatsConf Brazil, November 2025" },
+      { url: "/assets/press/satsconf-brazil-2025/alex-workshop.jpeg", short: "Alex Gleason teaching Shakespeare", caption: "Alex Gleason teaching Shakespeare at SatsConf Brazil, November 2025" },
+    ],
+  },
+  {
+    place: "Riga 2024, and other events",
+    photos: [
+      { url: "https://image.nostr.build/d4c7963cf4c4b754cae889d9f66d39ca37619a23768748875d180425cf9b6167.jpg", caption: "Alex Gleason presents at Nostr World: Riga, 2024" },
+      { url: "/assets/images/riga-team.png", caption: "Alex Gleason with Soapbox mentee Patrick DosReis, and Jack Dorsey (Nostr World: Riga, 2024)" },
+      { url: "https://image.nostr.build/161516025ffe27e1eae1736e26f85742ad0517cf352f84b2e1a2cf4aa0c2979d.jpg", caption: "Alex Gleason presents on Nostrify at Nostr World: Riga, 2024" },
+      { url: "https://image.nostr.build/ca0a9db642f6b1345a8a8893ffc364c28ccb17f91874eeb40583afe683719987.jpg", caption: "Alex Gleason with other Nostr developers" },
+      { url: "/assets/media-kit/team-soapbox-wins-for-breakout-at-aos-hackathon.jpg", caption: "Team Soapbox wins the Breakout award at the AOS Hackathon" },
+    ],
+  },
+];
 
 interface LogoAsset {
   name: string;
   preview: string;
-  darkBg?: boolean;
-  downloads: { label: string; url: string }[];
+  tone: Tone;
+  downloads: Array<{ label: string; url: string }>;
 }
 
-const logoAssets: LogoAsset[] = [
+const productLogos: LogoAsset[] = [
+  { name: "Ditto", preview: "/ditto-logo-transparent.png", tone: "mist", downloads: [{ label: "PNG", url: "/ditto-logo-transparent.png" }] },
   {
-    name: "Soapbox Logo",
-    preview: "/logo.svg",
-    downloads: [{ label: "SVG", url: "/logo.svg" }],
+    name: "Agora", preview: "/assets/media-kit/logos/agora-logo.svg", tone: "mist",
+    downloads: [{ label: "SVG", url: "/assets/media-kit/logos/agora-logo.svg" }, { label: "PNG", url: "/assets/media-kit/logos/agora-logo.png" }],
   },
+  { name: "Shakespeare", preview: "/assets/logos/shakespeare-logo.png", tone: "mist", downloads: [{ label: "PNG", url: "/assets/logos/shakespeare-logo.png" }] },
   {
-    name: "Soapbox Full Logo",
-    preview: "/assets/soapbox-full-logo.png",
-    downloads: [{ label: "PNG", url: "/assets/soapbox-full-logo.png" }],
+    name: "Armada", preview: "/assets/media-kit/logos/armada-logo.svg", tone: "mist",
+    downloads: [{ label: "SVG", url: "/assets/media-kit/logos/armada-logo.svg" }, { label: "PNG", url: "/assets/media-kit/logos/armada-logo.png" }],
   },
-  {
-    name: "Soapbox Full Logo (White)",
-    preview: "/assets/soapbox-full-logo-white.png",
-    darkBg: true,
-    downloads: [{ label: "PNG", url: "/assets/soapbox-full-logo-white.png" }],
-  },
-  {
-    name: "Ditto Logo",
-    preview: "/ditto-logo-transparent.png",
-    downloads: [{ label: "PNG", url: "/ditto-logo-transparent.png" }],
-  },
-  {
-    name: "Agora Logo",
-    preview: "/assets/media-kit/logos/agora-logo.svg",
-    downloads: [
-      { label: "SVG", url: "/assets/media-kit/logos/agora-logo.svg" },
-      { label: "PNG", url: "/assets/media-kit/logos/agora-logo.png" },
-    ],
-  },
-  {
-    name: "Shakespeare Logo",
-    preview: "/assets/logos/shakespeare-logo.png",
-    downloads: [{ label: "PNG", url: "/assets/logos/shakespeare-logo.png" }],
-  },
-  {
-    name: "Armada Logo",
-    preview: "/assets/media-kit/logos/armada-logo.svg",
-    downloads: [
-      { label: "SVG", url: "/assets/media-kit/logos/armada-logo.svg" },
-      { label: "PNG", url: "/assets/media-kit/logos/armada-logo.png" },
-    ],
-  },
-  {
-    name: "Armada Logo Mark",
-    preview: "/assets/media-kit/logos/armada-logo-mark.svg",
-    downloads: [{ label: "SVG", url: "/assets/media-kit/logos/armada-logo-mark.svg" }],
-  },
+  { name: "Armada mark", preview: "/assets/media-kit/logos/armada-logo-mark.svg", tone: "mist", downloads: [{ label: "SVG", url: "/assets/media-kit/logos/armada-logo-mark.svg" }] },
 ];
 
-interface ProductScreenshotGroup {
-  id: string;
-  name: string;
-  desktop: MediaAsset[];
-  mobile: MediaAsset[];
-}
+const phoneShots = (product: "ditto" | "agora" | "armada", name: string): MediaAsset[] =>
+  Array.from({ length: 10 }, (_, i) => ({ url: `/assets/media-kit/screenshots/${product}/${i + 1}.webp`, caption: `${name} mobile app` }));
 
-const productScreenshots: ProductScreenshotGroup[] = [
+/** In an order where each neighbor is a real connection, since they share a line. */
+const screenshots: Array<{ product: ProductId; desktop: MediaAsset[]; mobile: MediaAsset[] }> = [
   {
-    id: "ditto-screenshots",
-    name: "Ditto",
-    desktop: [
-      { url: "/assets/media-kit/screenshots/ditto/desktop-1.webp", caption: "Ditto feed with custom galaxy theme (desktop)" },
-      { url: "/assets/media-kit/screenshots/ditto/desktop-2.webp", caption: "Ditto profile page with custom theme (desktop)" },
-    ],
-    mobile: [
-      { url: "/assets/media-kit/screenshots/ditto/1.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/2.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/3.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/4.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/5.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/6.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/7.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/8.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/9.webp", caption: "Ditto mobile app" },
-      { url: "/assets/media-kit/screenshots/ditto/10.webp", caption: "Ditto mobile app" },
-    ],
-  },
-  {
-    id: "agora-screenshots",
-    name: "Agora",
+    product: "agora",
     desktop: [
       { url: "/assets/media-kit/screenshots/agora/desktop-1.webp", caption: "Agora home page with verified campaigns (desktop)" },
-      { url: "/assets/media-kit/screenshots/agora/desktop-2.webp", caption: "Agora — Venezuela Earthquake Relief Fund campaign page (desktop)" },
+      { url: "/assets/media-kit/screenshots/agora/desktop-2.webp", caption: "Agora campaign page for the Venezuela Earthquake Relief Fund (desktop)" },
     ],
-    mobile: [
-      { url: "/assets/media-kit/screenshots/agora/1.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/2.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/3.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/4.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/5.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/6.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/7.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/8.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/9.webp", caption: "Agora mobile app" },
-      { url: "/assets/media-kit/screenshots/agora/10.webp", caption: "Agora mobile app" },
-    ],
+    mobile: phoneShots("agora", "Agora"),
   },
   {
-    id: "armada-screenshots",
-    name: "Armada",
+    product: "armada",
     desktop: [
       { url: "/assets/media-kit/screenshots/armada/desktop-1.webp", caption: "Armada community chat, dark theme (desktop)" },
       { url: "/assets/media-kit/screenshots/armada/desktop-2.webp", caption: "Armada community chat, light theme (desktop)" },
     ],
-    mobile: [
-      { url: "/assets/media-kit/screenshots/armada/1.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/2.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/3.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/4.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/5.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/6.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/7.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/8.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/9.webp", caption: "Armada mobile app" },
-      { url: "/assets/media-kit/screenshots/armada/10.webp", caption: "Armada mobile app" },
-    ],
+    mobile: phoneShots("armada", "Armada"),
   },
   {
-    id: "shakespeare-screenshots",
-    name: "Shakespeare",
+    product: "ditto",
     desktop: [
-      { url: "/assets/toolbox/shakespeare-screenshot.png", caption: "Shakespeare — AI app builder (desktop)" },
-      { url: "/assets/images/shakespeare-screenshots/edit-the-code-in-browser.png", caption: "Shakespeare — editing code in the browser" },
+      { url: "/assets/media-kit/screenshots/ditto/desktop-1.webp", caption: "Ditto feed with custom galaxy theme (desktop)" },
+      { url: "/assets/media-kit/screenshots/ditto/desktop-2.webp", caption: "Ditto profile page with custom theme (desktop)" },
     ],
-    mobile: [
-      { url: "/assets/images/shakespeare-mobile.png", caption: "Shakespeare mobile" },
+    mobile: phoneShots("ditto", "Ditto"),
+  },
+  {
+    product: "shakespeare",
+    desktop: [
+      { url: "/assets/toolbox/shakespeare-screenshot.png", caption: "Shakespeare, an AI app builder (desktop)" },
+      { url: "/assets/images/shakespeare-screenshots/edit-the-code-in-browser.png", caption: "Editing code in the browser with Shakespeare" },
     ],
+    mobile: [{ url: "/assets/images/shakespeare-mobile.png", caption: "Shakespeare on a phone" }],
   },
 ];
 
-interface TeamProfile {
-  name: string;
-  title: string;
-  picture: string;
-  picturePng: string;
-  pictureJpg: string;
-  nostrUrl: string;
-  website?: string;
-  linkedin?: string;
-  twitter?: string;
-  gitlab?: string;
-  github?: string;
-  bio: string;
-  presentations?: Presentation[];
-  quote?: string;
-  role?: string;
+const markIcon = (src: string, scale = 62) => <img src={src} alt="" style={{ width: `${scale}%`, height: `${scale}%` }} className="object-contain" />;
+
+const milestones = [
+  {
+    mark: markIcon("/assets/network/agora.svg"), color: "#ed4c18", title: "Agora launches", date: "May 2026",
+    body: <><TextLink to="/blog/agora-is-live">Agora launched at Oslo Freedom Forum</TextLink>. It's a Bitcoin crowdfunding platform built with the World Liberty Congress, for peer-to-peer, censorship-resistant fundraising by human rights movements around the world.</>,
+  },
+  {
+    mark: markIcon("/assets/network/ditto.svg", 80), color: "#7c52e0", title: "Ditto relaunches", date: "March 2026",
+    body: <>A <TextLink to="/blog/announcing-ditto-2">major update to Ditto</TextLink>, our customizable, open source, decentralized social platform. It added themes, backgrounds, and fonts, plus articles, music, photos, livestreams, and other content types.</>,
+  },
+  {
+    mark: markIcon("/assets/logos/shakespeare-logo.png", 74), color: "#ff4f98", title: "Shakespeare Act 2", date: "October 2025",
+    body: <><TextLink to="/blog/announcing-shakespeare-act-2">Shakespeare Act 2</TextLink> turned an AI website builder into a full development environment, with Git and local file storage.</>,
+  },
+  {
+    mark: markIcon("/assets/logos/shakespeare-logo.png", 74), color: "#ff4f98", title: "Shakespeare launches", date: "July 2025",
+    body: <><TextLink to="/blog/announcing-shakespeare">Shakespeare</TextLink> is an AI website builder that runs entirely on Nostr. You describe the site you want in a conversation.</>,
+  },
+  {
+    mark: <img src="/assets/avatars/aos.png" alt="" className="h-full w-full object-cover" />, color: "#1d0f30", title: "Soapbox joins And Other Stuff", date: "May 2025",
+    body: <>Soapbox joined <TextLink to="https://andotherstuff.org/">And Other Stuff (AOS)</TextLink>, a collective of open source developers working on Nostr.</>,
+  },
+  {
+    mark: markIcon("/assets/network/ditto.svg", 80), color: "#7c52e0", title: "Ditto launches", date: "June 2024",
+    body: <><TextLink to="/blog/announcing-ditto">Ditto</TextLink> started as a Nostr community server with moderation and spam filters, used by several communities with thousands of users.</>,
+  },
+  {
+    mark: markIcon("/assets/toolbox/mostr-icon.svg"), color: "#1d0f30", title: "The Mostr Bridge", date: "July 2023",
+    body: <>The <TextLink to="/blog/mostr-fediverse-nostr-bridge">Mostr Bridge</TextLink> connected the Fediverse and Nostr. From here on, Soapbox focused on Nostr.</>,
+  },
+  {
+    mark: <span className="text-soap-ink">TS</span>, color: "#ffd234", title: "Truth Social launches", date: "February 2022",
+    body: "Truth Social deployed using Soapbox technology, which showed it could handle a social network at large scale.",
+  },
+  {
+    mark: markIcon("/assets/network/soapbox.svg"), color: "#0a8cf0", title: "Soapbox is founded", date: "June 2020",
+    body: <>Alex Gleason founded <TextLink to="/blog/announcing-soapbox-fe-v1.0">Soapbox</TextLink> to build a friendly, customizable frontend for the Fediverse, centered on communities.</>,
+  },
+  {
+    mark: <span className="text-soap-ink">Sp</span>, color: "#ff4f98", title: "Spinster launches", date: "August 2019",
+    body: <><TextLink to="https://spinster.xyz/">Spinster</TextLink>, a women-focused social platform, was the early version of what became Soapbox: decentralized social media run by its community.</>,
+  },
+];
+
+/** Who we can put on your show, and places they have spoken. */
+const heroNodes: FieldNode[] = [
+  { id: "riga", x: 190, y: 640, r: 104, photo: "/assets/images/riga-team.png", focus: "50% 40%", label: "Riga 2024" },
+  { id: "nairobi", x: 775, y: 160, r: 112, photo: "/assets/media-kit/alex-presents-agora-nairobi-btc++-june-2026-2.jpg", focus: "8% 50%", label: "Nairobi 2026" },
+  { id: "brazil", x: 175, y: 165, r: 96, photo: "/assets/press/satsconf-brazil-2025/alex-sam-workshop.jpeg", focus: "52% 50%", label: "Brazil 2025" },
+  { id: "alex", x: 455, y: 335, r: 168, photo: "/assets/avatars/alex-headshot-new.jpg", focus: "50% 20%", label: "Alex Gleason", to: "#alex-gleason" },
+  { id: "mk", x: 770, y: 520, r: 128, photo: "/assets/avatars/mk-headshot.jpg", focus: "50% 25%", label: "MK Fain", to: "#mk-fain" },
+  { id: "derek", x: 480, y: 695, r: 98, photo: "/assets/avatars/derek-headshot.jpg", focus: "38% 30%", label: "Derek Ross", to: "#derek-ross" },
+];
+const heroEdges: FieldEdge[] = [
+  { a: "alex", b: "nairobi" }, { a: "mk", b: "nairobi" }, { a: "alex", b: "brazil" }, { a: "alex", b: "riga" }, { a: "derek", b: "riga" },
+];
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (err) {
+    console.error("Failed to copy:", err);
+    return false;
+  }
 }
 
-/** Copies a deep link to a page section, for use next to section headings */
-function SectionLinkButton({ id }: { id: string }) {
+/** True for two seconds after something was copied. */
+function useCopied() {
   const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}#${id}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy section link:', err);
-    }
+  const copy = async (text: string) => {
+    if (!(await copyText(text))) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
+  return { copied, copy };
+}
 
+/** Copies a link that lands on one section, for sharing with a colleague. */
+function CopyLink({ id }: { id: string }) {
+  const { copied, copy } = useCopied();
   return (
     <button
       type="button"
-      onClick={handleCopy}
-      aria-label="Copy link to this section"
+      onClick={() => copy(`${window.location.origin}${window.location.pathname}#${id}`)}
+      aria-label={copied ? "Link copied" : "Copy link to this section"}
       title="Copy link to this section"
-      className="ml-2 text-gray-400 hover:text-azure transition-colors flex-shrink-0"
+      className="ml-2 inline-flex h-11 w-11 items-center justify-center rounded-full align-middle outline-none transition-colors hover:bg-soap-yellow hover:text-soap-ink focus-visible:ring-4 focus-visible:ring-soap-yellow"
     >
-      {copied ? <Check className="w-4 h-4 text-green-600" /> : <Link2 className="w-4 h-4" />}
+      {copied ? <Check className="h-6 w-6" aria-hidden="true" /> : <Link2 className="h-6 w-6" aria-hidden="true" />}
     </button>
   );
 }
 
-/** Collapsible, linkable screenshot section for a single product */
-function ProductScreenshotSection({
-  product,
-  onSelectImage,
-}: {
-  product: ProductScreenshotGroup;
-  onSelectImage: (asset: MediaAsset) => void;
-}) {
-  // Open by default when deep-linked directly to this product
-  const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.location.hash === `#${product.id}`);
+function CopyEmail({ className }: { className?: string }) {
+  const { copied, copy } = useCopied();
+  return (
+    <button
+      type="button"
+      onClick={() => copy(EMAIL)}
+      className={cn("inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-[3px] border-current px-6 font-display text-lg font-bold outline-none transition-colors hover:bg-white hover:text-soap-ink focus-visible:ring-4 focus-visible:ring-white", className)}
+    >
+      {copied ? <Check className="h-5 w-5" aria-hidden="true" /> : <Copy className="h-5 w-5" aria-hidden="true" />}
+      {copied ? "Copied" : "Copy address"}
+    </button>
+  );
+}
 
-  const renderGrid = (assets: MediaAsset[], orientation: 'desktop' | 'mobile') => (
-    <div className={orientation === 'desktop'
-      ? "grid grid-cols-1 sm:grid-cols-2 gap-4"
-      : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"}>
-      {assets.map((asset, index) => (
-        <div
-          key={index}
-          className={`group relative overflow-hidden rounded-lg border border-gray-200 bg-gray-100 cursor-pointer hover:shadow-lg transition-all duration-200 ${orientation === 'desktop' ? 'aspect-video' : 'aspect-[9/16]'}`}
-          onClick={() => onSelectImage(asset)}
+function DownloadPill({ url, label, name, look = "ink" }: { url: string; label: string; name?: string; look?: "ink" | "line" }) {
+  return (
+    <a
+      href={url}
+      download={name ?? true}
+      className={cn(
+        "inline-flex min-h-[44px] items-center gap-2 rounded-full border-[3px] border-soap-ink px-4 font-display text-base font-bold outline-none transition-colors hover:border-soap-yellow hover:bg-soap-yellow hover:text-soap-ink focus-visible:ring-4 focus-visible:ring-soap-yellow",
+        look === "ink" ? "bg-soap-ink text-white" : "text-soap-ink",
+      )}
+    >
+      <Download className="h-4 w-4" aria-hidden="true" /> {label}
+    </a>
+  );
+}
+
+/** A picture that opens large, with its download button on the corner. */
+function Asset({ asset, onOpen, ratio, children }: { asset: MediaAsset; onOpen: (asset: MediaAsset) => void; ratio: string; children?: ReactNode }) {
+  return (
+    <figure>
+      <div className="relative">
+        <button type="button" onClick={() => onOpen(asset)} className="group block w-full overflow-hidden rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-soap-yellow sm:rounded-3xl" aria-label={`Enlarge: ${asset.caption}`}>
+          <img src={asset.url} alt={asset.caption} loading="lazy" className={cn("w-full bg-soap-mist object-cover object-top transition-opacity group-hover:opacity-85", ratio)} />
+        </button>
+        <a
+          href={asset.url}
+          download
+          target={asset.url.startsWith("http") ? "_blank" : undefined}
+          rel="noopener noreferrer"
+          aria-label={`Download: ${asset.caption}`}
+          title="Download"
+          className="absolute bottom-2 right-2 flex h-11 w-11 items-center justify-center rounded-full bg-white text-soap-ink outline-none transition-colors hover:bg-soap-yellow focus-visible:ring-4 focus-visible:ring-soap-yellow"
         >
-          <img
-            src={asset.url}
-            alt={asset.caption}
-            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-200"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-200 flex items-center justify-center">
-            <div className="bg-white bg-opacity-90 rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-              <Download className="w-4 h-4 text-gray-700" />
+          <Download className="h-5 w-5" aria-hidden="true" />
+        </a>
+      </div>
+      {children && <figcaption className="mt-3 text-base font-medium leading-snug sm:text-lg sm:leading-snug">{children}</figcaption>}
+    </figure>
+  );
+}
+
+function GuestBand({ guest }: { guest: Guest }) {
+  const file = `${guest.id}-headshot`;
+  const line = guest.tone === "white" ? "bg-soap-blue" : "bg-white";
+  const border = guest.tone === "white" ? "border-soap-blue" : "border-white";
+  return (
+    <Band tone={guest.tone} id={guest.id} className={landing}>
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        {/* The guest and a talk they gave, on one line. */}
+        <div className="flex flex-col">
+          <img src={guest.photo} alt={guest.name} style={{ objectPosition: guest.focus ?? "50% 20%" }} className={cn("relative z-10 aspect-square w-60 rounded-full border-[12px] object-cover sm:w-80", border)} />
+          <span aria-hidden="true" className={cn("-my-1 ml-[104px] h-14 w-5 sm:ml-[150px]", line)} />
+          <div className={cn("overflow-hidden rounded-[1.75rem] border-[8px] bg-soap-ink", border)}>
+            <iframe
+              src={guest.talk.embed}
+              title={guest.talk.title}
+              loading="lazy"
+              className="block aspect-video w-full rounded-[1.1rem]"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+          <p className="mt-4 text-lg leading-snug">
+            <TextLink to={guest.talk.href}>{guest.talk.title}</TextLink>
+            <br />
+            {guest.talk.event}. {guest.talk.where}.
+          </p>
+        </div>
+
+        <div className="max-lg:order-first lg:pt-8">
+          <h2 className="font-display text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl">
+            {guest.name}<CopyLink id={guest.id} />
+          </h2>
+          <p className="mt-3 font-display text-2xl font-bold">{guest.title}</p>
+          <p className="mt-6 text-pretty text-xl leading-relaxed">{guest.bio}</p>
+          <div className="mt-8">
+            <h3 className="font-display text-xl font-bold">Headshot</h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <DownloadPill url={guest.png} label="PNG" name={`${file}.png`} />
+              <DownloadPill url={guest.jpg} label="JPG" name={`${file}.jpg`} />
             </div>
           </div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 text-lg">
+            {guest.links.map((l) => (
+              <li key={l.label}><TextLink to={l.href} className="inline-block py-2">{l.label}</TextLink></li>
+            ))}
+          </ul>
         </div>
-      ))}
-    </div>
+      </div>
+    </Band>
   );
+}
 
-  const count = product.desktop.length + product.mobile.length;
+function LogoTile({ logo }: { logo: LogoAsset }) {
+  return (
+    <Panel tone={logo.tone} className="flex flex-col p-5 sm:p-6">
+      <div className="flex h-32 items-center justify-center sm:h-40">
+        <img src={logo.preview} alt={`${logo.name} logo`} loading="lazy" className="max-h-full max-w-[85%] object-contain" />
+      </div>
+      <h3 className="mt-5 font-display text-xl font-bold">{logo.name}</h3>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {logo.downloads.map((d) => <DownloadPill key={d.label} url={d.url} label={d.label} look="line" />)}
+      </div>
+    </Panel>
+  );
+}
+
+/** Product named in the URL, such as #ditto-screenshots. */
+function productFromHash(): ProductId | undefined {
+  if (typeof window === "undefined") return undefined;
+  return screenshots.find((s) => window.location.hash === `#${s.product}-screenshots`)?.product;
+}
+
+function Screenshots({ onOpen }: { onOpen: (asset: MediaAsset) => void }) {
+  const [selected, setSelected] = useState<ProductId>(() => productFromHash() ?? "ditto");
+  useEffect(() => {
+    const update = () => setSelected((now) => productFromHash() ?? now);
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
+  const shown = screenshots.find((s) => s.product === selected)!;
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen}>
-      <div id={product.id} className="border border-gray-200 rounded-lg scroll-mt-24">
-        <div className="flex items-center justify-between p-4">
-          <div className="flex items-center">
-            <h4 className="text-lg font-semibold text-gray-900">{product.name}</h4>
-            <SectionLinkButton id={product.id} />
-          </div>
-          <CollapsibleTrigger asChild>
-            <Button variant="ghost" size="sm" className="text-gray-600">
-              {count} screenshot{count === 1 ? '' : 's'}
-              <ChevronDown className={`w-4 h-4 ml-1 transition-transform ${open ? 'rotate-180' : ''}`} />
-            </Button>
-          </CollapsibleTrigger>
-        </div>
-        <CollapsibleContent>
-          <div className="px-4 pb-4 space-y-4">
-            {product.desktop.length > 0 && (
-              <div>
-                <h5 className="text-sm font-medium text-gray-500 uppercase tracking-wide mb-2">Desktop</h5>
-                {renderGrid(product.desktop, 'desktop')}
-              </div>
-            )}
-            {product.mobile.length > 0 && (
-              <div>
-                <h5 className="text-sm font-medium text-gray-500 uppercase tracking-wide mb-2">Mobile</h5>
-                {renderGrid(product.mobile, 'mobile')}
-              </div>
-            )}
-          </div>
-        </CollapsibleContent>
+    <Band tone="cyan" id="screenshots" className={landing}>
+      <Heading title={<>Screenshots<CopyLink id="screenshots" /></>} />
+
+      <div className="relative mt-10 grid max-w-3xl grid-cols-4" role="group" aria-label="Product">
+        <span aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-[28px] h-3 bg-white sm:top-[42px] sm:h-4" />
+        {screenshots.map((s) => {
+          const product = getProduct(s.product);
+          const on = s.product === selected;
+          return (
+            <button key={s.product} id={`${s.product}-screenshots`} type="button" aria-pressed={on} onClick={() => setSelected(s.product)} className={cn("group flex min-w-0 flex-col items-center outline-none", landing)}>
+              <ProductDot product={product} size={100} rim={on ? "#1d0f30" : "#ffffff"} className="relative !h-[68px] !w-[68px] transition-transform group-hover:scale-105 group-focus-visible:scale-105 sm:!h-[100px] sm:!w-[100px]" />
+              <span className={cn("mt-2 rounded-full px-2 py-1 font-display text-[0.8rem] font-bold sm:px-4 sm:text-lg", on && "bg-soap-ink text-white")}>{product.name}</span>
+            </button>
+          );
+        })}
       </div>
-    </Collapsible>
+
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {shown.desktop.map((asset) => <Asset key={asset.url} asset={asset} onOpen={onOpen} ratio="aspect-video">{asset.caption}</Asset>)}
+      </div>
+      <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5">
+        {shown.mobile.map((asset) => <Asset key={asset.url} asset={asset} onOpen={onOpen} ratio="aspect-[9/16]" />)}
+      </div>
+      <p className="mt-6 flex items-center text-lg font-medium">
+        Link to the {getProduct(selected).name} screenshots <CopyLink key={selected} id={`${selected}-screenshots`} />
+      </p>
+    </Band>
   );
 }
 
 export default function MediaKit() {
-  const [showContact, setShowContact] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [selectedImage, setSelectedImage] = useState<MediaAsset | null>(null);
 
-  // Set custom SEO for Media Kit page
   useSEO({
     title: 'Media Kit - Soapbox Leadership Team',
     description: 'Meet the Soapbox leadership team available for podcast interviews and media appearances. Expert insights on decentralized technology, AI innovation, and digital freedom.',
     type: 'website',
-    image: '/og-image-v2.png',
+    image: '/assets/og/media-kit.jpg',
     keywords: 'soapbox media kit, podcast guests, interviews, alex gleason, mk fain, derek ross, nostr experts, decentralized technology'
   });
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('contact@soapbox.pub');
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      // Fallback for browsers that don't support clipboard API
-      console.error('Failed to copy email:', err);
-    }
-  };
+  // The router doesn't scroll to #sections, so shared links need this.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
 
-  const teamProfiles: TeamProfile[] = [
-    {
-      name: "Alex Gleason",
-      title: "CEO & Co-Founder",
-      picture: "/assets/avatars/alex-headshot-new.png",
-      picturePng: "/assets/avatars/alex-headshot-new.png",
-      pictureJpg: "/assets/avatars/alex-headshot-new.jpg",
-      nostrUrl: "https://ditto.pub/@alex@gleasonator.dev",
-      website: "https://alexgleason.me",
-      linkedin: "https://www.linkedin.com/in/alex-gleason-9743832b3/",
-      gitlab: "https://gitlab.com/alexgleason",
-      github: "https://github.com/alexgleason",
-      bio: "Alex has more than decade of experience building social platforms, and is one of the foremost experts on decentralized social protocols, including Nostr, and the Fediverse. He was the head of engineering at Truth Social from 2022-23, and has built some of the largest communities on the decentralized web.",
-      presentations: [
-        {
-          title: "The Mostr Bridge",
-          description: "Nostr World: Asia",
-          location: "Tokyo, Japan",
-          date: "November 2023",
-          url: "https://www.youtube.com/watch?v=075wrIJ1vHg",
-          videoUrl: "https://www.youtube.com/embed/075wrIJ1vHg"
-        }
-      ]
-    },
-    {
-      name: "MK Fain",
-      title: "Chief Strategy Officer & Co-Founder",
-      picture: "/assets/avatars/mk-headshot.png",
-      picturePng: "/assets/avatars/mk-headshot.png",
-      pictureJpg: "/assets/avatars/mk-headshot.jpg",
-      nostrUrl: "https://ditto.pub/@mk@ditto.pub",
-      website: "https://marykatefain.com/",
-      linkedin: "https://www.linkedin.com/in/marykatefain/",
-      twitter: "https://x.com/mkay_fain",
-      gitlab: "https://gitlab.com/marykatefain",
-      github: "https://github.com/marykatefain",
-      bio: "M. K. is a passionate advocate for digital freedom with a track record for building spaces for silenced groups online. In 2019 she founded Spinster, the largest women's community on the decentralized web. She is the former Communications Director for the Women's Liberation Front, and her work has been profiled in outlets such as the Atlantic and Vice.",
-      presentations: [
-        {
-          title: "A Dictator's Worst Nightmare: Digital Tools of Empowerment",
-          description: "Nostr vs. the Fediverse",
-          location: "",
-          date: "September 2024",
-          url: "https://www.youtube.com/watch?v=jD-CD8RC5UU",
-          videoUrl: "https://www.youtube.com/embed/jD-CD8RC5UU?si=UK_-YxHe5sW-stXs"
-        }
-      ]
-    },
-    {
-      name: "Derek Ross",
-      title: "Developer Relations",
-      picture: "/assets/avatars/derek-headshot.jpg",
-      picturePng: "/assets/avatars/derek-headshot.png",
-      pictureJpg: "/assets/avatars/derek-headshot.jpg",
-      nostrUrl: "https://ditto.pub/@derekross@grownostr.org",
-      website: "https://derekross.me",
-      twitter: "https://x.com/GrowNostrOrg",
-      gitlab: "https://gitlab.com/derekross",
-      github: "https://github.com/derekross",
-      bio: "Derek Ross wears many hats, reflected by his many nicknames in the Nostr space. Called \"The Nostr Evangelist\" in all seriousness and, jokingly, \"The Nostr CEO,\" no one loves the open source protocol of Nostr more than Derek. He is passionate about building the Nostr ecosystem through education, evangelism, and creating useful applications.",
-      presentations: [
-        {
-          title: "Nostr for Beginners",
-          description: "Nostr World: Riga",
-          location: "Riga, Latvia",
-          date: "2024",
-          url: "https://www.youtube.com/watch?v=NVm_jGdwTjQ",
-          videoUrl: "https://www.youtube.com/embed/NVm_jGdwTjQ"
-        }
-      ]
-    }
-  ];
-
-
-  // Media assets for the photo grid
-  const mediaAssets: MediaAsset[] = [
-    { url: "/assets/media-kit/alex-presents-nairobi-btc++-june-2026.jpg", caption: "Alex Gleason presents at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/alex-presents-nairobi-btc++-june-2026-2.jpg", caption: "Alex Gleason presents at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/alex-presents-nairobi-btc++-june-2026-3.jpg", caption: "Alex Gleason presents at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/alex-presents-agora-nairobi-btc++-june-2026-2.jpg", caption: "Alex Gleason presents Agora at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/mk-presents-nairobi-btc++-june-2026.jpg", caption: "MK Fain presents at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/sam-presents-nairobi-btc++-june-2026.jpg", caption: "Sam presents at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/shantaram-presents-nairobi-btc++-june-2026.jpg", caption: "Shantaram presents at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/alex-judge-hackathon-nairobi-btc++-june-2026-2.jpg", caption: "Alex Gleason judging the hackathon at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/alex-judge-hackathon-nairobi-btc++-june-2026-3.jpg", caption: "Alex Gleason judging the hackathon at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/alex-judge-sam-and-shantaram-hackathon-nairobi-btc++-june-2026.jpg", caption: "Alex Gleason, Sam, and Shantaram judging the hackathon at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/alex-awards-hackathon-prize-nairobi-btc++-june-2026.jpg", caption: "Alex Gleason awards a hackathon prize at BTC++ Nairobi, June 2026", credit: "BTC++" },
-    { url: "/assets/media-kit/alex-and-mk-meet-bitcoin-babies-kenya-june-2026-agora.jpg", caption: "Alex Gleason and MK Fain meet with Bitcoin Babies in Kenya, June 2026" },
-    { url: "/assets/media-kit/mk-with-bitcoin-babies-merchants-kenya-june-2026-agora.jpg", caption: "MK Fain with Bitcoin Babies merchants in Kenya, June 2026" },
-    { url: "/assets/media-kit/team-soapbox-wins-for-breakout-at-aos-hackathon.jpg", caption: "Team Soapbox wins the Breakout award at the AOS Hackathon" },
-    { url: "/assets/media-kit/agora-presented-at-oslo-freedom-forum-by-leopoldo-lopez-may-2026.jpg", caption: "Agora presented at Oslo Freedom Forum by Leopoldo López, May 2026" },
-    { url: "/assets/media-kit/working-on-agora-at-oslo-freedom-forum-may-2026.jpg", caption: "Working on Agora at Oslo Freedom Forum, May 2026" },
-    { url: "/assets/press/satsconf-brazil-2025/shakespeare-workshop.jpeg", caption: "Shakespeare workshop at SatsConf Brazil, November 2025" },
-    { url: "/assets/press/satsconf-brazil-2025/shakespare-workshop.jpeg", caption: "Attendees learning Shakespeare at SatsConf Brazil, November 2025" },
-    { url: "/assets/press/satsconf-brazil-2025/alex-workshop-room.jpeg", caption: "Alex Gleason presenting at SatsConf Brazil, November 2025" },
-    { url: "/assets/press/satsconf-brazil-2025/alex-sam-workshop.jpeg", caption: "Alex Gleason with workshop attendee at SatsConf Brazil, November 2025" },
-    { url: "/assets/press/satsconf-brazil-2025/alex-workshop.jpeg", caption: "Alex Gleason teaching Shakespeare at SatsConf Brazil, November 2025" },
-    { url: "https://image.nostr.build/d4c7963cf4c4b754cae889d9f66d39ca37619a23768748875d180425cf9b6167.jpg", caption: "Alex Gleason presents at Nostr World: Riga, 2024" },
-    { url: "/assets/images/riga-team.png", caption: "Alex Gleason with Soapbox mentee Patrick DosReis, and Jack Dorsey (Nostr World: Riga, 2024)" },
-    { url: "https://image.nostr.build/161516025ffe27e1eae1736e26f85742ad0517cf352f84b2e1a2cf4aa0c2979d.jpg", caption: "Alex Gleason presents on Nostrify at Nostr World: Riga, 2024" },
-    { url: "https://image.nostr.build/ca0a9db642f6b1345a8a8893ffc364c28ccb17f91874eeb40583afe683719987.jpg", caption: "Alex Gleason with other Nostr developers" },
-  ];
-
-  // Helper function to render social links with icons
-  const renderSocialLinks = (profile: TeamProfile) => {
-    const socialLinks: JSX.Element[] = [];
-
-    if (profile.nostrUrl) {
-      socialLinks.push(
-        <Button key="nostr" variant="outline" size="sm" asChild>
-          <a href={profile.nostrUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-            <span className="hidden sm:inline">View on Nostr</span>
-            <ExternalLink className="h-3 w-3 sm:ml-1" />
-          </a>
-        </Button>
-      );
-    }
-
-    if (profile.website) {
-      socialLinks.push(
-        <Button key="website" variant="outline" size="sm" asChild>
-          <a href={profile.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-            <FaGlobe className="w-3 h-3 sm:mr-1" />
-            <span className="hidden sm:inline ml-1">Website</span>
-          </a>
-        </Button>
-      );
-    }
-
-    if (profile.linkedin) {
-      socialLinks.push(
-        <Button key="linkedin" variant="outline" size="sm" asChild>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-            <FaLinkedin className="w-3 h-3 sm:mr-1" />
-            <span className="hidden sm:inline ml-1">LinkedIn</span>
-          </a>
-        </Button>
-      );
-    }
-
-    if (profile.twitter) {
-      socialLinks.push(
-        <Button key="twitter" variant="outline" size="sm" asChild>
-          <a href={profile.twitter} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-            <FaTwitter className="w-3 h-3 sm:mr-1" />
-            <span className="hidden sm:inline ml-1">Twitter</span>
-          </a>
-        </Button>
-      );
-    }
-
-    if (profile.github) {
-      socialLinks.push(
-        <Button key="github" variant="outline" size="sm" asChild>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-            <FaGithub className="w-3 h-3 sm:mr-1" />
-            <span className="hidden sm:inline ml-1">GitHub</span>
-          </a>
-        </Button>
-      );
-    }
-
-    if (profile.gitlab) {
-      socialLinks.push(
-        <Button key="gitlab" variant="outline" size="sm" asChild>
-          <a href={profile.gitlab} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-            <FaGitlab className="w-3 h-3 sm:mr-1" />
-            <span className="hidden sm:inline ml-1">GitLab</span>
-          </a>
-        </Button>
-      );
-    }
-
-    return socialLinks;
-  };
+  const release = getAllPosts().find((post) => post.tags?.includes("Press Release"));
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-        {/* Hero Section */}
-        <section className="py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-display text-gray-900 mb-4 sm:mb-6">
-              Media Kit
-            </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-600 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed">
-              Meet the Soapbox leadership team available for interviews, presentations, and media appearances.
-              Our team combines decades of experience in decentralized technology, AI innovation, and community building.
-            </p>
+      <PageHero
+        tone="yellow"
+        title="Media kit"
+        actions={<><Pill to={`mailto:${EMAIL}`} className="hover:border-white hover:bg-white">{EMAIL}</Pill><CopyEmail /></>}
+        art={<NetworkField width={940} height={800} nodes={heroNodes} edges={heroEdges} line="#ffffff" activeLine="#0a8cf0" lineWidth={30} lively labels labelClassName="text-xs sm:text-base" />}
+      >
+        <p>
+          Our leadership team is available for interviews, talks, and podcasts about decentralized
+          technology, AI, and building online communities.
+        </p>
+      </PageHero>
 
-            {/* Section Navigation */}
-            <nav aria-label="Page sections" className="flex flex-wrap justify-center gap-2">
-              {[
-                { id: "press-release", label: "Press Release" },
-                { id: "media-coverage", label: "Media Coverage" },
-                { id: "media-assets", label: "Photos" },
-                { id: "logos", label: "Logos" },
-                { id: "screenshots", label: "Screenshots" },
-                { id: "company-background", label: "Company Timeline" },
-                { id: "contact", label: "Contact" },
-              ].map((section) => (
-                <a
-                  key={section.id}
-                  href={`#${section.id}`}
-                  className="px-3 py-1.5 text-sm rounded-full border border-gray-200 text-gray-700 hover:border-azure hover:text-azure transition-colors"
-                >
-                  {section.label}
-                </a>
-              ))}
-            </nav>
+      <nav aria-label="On this page" className="sticky top-[72px] z-30 bg-soap-ink px-2 text-white sm:px-8">
+        <ul className="mx-auto flex max-w-7xl overflow-x-auto [scrollbar-width:none] sm:[&>li:first-child>a]:pl-0">
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`} className="flex min-h-[52px] items-center whitespace-nowrap px-2.5 font-display text-base font-bold outline-none transition-colors hover:text-soap-yellow focus-visible:text-soap-yellow sm:px-3 sm:text-lg">{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-            {/* Latest Press Release */}
-            <div id="press-release" className="mt-12 text-left scroll-mt-24">
-              {(() => {
-                const allPosts = getAllPosts();
-                const pressReleases = allPosts.filter(post => post.tags?.includes('Press Release'));
-                const latestPR = pressReleases[0];
-
-                if (!latestPR) {
-                  return (
-                    <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                      <div className="flex items-center mb-4">
-                        <FileText className="w-6 h-6 text-azure mr-2" />
-                        <h2 className="text-2xl font-bold text-gray-900">Latest Press Release</h2>
-                        <SectionLinkButton id="press-release" />
-                      </div>
-                      <p className="text-gray-600">No press releases available.</p>
-                    </div>
-                  );
-                }
-
-                return (
-                  <div className="bg-gray-50 rounded-lg p-4 sm:p-6 border border-gray-200">
-                    <div className="flex items-center mb-4">
-                      <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-azure mr-2" />
-                      <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Latest Press Release</h2>
-                      <SectionLinkButton id="press-release" />
-                    </div>
-                    <div className="flex flex-col sm:flex-row items-start space-y-3 sm:space-y-0 sm:space-x-4">
-                      <img
-                        src={latestPR.coverImage}
-                        alt={latestPR.title}
-                        className="hidden sm:block sm:w-48 sm:h-28 object-cover rounded-lg flex-shrink-0"
-                      />
-                      <div className="flex-1">
-                        <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">{latestPR.title}</h3>
-                        <p className="text-gray-600 text-sm mb-3 leading-relaxed line-clamp-2">{latestPR.excerpt}</p>
-                        <div className="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4">
-                          <span className="text-sm text-gray-500">{latestPR.date}</span>
-                          <div className="flex flex-col sm:flex-row gap-2">
-                            <Button size="sm" variant="outline" asChild>
-                              <a href={`/blog/${latestPR.slug}`} target="_blank" rel="noopener noreferrer">
-                                <span className="hidden sm:inline">Read Full Release</span>
-                                <span className="sm:hidden">Read Release</span>
-                                <ExternalLink className="ml-1 h-3 w-3" />
-                              </a>
-                            </Button>
-                            <Button size="sm" variant="outline" asChild>
-                              <a href="/blog?tag=Press%20Release" target="_blank" rel="noopener noreferrer">
-                                <span className="hidden sm:inline">All Press Releases</span>
-                                <span className="sm:hidden">All Releases</span>
-                                <ExternalLink className="ml-1 h-3 w-3" />
-                              </a>
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })()}
+      <Band tone="mist" id="press-release" className={landing}>
+        {release ? (
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <Link to={`/blog/${release.slug}`} className="block rounded-[1.75rem] outline-none focus-visible:ring-4 focus-visible:ring-soap-yellow" tabIndex={-1} aria-hidden="true">
+              <Shot src={release.coverImage} alt="" />
+            </Link>
+            <div>
+              <h2 className="font-display text-xl font-bold">Latest press release<CopyLink id="press-release" /></h2>
+              <h3 className="mt-2 text-balance font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl">{release.title}</h3>
+              <p className="mt-3 text-lg font-medium">{formatDate(release.date)}</p>
+              <p className="mt-4 line-clamp-4 text-lg leading-relaxed">{release.excerpt}</p>
+              <Pills>
+                <Pill to={`/blog/${release.slug}`}>Read the release</Pill>
+                <Pill to="/blog?tag=Press%20Release" look="line">All press releases</Pill>
+              </Pills>
             </div>
           </div>
-        </section>
+        ) : (
+          <Heading title="Press releases"><p>There aren't any press releases right now.</p></Heading>
+        )}
+      </Band>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 lg:pb-16">
-
-          {/* About Shakespeare
-          <Card className="mb-8 sm:mb-12 border-azure-200 bg-gradient-to-r from-azure-50 to-blue-50 mt-8 sm:mt-12 lg:mt-16">
-            <CardHeader>
-              <CardTitle className="text-2xl text-azure flex items-center">
-                <MessageCircle className="w-6 h-6 mr-2" />
-                About Shakespeare
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-8">
-                <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
-
-                  <div>
-                    <p className="text-gray-700 leading-relaxed mb-6">
-                      Shakespeare is Soapbox's revolutionary AI-powered website builder that runs entirely on the Nostr protocol.
-                      It transforms web development from a technical challenge into a natural conversation, allowing anyone to build
-                      professional websites, applications, and digital experiences through simple dialogue with AI assistants.
-                    </p>
-
-
-                    <div className="flex flex-col sm:flex-row gap-3 sm:justify-center">
-                      <Button asChild className="bg-azure hover:bg-azure-600 text-white w-full sm:w-auto">
-                        <a href="/shakespeare" target="_blank" rel="noopener noreferrer">
-                          🎭 Try Shakespeare
-                        </a>
-                      </Button>
-                      <Button variant="outline" asChild className="w-full sm:w-auto">
-                        <a href="/showcase" target="_blank" rel="noopener noreferrer">
-                          🎨 View Showcase
-                        </a>
-                      </Button>
-                    </div>
-                  </div>
-
-
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-4">What Makes Shakespeare Different</h4>
-                    <div className="space-y-3">
-                      {shakespeareFeatures.map((feature, index) => (
-                        <div key={index} className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                          <p className="text-gray-700 text-sm leading-relaxed">{feature}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card> */}
-
-          {/* Team Members */}
-          <div className="space-y-8 sm:space-y-12 mb-8 sm:mb-12 pt-8 sm:pt-12">
-            {teamProfiles.map((profile, index) => {
-              const profileId = profile.name.toLowerCase().replace(/\s+/g, '-');
-              return (
-              <Card key={index} id={profileId} className="border-gray-200 overflow-hidden scroll-mt-24">
-                <CardHeader className="bg-gradient-to-r from-gray-50 to-blue-50">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
-                    <div className="flex items-start space-x-4 sm:space-x-0 w-full sm:w-auto">
-                      <img
-                        src={profile.picture}
-                        alt={profile.name}
-                        className="w-16 h-16 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-white shadow-md flex-shrink-0"
-                      />
-                      <div className="flex-1 sm:hidden">
-                        <CardTitle className="text-xl sm:text-2xl text-gray-900 flex items-center">
-                          {profile.name}
-                          <SectionLinkButton id={profileId} />
-                        </CardTitle>
-                        <p className="text-base sm:text-lg font-semibold text-azure">{profile.title}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex-1 w-full sm:w-auto">
-                      {/* Desktop name/title */}
-                      <div className="hidden sm:flex items-start justify-between mb-3">
-                        <div>
-                          <CardTitle className="text-2xl text-gray-900 flex items-center">
-                            {profile.name}
-                            <SectionLinkButton id={profileId} />
-                          </CardTitle>
-                          <p className="text-lg font-semibold text-azure">{profile.title}</p>
-                        </div>
-                      </div>
-
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="p-6">
-                  {/* Special quote  */}
-                  {profile.quote && (
-                    <div className="bg-azure-50 p-4 rounded-lg mb-6 border-l-4 border-azure">
-                      <p className="text-azure-800 font-medium italic text-lg">{profile.quote}</p>
-                    </div>
-                  )}
-
-                  <div className="grid lg:grid-cols-[3fr_2fr] gap-6 lg:gap-8">
-                    {/* Left Column - Bio + Links */}
-                    <div className="space-y-6">
-                      <div>
-                        <p className="text-gray-700 leading-relaxed">{profile.bio}</p>
-                      </div>
-
-                      {/* Role  */}
-                      {profile.role && (
-                        <div>
-                          <h4 className="text-lg font-semibold text-gray-900 mb-2">Role at Soapbox:</h4>
-                          <p className="text-gray-700">{profile.role}</p>
-                        </div>
-                      )}
-
-                      {/* Social Links */}
-                      <div className="flex flex-wrap gap-2">
-                        {renderSocialLinks(profile)}
-                      </div>
-
-                      {/* Download Headshot */}
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button size="sm" variant="outline" className="border-azure text-azure hover:bg-azure-50 w-fit">
-                            <Download className="w-4 h-4 mr-1" />
-                            Download Headshot
-                            <ChevronDown className="w-4 h-4 ml-1" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start">
-                          <DropdownMenuItem asChild>
-                            <a href={profile.picturePng} download={`${profile.name.toLowerCase().replace(/\s+/g, '-')}-headshot.png`}>
-                              <Download className="w-4 h-4 mr-2" />
-                              PNG
-                            </a>
-                          </DropdownMenuItem>
-                          <DropdownMenuItem asChild>
-                            <a href={profile.pictureJpg} download={`${profile.name.toLowerCase().replace(/\s+/g, '-')}-headshot.jpg`}>
-                              <Download className="w-4 h-4 mr-2" />
-                              JPG
-                            </a>
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-
-                    {/* Right Column - Featured Video */}
-                    <div className="space-y-6">
-                      {profile.presentations && profile.presentations[0] && (
-                        <div>
-                          <h4 className="text-lg font-semibold text-gray-900 mb-3">Featured Appearance:</h4>
-                          <div className="bg-gray-50 rounded-lg border border-gray-200 overflow-hidden">
-                            {profile.presentations[0].videoUrl && (
-                              <div className="aspect-video bg-gray-200">
-                                <iframe
-                                  src={profile.presentations[0].videoUrl}
-                                  title={profile.presentations[0].title}
-                                  className="w-full h-full"
-                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                  allowFullScreen
-                                />
-                              </div>
-                            )}
-                            <div className="p-2 sm:p-3">
-                              <h5 className="font-medium text-gray-900 mb-1 text-sm sm:text-base">
-                                <a href={profile.presentations[0].url} target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 hover:underline">
-                                  {profile.presentations[0].title}
-                                </a>
-                              </h5>
-                              <p className="text-xs sm:text-sm text-gray-600 mb-1">{profile.presentations[0].description}</p>
-                              {profile.presentations[0].location && (
-                                <span className="text-xs text-gray-500">{profile.presentations[0].location} - {profile.presentations[0].date}</span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-              );
-            })}
-          </div>
-
-          {/* Media Coverage Archive */}
-          <Card id="media-coverage" className="mb-8 sm:mb-12 border-azure-200 scroll-mt-24">
-            <CardHeader>
-              <CardTitle className="text-2xl text-azure flex items-center">
-                <Globe className="w-6 h-6 mr-2" />
-                Media Coverage Archive
-                <SectionLinkButton id="media-coverage" />
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
-                {/* Left Column - Featured Coverage */}
-                <div>
-                  <div className="space-y-4">
-                    <a
-                      href="https://techcrunch.com/2025/07/16/jack-dorsey-pumps-10m-into-a-nonprofit-focused-on-open-source-social-media/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block group"
-                    >
-                      <img
-                        src="/assets/images/shakespeare-screenshots/techcrunch-cover.png"
-                        alt="TechCrunch Coverage"
-                        className="w-full h-auto rounded-lg shadow-md transition-all duration-200 group-hover:shadow-xl group-hover:scale-[1.02]"
-                      />
-                      <p className="text-xs sm:text-sm text-gray-600 mt-3 text-center leading-relaxed transition-colors group-hover:text-azure">
-                        TechCrunch features Soapbox's open source social media work
-                      </p>
-                    </a>
-
-                    <a
-                      href="https://www.forbes.com/sites/digital-assets/2026/07/16/when-the-financial-system-cant-reach-people-in-crisis-bitcoin-can/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block group"
-                    >
-                      <img
-                        src="/assets/media-kit/forbes-bitcoin-crisis-coverage.png"
-                        alt="Forbes Coverage"
-                        className="w-full h-auto rounded-lg shadow-md transition-all duration-200 group-hover:shadow-xl group-hover:scale-[1.02]"
-                      />
-                      <p className="text-xs sm:text-sm text-gray-600 mt-3 text-center leading-relaxed transition-colors group-hover:text-azure">
-                        Forbes covers Bitcoin crisis relief powered by Agora
-                      </p>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Right Column - Press Coverage */}
-                <div>
-                  <div className="space-y-4">
-                    <div className="border-l-4 border-azure pl-3 sm:pl-4">
-                      <h5 className="font-medium text-gray-900 text-sm sm:text-base">Forbes</h5>
-                      <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                        "When The Financial System Can't Reach People In Crisis, Bitcoin Can"
-                      </p>
-                      <a href="https://www.forbes.com/sites/digital-assets/2026/07/16/when-the-financial-system-cant-reach-people-in-crisis-bitcoin-can/" target="_blank" rel="noopener noreferrer" className="text-azure text-xs sm:text-sm hover:underline">Read article →</a>
-                    </div>
-
-                    <div className="border-l-4 border-azure pl-3 sm:pl-4">
-                      <h5 className="font-medium text-gray-900 text-sm sm:text-base">Forbes</h5>
-                      <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                        "How Freedom Tech Is Pushing Back Against Digital Authoritarianism"
-                      </p>
-                      <a href="https://www.forbes.com/sites/digital-assets/2026/06/04/how-freedom-tech-is-pushing-back-against-digital-authoritarianism/" target="_blank" rel="noopener noreferrer" className="text-azure text-xs sm:text-sm hover:underline">Read article →</a>
-                    </div>
-
-                    <div className="border-l-4 border-azure pl-3 sm:pl-4">
-                      <h5 className="font-medium text-gray-900 text-sm sm:text-base">Associated Press</h5>
-                      <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                        "World Liberty Congress Launches Agora at Oslo Freedom Forum to Power Global Support for Human Rights Movements"
-                      </p>
-                      <a href="https://apnews.com/press-release/pr-newswire/world-liberty-congress-launches-agora-at-oslo-freedom-forum-to-power-global-support-for-human-rights-movements-8ac37ef4848992ef07a67acb9c1ff370" target="_blank" rel="noopener noreferrer" className="text-azure text-xs sm:text-sm hover:underline">Read article →</a>
-                    </div>
-
-                    <div className="border-l-4 border-azure pl-3 sm:pl-4">
-                      <h5 className="font-medium text-gray-900 text-sm sm:text-base">Nerds.xyz</h5>
-                      <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                        "Ditto wants to bring back the weird customizable internet people actually loved"
-                      </p>
-                      <a href="https://nerds.xyz/2026/05/ditto-decentralized-social-platform/" target="_blank" rel="noopener noreferrer" className="text-azure text-xs sm:text-sm hover:underline">Read article →</a>
-                    </div>
-
-                    <div className="border-l-4 border-azure pl-3 sm:pl-4">
-                      <h5 className="font-medium text-gray-900 text-sm sm:text-base">USA Today</h5>
-                      <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                        "Shakespeare AI: Alex Gleason's Open-Source Alternative for AI Web Building"
-                      </p>
-                      <a href="https://www.usatoday.com/story/special/contributor-content/2026/02/01/shakespeare-ai-alex-gleasons-open-source-alternative-for-ai-web-building/88464569007/" target="_blank" rel="noopener noreferrer" className="text-azure text-xs sm:text-sm hover:underline">Read article →</a>
-                    </div>
-
-                    <div className="border-l-4 border-azure pl-3 sm:pl-4">
-                      <h5 className="font-medium text-gray-900 text-sm sm:text-base">TechCrunch</h5>
-                      <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                        "Jack Dorsey pumps $10M into a nonprofit focused on open source social media"
-                      </p>
-                      <a href="https://techcrunch.com/2025/07/16/jack-dorsey-pumps-10m-into-a-nonprofit-focused-on-open-source-social-media/" target="_blank" rel="noopener noreferrer" className="text-azure text-xs sm:text-sm hover:underline">Read article →</a>
-                    </div>
-
-                    <div className="border-l-4 border-azure pl-3 sm:pl-4">
-                      <h5 className="font-medium text-gray-900 text-sm sm:text-base">Associated Press</h5>
-                      <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                        "Shakespeare Launches as Open Source Competitor to AI Site Builders"
-                      </p>
-                      <a href="https://apnews.com/press-release/pr-newswire/shakespeare-launches-as-open-source-competitor-to-ai-site-builders-c7a4c938e6dd710df4d76c4cd9500999" target="_blank" rel="noopener noreferrer" className="text-azure text-xs sm:text-sm hover:underline">Read article →</a>
-                    </div>
-
-                    <div className="border-l-4 border-azure pl-3 sm:pl-4">
-                      <h5 className="font-medium text-gray-900 text-sm sm:text-base">Bitcoin Magazine</h5>
-                      <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                        "Are You Even a Bitcoiner If You’re Not on Nostr?"
-                      </p>
-                      <a href="https://bitcoinmagazine.com/conference/a-bitcoiner-must-be-on-nostr" target="_blank" rel="noopener noreferrer" className="text-azure text-xs sm:text-sm hover:underline">Read article →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Media Assets Section */}
-          <Card id="media-assets" className="mb-8 sm:mb-12 border-azure-200 scroll-mt-24">
-            <CardHeader>
-              <CardTitle className="text-2xl text-azure flex items-center">
-                <Download className="w-6 h-6 mr-2" />
-                Media Assets
-                <SectionLinkButton id="media-assets" />
-              </CardTitle>
-              <p className="text-gray-600 mt-2">
-                Soapbox photos available for download. Click any image to view larger version.
-              </p>
-            </CardHeader>
-            <CardContent>
-              {/* Photo Grid - 5x5 on desktop */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {mediaAssets.map((asset, index) => (
-                  <div
-                    key={index}
-                    className="group relative aspect-square overflow-hidden rounded-lg border border-gray-200 bg-gray-100 cursor-pointer hover:shadow-lg transition-all duration-200"
-                    onClick={() => setSelectedImage(asset)}
-                  >
-                    <img
-                      src={asset.url}
-                      alt={asset.caption}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                      loading="lazy"
-                    />
-                    {/* Overlay with download icon */}
-                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-200 flex items-center justify-center">
-                      <div className="bg-white bg-opacity-90 rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        <Download className="w-4 h-4 text-gray-700" />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </CardContent>
-          </Card>
-
-          {/* Logos Section */}
-          <Card id="logos" className="mb-8 sm:mb-12 border-azure-200 scroll-mt-24">
-            <CardHeader>
-              <CardTitle className="text-2xl text-azure flex items-center">
-                <FileText className="w-6 h-6 mr-2" />
-                Logos
-                <SectionLinkButton id="logos" />
-              </CardTitle>
-              <p className="text-gray-600 mt-2">
-                Official logos for Soapbox and our products, available for press use.
-              </p>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {logoAssets.map((logo, index) => (
-                  <div key={index} className="flex flex-col rounded-lg border border-gray-200 overflow-hidden">
-                    <div className={`h-28 flex items-center justify-center p-4 ${logo.darkBg ? 'bg-gray-900' : 'bg-gray-50'}`}>
-                      <img
-                        src={logo.preview}
-                        alt={logo.name}
-                        className="max-h-full max-w-full object-contain"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="flex flex-col items-center gap-2 p-3">
-                      <span className="text-sm text-gray-700 text-center">{logo.name}</span>
-                      <div className="flex gap-2">
-                        {logo.downloads.map((download) => (
-                          <Button key={download.label} size="sm" variant="outline" asChild>
-                            <a href={download.url} download>
-                              <Download className="w-3 h-3 mr-1" />
-                              {download.label}
-                            </a>
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Product Screenshots Section */}
-          <Card id="screenshots" className="mb-8 sm:mb-12 border-azure-200 scroll-mt-24">
-            <CardHeader>
-              <CardTitle className="text-2xl text-azure flex items-center">
-                <Globe className="w-6 h-6 mr-2" />
-                Product Screenshots
-                <SectionLinkButton id="screenshots" />
-              </CardTitle>
-              <p className="text-gray-600 mt-2">
-                Screenshots of Ditto, Agora, Shakespeare, and Armada. Click any image to view larger version.
-              </p>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {productScreenshots.map((product) => (
-                  <ProductScreenshotSection
-                    key={product.id}
-                    product={product}
-                    onSelectImage={setSelectedImage}
-                  />
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Image Lightbox Dialog */}
-          <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
-            <DialogContent className="max-w-4xl w-full h-auto max-h-[90vh] p-0 overflow-hidden">
-              {selectedImage && (
-                <>
-                  <DialogHeader className="p-6 pb-0">
-                    <DialogTitle className="text-left">{selectedImage.caption}</DialogTitle>
-                    {selectedImage.credit && (
-                      <p className="text-sm text-gray-500 text-left">Photo credit: {selectedImage.credit}</p>
-                    )}
-                  </DialogHeader>
-                  <div className="relative">
-                    <img
-                      src={selectedImage.url}
-                      alt={selectedImage.caption}
-                      className="w-full h-auto max-h-[70vh] object-contain"
-                    />
-                    <div className="absolute bottom-4 right-4 flex gap-2">
-                      <Button size="sm" variant="outline" className="bg-white/90 hover:bg-white" asChild>
-                        <a
-                          href={selectedImage.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          download
-                        >
-                          <Download className="w-4 h-4 mr-1" />
-                          Download
-                        </a>
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="bg-white/90 hover:bg-white"
-                        onClick={() => setSelectedImage(null)}
-                      >
-                        <X className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </>
-              )}
-            </DialogContent>
-          </Dialog>
-
-
-
-          {/* Company Background & Timeline */}
-          <Card id="company-background" className="mb-8 sm:mb-12 border-azure-200 scroll-mt-24">
-            <CardHeader>
-              <CardTitle className="text-2xl text-azure flex items-center">
-                <Calendar className="w-6 h-6 mr-2" />
-                Company Background & Timeline
-                <SectionLinkButton id="company-background" />
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                <div>
-                  <h4 className="text-lg font-semibold text-gray-900 mb-3">About Soapbox</h4>
-                  <p className="text-gray-700 leading-relaxed mb-4">
-                    Soapbox is a technology company building free and open-source software for decentralized social media.
-                    Our mission is to empower communities online through tools that prioritize user freedom, data sovereignty,
-                    and censorship resistance. We're the creators of Ditto, MKStack, Shakespeare, and other innovative platforms
-                    that are reshaping how people connect and communicate on the internet.
-                  </p>
-                  <p className="text-gray-700 leading-relaxed">
-                    Founded by Alex Gleason, Soapbox has grown from a single developer's vision to a distributed team of
-                    passionate builders working to decentralize social media. Our tools power communities with thousands of
-                    users and have facilitated millions of interactions on decentralized protocols like Nostr.
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="text-lg font-semibold text-gray-900 mb-4">Key Milestones</h4>
-                  <div className="space-y-4">
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2026 - Agora Launch</span>
-                          <span className="text-sm text-gray-500">May</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          <a href="https://soapbox.pub/blog/agora-is-live" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">Agora launched at Oslo Freedom Forum</a>, a Bitcoin-based crowdfunding platform built in partnership with the World Liberty Congress,
-                          enabling censorship-resistant, peer-to-peer fundraising for human rights movements around the world.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2026 - Ditto Relaunch</span>
-                          <span className="text-sm text-gray-500">March</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Launched a <a href="https://soapbox.pub/blog/announcing-ditto-2" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">massive update to Ditto</a>, the world's first fully customizable, open source, and decentralized social platform.
-                          Introduced deep personalization with themes, backgrounds, and fonts, plus support for infinite content types including articles, music, photos, livestreams, and more.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2025 - Shakespeare Act 2 Launch</span>
-                          <span className="text-sm text-gray-500">October</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Released <a href="https://soapbox.pub/blog/announcing-shakespeare-act-2" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">Shakespeare Act 2</a>, transforming from a simple AI website builder into a full-featured
-                          development environment with Git integration and local file storage.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2025 - Shakespeare Launch</span>
-                          <span className="text-sm text-gray-500">July</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Introduced <a href="https://soapbox.pub/blog/announcing-shakespeare/" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">Shakespeare</a>, an AI-powered website builder running entirely on the Nostr protocol,
-                          making web development accessible through natural conversation.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2025 - Soapbox Joins AOS</span>
-                          <span className="text-sm text-gray-500">May</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Soapbox joined <a href="https://andotherstuff.org/" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">And Other Stuff (AOS)</a>, a collective of open source developers committed to building the Nostr ecosystem
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2024 - Ditto Launch</span>
-                          <span className="text-sm text-gray-500">June</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Launched <a href="https://soapbox.pub/blog/announcing-ditto/" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">Ditto</a>, a Nostr community server with moderation, spam filters, and enterprise features,
-                          now powering multiple communities with thousands of users.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2023 - Build Mostr Bridge</span>
-                          <span className="text-sm text-gray-500">July</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Built the <a href="https://soapbox.pub/blog/mostr-fediverse-nostr-bridge/" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">Mostr Bridge</a>, connecting Fediverse and Nostr protocols for seamless cross-platform communication.
-                          This marked Soapbox's strategic pivot to focus on Nostr protocol, recognizing its potential for truly decentralized social media infrastructure.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2022 - Truth Social Launch</span>
-                          <span className="text-sm text-gray-500">February</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Truth Social deployed using Soapbox technology, demonstrating the platform's
-                          enterprise-grade capabilities and scalability for large-scale social media applications.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2020 - Soapbox Formation</span>
-                          <span className="text-sm text-gray-500">June</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Alex Gleason founded <a href="https://soapbox.pub/blog/announcing-soapbox-fe-v1.0/" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">Soapbox</a>, focused on building user-friendly and customizable
-                          Fediverse frontend with a community-centered experience.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                      <div className="w-3 h-3 bg-azure rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <div className="flex items-center space-x-2 mb-1">
-                          <span className="font-medium text-gray-900">2019 - Spinster Launch</span>
-                          <span className="text-sm text-gray-500">August</span>
-                        </div>
-                        <p className="text-sm text-gray-600">
-                          Launched <a href="https://spinster.xyz/" target="_blank" rel="noopener noreferrer" className="text-azure hover:underline">Spinster</a>, a women-focused social platform that demonstrated the early
-                          vision for building censorship-resistant, community-driven, and decentralized social media.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Contact Section */}
-          <Card id="contact" className="mt-8 sm:mt-12 border-azure-200 bg-gradient-to-r from-azure-50 to-blue-50 scroll-mt-24">
-            <CardContent className="p-8 text-center">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center justify-center">
-                Ready to Book a Guest?
-                <SectionLinkButton id="contact" />
-              </h3>
-              <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
-                Contact us to schedule interviews with our leadership team. We're excited to share our insights
-                on decentralized technology, AI innovation, and the future of digital freedom.
-              </p>
-
-              {!showContact ? (
-                <div className="flex justify-center">
-                  <Button
-                    size="lg"
-                    className="bg-azure hover:bg-azure-600 text-white"
-                    onClick={() => setShowContact(true)}
-                  >
-                    <Users className="w-5 h-5 mr-2" />
-                    Get in Touch
-                  </Button>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  <div className="bg-white rounded-lg p-6 border border-azure-200 max-w-md mx-auto">
-                    <div className="flex items-center justify-center space-x-2 mb-4">
-                      <Mail className="w-5 h-5 text-azure" />
-                      <span className="text-lg font-semibold text-gray-900">Contact Email</span>
-                    </div>
-                    <div className="flex items-center justify-center space-x-3">
-                      <a
-                        href="mailto:contact@soapbox.pub"
-                        className="text-azure hover:text-azure-600 font-medium text-lg"
-                      >
-                        contact@soapbox.pub
-                      </a>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={handleCopyEmail}
-                        className="border-azure text-azure hover:bg-azure-50"
-                      >
-                        {copied ? (
-                          <>
-                            <Check className="w-4 h-4 mr-1" />
-                            Copied!
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-4 h-4 mr-1" />
-                            Copy
-                          </>
-                        )}
-                      </Button>
-                    </div>
-                  </div>
-                  <p className="text-sm text-gray-600">
-                    Click the email to open your mail client, or use the copy button to copy the address.
-                  </p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-        </div>
+      <div id="guests" className={landing}>
+        {guests.map((guest) => <GuestBand key={guest.id} guest={guest} />)}
       </div>
+
+      <Band id="media-coverage" className={landing}>
+        <Heading title={<>Press coverage<CopyLink id="media-coverage" /></>} />
+        <div className="mt-12 grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <ul>
+            {coverage.map((c) => (
+              <li key={c.href} className="border-t-[3px] border-soap-ink">
+                <a href={c.href} target="_blank" rel="noopener noreferrer" className="group grid gap-x-6 gap-y-1 py-5 outline-none sm:grid-cols-[10rem_minmax(0,1fr)_auto]">
+                  <span className="text-lg font-bold text-soap-line sm:pt-0.5">{c.outlet}</span>
+                  <span className="text-pretty font-display text-xl font-bold leading-snug group-hover:underline group-hover:decoration-[3px] group-hover:underline-offset-4 group-focus-visible:underline sm:text-2xl sm:leading-snug">{c.headline}</span>
+                  <ArrowUpRight className="hidden h-7 w-7 sm:block" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="grid content-start gap-8 sm:grid-cols-2 lg:grid-cols-1">
+            <a href={FORBES_CRISIS} target="_blank" rel="noopener noreferrer" className="group outline-none">
+              <Shot src="/assets/media-kit/forbes-bitcoin-crisis-coverage.png" alt="The Forbes article" className="border-soap-mist transition-colors group-hover:border-soap-yellow group-focus-visible:border-soap-yellow" />
+              <p className="mt-3 text-lg font-medium leading-snug">Forbes covers Bitcoin crisis relief that ran on Agora</p>
+            </a>
+            <a href={TECHCRUNCH} target="_blank" rel="noopener noreferrer" className="group outline-none">
+              <Shot src="/assets/images/shakespeare-screenshots/techcrunch-cover.png" alt="The TechCrunch article" className="border-soap-mist transition-colors group-hover:border-soap-yellow group-focus-visible:border-soap-yellow" />
+              <p className="mt-3 text-lg font-medium leading-snug">TechCrunch features Soapbox's open source social media work</p>
+            </a>
+          </div>
+        </div>
+      </Band>
+
+      <Band tone="night" id="media-assets" className={landing}>
+        <Heading title={<>Photos<CopyLink id="media-assets" /></>}>
+          <p>For press use, in full size.</p>
+        </Heading>
+        {photoGroups.map((group) => (
+          <div key={group.place} className="mt-14">
+            <h3 className="font-display text-2xl font-bold sm:text-3xl">{group.place}</h3>
+            {group.credit && <p className="mt-1 text-lg">Photo credit: {group.credit}</p>}
+            <div className={cn("mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:gap-x-5", group.photos.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4")}>
+              {group.photos.map((p) => (
+                <Asset key={p.url} asset={{ ...p, credit: group.credit }} onOpen={setSelectedImage} ratio="aspect-[4/3]">{p.short ?? p.caption}</Asset>
+              ))}
+            </div>
+          </div>
+        ))}
+      </Band>
+
+      <Band id="logos" className={landing}>
+        <Heading title={<>Logos<CopyLink id="logos" /></>}>
+          <p>The Soapbox mark is four dots joined by lines. These are the official files for Soapbox and our products.</p>
+        </Heading>
+        <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <Panel className="flex flex-col">
+            <div className="flex flex-1 items-center justify-center py-8">
+              <img src="/logo.svg" alt="The Soapbox mark: four dots joined by lines" className="w-1/2 lg:w-3/5" />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="font-display text-2xl font-bold">Soapbox mark</h3>
+              <DownloadPill url="/logo.svg" label="SVG" />
+            </div>
+          </Panel>
+          <div className="grid gap-5">
+            <Panel>
+              <img src="/assets/soapbox-full-logo.png" alt="Soapbox logo with the name" loading="lazy" className="mx-auto my-6 w-full max-w-sm" />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="font-display text-2xl font-bold">Soapbox, full logo</h3>
+                <DownloadPill url="/assets/soapbox-full-logo.png" label="PNG" />
+              </div>
+            </Panel>
+            <Panel tone="blue">
+              <img src="/assets/soapbox-full-logo-white.png" alt="Soapbox logo with the name, in white" loading="lazy" className="mx-auto my-6 w-full max-w-sm" />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="font-display text-2xl font-bold">Soapbox, full logo in white</h3>
+                <DownloadPill url="/assets/soapbox-full-logo-white.png" label="PNG" />
+              </div>
+            </Panel>
+          </div>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+          {productLogos.map((logo) => <LogoTile key={logo.name} logo={logo} />)}
+        </div>
+      </Band>
+
+      <Screenshots onOpen={setSelectedImage} />
+
+      <Band tone="mist" id="company-background" className={cn(landing, "overflow-visible")}>
+        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <div className="self-start lg:sticky lg:top-[168px]">
+            <Heading title={<>About Soapbox<CopyLink id="company-background" /></>}>
+              <p>
+                Soapbox builds free, open source software for decentralized social media. We make tools for
+                online communities that put user freedom, data ownership, and censorship resistance first,
+                including Ditto, Agora, Armada, Shakespeare, and MKStack.
+              </p>
+              <p className="mt-4">
+                Alex Gleason started Soapbox as a solo developer. It's now a distributed team. Our tools run
+                communities with thousands of users, and have carried millions of interactions on
+                decentralized protocols like Nostr.
+              </p>
+              <p className="mt-4"><TextLink to="/about">Meet the whole team</TextLink></p>
+            </Heading>
+          </div>
+          <StepLine
+            down
+            line="#0a8cf0"
+            steps={milestones.map((m) => ({
+              mark: m.mark,
+              color: m.color,
+              title: m.title,
+              body: <><p className="font-bold">{m.date}</p><p className="mt-1">{m.body}</p></>,
+            }))}
+          />
+        </div>
+      </Band>
+
+      <Band tone="violet" id="contact" className={landing}>
+        <Heading title={<>Book a guest<CopyLink id="contact" /></>} size="xl">
+          <p>
+            Write to us to schedule an interview with our leadership team, or for anything you can't find on
+            this page.
+          </p>
+        </Heading>
+        <Pills>
+          <Pill to={`mailto:${EMAIL}`} look="yellow">{EMAIL}</Pill>
+          <CopyEmail />
+        </Pills>
+      </Band>
+
+      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+        <DialogContent className="flex max-h-[92vh] w-[calc(100%-1.5rem)] max-w-5xl flex-col overflow-y-auto rounded-[2rem] border-0 p-5 text-soap-ink shadow-none sm:rounded-[2rem] sm:p-8">
+          {selectedImage && (
+            <>
+              <img src={selectedImage.url} alt="" className="mt-8 max-h-[62vh] min-h-0 w-full rounded-3xl object-contain" />
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div className="min-w-0 max-w-2xl text-left">
+                  <DialogTitle className="font-display text-2xl font-bold leading-tight">{selectedImage.caption}</DialogTitle>
+                  <DialogDescription className={cn("mt-1 text-lg text-soap-ink", !selectedImage.credit && "sr-only")}>
+                    {selectedImage.credit ? `Photo credit: ${selectedImage.credit}` : "Large view"}
+                  </DialogDescription>
+                </div>
+                <a
+                  href={selectedImage.url}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-soap-ink px-6 font-display text-lg font-bold text-white outline-none hover:bg-soap-yellow hover:text-soap-ink focus-visible:ring-4 focus-visible:ring-soap-yellow"
+                >
+                  <Download className="h-5 w-5" aria-hidden="true" /> Download
+                </a>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </Layout>
   );
 }

@@ -38,7 +38,7 @@ export default function ConversationalAIForBeginners() {
       </p>
 
       <p>
-        <strong>You don't need a GitHub to build a website; you don't even need to know what Git is!</strong> With our conversational AI builder, <Link to="/shakespeare" className="text-azure hover:text-azure-600 underline">Shakespeare</Link>, you simply sign in with <Link to="/blog/nostr101" className="text-azure hover:text-azure-600 underline">Nostr</Link>.
+        <strong>You don't need a GitHub to build a website; you don't even need to know what Git is!</strong> With our conversational AI builder, <Link to="/shakespeare" className="text-soap-line hover:text-soap-line underline">Shakespeare</Link>, you simply sign in with <Link to="/blog/nostr101" className="text-soap-line hover:text-soap-line underline">Nostr</Link>.
       </p>
 
       <ul>
@@ -58,7 +58,7 @@ export default function ConversationalAIForBeginners() {
 
       <ul>
         <li>Instant site deployment without asking for your information.</li>
-        <li>Security for your site via the <Link to="/blog/nostr101" className="text-azure hover:text-azure-600 underline">Nostr</Link> protocol.</li>
+        <li>Security for your site via the <Link to="/blog/nostr101" className="text-soap-line hover:text-soap-line underline">Nostr</Link> protocol.</li>
         <li>The ability to begin without having a GitHub, GitLab, or other developer account (or need to understand what Git even is). Other AI builders ask for this, we don't.</li>
         <li>No reason to worry about subscriptions or hidden costs. Our MKStack credits are straightforward.</li>
       </ul>
@@ -80,11 +80,11 @@ export default function ConversationalAIForBeginners() {
       </p>
 
       <p>
-        Many call this "vibe coding," but we just call it building with AI for the rest of us. Using <Link to="/shakespeare" className="text-azure hover:text-azure-600 underline">Shakespeare</Link> is nothing more than entering a conversation prompt to ask it to build whatever you want. For example, you could ask it to, "Build me a website for my upcoming baby shower, so I can share my gift registry and have guests RSVP through it."
+        Many call this "vibe coding," but we just call it building with AI for the rest of us. Using <Link to="/shakespeare" className="text-soap-line hover:text-soap-line underline">Shakespeare</Link> is nothing more than entering a conversation prompt to ask it to build whatever you want. For example, you could ask it to, "Build me a website for my upcoming baby shower, so I can share my gift registry and have guests RSVP through it."
       </p>
 
       <p>
-        While a simple prompt like this will work, you will likely soon find this may require more prompting effort on your part to get you the results you want. You'll continue to prompt it, which costs you AI credits. Shakespeare now supports glm-4-flash as a cheaper and open source alternative to Claude Sonnet 3.5, however, performance is not as good. <Link to="/blog/prompt-better-projects" className="text-azure hover:text-azure-600 underline">Learn more about prompting effectively</Link>.
+        While a simple prompt like this will work, you will likely soon find this may require more prompting effort on your part to get you the results you want. You'll continue to prompt it, which costs you AI credits. Shakespeare now supports glm-4-flash as a cheaper and open source alternative to Claude Sonnet 3.5, however, performance is not as good. <Link to="/blog/how-to-prompt-better-projects" className="text-soap-line hover:text-soap-line underline">Learn more about prompting effectively</Link>.
       </p>
 
 
@@ -119,7 +119,7 @@ export default function ConversationalAIForBeginners() {
       <h2>What If I Encounter a Problem While Vibe Coding?</h2>
 
       <p>
-        You may not know what to expect after giving <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Shakespeare</a> your first prompt. First, it will get to work on coding your idea. It will even show you its work, most of which is code and none of which you need to understand. You can walk away and just let it cook.
+        You may not know what to expect after giving <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Shakespeare</a> your first prompt. First, it will get to work on coding your idea. It will even show you its work, most of which is code and none of which you need to understand. You can walk away and just let it cook.
       </p>
 
       <p>
@@ -127,7 +127,7 @@ export default function ConversationalAIForBeginners() {
       </p>
 
       <p>
-        In both cases, just keep talking to Shakespeare as you did when you gave it the prompt. You still need no technical know-how in order to keep working on your site. Here are some examples of ways you can work with Shakespeare when you don't like a result or the app it produces doesn't work. <Link to="/blog/debugging-in-shakespeare" className="text-azure hover:text-azure-600 underline">Learn more about debugging</Link>.
+        In both cases, just keep talking to Shakespeare as you did when you gave it the prompt. You still need no technical know-how in order to keep working on your site. Here are some examples of ways you can work with Shakespeare when you don't like a result or the app it produces doesn't work. <Link to="/blog/debugging-in-shakespeare" className="text-soap-line hover:text-soap-line underline">Learn more about debugging</Link>.
       </p>
 
       <ul>
@@ -145,13 +145,13 @@ export default function ConversationalAIForBeginners() {
       </p>
 
       {/* Derek Ross Video */}
-      <div className="my-12 bg-white rounded-3xl shadow-2xl p-8 border-2 border-purple-100">
+      <div className="my-12 bg-white rounded-3xl p-8 border-2 border-border">
         <div className="text-center mb-6">
-          <h3 className="text-2xl font-bold text-gray-900 mb-3">🎬 See Shakespeare in Action</h3>
-          <p className="text-gray-600">Watch Derek Ross build a complete website with Shakespeare</p>
+          <h3 className="text-2xl font-bold text-soap-ink mb-3">🎬 See Shakespeare in Action</h3>
+          <p className="text-soap-ink/80">Watch Derek Ross build a complete website with Shakespeare</p>
         </div>
 
-        <div className="relative aspect-video bg-gradient-to-br from-purple-100 to-blue-100 rounded-2xl overflow-hidden shadow-lg">
+        <div className="relative aspect-video rounded-2xl overflow-hidden bg-soap-mist">
           <iframe
             className="absolute inset-0 w-full h-full"
             src="https://www.youtube.com/embed/TtYxFeayDKQ"
@@ -163,7 +163,7 @@ export default function ConversationalAIForBeginners() {
           ></iframe>
         </div>
 
-        <div className="mt-6 flex items-center justify-center space-x-4 text-sm text-gray-600">
+        <div className="mt-6 flex items-center justify-center space-x-4 text-sm text-soap-ink/80">
           <div className="flex items-center">
             <span className="mr-1">▶️</span>
             Live Demo
@@ -194,15 +194,15 @@ export default function ConversationalAIForBeginners() {
       </p>
 
       <p>
-        The Soapbox team began building on the <Link to="/blog/comparing-protocols" className="text-azure hover:text-azure-600 underline">Fediverse</Link>, but soon found even it had sources of failure, like moderators or folks who can just turn a server off at any time. We pivoted to an uncensorable, but lesser known protocol called Nostr and we've been building ever since.
+        The Soapbox team began building on the <Link to="/blog/comparing-protocols" className="text-soap-line hover:text-soap-line underline">Fediverse</Link>, but soon found even it had sources of failure, like moderators or folks who can just turn a server off at any time. We pivoted to an uncensorable, but lesser known protocol called Nostr and we've been building ever since.
       </p>
 
       <p>
-        Everything we do is free software and open source. We believe in transparency, user freedom, and building technology that belongs to everyone. When you use our tools, you're not just a customer—you're part of a movement toward a more open and equitable internet. <Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">Learn more about our commitment to free software</Link>.
+        Everything we do is free software and open source. We believe in transparency, user freedom, and building technology that belongs to everyone. When you use our tools, you're not just a customer—you're part of a movement toward a more open and equitable internet. <Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">Learn more about our commitment to free software</Link>.
       </p>
 
       <p>
-        Nostr is limitless and so is Soapbox. We're funded by <a href="https://andotherstuff.org/" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline"><strong>And Other Stuff</strong></a>, so there will never be shareholders breathing down our necks. We're not trying to join the Silicon Valley rat race—we're trying to beat it.
+        Nostr is limitless and so is Soapbox. We're funded by <a href="https://andotherstuff.org/" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline"><strong>And Other Stuff</strong></a>, so there will never be shareholders breathing down our necks. We're not trying to join the Silicon Valley rat race—we're trying to beat it.
       </p>
 
       <div className="not-prose my-8">
@@ -210,7 +210,7 @@ export default function ConversationalAIForBeginners() {
           href="https://shakespeare.diy"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-lg transition-colors"
+          className="inline-flex items-center px-6 py-3 bg-[#c93d10] hover:bg-soap-ink text-white font-semibold rounded-2xl transition-colors"
         >
           Get Started with Shakespeare
         </a>

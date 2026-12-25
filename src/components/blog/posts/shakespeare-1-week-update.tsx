@@ -40,22 +40,22 @@ export default function Shakespeare1WeekUpdate() {
   return (
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-8">
-        <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 text-center border border-purple-200">
-          <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-4 border border-blue-300">
+        <div className="rounded-2xl p-8 text-center border border-border bg-soap-mist">
+          <div className="inline-block bg-soap-mist text-soap-line px-4 py-2 rounded-full text-sm font-semibold mb-4 border border-border">
             🎉 1 Week Update
           </div>
           <h2 className="text-4xl font-bold mb-4">
-            🎭 <span className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">Shakespeare</span>
+            🎭 <span className="text-4xl font-bold mb-4">Shakespeare</span>
           </h2>
-          <h3 className="text-xl font-semibold text-gray-700 mb-6">
+          <h3 className="text-xl font-semibold text-soap-ink mb-6">
             Thank you to everyone who tried Shakespeare!
           </h3>
           <div className="space-y-4 max-w-2xl mx-auto">
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-soap-ink/80">
               <strong>More than 200 of you tried Shakespeare</strong> in the first week of our Beta launch.
               We are so grateful to all of you who shared your ideas, helped us find bugs, and inspired our next steps.
             </p>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-soap-ink/80">
               Thanks to your feedback, we've already improved Shakespeare significantly in just one week, with more to come!
               Here's a look at some of the projects you've already built, and what's to come.
             </p>
@@ -68,18 +68,18 @@ export default function Shakespeare1WeekUpdate() {
 
       {/* Reviewstr */}
       <div className="not-prose my-8">
-        <Card className="border-2 border-purple-200 overflow-hidden">
+        <Card className="border-2 border-border overflow-hidden">
           <CardContent className="p-0">
-            <div className="p-6 bg-gradient-to-r from-purple-50 to-pink-50">
+            <div className="p-6 bg-soap-mist">
               <h3 className="text-2xl font-bold mb-4 text-purple-800">
                 Reviewstr
               </h3>
 
-              <div className="bg-white p-4 rounded-lg border border-purple-200 mb-4">
+              <div className="bg-white p-4 rounded-2xl border border-border mb-4">
                 <p className="text-sm">
-                  <strong>By:</strong> <a href="https://ditto.pub/npub105em547c5m5gdxslr4fp2f29jav54sxml6cpk6gda7xyvxuzmv6s84a642" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@TravelTelly</a>
+                  <strong>By:</strong> <a href="https://ditto.pub/npub105em547c5m5gdxslr4fp2f29jav54sxml6cpk6gda7xyvxuzmv6s84a642" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:underline">@TravelTelly</a>
                 </p>
-                <p className="text-sm text-gray-600 mt-2">
+                <p className="text-sm text-soap-ink/80 mt-2">
                   Share your experiences and discover amazing places on Nostr
                 </p>
               </div>
@@ -91,7 +91,7 @@ export default function Shakespeare1WeekUpdate() {
                   <img
                     src="https://media.ditto.pub/c2ee51a5966017fdde501c6767fe0f1df16e7d1673960a8ba4e680c887e33f9b.png"
                     alt="Reviewstr Screenshot"
-                    className="hover:shadow-lg transition-shadow duration-300 w-full"
+                    className="transition-shadow duration-300 w-full"
                   />
                 </a>
                 <Button asChild className="mt-4" variant="outline">
@@ -107,18 +107,18 @@ export default function Shakespeare1WeekUpdate() {
 
       {/* Hashman Game */}
       <div className="not-prose my-8">
-        <Card className="border-2 border-blue-200 overflow-hidden">
+        <Card className="border-2 border-border overflow-hidden">
           <CardContent className="p-0">
-            <div className="p-6 bg-gradient-to-r from-blue-50 to-cyan-50">
-              <h3 className="text-2xl font-bold mb-4 text-blue-800">
+            <div className="p-6 bg-soap-mist">
+              <h3 className="text-2xl font-bold mb-4 text-soap-line">
                 Hashman
               </h3>
 
-              <div className="bg-white p-4 rounded-lg border border-blue-200 mb-4">
+              <div className="bg-white p-4 rounded-2xl border border-border mb-4">
                 <p className="text-sm">
-                  <strong>By:</strong> <a href="https://ditto.pub/nprofile1qqs9kqvr4dkruv3t7n2pc6e6a7v9v2s5fprmwjv4gde8c4fe5y29v0sd595dt" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@QW</a>
+                  <strong>By:</strong> <a href="https://ditto.pub/nprofile1qqs9kqvr4dkruv3t7n2pc6e6a7v9v2s5fprmwjv4gde8c4fe5y29v0sd595dt" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:underline">@QW</a>
                 </p>
-                <p className="text-sm text-gray-600 mt-2">
+                <p className="text-sm text-soap-ink/80 mt-2">
                   Pacman-style game built with Shakespeare
                 </p>
               </div>
@@ -130,7 +130,7 @@ export default function Shakespeare1WeekUpdate() {
                   <img
                     src="https://media.ditto.pub/17cf92e31df69fa6ef083f626f2b3d4cf9aadb25844759866a5896026c11cb5a.png"
                     alt="Hashman Screenshot"
-                    className="hover:shadow-lg transition-shadow duration-300 w-full"
+                    className="transition-shadow duration-300 w-full"
                   />
                 </a>
                 <Button asChild className="mt-4" variant="outline">
@@ -146,18 +146,18 @@ export default function Shakespeare1WeekUpdate() {
 
       {/* Betstr */}
       <div className="not-prose my-8">
-        <Card className="border-2 border-green-200 overflow-hidden">
+        <Card className="border-2 border-border overflow-hidden">
           <CardContent className="p-0">
-            <div className="p-6 bg-gradient-to-r from-green-50 to-emerald-50">
+            <div className="p-6 bg-soap-lime/25">
               <h3 className="text-2xl font-bold mb-4 text-green-800">
                 Betstr
               </h3>
 
-              <div className="bg-white p-4 rounded-lg border border-green-200 mb-4">
+              <div className="bg-white p-4 rounded-2xl border border-border mb-4">
                 <p className="text-sm">
-                  <strong>By:</strong> <a href="https://ditto.pub/npub1ygzsm5m9ndtgch9n22cwsx2clwvxhk2pqvdfp36t5lmdyjqvz84qkca2m5" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">@Keith Meola</a>
+                  <strong>By:</strong> <a href="https://ditto.pub/npub1ygzsm5m9ndtgch9n22cwsx2clwvxhk2pqvdfp36t5lmdyjqvz84qkca2m5" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:underline">@Keith Meola</a>
                 </p>
-                <p className="text-sm text-gray-600 mt-2">
+                <p className="text-sm text-soap-ink/80 mt-2">
                   Peer-to-peer betting with Lightning on Nostr
                 </p>
               </div>
@@ -169,7 +169,7 @@ export default function Shakespeare1WeekUpdate() {
                   <img
                     src="https://media.ditto.pub/fb45fc546730d246b469c0f5a3ae1b119b2ebd924d53702dc2a5a830dc7137fa.png"
                     alt="Betstr Screenshot"
-                    className="hover:shadow-lg transition-shadow duration-300 w-full"
+                    className="transition-shadow duration-300 w-full"
                   />
                 </a>
                 <Button asChild className="mt-4" variant="outline">
@@ -185,15 +185,15 @@ export default function Shakespeare1WeekUpdate() {
 
       {/* Community Call to Action */}
       <div className="not-prose my-8">
-        <Card className="border-3 border-purple-300 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-3 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <h3 className="text-2xl font-bold mb-4 text-purple-800">
               Share Your Project!
             </h3>
-            <p className="text-lg text-gray-700 mb-6">
+            <p className="text-lg text-soap-ink mb-6">
               Did you make something cool with Shakespeare? We'd love to see it! Share it with us and the community.
             </p>
-            <div className="bg-purple-100 p-6 rounded-xl border border-purple-200">
+            <div className="bg-soap-mist p-6 rounded-3xl border border-border">
               <p className="text-lg font-bold text-purple-800">
                 Use #ShakespeareDIY and tag us on Nostr!
               </p>
@@ -205,25 +205,25 @@ export default function Shakespeare1WeekUpdate() {
       <h2>📰 Shakespeare Featured in TechCrunch!</h2>
 
       <div className="not-prose my-8">
-        <Card className="border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-2 border-border bg-soap-lime/25">
           <CardContent className="p-8">
             <div className="text-center mb-6">
               <a href="https://techcrunch.com/2025/07/16/jack-dorsey-pumps-10m-into-a-nonprofit-focused-on-open-source-social-media/" target="_blank" rel="noopener noreferrer" className="block">
                 <img
                   src="https://media.ditto.pub/b77d551fa74134acc35bfc3b3a4af68ecf4dde643be02d08518f12151728d0ab.png"
                   alt="TechCrunch Article Screenshot"
-                  className="hover:shadow-lg transition-shadow duration-300 w-full"
+                  className="transition-shadow duration-300 w-full"
                 />
               </a>
             </div>
 
-            <p className="text-gray-700 mb-6 text-center">
+            <p className="text-soap-ink mb-6 text-center">
               Shakespeare was featured in a recent TechCrunch article about Jack Dorsey's investment in Nostr.
               The article highlights how Shakespeare represents the future of AI-powered development on decentralized protocols.
             </p>
 
             <div className="text-center">
-              <Button asChild className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700">
+              <Button asChild className="bg-soap-ink">
                 <a href="https://techcrunch.com/2025/07/16/jack-dorsey-pumps-10m-into-a-nonprofit-focused-on-open-source-social-media/" target="_blank" rel="noopener noreferrer">
                   Read Article →
                 </a>
@@ -236,10 +236,10 @@ export default function Shakespeare1WeekUpdate() {
       <h2>🚀 Coming Soon</h2>
 
       <div className="not-prose my-8">
-        <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-indigo-50">
+        <Card className="border-2 border-border bg-soap-mist">
           <CardContent className="p-8">
             <div className="text-center mb-6">
-              <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center text-3xl">
+              <div className="w-20 h-20 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl bg-[#6b41cf]">
                 🚀
               </div>
               <h3 className="text-2xl font-bold text-purple-800 mb-6">
@@ -249,51 +249,51 @@ export default function Shakespeare1WeekUpdate() {
 
             <div className="space-y-4 mb-6">
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-[#6b41cf] rounded-full mt-2 flex-shrink-0"></div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">Full Git Integration</h4>
-                  <p className="text-gray-600 text-sm">Complete version control and rollback capabilities for your projects</p>
+                  <h4 className="font-semibold text-soap-ink">Full Git Integration</h4>
+                  <p className="text-soap-ink/80 text-sm">Complete version control and rollback capabilities for your projects</p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-[#6b41cf] rounded-full mt-2 flex-shrink-0"></div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">Custom Domains</h4>
-                  <p className="text-gray-600 text-sm">Publish your Shakespeare-built sites on your own custom domains</p>
+                  <h4 className="font-semibold text-soap-ink">Custom Domains</h4>
+                  <p className="text-soap-ink/80 text-sm">Publish your Shakespeare-built sites on your own custom domains</p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-[#6b41cf] rounded-full mt-2 flex-shrink-0"></div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">Kimi K2 Support</h4>
-                  <p className="text-gray-600 text-sm">Integration with the powerful open source AI agent for enhanced capabilities</p>
+                  <h4 className="font-semibold text-soap-ink">Kimi K2 Support</h4>
+                  <p className="text-soap-ink/80 text-sm">Integration with the powerful open source AI agent for enhanced capabilities</p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-[#6b41cf] rounded-full mt-2 flex-shrink-0"></div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">Enhanced MKStack Support</h4>
-                  <p className="text-gray-600 text-sm">Improved Zaps integration and Lightning Network features</p>
+                  <h4 className="font-semibold text-soap-ink">Enhanced MKStack Support</h4>
+                  <p className="text-soap-ink/80 text-sm">Improved Zaps integration and Lightning Network features</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-blue-100 to-cyan-100 p-6 rounded-xl border border-blue-200 mb-6">
-              <h4 className="font-bold text-blue-900 mb-3 flex items-center">
+            <div className="p-6 rounded-3xl border border-border mb-6 bg-soap-mist">
+              <h4 className="font-bold text-soap-line mb-3 flex items-center">
                 🔧 Built-in Nostr Issue Tracker
               </h4>
-              <p className="text-blue-800 text-sm mb-4">
+              <p className="text-soap-line text-sm mb-4">
                 We've built a revolutionary issue tracker directly into Shakespeare that runs entirely on Nostr!
                 Track bugs, request features, and collaborate on improvements using decentralized protocols.
               </p>
-              <Button asChild size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Button asChild size="sm" className="bg-soap-line hover:bg-soap-ink text-white">
                 <a href="https://shakespeare.diy/issues" target="_blank" rel="noopener noreferrer">
                   View Open Issues →
                 </a>
               </Button>
             </div>
 
-            <div className="bg-gradient-to-r from-purple-100 to-pink-100 p-6 rounded-xl border border-purple-200">
+            <div className="p-6 rounded-3xl border border-border bg-soap-mist">
               <p className="text-center font-bold text-purple-900">
                 🎯 Our goal: Make on the decentralized web open and acessible to everyone.
               </p>
@@ -304,16 +304,16 @@ export default function Shakespeare1WeekUpdate() {
 
       <h2>Ready to Build Something Amazing?</h2>
 
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-lg text-soap-ink/80 mb-8">
         Join hundreds of creators who are already building the future with Shakespeare.
         Turn your ideas into reality through natural conversation with AI.
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🎭</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to Build the Future?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -324,7 +324,7 @@ export default function Shakespeare1WeekUpdate() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                  className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
                 >
                   <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                     🎭 Try Shakespeare
@@ -334,7 +334,7 @@ export default function Shakespeare1WeekUpdate() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-purple-200 text-purple-700 hover:bg-purple-50 font-semibold px-8 py-3"
+                  className="border-border text-purple-700 hover:bg-soap-yellow font-semibold px-8 py-3"
                 >
                   <a href="/shakespeare-resources">
                     📚 More Resources

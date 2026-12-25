@@ -75,7 +75,7 @@ export default function DittoUpdatesApril2026() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src="/assets/icons/zapstore.png" alt="" className="mr-2 h-5 w-5 rounded" />
+            <img src="/assets/icons/zapstore.png" alt="" className="mr-2 h-5 w-5 rounded-lg" />
             Get on Zapstore
           </a>
         </Button>
@@ -119,19 +119,19 @@ export default function DittoUpdatesApril2026() {
         <img
           src="/assets/blog/ditto-updates-april-2026/blobbi-egg.jpeg"
           alt="Pur, a pink egg-shaped Blobbi with care action icons"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
         <img
           src="/assets/blog/ditto-updates-april-2026/blobbi-owl.jpeg"
           alt="Vermelhinho, an angry pink owl Blobbi with green eyes"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
         <img
           src="/assets/blog/ditto-updates-april-2026/blobbi-flower.jpeg"
           alt="Puck, a sunflower Blobbi in a red pot"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
       </div>
@@ -176,19 +176,19 @@ export default function DittoUpdatesApril2026() {
         <img
           src="/assets/blog/ditto-updates-april-2026/letters-alex.png"
           alt="A letter with a starry night sky theme reading 'Dear MK, You only live once'"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
         <img
           src="/assets/blog/ditto-updates-april-2026/letters-hearts.png"
           alt="A letter with a hearts border reading 'Thank you very much! We appreciate you'"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
         <img
           src="/assets/blog/ditto-updates-april-2026/letters-sunshine.png"
           alt="A letter with a cottage garden theme reading 'Hello sunshine'"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
       </div>
@@ -221,7 +221,7 @@ export default function DittoUpdatesApril2026() {
         <img
           src="/assets/blog/ditto-updates-april-2026/article-editor.png"
           alt="Ditto's in-app article editor with formatting toolbar, cover image, and rich text content"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
       </div>
@@ -254,13 +254,13 @@ export default function DittoUpdatesApril2026() {
         <img
           src="/assets/blog/ditto-updates-april-2026/badges-showcase.png"
           alt="A user's profile showing a collection of custom badges including Team Soapbox, Possum Pal, and Whimsy Warrior"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
         <img
           src="/assets/blog/ditto-updates-april-2026/badges-create.png"
           alt="The Create a Badge dialog with image upload, name, identifier, and description fields"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
       </div>
@@ -279,19 +279,19 @@ export default function DittoUpdatesApril2026() {
         <img
           src="/assets/blog/ditto-updates-april-2026/emoji-feed.png"
           alt="Emoji Packs feed showing shared packs from different users"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
         <img
           src="/assets/blog/ditto-updates-april-2026/emoji-create.png"
           alt="Create Emoji Pack dialog with drag-and-drop image upload"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
         <img
           src="/assets/blog/ditto-updates-april-2026/emoji-newgrounds.png"
           alt="A massive Newgrounds custom emoji pack with hundreds of pixel art emojis"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
       </div>
@@ -337,13 +337,13 @@ export default function DittoUpdatesApril2026() {
         <img
           src="/assets/blog/ditto-updates-april-2026/nsite-dev-feed.png"
           alt="The Development feed showing deployed nsites with Run and Visit buttons"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
         <img
           src="/assets/blog/ditto-updates-april-2026/nsite-polaroids.png"
           alt="The Polaroids nsite running inside Ditto, showing a scrapbook-style photo layout"
-          className="rounded-xl shadow-lg w-full h-auto"
+          className="rounded-3xl w-full h-auto"
           loading="lazy"
         />
       </div>

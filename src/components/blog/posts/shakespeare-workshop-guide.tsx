@@ -42,22 +42,22 @@ export default function ShakespeareWorkshopGuide() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+        <Card className="border-2 border-border bg-soap-mist">
           <CardHeader>
             <CardTitle className="text-2xl">Workshop Timeline</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <a href="#step-1-introduce" className="block no-underline">
-                <Card className="hover:shadow-md transition-shadow cursor-pointer">
+                <Card className="transition-shadow cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="bg-purple-100 rounded-lg p-3 text-purple-700 font-bold text-sm min-w-[5rem] text-center">
+                      <div className="bg-soap-mist rounded-2xl p-3 text-purple-700 font-bold text-sm min-w-[5rem] text-center">
                         0-10 min
                       </div>
                       <div>
                         <h4 className="font-semibold mb-1">Introduction & Setup</h4>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-soap-ink/80">
                           Present Shakespeare overview, demonstrate capabilities, share QR code for gift card redemption
                         </p>
                       </div>
@@ -67,15 +67,15 @@ export default function ShakespeareWorkshopGuide() {
               </a>
 
               <a href="#step-2-build" className="block no-underline">
-                <Card className="hover:shadow-md transition-shadow cursor-pointer">
+                <Card className="transition-shadow cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="bg-blue-100 rounded-lg p-3 text-blue-700 font-bold text-sm min-w-[5rem] text-center">
+                      <div className="bg-soap-mist rounded-2xl p-3 text-soap-line font-bold text-sm min-w-[5rem] text-center">
                         10-40 min
                       </div>
                       <div>
                         <h4 className="font-semibold mb-1">Building Session</h4>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-soap-ink/80">
                           Live demonstration on main screen, participants build their own projects, helpers provide support
                         </p>
                       </div>
@@ -85,15 +85,15 @@ export default function ShakespeareWorkshopGuide() {
               </a>
 
               <a href="#step-3-celebrate" className="block no-underline">
-                <Card className="hover:shadow-md transition-shadow cursor-pointer">
+                <Card className="transition-shadow cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="bg-green-100 rounded-lg p-3 text-green-700 font-bold text-sm min-w-[5rem] text-center">
+                      <div className="bg-soap-lime/25 rounded-2xl p-3 text-green-700 font-bold text-sm min-w-[5rem] text-center">
                         40-45 min
                       </div>
                       <div>
                         <h4 className="font-semibold mb-1">Deployment & Sharing</h4>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-soap-ink/80">
                           Participants deploy their projects, share links in chat, prepare for presentations
                         </p>
                       </div>
@@ -103,15 +103,15 @@ export default function ShakespeareWorkshopGuide() {
               </a>
 
               <a href="#step-3-celebrate" className="block no-underline">
-                <Card className="hover:shadow-md transition-shadow cursor-pointer">
+                <Card className="transition-shadow cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="bg-orange-100 rounded-lg p-3 text-orange-700 font-bold text-sm min-w-[5rem] text-center">
+                      <div className="bg-soap-yellow/25 rounded-2xl p-3 text-orange-700 font-bold text-sm min-w-[5rem] text-center">
                         45-60 min
                       </div>
                       <div>
                         <h4 className="font-semibold mb-1">Showcase & Wrap-Up</h4>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-soap-ink/80">
                           Each participant presents their project, community feedback, closing remarks
                         </p>
                       </div>
@@ -137,33 +137,33 @@ export default function ShakespeareWorkshopGuide() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-2 border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <div className="bg-green-100 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">1</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">1</div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-1">Purchase Gift Cards in Shakespeare</h4>
-                  <p className="text-sm text-gray-700">
-                    Log into <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">shakespeare.diy</a> with your Nostr account, navigate to Settings → AI, and purchase gift cards in bulk using Stripe or Bitcoin Lightning.
+                  <h4 className="font-semibold text-soap-ink mb-1">Purchase Gift Cards in Shakespeare</h4>
+                  <p className="text-sm text-soap-ink">
+                    Log into <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:underline">shakespeare.diy</a> with your Nostr account, navigate to Settings → AI, and purchase gift cards in bulk using Stripe or Bitcoin Lightning.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="bg-green-100 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">2</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">2</div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-1">Export as CSV</h4>
-                  <p className="text-sm text-gray-700">
+                  <h4 className="font-semibold text-soap-ink mb-1">Export as CSV</h4>
+                  <p className="text-sm text-soap-ink">
                     After purchase, export your gift cards as a CSV file containing the redeemable codes.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="bg-green-100 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">3</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">3</div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-1">Upload to Faucet</h4>
-                  <p className="text-sm text-gray-700">
-                    Visit <a href="https://faucet.shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">faucet.shakespeare.diy</a> and upload your CSV file to create a shareable faucet page.
+                  <h4 className="font-semibold text-soap-ink mb-1">Upload to Faucet</h4>
+                  <p className="text-sm text-soap-ink">
+                    Visit <a href="https://faucet.shakespeare.diy" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:underline">faucet.shakespeare.diy</a> and upload your CSV file to create a shareable faucet page.
                   </p>
                 </div>
               </div>
@@ -172,20 +172,20 @@ export default function ShakespeareWorkshopGuide() {
               <div className="flex gap-4">
                 <div className="flex-1 space-y-4">
                   <div className="flex items-start gap-3">
-                    <div className="bg-green-100 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">4</div>
+                    <div className="bg-soap-lime/25 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">4</div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-1">Add QR Code to Your Presentation</h4>
-                      <p className="text-sm text-gray-700">
+                      <h4 className="font-semibold text-soap-ink mb-1">Add QR Code to Your Presentation</h4>
+                      <p className="text-sm text-soap-ink">
                         The faucet generates a QR code. Add this QR code to your presentation slides so participants can easily scan and redeem their free AI credits during the workshop.
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="bg-green-100 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">5</div>
+                    <div className="bg-soap-lime/25 rounded-full p-2 text-green-700 font-bold text-sm min-w-[2rem] text-center">5</div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-1">Print QR Code on Business Cards or Flyers (Optional)</h4>
-                      <p className="text-sm text-gray-700">
-                        For added convenience, consider printing the QR code on business cards or flyers that participants can take with them. This makes it easier for attendees to redeem credits on their own devices. You can use our <a href="https://www.canva.com/design/DAG5dCHcfxw/1k7eWYgMuqiYAvrXsWvFyA/edit?utm_content=DAG5dCHcfxw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">printable card template</a> to create professional-looking gift cards.
+                      <h4 className="font-semibold text-soap-ink mb-1">Print QR Code on Business Cards or Flyers (Optional)</h4>
+                      <p className="text-sm text-soap-ink">
+                        For added convenience, consider printing the QR code on business cards or flyers that participants can take with them. This makes it easier for attendees to redeem credits on their own devices. You can use our <a href="https://www.canva.com/design/DAG5dCHcfxw/1k7eWYgMuqiYAvrXsWvFyA/edit?utm_content=DAG5dCHcfxw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:underline">printable card template</a> to create professional-looking gift cards.
                       </p>
                     </div>
                   </div>
@@ -196,9 +196,9 @@ export default function ShakespeareWorkshopGuide() {
                     <img
                       src="/assets/blog/shakespeare-workshop-guide/shakespeare-qr-code-card-closeup.png"
                       alt="Shakespeare QR code gift cards for workshop distribution"
-                      className="rounded-lg shadow-sm opacity-80 hover:opacity-100 transition-opacity"
+                      className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity"
                     />
-                    <p className="text-xs text-gray-500 text-center mt-2 italic">
+                    <p className="text-xs text-soap-ink/80 text-center mt-2 italic">
                       Example gift cards
                     </p>
                   </div>
@@ -216,7 +216,7 @@ export default function ShakespeareWorkshopGuide() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-2 border-border bg-soap-mist">
           <CardHeader>
             <CardTitle className="text-2xl flex items-center gap-2">
               <Presentation className="w-6 h-6 text-purple-600" />
@@ -224,7 +224,7 @@ export default function ShakespeareWorkshopGuide() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-gray-700">
+            <p className="text-soap-ink">
               Download and customize the template with your workshop details and the faucet QR code.
             </p>
             <Button size="lg" className="w-full sm:w-auto" asChild>
@@ -260,13 +260,13 @@ export default function ShakespeareWorkshopGuide() {
       {/* <img
         src="/assets/blog/shakespeare-workshop-guide/alex-workshop-room.jpeg"
         alt="Workshop room setup with participants"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       /> */}
 
       <img
         src="/assets/blog/shakespeare-workshop-guide/derek-shakespeare-workshop.jpeg"
         alt="Derek Ross presenting at a Shakespeare workshop at Bitfest"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
 
@@ -296,27 +296,27 @@ export default function ShakespeareWorkshopGuide() {
 
       <div className="not-prose mb-4">
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse border border-gray-300">
+          <table className="w-full border-collapse border border-border">
             <thead>
-              <tr className="border-b-2 border-gray-300">
-                <th className="text-left p-4 bg-green-50 font-semibold text-green-900">✅ What Shakespeare CAN Build</th>
-                <th className="text-left p-4 bg-red-50 font-semibold text-red-900">❌ What Shakespeare CANNOT Build</th>
+              <tr className="border-b-2 border-border">
+                <th className="text-left p-4 bg-soap-lime/25 font-semibold text-green-900">✅ What Shakespeare CAN Build</th>
+                <th className="text-left p-4 bg-soap-yellow/25 font-semibold text-red-900">❌ What Shakespeare CANNOT Build</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-200">
+              <tr className="border-b border-border">
                 <td className="p-4 align-top">Nostr Applications (social feeds, profile pages, content platforms)</td>
                 <td className="p-4 align-top">Backend Services (server-side code, databases, API endpoints)</td>
               </tr>
-              <tr className="border-b border-gray-200">
+              <tr className="border-b border-border">
                 <td className="p-4 align-top">Static Websites (landing pages, portfolios, blogs, documentation)</td>
                 <td className="p-4 align-top">Native Mobile Apps (web apps only, though PWAs are possible)</td>
               </tr>
-              <tr className="border-b border-gray-200">
+              <tr className="border-b border-border">
                 <td className="p-4 align-top">Interactive Web Apps (forms, calculators, dashboards, client-side tools)</td>
                 <td className="p-4 align-top"></td>
               </tr>
-              <tr className="border-b border-gray-200">
+              <tr className="border-b border-border">
                 <td className="p-4 align-top">Media-Rich Sites (image galleries, video embeds, audio players)</td>
                 <td className="p-4 align-top"></td>
               </tr>
@@ -336,7 +336,7 @@ export default function ShakespeareWorkshopGuide() {
       <img
         src="/assets/blog/shakespeare-workshop-guide/chad-shakespeare-workshop.jpeg"
         alt="Shakespeare workshop participants building projects"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <h2 id="step-2-build">Step 2: Build Together</h2>
@@ -354,29 +354,29 @@ export default function ShakespeareWorkshopGuide() {
       <h3>Lead the Group in Building Projects Together</h3>
 
       <div className="not-prose my-6">
-        <Card className="border-2 border-blue-200">
+        <Card className="border-2 border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-blue-600" />
+              <Zap className="w-5 h-5 text-soap-line" />
               Workshop Tips
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-3 text-sm text-gray-700">
+            <ul className="space-y-3 text-sm text-soap-ink">
               <li className="flex items-start gap-2">
-                <span className="text-blue-600 font-bold">•</span>
+                <span className="text-soap-line font-bold">•</span>
                 <span><strong>Pause for Questions:</strong> Stop periodically to answer participant questions and check progress</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-blue-600 font-bold">•</span>
+                <span className="text-soap-line font-bold">•</span>
                 <span><strong>Show the Preview:</strong> Switch to preview mode frequently to show visual results of prompts</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-blue-600 font-bold">•</span>
+                <span className="text-soap-line font-bold">•</span>
                 <span><strong>Encourage Creativity:</strong> Remind participants they don't have to follow your exact project</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-blue-600 font-bold">•</span>
+                <span className="text-soap-line font-bold">•</span>
                 <span><strong>Have Helpers Roam:</strong> Experienced users should walk around offering assistance</span>
               </li>
             </ul>
@@ -391,7 +391,7 @@ export default function ShakespeareWorkshopGuide() {
       <img
         src="/assets/blog/shakespeare-workshop-guide/derek-shakespeare-presentation.jpg"
         alt="Derek Ross demonstrating Shakespeare features"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <h2 id="step-3-celebrate">Step 3: Share and Celebrate</h2>
@@ -428,11 +428,11 @@ export default function ShakespeareWorkshopGuide() {
       <img
         src="/assets/blog/shakespeare-workshop-guide/alex-sam-workshop.jpeg"
         alt="Alex and Sam at a Shakespeare workshop"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-[#6b41cf]">
           <h2 className="text-4xl font-bold text-white mb-6">
             Ready to Host Your Workshop?
           </h2>
@@ -443,7 +443,7 @@ export default function ShakespeareWorkshopGuide() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button
               size="lg"
-              className="bg-white text-purple-700 hover:bg-purple-50 px-8 py-4 text-lg font-semibold"
+              className="bg-white text-purple-700 hover:bg-soap-yellow px-8 py-4 text-lg font-semibold"
               asChild
             >
               <a
@@ -485,7 +485,7 @@ export default function ShakespeareWorkshopGuide() {
 
       <ul>
         <li><a href="/blog/announcing-shakespeare-act-2">Shakespeare Act 2: Build Freely</a> - Feature overview</li>
-        <li><a href="/blog/prompt-better-projects">How to Prompt Better Projects with Shakespeare</a> - Prompting guide</li>
+        <li><a href="/blog/how-to-prompt-better-projects">How to Prompt Better Projects with Shakespeare</a> - Prompting guide</li>
         <li><a href="/blog/shakespeare-editing-code">Editing Code in Shakespeare</a> - Manual editing tips</li>
         <li><a href="/blog/shakespeare-deploying-sharing-projects">Deploying and Sharing Shakespeare Projects</a> - Deployment guide</li>
         <li><a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">Shakespeare Website</a></li>

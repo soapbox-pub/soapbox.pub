@@ -48,7 +48,7 @@ export default function BuildingPathos() {
         <img
           src="/assets/blog/pathos/team-selfie.jpg"
           alt="The Agora team at Bitcoin Park - Alex, MK, Chad, Derek, and Hzrd149 giving thumbs up around a conference table"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           The team at Bitcoin Park, ready to build something that matters.
@@ -66,7 +66,7 @@ export default function BuildingPathos() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-red-500">
+        <Card className="bg-soap-mist rounded-2xl">
           <CardContent className="p-6 space-y-4">
             <div>
               <p className="font-semibold text-red-700">"Where are my people?"</p>
@@ -96,7 +96,7 @@ export default function BuildingPathos() {
         <img
           src="/assets/blog/pathos/team-discussion.jpg"
           alt="The team in deep discussion around a conference table at Bitcoin Park, planning the Agora architecture"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           Planning session: mapping out how to solve real problems for activists.
@@ -113,7 +113,7 @@ export default function BuildingPathos() {
         <img
           src="/assets/blog/pathos/terminal-dev.jpg"
           alt="Laptop showing terminal with Agora development environment running"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           Building Agora - late night development at Bitcoin Park.
@@ -128,7 +128,7 @@ export default function BuildingPathos() {
         <img
           src="/assets/blog/pathos/team-working.jpg"
           alt="The full Agora team working around a conference table with laptops, whiteboards covered in ideas behind them"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           The full team heads down, building freedom tech.
@@ -152,7 +152,7 @@ export default function BuildingPathos() {
           <img
             src="/assets/blog/pathos/pathos-feed.jpg"
             alt="Agora app showing the Feed tab with posts from Venezuelan activists"
-            className="w-full rounded-lg"
+            className="w-full rounded-2xl"
           />
           <figcaption className="text-center text-sm text-muted-foreground mt-2">
             Real posts from Venezuelan activists on the Agora feed.
@@ -162,7 +162,7 @@ export default function BuildingPathos() {
           <img
             src="/assets/blog/pathos/pathos-bitchat.png"
             alt="Agora Bitchat feature showing Bluetooth mesh messaging between users"
-            className="w-full rounded-lg"
+            className="w-full rounded-2xl"
           />
           <figcaption className="text-center text-sm text-muted-foreground mt-2">
             Bitchat enables offline communication via Bluetooth mesh.
@@ -188,7 +188,7 @@ export default function BuildingPathos() {
         <img
           src="/assets/blog/pathos/pathos-world-map.png"
           alt="Agora world map showing user activity across the globe with concentrations in the Americas, Europe, and Asia"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <figcaption className="text-center text-sm text-muted-foreground mt-2">
           Global reach: Agora users spanning multiple continents within days of launch.
@@ -258,7 +258,7 @@ export default function BuildingPathos() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">Freedom needs infrastructure.</div>
             <p className="text-muted-foreground mb-6">
@@ -268,7 +268,7 @@ export default function BuildingPathos() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#6b41cf]"
               >
                 <a href="https://agora.spot" target="_blank" rel="noopener noreferrer">
                   Try Agora
@@ -280,8 +280,8 @@ export default function BuildingPathos() {
                 size="lg"
                 variant="outline"
               >
-                <a href="https://gitlab.com/soapbox-pub/pathos" target="_blank" rel="noopener noreferrer">
-                  View on GitLab
+                <a href="https://gitworkshop.dev/mk@ditto.pub/relay.ngit.dev/pathos" target="_blank" rel="noopener noreferrer">
+                  View the source code
                   <ExternalLink className="w-4 h-4 ml-2" />
                 </a>
               </Button>

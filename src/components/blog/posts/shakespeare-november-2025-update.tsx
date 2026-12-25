@@ -41,14 +41,14 @@ export default function ShakespeareNovember2025Update() {
   return (
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-8">
-        <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 text-center border border-purple-200">
-          <div className="inline-block bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold mb-4 border border-purple-300">
+        <div className="rounded-2xl p-8 text-center border border-border bg-soap-mist">
+          <div className="inline-block bg-soap-mist text-purple-800 px-4 py-2 rounded-full text-sm font-semibold mb-4 border border-border">
             🎭 November 2025 Update
           </div>
           <h2 className="text-3xl font-bold mb-4">
             Shakespeare Just Got Smarter
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-soap-ink/80 max-w-2xl mx-auto">
             We've been busy shipping new features to make building with Shakespeare even more powerful. Here's what's new.
           </p>
         </div>
@@ -69,9 +69,9 @@ export default function ShakespeareNovember2025Update() {
           <img
             src="/assets/blog/shakespeare-november-2025-update/image-vision.png"
             alt="Image vision in Shakespeare - building a restaurant reservation site from a wireframe"
-            className="rounded-lg shadow-md border"
+            className="rounded-2xl border"
           />
-          <figcaption className="text-center text-sm text-gray-600 mt-3">
+          <figcaption className="text-center text-sm text-soap-ink/80 mt-3">
             This <a href="https://restaurant-booking.shakespeare.wtf/" target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline">restaurant reservation site</a> was built in a single prompt using image vision—total cost: $1.72.
           </figcaption>
         </figure>
@@ -91,7 +91,7 @@ export default function ShakespeareNovember2025Update() {
         <img
           src="/assets/blog/shakespeare-november-2025-update/mcp-servers.png"
           alt="MCP Servers configuration in Shakespeare settings"
-          className="rounded-lg shadow-md border"
+          className="rounded-2xl border"
         />
       </div>
 
@@ -109,7 +109,7 @@ export default function ShakespeareNovember2025Update() {
         <img
           src="/assets/blog/shakespeare-november-2025-update/plugins.png"
           alt="Plugins configuration in Shakespeare settings"
-          className="rounded-lg shadow-md border"
+          className="rounded-2xl border"
         />
       </div>
 
@@ -127,7 +127,7 @@ export default function ShakespeareNovember2025Update() {
         <img
           src="/assets/blog/shakespeare-november-2025-update/system-prompt.png"
           alt="System prompt configuration in Shakespeare settings"
-          className="rounded-lg shadow-md border"
+          className="rounded-2xl border"
         />
       </div>
 
@@ -155,7 +155,7 @@ export default function ShakespeareNovember2025Update() {
         <img
           src="/assets/blog/shakespeare-november-2025-update/gift-cards.png"
           alt="Gift card purchase interface in Shakespeare"
-          className="rounded-lg shadow-md border"
+          className="rounded-2xl border"
         />
       </div>
 
@@ -173,7 +173,7 @@ export default function ShakespeareNovember2025Update() {
         <img
           src="/assets/blog/shakespeare-november-2025-update/live-preview.png"
           alt="Live preview updating in real-time as Shakespeare writes code"
-          className="rounded-lg shadow-md border"
+          className="rounded-2xl border"
         />
       </div>
 
@@ -184,10 +184,10 @@ export default function ShakespeareNovember2025Update() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🎭</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Try These New Features
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -197,7 +197,7 @@ export default function ShakespeareNovember2025Update() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   🎭 Open Shakespeare
@@ -207,7 +207,7 @@ export default function ShakespeareNovember2025Update() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-purple-200 text-purple-700 hover:bg-purple-50 font-semibold px-8 py-3"
+                className="border-border text-purple-700 hover:bg-soap-yellow font-semibold px-8 py-3"
               >
                 <a href="/shakespeare-resources">
                   📚 More Resources

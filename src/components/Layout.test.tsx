@@ -17,10 +17,10 @@ describe('Layout', () => {
     expect(screen.getByText('Test Content')).toBeInTheDocument();
     
     // Check that navigation is present (look for the Soapbox logo)
-    expect(screen.getAllByText('Soapbox')).toHaveLength(3); // Nav logo, footer logo, footer section header
+    expect(screen.getAllByText('Soapbox')).toHaveLength(2); // Nav logo, footer logo
     
     // Check that footer is present (look for footer text)
-    expect(screen.getByText(/Software for the next generation of social media/)).toBeInTheDocument();
+    expect(screen.getByText(/open source software that works together/)).toBeInTheDocument();
   });
 
   it('applies custom className', () => {

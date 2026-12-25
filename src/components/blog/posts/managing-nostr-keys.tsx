@@ -34,7 +34,7 @@ export default function ManagingNostrKeys() {
   return (
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-12">
-        <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-6">
+        <div className="bg-soap-yellow/25 border-2 border-border rounded-2xl p-6">
           <div className="flex items-start gap-4">
             <AlertTriangle className="w-8 h-8 text-red-600 flex-shrink-0 mt-1" />
             <div>
@@ -78,7 +78,7 @@ export default function ManagingNostrKeys() {
       </ul>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200 bg-orange-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <AlertTriangle className="w-6 h-6 text-orange-600 flex-shrink-0 mt-1" />
@@ -107,14 +107,14 @@ export default function ManagingNostrKeys() {
 
       <div className="not-prose my-8">
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50">
+          <Card className="border-border bg-soap-yellow/25">
             <CardHeader>
               <CardTitle className="text-orange-800 text-lg flex items-center gap-2">
                 <Chrome className="w-5 h-5" />
                 Alby
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p><strong>Best For:</strong> Users who also want Bitcoin Lightning wallet features</p>
               <p><strong>Platforms:</strong> Chrome, Firefox, Safari</p>
               <p><strong>Features:</strong> Nostr signing + Lightning payments, password protection, backup options</p>
@@ -127,14 +127,14 @@ export default function ManagingNostrKeys() {
             </CardContent>
           </Card>
 
-          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
               <CardTitle className="text-purple-800 text-lg flex items-center gap-2">
                 <Chrome className="w-5 h-5" />
                 nos2x
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p><strong>Best For:</strong> Users who want a lightweight, Nostr-only solution</p>
               <p><strong>Platforms:</strong> Chrome, Firefox</p>
               <p><strong>Features:</strong> Simple Nostr signing, minimal permissions, open source</p>
@@ -147,14 +147,14 @@ export default function ManagingNostrKeys() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
-              <CardTitle className="text-blue-800 text-lg flex items-center gap-2">
+              <CardTitle className="text-soap-line text-lg flex items-center gap-2">
                 <Chrome className="w-5 h-5" />
                 Soapbox Signer
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p><strong>Best For:</strong> Users who want multi-profile support with granular controls</p>
               <p><strong>Platforms:</strong> Chrome, Firefox</p>
               <p><strong>Features:</strong> Multiple user profiles, NIP-04/NIP-44 encryption, granular permissions</p>
@@ -175,14 +175,14 @@ export default function ManagingNostrKeys() {
             </CardContent>
           </Card>
 
-          <Card className="border-green-200 bg-gradient-to-br from-green-50 to-green-100/50">
+          <Card className="border-border bg-soap-lime/25">
             <CardHeader>
               <CardTitle className="text-green-800 text-lg flex items-center gap-2">
                 <Chrome className="w-5 h-5" />
                 Nostash
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p><strong>Best For:</strong> Safari users on macOS and iOS</p>
               <p><strong>Platforms:</strong> Safari (macOS, iOS)</p>
               <p><strong>Features:</strong> Native Safari extension, NIP-07 support, open source</p>
@@ -204,14 +204,14 @@ export default function ManagingNostrKeys() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-gradient-to-br from-green-50 to-green-100/50">
+        <Card className="border-border bg-soap-lime/25">
           <CardHeader>
             <CardTitle className="text-green-800 text-lg flex items-center gap-2">
               <Smartphone className="w-5 h-5" />
               Amber Signer (Android)
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm space-y-3">
+          <CardContent className="text-soap-ink text-sm space-y-3">
             <p><strong>Best For:</strong> Android users who want app-level key isolation</p>
             <p><strong>Features:</strong></p>
             <ul className="space-y-1 text-xs ml-4">
@@ -237,14 +237,14 @@ export default function ManagingNostrKeys() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-teal-200 bg-gradient-to-br from-teal-50 to-teal-100/50">
+        <Card className="border-border bg-soap-lime/25">
           <CardHeader>
             <CardTitle className="text-teal-800 text-lg flex items-center gap-2">
               <Smartphone className="w-5 h-5" />
               diVine Key Export
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm space-y-3">
+          <CardContent className="text-soap-ink text-sm space-y-3">
             <p><strong>How to Export Your Key:</strong></p>
             <ol className="space-y-2 text-xs ml-4 list-decimal">
               <li>Open diVine and go to <strong>Settings</strong></li>
@@ -257,12 +257,12 @@ export default function ManagingNostrKeys() {
               <img
                 src="/assets/blog/managing-nostr-keys/nostr-keys-divine-mobile-1.png"
                 alt="diVine Settings showing Key Management option"
-                className="rounded-lg border border-teal-200 shadow-sm"
+                className="rounded-2xl border border-border"
               />
               <img
                 src="/assets/blog/managing-nostr-keys/nostr-keys-divine-mobile-2.png"
                 alt="diVine Nostr Keys screen with backup option"
-                className="rounded-lg border border-teal-200 shadow-sm"
+                className="rounded-2xl border border-border"
               />
             </div>
             <p className="text-xs text-teal-700 mt-2">
@@ -285,14 +285,14 @@ export default function ManagingNostrKeys() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50">
+        <Card className="border-border bg-soap-mist">
           <CardHeader>
             <CardTitle className="text-purple-800 text-lg flex items-center gap-2">
               <Shield className="w-5 h-5" />
               nsec.app
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm space-y-3">
+          <CardContent className="text-soap-ink text-sm space-y-3">
             <p><strong>Best For:</strong> Users who want to use Nostr on devices without their private key</p>
             <p><strong>How It Works:</strong></p>
             <ul className="space-y-1 text-xs ml-4">
@@ -318,14 +318,14 @@ export default function ManagingNostrKeys() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-teal-200 bg-gradient-to-br from-teal-50 to-teal-100/50">
+        <Card className="border-border bg-soap-lime/25">
           <CardHeader>
             <CardTitle className="text-teal-800 text-lg flex items-center gap-2">
               <Shield className="w-5 h-5" />
               diVine Login
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-gray-700 text-sm space-y-3">
+          <CardContent className="text-soap-ink text-sm space-y-3">
             <p><strong>Key Features:</strong></p>
             <ul className="space-y-1 text-xs ml-4">
               <li>• <strong>No Extensions Needed:</strong> Sign in without browser extensions—diVine manages your key so you can focus on the apps</li>
@@ -347,16 +347,16 @@ export default function ManagingNostrKeys() {
               <img
                 src="/assets/blog/managing-nostr-keys/nostr-keys-divine-login-1.png"
                 alt="diVine Login landing page"
-                className="rounded-lg border border-teal-200 shadow-sm"
+                className="rounded-2xl border border-border"
               />
               <img
                 src="/assets/blog/managing-nostr-keys/nostr-keys-divine-login-2.png"
                 alt="diVine Login Security Settings with key export"
-                className="rounded-lg border border-teal-200 shadow-sm"
+                className="rounded-2xl border border-border"
               />
             </div>
 
-            <div className="mt-4 p-3 bg-orange-100 border border-orange-200 rounded-lg">
+            <div className="mt-4 p-3 bg-soap-yellow/25 border border-border rounded-2xl">
               <p className="text-xs text-orange-800">
                 <strong>⚠️ Security Note:</strong> Never share your private key. Anyone with this key controls your Nostr identity. Only export your key when you need to back it up or use it in another trusted app.
               </p>
@@ -376,14 +376,14 @@ export default function ManagingNostrKeys() {
 
       <div className="not-prose my-12">
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-green-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-green-800 flex items-center gap-2">
                 <Shield className="w-5 h-5" />
                 ✅ Do This
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p>• Use browser extensions (<a href="https://getalby.com" target="_blank" rel="noopener noreferrer">Alby</a>, <a href="https://github.com/fiatjaf/nos2x" target="_blank" rel="noopener noreferrer">nos2x</a>, <a href="https://chromewebstore.google.com/detail/soapboxpub-signer/nnodjkgakfpkckcnbacpcjbpmlmbihdd" target="_blank" rel="noopener noreferrer">Soapbox Signer</a>) for desktop</p>
               <p>• Use mobile signers (<a href="https://github.com/greenart7c3/Amber" target="_blank" rel="noopener noreferrer">Amber</a>) for Android or <a href="https://divine.video" target="_blank" rel="noopener noreferrer">diVine</a> for Android/iOS</p>
               <p>• Use remote signers (<a href="https://nsec.app" target="_blank" rel="noopener noreferrer">nsec.app</a>, <a href="https://login.divine.video" target="_blank" rel="noopener noreferrer">diVine Login</a>) for multi-device access</p>
@@ -394,14 +394,14 @@ export default function ManagingNostrKeys() {
             </CardContent>
           </Card>
 
-          <Card className="border-red-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-red-800 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5" />
                 ❌ Never Do This
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-gray-700 text-sm space-y-2">
+            <CardContent className="text-soap-ink text-sm space-y-2">
               <p>• Store your nsec in unencrypted text files or notes apps</p>
               <p>• Copy-paste your nsec into untrusted websites or apps</p>
               <p>• Send your nsec through email, messaging apps, or social media</p>
@@ -454,7 +454,7 @@ export default function ManagingNostrKeys() {
       </ul>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200 bg-orange-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <AlertTriangle className="w-6 h-6 text-orange-600 flex-shrink-0 mt-1" />
@@ -526,35 +526,35 @@ export default function ManagingNostrKeys() {
           <CardContent className="p-6">
             <ol className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <span className="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">1</span>
+                <span className="bg-soap-mist text-soap-line rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">1</span>
                 <span>Generate new key pair with your chosen signer/method</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">2</span>
+                <span className="bg-soap-mist text-soap-line rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">2</span>
                 <span>Set up profile metadata (name, picture, bio) on new account</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">3</span>
+                <span className="bg-soap-mist text-soap-line rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">3</span>
                 <span>Export your follow list from old account and import to new account</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">4</span>
+                <span className="bg-soap-mist text-soap-line rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">4</span>
                 <span>Update NIP-05 identifier, Lightning address, and other services</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">5</span>
+                <span className="bg-soap-mist text-soap-line rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">5</span>
                 <span>Post from old account announcing migration with new npub</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">6</span>
+                <span className="bg-soap-mist text-soap-line rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">6</span>
                 <span>Post from new account confirming the migration</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">7</span>
+                <span className="bg-soap-mist text-soap-line rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">7</span>
                 <span>Inform close contacts and communities directly</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">8</span>
+                <span className="bg-soap-mist text-soap-line rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-semibold">8</span>
                 <span>Securely delete or destroy your old private key</span>
               </li>
             </ol>
@@ -591,7 +591,7 @@ export default function ManagingNostrKeys() {
 
       <div className="not-prose my-8">
         <div className="space-y-4">
-          <Card className="border-purple-200 bg-purple-50">
+          <Card className="border-border bg-soap-mist">
             <CardContent className="p-6">
               <h4 className="font-semibold text-purple-900 mb-2">Primary Identity Key</h4>
               <p className="text-sm text-purple-800">
@@ -600,16 +600,16 @@ export default function ManagingNostrKeys() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200 bg-blue-50">
+          <Card className="border-border bg-soap-mist">
             <CardContent className="p-6">
-              <h4 className="font-semibold text-blue-900 mb-2">Daily Use Key</h4>
-              <p className="text-sm text-blue-800">
+              <h4 className="font-semibold text-soap-line mb-2">Daily Use Key</h4>
+              <p className="text-sm text-soap-line">
                 A secondary account for regular posting and interaction. If compromised, you can migrate to a new daily key while your primary identity remains secure. Store in browser extension or mobile signer.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-green-200 bg-green-50">
+          <Card className="border-border bg-soap-lime/25">
             <CardContent className="p-6">
               <h4 className="font-semibold text-green-900 mb-2">Experimental/Testing Key</h4>
               <p className="text-sm text-green-800">
@@ -625,7 +625,7 @@ export default function ManagingNostrKeys() {
       <h2>Common Mistakes to Avoid</h2>
 
       <div className="not-prose my-8">
-        <Card className="border-red-200 bg-red-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardHeader>
             <CardTitle className="text-red-900 flex items-center gap-2">
               <AlertTriangle className="w-5 h-5" />
@@ -670,7 +670,7 @@ export default function ManagingNostrKeys() {
       </p>
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-soap-line">
           <Shield className="w-16 h-16 mx-auto mb-6 text-white opacity-90" />
           <h2 className="text-4xl font-bold text-white mb-6">
             Protect Your Nostr Identity
@@ -680,7 +680,7 @@ export default function ManagingNostrKeys() {
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto text-left">
-            <Card className="bg-white/10 backdrop-blur border-white/20">
+            <Card className="bg-white/10 border-white/20">
               <CardContent className="p-6">
                 <h4 className="font-semibold text-white mb-2">Desktop</h4>
                 <p className="text-sm text-blue-100 mb-3">
@@ -688,7 +688,7 @@ export default function ManagingNostrKeys() {
                 </p>
               </CardContent>
             </Card>
-            <Card className="bg-white/10 backdrop-blur border-white/20">
+            <Card className="bg-white/10 border-white/20">
               <CardContent className="p-6">
                 <h4 className="font-semibold text-white mb-2">Mobile</h4>
                 <p className="text-sm text-blue-100 mb-3">
@@ -696,7 +696,7 @@ export default function ManagingNostrKeys() {
                 </p>
               </CardContent>
             </Card>
-            <Card className="bg-white/10 backdrop-blur border-white/20">
+            <Card className="bg-white/10 border-white/20">
               <CardContent className="p-6">
                 <h4 className="font-semibold text-white mb-2">Remote Signing</h4>
                 <p className="text-sm text-blue-100 mb-3">
@@ -704,7 +704,7 @@ export default function ManagingNostrKeys() {
                 </p>
               </CardContent>
             </Card>
-            <Card className="bg-white/10 backdrop-blur border-white/20">
+            <Card className="bg-white/10 border-white/20">
               <CardContent className="p-6">
                 <h4 className="font-semibold text-white mb-2">Email/Password</h4>
                 <p className="text-sm text-blue-100 mb-3">
@@ -728,7 +728,7 @@ export default function ManagingNostrKeys() {
         <li><a href="https://getalby.com" target="_blank" rel="noopener noreferrer">Alby</a> - Browser extension with Lightning wallet</li>
       </ul>
 
-      <p className="text-xl font-semibold text-center text-blue-600 mt-12">
+      <p className="text-xl font-semibold text-center text-soap-line mt-12">
         Your keys, your identity, your responsibility. 🔑
       </p>
     </article>

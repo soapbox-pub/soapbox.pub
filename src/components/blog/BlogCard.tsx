@@ -1,6 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { Calendar, User } from 'lucide-react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Link } from 'react-router-dom';
 import { formatDate, authorNameToSlug } from '@/lib/blog/utils';
 import type { BlogPostMeta } from '@/lib/blog/types';
 
@@ -9,49 +7,30 @@ interface BlogCardProps {
 }
 
 export function BlogCard({ post }: BlogCardProps) {
-  const navigate = useNavigate();
-
   return (
-    <Card
-      className="group overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-white border-2 hover:border-azure/20 cursor-pointer"
-      onClick={() => navigate(`/blog/${post.slug}`)}
-    >
+    <article className="group relative">
       {post.coverImage && (
-        <div className="aspect-video overflow-hidden">
-          <img
-            src={post.coverImage}
-            alt={post.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
+        <div className="overflow-hidden rounded-[1.75rem] border-[8px] border-soap-mist bg-soap-mist transition-colors group-hover:border-soap-yellow">
+          <img src={post.coverImage} alt="" loading="lazy" className="aspect-[16/9] w-full rounded-[1.1rem] object-cover" />
         </div>
       )}
-      <CardHeader className="pb-3">
-        <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
-          <div className="flex items-center gap-1">
-            <Calendar className="w-4 h-4" />
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-          </div>
-          {post.author.name && (
-            <div className="flex items-center gap-1">
-              <User className="w-4 h-4" />
-              <Link
-                to={`/blog/author/${authorNameToSlug(post.author.name)}`}
-                className="hover:text-azure hover:underline transition-colors relative z-10"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {post.author.name}
-              </Link>
-            </div>
-          )}
-        </div>
-        <h3
-          className="text-xl font-display font-semibold text-gray-900 line-clamp-2 group-hover:text-azure transition-colors leading-tight"
-          dangerouslySetInnerHTML={{ __html: post.title }}
-        />
-      </CardHeader>
-      <CardContent>
-        <p className="text-gray-600 line-clamp-3 leading-relaxed">{post.excerpt}</p>
-      </CardContent>
-    </Card>
+      <h3 className="mt-5 text-balance font-display text-2xl font-bold leading-tight">
+        <Link to={`/blog/${post.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:after:ring-4 focus-visible:after:ring-soap-yellow group-hover:underline group-hover:decoration-[3px] group-hover:underline-offset-4">
+          <span dangerouslySetInnerHTML={{ __html: post.title }} />
+        </Link>
+      </h3>
+      <p className="mt-2 line-clamp-3 text-lg leading-relaxed">{post.excerpt}</p>
+      <p className="mt-3 text-soap-ink/75">
+        {post.author.name && (
+          <>
+            <Link to={`/blog/author/${authorNameToSlug(post.author.name)}`} className="relative z-10 font-bold text-soap-ink underline-offset-4 hover:underline">
+              {post.author.name}
+            </Link>
+            {', '}
+          </>
+        )}
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
+      </p>
+    </article>
   );
 }

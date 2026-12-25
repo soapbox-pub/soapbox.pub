@@ -22,7 +22,7 @@ describe('ShakespeareResources', () => {
     expect(screen.getByRole('heading', { name: /Shakespeare Guides and Tutorials/i })).toBeInTheDocument();
 
     // Check for at least one FAQ question
-    expect(screen.getByText(/What is Shakespeare and how does it work?/i)).toBeInTheDocument();
+    expect(screen.getByText(/^What is Shakespeare\?$/i)).toBeInTheDocument();
   });
 
   it('displays Shakespeare-resource tagged blog posts', () => {

@@ -63,7 +63,7 @@ export default function WlcLaunchesAgoraOsloFreedomForum() {
       </p>
 
       <div className="not-prose my-8">
-        <div className="aspect-video rounded-lg overflow-hidden shadow-xl">
+        <div className="aspect-video rounded-2xl overflow-hidden">
           <iframe
             className="w-full h-full"
             src="https://www.youtube.com/embed/A_svIvLGo2M"
@@ -93,7 +93,7 @@ export default function WlcLaunchesAgoraOsloFreedomForum() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "We are witnessing a coordinated assault on democratic principles. Agora is the infrastructure for an equally coordinated network of support going in the other direction."
@@ -116,12 +116,12 @@ export default function WlcLaunchesAgoraOsloFreedomForum() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-blue-500 bg-blue-50/50">
+        <Card className="bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "Millions of people want to help defend freedom around the world. The problem has never been solidarity. The problem has been barriers. Agora exists to solve that."
             </blockquote>
-            <p className="font-semibold text-blue-700">— M. K. Fain, Soapbox co-founder</p>
+            <p className="font-semibold text-soap-line">— M. K. Fain, Soapbox co-founder</p>
           </CardContent>
         </Card>
       </div>
@@ -133,7 +133,7 @@ export default function WlcLaunchesAgoraOsloFreedomForum() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-orange-300 bg-gradient-to-br from-orange-50 to-red-50">
+        <Card className="border-dashed border-2 border-border bg-soap-yellow/25">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-2">⚡</div>
             <div className="text-2xl font-bold mb-3">Power to the people.</div>
@@ -144,7 +144,7 @@ export default function WlcLaunchesAgoraOsloFreedomForum() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#c93d10]"
               >
                 <a href="https://agora.spot" target="_blank" rel="noopener noreferrer">
                   Get Agora

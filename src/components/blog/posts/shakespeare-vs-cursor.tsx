@@ -69,12 +69,12 @@ export default function ShakespeareVsCursor() {
 
       <div className="not-prose my-8">
         <p className="text-sm text-muted-foreground mb-4">
-          If you're merely looking for truly open source AI and want a shortcut, visit our <Link to="/blog/our-stance-on-ai" className="text-azure hover:text-azure-600 underline">Really Open AI</Link> site.
+          If you're merely looking for truly open source AI and want a shortcut, visit our <Link to="/blog/our-stance-on-ai" className="text-soap-line hover:text-soap-line underline">Really Open AI</Link> site.
         </p>
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Lock className="h-6 w-6 text-green-500" />
+        <Lock className="h-6 w-6 text-green-700" />
         Shakespeare vs. Cursor: Code Ownership
       </h2>
 
@@ -83,7 +83,7 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <DollarSign className="h-6 w-6 text-yellow-500" />
+        <DollarSign className="h-6 w-6 text-yellow-700" />
         Shakespeare vs. Cursor: Pricing
       </h2>
 
@@ -96,15 +96,15 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <Terminal className="h-5 w-5 text-gray-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <Terminal className="h-5 w-5 text-soap-ink/80" />
                   Cursor Pricing
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
                     <span className="text-sm">Hobby: Free (limited)</span>
                   </li>
@@ -123,21 +123,21 @@ export default function ShakespeareVsCursor() {
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-700" />
                   Shakespeare Pricing
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Free with BYOK or local LLM
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Pay-per-use credits
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     No subscriptions required
                   </li>
                 </ul>
@@ -148,58 +148,58 @@ export default function ShakespeareVsCursor() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Bitcoin className="h-6 w-6 text-orange-500" />
+        <Bitcoin className="h-6 w-6 text-orange-700" />
         Shakespeare vs. Cursor: Payment Options
       </h2>
 
       <div className="not-prose my-8">
-        <Card className="border-orange-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <Terminal className="h-5 w-5 text-gray-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <Terminal className="h-5 w-5 text-soap-ink/80" />
                   Cursor
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Credit cards
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Cash App Pay
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bank accounts
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Alipay
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     No Bitcoin
                   </li>
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-700" />
                   Shakespeare
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Credit cards
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Bitcoin payments
                   </li>
                 </ul>
-                <p className="text-sm text-gray-500 mt-4">
+                <p className="text-sm text-soap-ink/80 mt-4">
                   We allow you to pay using Bitcoin so you can pay for AI credits without linking your identity to your payment.
                 </p>
               </div>
@@ -209,7 +209,7 @@ export default function ShakespeareVsCursor() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Code className="h-6 w-6 text-purple-500" />
+        <Code className="h-6 w-6 text-purple-700" />
         Shakespeare vs. Cursor: AI Provider Choice
       </h2>
 
@@ -218,17 +218,17 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h4 className="font-semibold text-gray-900 mb-4">Learn More About AI in Shakespeare</h4>
+            <h4 className="font-semibold text-soap-ink mb-4">Learn More About AI in Shakespeare</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/blog/shakespeare-ai-model-selection" className="text-azure hover:text-azure-600 underline">
+                <Link to="/blog/shakespeare-ai-model-selection" className="text-soap-line hover:text-soap-line underline">
                   Choosing AI Models with Shakespeare
                 </Link>
               </li>
               <li>
-                <Link to="/blog/shakespeare-configuring-ai-providers" className="text-azure hover:text-azure-600 underline">
+                <Link to="/blog/shakespeare-configuring-ai-providers" className="text-soap-line hover:text-soap-line underline">
                   Configuring AI Providers in Shakespeare
                 </Link>
               </li>
@@ -238,7 +238,7 @@ export default function ShakespeareVsCursor() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Server className="h-6 w-6 text-blue-500" />
+        <Server className="h-6 w-6 text-soap-line" />
         Shakespeare vs. Cursor: Local LLM Support
       </h2>
 
@@ -251,18 +251,18 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <Server className="h-6 w-6 text-blue-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <Server className="h-6 w-6 text-soap-line" />
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Get Started with Local AI
               </h3>
             </div>
-            <p className="text-gray-700 mb-4">
+            <p className="text-soap-ink mb-4">
               To get started with local LLMs in Shakespeare, check out our quick guide:
             </p>
-            <Link to="/blog/shakespeare-local-ai-model" className="text-azure hover:text-azure-600 underline font-medium">
+            <Link to="/blog/shakespeare-local-ai-model" className="text-soap-line hover:text-soap-line underline font-medium">
               Using Local AI Models with Shakespeare
             </Link>
           </CardContent>
@@ -270,7 +270,7 @@ export default function ShakespeareVsCursor() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <GitBranch className="h-6 w-6 text-green-500" />
+        <GitBranch className="h-6 w-6 text-green-700" />
         Shakespeare vs. Cursor: Import, Export, and Git
       </h2>
 
@@ -279,17 +279,17 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200">
+        <Card className="border-border">
           <CardContent className="p-6">
-            <h4 className="font-semibold text-gray-900 mb-4">Learn More About Git in Shakespeare</h4>
+            <h4 className="font-semibold text-soap-ink mb-4">Learn More About Git in Shakespeare</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/blog/shakespeare-importing-existing-projects" className="text-azure hover:text-azure-600 underline">
+                <Link to="/blog/shakespeare-importing-existing-projects" className="text-soap-line hover:text-soap-line underline">
                   Importing Existing Projects to Shakespeare
                 </Link>
               </li>
               <li>
-                <Link to="/blog/shakespeare-version-control" className="text-azure hover:text-azure-600 underline">
+                <Link to="/blog/shakespeare-version-control" className="text-soap-line hover:text-soap-line underline">
                   Using Version Control in Shakespeare
                 </Link>
               </li>
@@ -299,7 +299,7 @@ export default function ShakespeareVsCursor() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Rocket className="h-6 w-6 text-orange-500" />
+        <Rocket className="h-6 w-6 text-orange-700" />
         Shakespeare vs. Cursor: Deployment
       </h2>
 
@@ -312,23 +312,23 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <Rocket className="h-6 w-6 text-green-600" />
-              <h3 className="text-xl font-bold text-gray-900 m-0">
+              <h3 className="text-xl font-bold text-soap-ink m-0">
                 Shakespeare Deployment Options
               </h3>
             </div>
             <div className="flex flex-wrap gap-2 mb-4">
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Free .wtf domain</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Netlify</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Vercel</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Cloudflare</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Deno Deploy</Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-300">Railway</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Free .wtf domain</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Netlify</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Vercel</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Cloudflare</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Deno Deploy</Badge>
+              <Badge variant="secondary" className="bg-soap-lime/25 text-green-800 border-border">Railway</Badge>
             </div>
-            <Link to="/blog/shakespeare-deploying-sharing-projects" className="text-azure hover:text-azure-600 underline font-medium">
+            <Link to="/blog/shakespeare-deploying-sharing-projects" className="text-soap-line hover:text-soap-line underline font-medium">
               Learn about Deploying Shakespeare Projects
             </Link>
           </CardContent>
@@ -336,7 +336,7 @@ export default function ShakespeareVsCursor() {
       </div>
 
       <h2 className="flex items-center gap-2">
-        <Globe className="h-6 w-6 text-purple-500" />
+        <Globe className="h-6 w-6 text-purple-700" />
         Shakespeare vs. Cursor: Nostr Support
       </h2>
 
@@ -346,12 +346,12 @@ export default function ShakespeareVsCursor() {
 
       <div className="not-prose my-8">
         <p className="text-sm text-muted-foreground">
-          <Link to="/blog/what-is-nostr-divine" className="text-azure hover:text-azure-600 underline">Learn more about Nostr</Link>
+          <Link to="/blog/what-is-nostr-divine" className="text-soap-line hover:text-soap-line underline">Learn more about Nostr</Link>
         </p>
       </div>
 
       <h2 className="flex items-center gap-2">
-        <EyeOff className="h-6 w-6 text-red-500" />
+        <EyeOff className="h-6 w-6 text-red-700" />
         Shakespeare vs. Cursor: Project Privacy
       </h2>
 
@@ -360,45 +360,45 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-red-200 bg-gradient-to-br from-red-50 to-orange-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <Eye className="h-5 w-5 text-red-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <Eye className="h-5 w-5 text-red-700" />
                   Cursor Privacy
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     Privacy Mode off by default
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     May train on your code
                   </li>
                   <li className="flex items-center gap-2">
-                    <XCircle className="h-4 w-4 text-red-500" />
+                    <XCircle className="h-4 w-4 text-red-700" />
                     Prompts may be shared
                   </li>
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <EyeOff className="h-5 w-5 text-green-500" />
+                <h4 className="font-semibold text-soap-ink mb-3 flex items-center gap-2">
+                  <EyeOff className="h-5 w-5 text-green-700" />
                   Shakespeare Privacy
                 </h4>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-soap-ink/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Privacy always on
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Never train on your projects
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-green-700" />
                     Never read your chats
                   </li>
                 </ul>
@@ -413,7 +413,7 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <h2 className="flex items-center gap-2">
-        <Shield className="h-6 w-6 text-blue-500" />
+        <Shield className="h-6 w-6 text-soap-line" />
         Shakespeare vs. Cursor: The Bottom Line
       </h2>
 
@@ -422,12 +422,12 @@ export default function ShakespeareVsCursor() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="flex justify-center mb-4">
               <Zap className="h-12 w-12 text-purple-600" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to build?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -437,7 +437,7 @@ export default function ShakespeareVsCursor() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Try Shakespeare
@@ -461,12 +461,12 @@ export default function ShakespeareVsCursor() {
       <h2>Related Reading</h2>
 
       <ul>
-        <li><Link to="/blog/build-without-coding" className="text-azure hover:text-azure-600 underline">Build Anything Without Coding</Link></li>
-        <li><Link to="/blog/conversational-ai-for-beginners" className="text-azure hover:text-azure-600 underline">How to Code with AI: For Beginners</Link></li>
-        <li><Link to="/blog/shakespeare-vs-lovable" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Lovable</Link></li>
-        <li><Link to="/blog/shakespeare-vs-replit" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Replit</Link></li>
-        <li><Link to="/blog/shakespeare-vs-goose" className="text-azure hover:text-azure-600 underline">Shakespeare vs. Goose</Link></li>
-        <li><Link to="/blog/our-stance-on-ai" className="text-azure hover:text-azure-600 underline">Really Open AI</Link></li>
+        <li><Link to="/blog/build-without-coding" className="text-soap-line hover:text-soap-line underline">Build Anything Without Coding</Link></li>
+        <li><Link to="/blog/conversational-ai-for-beginners" className="text-soap-line hover:text-soap-line underline">How to Code with AI: For Beginners</Link></li>
+        <li><Link to="/blog/shakespeare-vs-lovable" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Lovable</Link></li>
+        <li><Link to="/blog/shakespeare-vs-replit" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Replit</Link></li>
+        <li><Link to="/blog/shakespeare-vs-goose" className="text-soap-line hover:text-soap-line underline">Shakespeare vs. Goose</Link></li>
+        <li><Link to="/blog/our-stance-on-ai" className="text-soap-line hover:text-soap-line underline">Really Open AI</Link></li>
       </ul>
     </article>
   );

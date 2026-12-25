@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Butcherman&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,43 +5,43 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 265 52% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 265 52% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 265 52% 12%;
 
-    --primary: 207 90% 42%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 265 52% 12%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 210 100% 96%;
+    --secondary-foreground: 265 52% 12%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 100% 96%;
+    --muted-foreground: 266 12% 42%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 210 100% 94%;
+    --accent-foreground: 265 52% 12%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 207 90% 42%;
+    --border: 209 60% 88%;
+    --input: 209 40% 78%;
+    --ring: 206 92% 49%;
 
-    --radius: 0.75rem;
+    --radius: 1.25rem;
 
     /* Soapbox brand colors */
-    --azure: 207 90% 42%;
-    --azure-50: 207 100% 97%;
-    --azure-100: 207 96% 90%;
-    --azure-500: 207 90% 42%;
-    --azure-600: 207 90% 35%;
-    --azure-700: 207 90% 28%;
-    --azure-dark: 207 90% 35%;
+    --azure: 209 94% 40%;
+    --azure-50: 210 100% 96%;
+    --azure-100: 208 100% 90%;
+    --azure-500: 206 92% 49%;
+    --azure-600: 209 94% 33%;
+    --azure-700: 209 94% 27%;
+    --azure-dark: 209 94% 33%;
 
     --sidebar-background: 0 0% 98%;
 
@@ -82,18 +80,6 @@
     -webkit-line-clamp: 3;
   }
 
-  /* Gothic Halloween styling utilities */
-  .text-shadow-gothic {
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 107, 53, 0.4);
-  }
-
-  .text-shadow-spooky {
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 107, 53, 0.3);
-  }
-
-  .text-shadow-dark {
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
-  }
 }
 
 /* Enhanced Blog Post Styling */
@@ -203,26 +189,26 @@
   .prose table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid rgb(209 213 219);
+    border: 1px solid hsl(var(--border));
     margin-top: 2rem;
     margin-bottom: 2rem;
   }
 
   .prose th {
-    background-color: rgb(243 244 246);
-    border: 1px solid rgb(209 213 219);
+    background-color: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
     padding: 0.5rem 1rem;
     text-align: left;
     font-weight: 600;
   }
 
   .prose td {
-    border: 1px solid rgb(209 213 219);
+    border: 1px solid hsl(var(--border));
     padding: 0.5rem 1rem;
   }
 
   .prose hr {
-    border-color: rgb(209 213 219);
+    border-color: hsl(var(--border));
     margin-top: 3rem;
     margin-bottom: 3rem;
   }
@@ -236,8 +222,7 @@
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
-    border-radius: 0.75rem;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    border-radius: 1.25rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
     border: none;
@@ -251,9 +236,8 @@
     padding-bottom: 56.25%; /* 16:9 aspect ratio */
     margin-top: 2rem;
     margin-bottom: 2rem;
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     overflow: hidden;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   }
 
   .prose .video-wrapper iframe {
@@ -267,4 +251,53 @@
     box-shadow: none;
     margin: 0;
   }
+}
+
+/* The network: nodes pop in, lines draw between them, and both hold still
+   for people who ask for less motion. */
+@layer utilities {
+  .net-node-in { animation: net-node-in 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+  .net-line-in { stroke-dasharray: 1; animation: net-line-in 0.6s ease-out both; }
+  @keyframes net-node-in { from { transform: scale(0); } }
+  @keyframes net-line-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .net-node-in, .net-line-in { animation: none; }
+  }
+}
+
+::selection { background: #ffd234; color: #1d0f30; }
+
+/* Long links, code, and tables in posts stay inside a phone's screen. */
+@layer components {
+  .post { overflow-wrap: anywhere; }
+  .post :not(pre) > code { white-space: normal; }
+  .post pre { max-width: 100%; overflow-x: auto; overflow-wrap: normal; }
+  .post pre code { white-space: pre; }
+  .post .grid > *, .post .flex > * { min-width: 0; }
+  @media (max-width: 767px) {
+    .post table { display: block; max-width: 100%; overflow-x: auto; overflow-wrap: normal; }
+    .post a.whitespace-nowrap, .post button.whitespace-nowrap { height: auto; min-height: 44px; white-space: normal; text-align: center; }
+  }
+}
+
+/* Din's face. */
+@layer utilities {
+  .din-blink { transform-origin: 50px 32px; animation: din-blink 5.2s infinite; }
+  .din-talk { animation: din-talk 0.34s ease-in-out infinite alternate; }
+  @keyframes din-blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.1); } }
+  @keyframes din-talk { from { transform: scaleY(0.4); } to { transform: scaleY(1.05); } }
+  @media (prefers-reduced-motion: reduce) { .din-blink, .din-talk { animation: none; } }
+}
+
+/* The Toybox page's cards and speech bubbles. */
+@layer utilities {
+  .toy-pop { animation: toy-pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+  .toy-bob { animation: toy-bob 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+  .toy-float { animation: toy-float 2.8s ease-in-out infinite; }
+  .toy-turn { transform-box: fill-box; transform-origin: center; animation: toy-turn 24s linear infinite; }
+  @keyframes toy-pop { from { transform: scale(0.85); } }
+  @keyframes toy-bob { from { transform: translateY(8%) scale(1.04, 0.9); } }
+  @keyframes toy-float { 0%, 100% { transform: rotate(-1deg); } 50% { transform: translateY(-3.5%) rotate(1deg); } }
+  @keyframes toy-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .toy-pop, .toy-bob, .toy-float, .toy-turn { animation: none; } }
 }

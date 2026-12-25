@@ -1,19 +1,13 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search as SearchIcon, BookOpen, FileText, Wrench } from 'lucide-react';
+import { Search as SearchIcon } from 'lucide-react';
 
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
+import { Band } from '@/components/site';
 import { Layout } from '@/components/Layout';
 import { useSEO } from '@/hooks/useSEO';
 import { useSearchIndex, type SiteSearchResult } from '@/hooks/useSearchIndex';
 
-const TYPE_META = {
-  blog: { label: 'Blog', icon: BookOpen },
-  tool: { label: 'Tool', icon: Wrench },
-  page: { label: 'Page', icon: FileText },
-} as const;
+const TYPE_LABEL = { blog: 'Blog post', tool: 'Tool', page: 'Page' } as const;
 
 /**
  * Build a short snippet of the page content centered on the first matched
@@ -53,7 +47,7 @@ function buildSnippet(result: SiteSearchResult): React.ReactNode {
   const parts = snippet.split(pattern);
   return parts.map((part, i) =>
     lowerTerms.has(part.toLowerCase()) ? (
-      <mark key={i} className="bg-azure-100 text-azure-900 rounded px-0.5">
+      <mark key={i} className="rounded bg-soap-yellow px-0.5 text-soap-ink">
         {part}
       </mark>
     ) : (
@@ -85,83 +79,46 @@ export default function Search() {
 
   return (
     <Layout>
-      <div className="max-w-3xl mx-auto px-4 py-16">
-        <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4">
-            Search
-          </h1>
-          <p className="text-lg text-gray-600">
-            Find anything across blog posts, tools, and pages.
-          </p>
-        </div>
-
-        <div className="relative mb-10">
-          <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <Input
+      <Band tone="blue" className="pb-14 pt-14 sm:pb-16 sm:pt-20">
+        <h1 className="font-display text-6xl font-extrabold leading-none tracking-tight sm:text-8xl">Search</h1>
+        <label className="mt-8 flex h-[64px] max-w-3xl items-center gap-3 rounded-full bg-white px-6 text-soap-ink focus-within:ring-4 focus-within:ring-soap-yellow">
+          <SearchIcon className="h-6 w-6 shrink-0" strokeWidth={3} aria-hidden="true" />
+          <span className="sr-only">Search the site</span>
+          <input
             type="text"
             autoFocus
-            placeholder="Search the entire site..."
+            placeholder="Posts, tools, and pages"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-12 py-3 text-lg border-2 border-gray-200 focus:border-azure rounded-xl"
+            className="h-full w-full min-w-0 bg-transparent text-xl font-medium outline-none placeholder:text-soap-ink/60"
           />
-        </div>
+        </label>
+      </Band>
 
+      <Band className="min-h-[50vh] py-14 sm:py-16">
         {query.trim() === '' ? (
-          <p className="text-center text-gray-500">
-            Type above to search the entire website.
-          </p>
+          <p className="text-2xl font-semibold">What are you looking for?</p>
         ) : isLoading ? (
-          <p className="text-center text-gray-500">Searching…</p>
+          <p className="text-2xl font-semibold">Searching…</p>
         ) : results.length === 0 ? (
-          <Card className="border-dashed">
-            <CardContent className="py-12 px-8 text-center">
-              <p className="text-muted-foreground">
-                No results found for "{query}". Try different keywords.
-              </p>
-            </CardContent>
-          </Card>
+          <p className="text-2xl font-semibold">Nothing matches "{query}". Try another word.</p>
         ) : (
           <>
-            <p className="text-sm text-gray-500 mb-6">
-              {results.length} result{results.length === 1 ? '' : 's'} for "
-              {query}"
-            </p>
-            <div className="space-y-4">
-              {results.map((result) => {
-                const meta = TYPE_META[result.type];
-                const Icon = meta.icon;
-                return (
-                  <Link key={result.id} to={result.path} className="group block">
-                    <Card className="transition-shadow hover:shadow-md">
-                      <CardContent className="p-5">
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <Badge
-                            variant="secondary"
-                            className="gap-1 text-xs font-normal"
-                          >
-                            <Icon className="h-3 w-3" />
-                            {meta.label}
-                          </Badge>
-                          <span className="text-xs text-gray-400 truncate">
-                            {result.path}
-                          </span>
-                        </div>
-                        <h2 className="text-lg font-semibold text-gray-900 group-hover:text-azure transition-colors">
-                          {result.title}
-                        </h2>
-                        <p className="mt-1 text-sm text-gray-600 leading-relaxed">
-                          {buildSnippet(result)}
-                        </p>
-                      </CardContent>
-                    </Card>
+            <p className="text-lg font-bold">{results.length} result{results.length === 1 ? '' : 's'} for "{query}"</p>
+            <ol className="mt-8 max-w-4xl space-y-9">
+              {results.map((result) => (
+                <li key={result.id}>
+                  <Link to={result.path} className="group block outline-none">
+                    <h2 className="font-display text-2xl font-bold leading-tight group-hover:underline group-hover:decoration-[3px] group-hover:underline-offset-4 group-focus-visible:underline">{result.title}</h2>
+                    <p className="mt-1 break-all font-bold text-soap-line">{TYPE_LABEL[result.type]}, soapbox.pub{result.path}</p>
+                    <p className="mt-2 text-lg leading-relaxed">{buildSnippet(result)}</p>
                   </Link>
-                );
-              })}
-            </div>
+                </li>
+              ))}
+            </ol>
           </>
         )}
-      </div>
+      </Band>
     </Layout>
   );
 }

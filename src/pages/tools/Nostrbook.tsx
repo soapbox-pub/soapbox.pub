@@ -1,15 +1,150 @@
-import { ArrowRight, BookOpen, Database, FileText, Users, Shield, Globe, Bot, Code2, Terminal, Cpu, Zap } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
+import { useState, type ReactNode } from "react";
+import { ArrowUpRight, Bot, FileText, UserRound } from "lucide-react";
+import { Layout } from "@/components/Layout";
+import { Band, Heading, Panel, Pill, Pills, TextLink } from "@/components/site";
+import { PageHero } from "@/components/network/PageHero";
+import { ConnectsTo } from "@/components/network/Connections";
+import { NetworkField, productNode, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
 import { SupportCard } from "@/components/SupportCard";
 import { useSEO } from "@/hooks/useSEO";
+import { cn } from "@/lib/utils";
+
+/** Who reads Nostrbook (left) and where its pages come from (right). */
+const icon = (el: ReactNode) => <span className="flex h-full w-full items-center justify-center text-soap-ink [&>svg]:h-[52%] [&>svg]:w-[52%]">{el}</span>;
+const heroNodes: FieldNode[] = [
+  { id: "d0", x: 40, y: 400, r: 60, color: "#a6db3c" },
+  { id: "d1", x: 940, y: 400, r: 74, color: "#0a8cf0" },
+  { id: "d2", x: 480, y: 770, r: 62, color: "#ff4f98" },
+  { id: "people", x: 205, y: 165, r: 92, color: "#19e0ea", label: "Developers", inside: icon(<UserRound strokeWidth={2.5} />) },
+  { id: "agents", x: 205, y: 625, r: 98, color: "#ff4f98", label: "AI agents", inside: icon(<Bot strokeWidth={2.25} />) },
+  { id: "nips", x: 760, y: 165, r: 92, color: "#ffffff", label: "Official specs", inside: icon(<FileText strokeWidth={2.25} />), href: "https://github.com/nostr-protocol/nips" },
+  productNode("nostrhub", 770, 630, 98),
+  { ...productNode("nostrbook", 480, 395, 172), to: undefined, href: undefined, color: "#ffffff" },
+];
+const heroEdges: FieldEdge[] = [
+  { a: "d0", b: "people", far: true },
+  { a: "d1", b: "nips", far: true },
+  { a: "d2", b: "nostrhub", far: true },
+  { a: "nostrbook", b: "people" },
+  { a: "nostrbook", b: "agents" },
+  { a: "nostrbook", b: "nips" },
+  { a: "nostrbook", b: "nostrhub" },
+];
+
+/** The functions the MCP server gives an agent. */
+const lookups = [
+  { id: "nip", word: "Specs", call: "read_nip(nip)", does: "Fetches a spec, called a NIP, from the official repository.", color: "#ff4f98" },
+  { id: "kind", word: "Kinds", call: "read_kind(kind)", does: "Gets the documentation for a kind of event, such as a text note or an article.", color: "#19e0ea" },
+  { id: "tag", word: "Tags", call: "read_tag(tag)", does: "Explains what a tag means and how to format one.", color: "#a6db3c" },
+  { id: "protocol", word: "Protocol", call: "read_protocol(doc)", does: "Gets the core protocol documentation.", color: "#7c52e0" },
+  { id: "index", word: "Index", call: "read_nips_index()", does: "Lists all the NIPs, kinds, and tags.", color: "#ff8a1f" },
+];
+
+const lookupWord = (w: string, on = "#1d0f30") => <span className="font-display text-[3.7cqw] font-extrabold leading-none" style={{ color: on }}>{w}</span>;
+const lookupNodes: FieldNode[] = [
+  { id: "agent", x: 100, y: 390, r: 88, color: "#ffffff", inside: <span className="flex h-full w-full flex-col items-center justify-center text-soap-ink"><Bot className="h-[46%] w-[46%]" strokeWidth={2.25} />{lookupWord("Agent")}</span> },
+  productNode("nostrbook", 340, 390, 104),
+  ...lookups.map((l, i): FieldNode => ({ id: l.id, x: [560, 620, 640, 620, 560][i], y: [70, 230, 390, 550, 710][i], r: 72, color: l.color, inside: lookupWord(l.word, l.id === "protocol" ? "#ffffff" : undefined) })),
+];
+const lookupEdges: FieldEdge[] = [{ a: "agent", b: "nostrbook" }, ...lookups.map((l) => ({ a: "nostrbook", b: l.id }))];
+
+/** An agent's question, going through Nostrbook to the page that answers it. */
+function Lookup() {
+  const [chosen, setChosen] = useState(lookups[1].id);
+  return (
+    <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <NetworkField width={740} height={780} nodes={lookupNodes} edges={lookupEdges} selected={chosen} lineWidth={26} className="mx-auto w-full max-w-[600px]" />
+      <ul className="space-y-3">
+        {lookups.map((l) => {
+          const on = l.id === chosen;
+          return (
+            <li key={l.id}>
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => setChosen(l.id)}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") setChosen(l.id); }}
+                className={cn(
+                  "w-full rounded-[1.5rem] px-5 py-4 text-left outline-none transition-colors focus-visible:ring-4 focus-visible:ring-white sm:px-7",
+                  on ? "bg-soap-yellow text-soap-ink" : "bg-white/10 text-white",
+                )}
+              >
+                <code className="block break-words font-mono text-xl font-bold sm:text-2xl">{l.call}</code>
+                <span className="mt-1 block text-lg leading-snug">{l.does}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+const extras = [
+  { title: "Plain explanations", body: "Detailed write-ups, real-world examples, and implementation guides in one consistent format." },
+  { title: "Full-text search", body: "Search all of the documentation, then follow cross-references between related ideas." },
+  { title: "Community specs", body: "Custom and experimental NIPs that people publish on NostrHub are here alongside the core protocol." },
+  { title: "Kept current", body: "Regular updates follow changes to the protocol, with help from the community." },
+];
+
+const topics = [
+  {
+    name: "Core protocol",
+    items: [
+      { name: "Basic protocol flow", nip: "NIP-01", body: "Event structure, relay communication, and basic client behavior.", to: "https://nostrbook.dev/protocol/" },
+      { name: "Contact list", nip: "NIP-02", body: "How people follow each other and manage their social graph.", to: "https://nostrbook.dev/kinds/3" },
+      { name: "Encrypted messages", nip: "NIP-04", body: "End-to-end encrypted direct messages between two people.", to: "https://nostrbook.dev/kinds/4" },
+    ],
+  },
+  {
+    name: "Event types",
+    items: [
+      { name: "Long-form content", body: "Publishing articles and blog posts.", to: "https://nostrbook.dev/kinds/30023" },
+      { name: "Lightning zaps", body: "Bitcoin payments for tips and earning money.", to: "/blog/zapping-101" },
+      { name: "Communities", body: "Creating and running groups, with moderation.", to: "https://nostrbook.dev/kinds/34550" },
+    ],
+  },
+  {
+    name: "Applications",
+    items: [
+      { name: "Web clients", body: "Building Nostr apps for the browser." },
+      { name: "Signers and keys", body: "Keeping keys safe and signing with them." },
+      { name: "Bots and automation", body: "Automated systems that use Nostr." },
+    ],
+  },
+  {
+    name: "Infrastructure",
+    items: [
+      { name: "Relay implementation", body: "Building and deploying relay servers." },
+      { name: "Scaling and performance", body: "Tuning Nostr infrastructure as it grows." },
+      { name: "Security and privacy", body: "Good practices for protecting people." },
+    ],
+  },
+];
+
+const eventCode = `{
+  "id": "event_id",
+  "pubkey": "author_pubkey",
+  "created_at": timestamp,
+  "kind": number,
+  "tags": [...],
+  "content": "...",
+  "sig": "signature"
+}`;
+
+const vscodeCode = `{
+  "servers": {
+    "nostr": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "xjsr", "@nostrbook/mcp"]
+    }
+  }
+}`;
+
+const code = (c: string) => <code className="break-words rounded-lg bg-white px-1.5 py-0.5 font-mono text-[0.92em]">{c}</code>;
 
 export default function Nostrbook() {
-  // Set custom SEO for Nostrbook page
   useSEO({
     title: 'Nostrbook MCP - AI-Optimized Nostr Documentation | Model Context Protocol',
     description: 'Access comprehensive Nostr protocol documentation optimized for AI systems. Includes Model Context Protocol integration, custom NIPs from NostrHub, and structured knowledge for developers.',
@@ -42,859 +177,146 @@ export default function Nostrbook() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
-      <Navigation />
+    <Layout>
+      <PageHero
+        tone="yellow"
+        title="Nostrbook"
+        actions={
+          <>
+            <Pill to="https://nostrbook.dev" className="hover:border-white hover:bg-white">Browse the docs <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+            <Pill to="#setup" look="white" className="hover:border-soap-ink hover:bg-soap-ink hover:text-white">Connect Nostrbook to your AI</Pill>
+          </>
+        }
+        art={<NetworkField width={940} height={800} nodes={heroNodes} edges={heroEdges} farLine="#d9a800" activeLine="#0a8cf0" lineWidth={30} lively labels labelClassName="text-sm sm:text-base" />}
+      >
+        <p>
+          The manual for Nostr, the open protocol behind our apps. People can read it, and AI agents can look
+          things up in it while they write code.
+        </p>
+      </PageHero>
 
-      {/* Hero Section */}
-      <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <Badge variant="secondary" className="bg-orange-100 text-orange-700 border-orange-200">
-                  ⚡ AI-Optimized Documentation
-                </Badge>
-                <h1 className="text-5xl md:text-6xl font-display font-bold text-gray-900">
-                  <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                    Nostrbook
-                  </span>
-                </h1>
-                <p className="text-2xl font-medium text-gray-700">
-                  Structured Nostr Knowledge for Humans & AI
-                </p>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  The central registry of well-structured, detailed documentation about all aspects of the Nostr protocol. 
-                  Enhanced with clearer explanations, examples, and built specifically for AI integration.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 text-lg" asChild>
-                  <a href="https://nostrbook.dev" target="_blank" rel="noopener noreferrer">
-                    Browse Documentation
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </a>
-                </Button>
-                <Button size="lg" variant="outline" className="px-8 py-3 text-lg border-orange-600 text-orange-600 hover:bg-orange-50">
-                  <Bot className="mr-2 h-5 w-5" />
-                  Nostrbook MCP
-                </Button>
-              </div>
-
-              {/* MCP Integration Highlight */}
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6 space-y-3">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
-                    <Bot className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900">Perfect for AI Projects</h3>
-                    <p className="text-sm text-gray-600">Now with Model Context Protocol (MCP) integration</p>
-                  </div>
-                </div>
-                <p className="text-gray-700">
-                  AI agents can directly access all Nostr documentation through function calls - no scraping or outdated training data. 
-                  Includes custom NIPs from <span className="font-semibold text-blue-700">NostrHub</span> for the latest protocol extensions.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                    <Terminal className="w-3 h-3 mr-1" />
-                    MCP Integration
-                  </Badge>
-                  <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                    <Database className="w-3 h-3 mr-1" />
-                    Custom NIPs
-                  </Badge>
-                  <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200">
-                    <Cpu className="w-3 h-3 mr-1" />
-                    Real-time Updates
-                  </Badge>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                  Always Up-to-date
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                  AI-Friendly Format
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                  Community Curated
-                </div>
-              </div>
-            </div>
-
-            <div className="relative">
-              {/* Documentation Browser */}
-              <div className="bg-white rounded-2xl shadow-2xl border">
-                {/* Browser Header */}
-                <div className="flex items-center justify-between p-4 border-b">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                    <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                  </div>
-                  <div className="text-sm text-gray-500 font-mono">nostrbook.dev/nip-01</div>
-                  <div className="w-6 h-6"></div>
-                </div>
-                
-                {/* Documentation Content */}
-                <div className="p-6 space-y-4">
-                  <div className="flex items-center space-x-3 mb-4">
-                    <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center">
-                      <FileText className="h-5 w-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold">NIP-01: Basic protocol flow</h3>
-                      <p className="text-sm text-gray-600">Status: Final • Updated: 2024</p>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-3 text-sm">
-                    <div className="bg-gray-50 rounded-lg p-3">
-                      <h4 className="font-medium mb-2">Event Structure</h4>
-                      <div className="font-mono text-xs bg-white p-2 rounded border">
-                        {'{'}<br/>
-                        &nbsp;&nbsp;"id": "event_id",<br/>
-                        &nbsp;&nbsp;"pubkey": "author_pubkey",<br/>
-                        &nbsp;&nbsp;"created_at": timestamp,<br/>
-                        &nbsp;&nbsp;"kind": number,<br/>
-                        &nbsp;&nbsp;"tags": [...],<br/>
-                        &nbsp;&nbsp;"content": "...",<br/>
-                        &nbsp;&nbsp;"sig": "signature"<br/>
-                        {'}'}
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center space-x-4 text-xs text-gray-500">
-                      <Badge variant="outline" className="text-xs">Protocol</Badge>
-                      <Badge variant="outline" className="text-xs">Events</Badge>
-                      <Badge variant="outline" className="text-xs">Core</Badge>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Navigation */}
-                <div className="border-t p-4 flex items-center justify-between">
-                  <Button variant="ghost" size="sm">
-                    ← Previous: Introduction
-                  </Button>
-                  <Button variant="ghost" size="sm">
-                    Next: NIP-02 →
-                  </Button>
-                </div>
-              </div>
-              
-              {/* Stats overlay */}
-              <div className="absolute -bottom-6 left-4 right-4">
-                <div className="bg-white rounded-xl shadow-lg p-4 grid grid-cols-3 gap-6">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-orange-600">100+</div>
-                    <div className="text-xs text-gray-600">NIPs Documented</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-red-600">500+</div>
-                    <div className="text-xs text-gray-600">Code Examples</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-orange-500">MCP</div>
-                    <div className="text-xs text-gray-600">AI Integration</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Key Features */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Beyond the Official NIPs Repository
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              While the official NIPs repository defines the specifications, Nostrbook expands upon them with structured navigation, 
-              detailed examples, and consistent formatting optimized for both human understanding and AI consumption.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="border-2 hover:border-orange-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-orange-600 rounded-xl flex items-center justify-center mb-4">
-                  <Bot className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>Model Context Protocol (MCP)</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Direct integration with AI tools through MCP, allowing agents to access up-to-date Nostr documentation without relying on training data.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-3"></div>
-                    Works with Goose AI
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-3"></div>
-                    VSCode Copilot support
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-3"></div>
-                    Function-based access
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-orange-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center mb-4">
-                  <Database className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>Custom NIPs from NostrHub</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Access to custom NIPs and protocol extensions from NostrHub, ensuring you have the latest developments beyond the core protocol.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-red-600 rounded-full mr-3"></div>
-                    Community extensions
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-red-600 rounded-full mr-3"></div>
-                    Experimental NIPs
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-red-600 rounded-full mr-3"></div>
-                    Real-time updates
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-orange-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-amber-600 rounded-xl flex items-center justify-center mb-4">
-                  <BookOpen className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>Searchable Knowledge Base</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Full-text search across all documentation with structured navigation and cross-references between related concepts.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-amber-600 rounded-full mr-3"></div>
-                    Full-text search
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-amber-600 rounded-full mr-3"></div>
-                    Cross-references
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-amber-600 rounded-full mr-3"></div>
-                    Structured navigation
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-orange-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-4">
-                  <FileText className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>Enhanced Documentation</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Clearer explanations, detailed examples, and consistent formatting that makes the protocol easier to understand.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-3"></div>
-                    Real-world examples
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-3"></div>
-                    Implementation guides
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-3"></div>
-                    Consistent formatting
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-orange-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center mb-4">
-                  <Code2 className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>Programmatic Access</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Markdown endpoints and llms.txt conformance for easy integration with AI tools and programmatic access.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-3"></div>
-                    Markdown endpoints
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-3"></div>
-                    llms.txt specification
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-3"></div>
-                    API access
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 hover:border-orange-200 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mb-4">
-                  <Globe className="h-6 w-6 text-white" />
-                </div>
-                <CardTitle>Always Up-to-Date</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Regularly maintained to reflect the latest developments in the Nostr ecosystem and protocol changes.
-                </p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-3"></div>
-                    Automated updates
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-3"></div>
-                    Latest protocol changes
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-3"></div>
-                    Community maintained
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Documentation Categories */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-orange-50 to-red-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
-              Explore the Documentation
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Organized by category for easy navigation and learning.
-            </p>
-          </div>
-
-          <Tabs defaultValue="core" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="core">Core Protocol</TabsTrigger>
-              <TabsTrigger value="events">Event Types</TabsTrigger>
-              <TabsTrigger value="applications">Applications</TabsTrigger>
-              <TabsTrigger value="infrastructure">Infrastructure</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="core" className="mt-8">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">01</span>
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Basic Protocol Flow</h3>
-                        <p className="text-sm text-gray-600">Foundation of Nostr</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Core event structure, relay communication, and basic client behavior.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">02</span>
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Contact List</h3>
-                        <p className="text-sm text-gray-600">Following & Metadata</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      How users follow others and manage their social graph on Nostr.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-amber-600 rounded-lg flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">04</span>
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Encrypted Messages</h3>
-                        <p className="text-sm text-gray-600">Private Communication</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      End-to-end encrypted direct messages between Nostr users.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="events" className="mt-8">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                        <FileText className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Long-form Content</h3>
-                        <p className="text-sm text-gray-600">Articles & Blogs</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Publishing long-form content like articles and blog posts on Nostr.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
-                        <Zap className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Lightning Zaps</h3>
-                        <p className="text-sm text-gray-600">Bitcoin Payments</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Bitcoin Lightning payment integration for tipping and monetization.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full" asChild>
-                      <a href="/blog/zapping-101">Read Documentation</a>
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-                        <Users className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Communities</h3>
-                        <p className="text-sm text-gray-600">Groups & Moderation</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Creating and managing communities with moderation capabilities.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="applications" className="mt-8">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-                        <Globe className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Web Clients</h3>
-                        <p className="text-sm text-gray-600">Browser Applications</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Building web-based Nostr clients and applications.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-pink-600 rounded-lg flex items-center justify-center">
-                        <Shield className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Signers & Keys</h3>
-                        <p className="text-sm text-gray-600">Key Management</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Secure key management and signing solutions for Nostr.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center">
-                        <Database className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Bots & Automation</h3>
-                        <p className="text-sm text-gray-600">Automated Systems</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Building bots and automated systems that interact with Nostr.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="infrastructure" className="mt-8">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center">
-                        <Database className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Relay Implementation</h3>
-                        <p className="text-sm text-gray-600">Server Software</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Building and deploying Nostr relay servers and infrastructure.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-yellow-600 rounded-lg flex items-center justify-center">
-                        <Zap className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Scaling & Performance</h3>
-                        <p className="text-sm text-gray-600">Optimization</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Performance optimization and scaling strategies for Nostr infrastructure.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
-                        <Shield className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Security & Privacy</h3>
-                        <p className="text-sm text-gray-600">Protection Measures</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-3">
-                      Security best practices and privacy considerations for Nostr.
-                    </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      Read Documentation
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </div>
-      </section>
-
-      {/* MCP Integration Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="flex items-center space-x-3 mb-4">
-                <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
-                  <Bot className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <h2 className="text-4xl font-display font-bold text-gray-900">
-                    Nostrbook MCP Integration
-                  </h2>
-                  <p className="text-gray-600">Model Context Protocol for AI Tools</p>
-                </div>
-              </div>
-              
-              <p className="text-xl text-gray-600">
-                The Nostr Model Context Protocol (MCP) integration allows AI tools and agents to directly access 
-                structured Nostr documentation programmatically, eliminating the need to scrape documentation 
-                or rely solely on training data.
-              </p>
-              
-              <div className="space-y-4">
-                <h3 className="text-xl font-semibold text-gray-900">Available MCP Functions</h3>
-                <div className="grid gap-3">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-orange-600 rounded-md flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">01</span>
-                    </div>
-                    <div>
-                      <code className="text-sm bg-gray-100 px-2 py-1 rounded">read_nip(nip)</code>
-                      <span className="text-gray-600 ml-2">- Fetch NIPs from official repository</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-red-600 rounded-md flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">02</span>
-                    </div>
-                    <div>
-                      <code className="text-sm bg-gray-100 px-2 py-1 rounded">read_kind(kind)</code>
-                      <span className="text-gray-600 ml-2">- Get event kind documentation</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-amber-600 rounded-md flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">03</span>
-                    </div>
-                    <div>
-                      <code className="text-sm bg-gray-100 px-2 py-1 rounded">read_tag(tag)</code>
-                      <span className="text-gray-600 ml-2">- Access tag specifications</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-blue-600 rounded-md flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">04</span>
-                    </div>
-                    <div>
-                      <code className="text-sm bg-gray-100 px-2 py-1 rounded">read_protocol(doc)</code>
-                      <span className="text-gray-600 ml-2">- Get protocol documentation</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-green-600 rounded-md flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">05</span>
-                    </div>
-                    <div>
-                      <code className="text-sm bg-gray-100 px-2 py-1 rounded">read_nips_index()</code>
-                      <span className="text-gray-600 ml-2">- List all NIPs, kinds, and tags</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <h3 className="text-xl font-semibold text-gray-900">Key Benefits</h3>
-                <div className="grid gap-3">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
-                    <span className="text-gray-700">Up-to-date information (not limited by training data cutoffs)</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
-                    <span className="text-gray-700">Structured data in well-formatted markdown</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
-                    <span className="text-gray-700">Direct access to official documentation</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
-                    <span className="text-gray-700">Includes custom NIPs from NostrHub</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="space-y-6">
-              <div className="bg-white rounded-xl shadow-lg border overflow-hidden">
-                <div className="bg-gray-900 px-6 py-4">
-                  <h3 className="text-white font-semibold flex items-center">
-                    <Terminal className="mr-2 h-5 w-5" />
-                    Installation Guide
-                  </h3>
-                </div>
-                
-                <div className="p-6 space-y-6">
-                  <div>
-                    <h4 className="font-semibold mb-3 flex items-center">
-                      <Bot className="mr-2 h-4 w-4 text-blue-600" />
-                      For Goose AI
-                    </h4>
-                    <ol className="text-sm space-y-2 text-gray-600 list-decimal list-inside">
-                      <li>Run <code className="bg-gray-100 px-1 rounded">goose configure</code></li>
-                      <li>Choose "Add Extension"</li>
-                      <li>Choose "Command-line Extension"</li>
-                      <li>Enter "nostr" as the name</li>
-                      <li>Enter command: <code className="bg-gray-100 px-1 rounded">npx -y xjsr @nostrbook/mcp</code></li>
-                      <li>Enter "10" seconds timeout</li>
-                    </ol>
-                  </div>
-                  
-                  <div className="border-t pt-4">
-                    <h4 className="font-semibold mb-3 flex items-center">
-                      <Code2 className="mr-2 h-4 w-4 text-green-600" />
-                      For VSCode Copilot
-                    </h4>
-                    <p className="text-sm text-gray-600 mb-2">Create <code className="bg-gray-100 px-1 rounded">.vscode/mcp.json</code>:</p>
-                    <div className="bg-gray-900 rounded-lg p-3 text-white font-mono text-xs overflow-x-auto">
-                      <div>{'{'}</div>
-                      <div className="ml-2">"servers": {'{'}</div>
-                      <div className="ml-4">"nostr": {'{'}</div>
-                      <div className="ml-6">"type": "stdio",</div>
-                      <div className="ml-6">"command": "npx",</div>
-                      <div className="ml-6">"args": ["-y", "xjsr", "@nostrbook/mcp"]</div>
-                      <div className="ml-4">{'}'}</div>
-                      <div className="ml-2">{'}'}</div>
-                      <div>{'}'}</div>
-                    </div>
-                  </div>
-                  
-                  <div className="border-t pt-4">
-                    <h4 className="font-semibold mb-3 flex items-center">
-                      <Database className="mr-2 h-4 w-4 text-purple-600" />
-                      Other MCP Clients
-                    </h4>
-                    <p className="text-sm text-gray-600">
-                      Use command: <code className="bg-gray-100 px-1 rounded">npx -y xjsr @nostrbook/mcp</code>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6">
-                <div className="flex items-center space-x-3 mb-3">
-                  <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <Zap className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900">Ready to Use</h3>
-                </div>
-                <p className="text-gray-700 text-sm">
-                  Once installed, your AI assistant can answer questions like "What is the structure of a Nostr Kind 1 event?" 
-                  using live documentation from Nostrbook and NostrHub.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-orange-600 to-red-600 text-white">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          <h2 className="text-4xl md:text-5xl font-display font-bold">
-            Access Structured Nostr Knowledge Today
-          </h2>
-          <p className="text-xl opacity-90 max-w-2xl mx-auto">
-            Whether you're a developer, researcher, or AI system, Nostrbook provides the comprehensive 
-            Nostr documentation you need with cutting-edge AI integration.
+      <Band tone="ink">
+        <Heading title="Your AI asks, Nostrbook answers">
+          <p>
+            An AI model only knows what it was trained on, which goes out of date. Nostrbook connects to AI
+            tools through the Model Context Protocol (MCP), so an agent can call one of these five functions
+            and read the current documentation.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button size="lg" variant="secondary" className="px-8 py-3 text-lg bg-white text-orange-600 hover:bg-gray-100" asChild>
-              <a href="https://nostrbook.dev" target="_blank" rel="noopener noreferrer">
-                <BookOpen className="mr-2 h-5 w-5" />
-                Browse Documentation
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="px-8 py-3 text-lg border-white text-white hover:bg-white hover:text-orange-600" asChild>
-              <a href="https://nostrbook.dev/mcp" target="_blank" rel="noopener noreferrer">
-                <Bot className="mr-2 h-5 w-5" />
-                Setup MCP Integration
-              </a>
-            </Button>
-          </div>
+        </Heading>
+        <Lookup />
+      </Band>
 
-          <div className="flex items-center justify-center space-x-6 text-sm opacity-80">
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-              Free to Access
-            </div>
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-              AI-Optimized
-            </div>
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-              Custom NIPs Included
+      <Band>
+        <div className="grid items-start gap-14 lg:grid-cols-2">
+          <div>
+            <Heading title="More than the official specs">
+              <p>
+                The official repository defines how Nostr works. Nostrbook explains it, with more than 100
+                NIPs documented and more than 500 code examples.
+              </p>
+            </Heading>
+            <dl className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+              {extras.map((e) => (
+                <div key={e.title}>
+                  <dt className="font-display text-2xl font-bold leading-tight">{e.title}</dt>
+                  <dd className="mt-1.5 text-lg leading-relaxed">{e.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="overflow-hidden rounded-[2rem] border-[10px] border-soap-yellow bg-soap-yellow">
+            <p className="px-4 pb-3 pt-1 font-mono text-base font-bold">nostrbook.dev/nip-01</p>
+            <div className="rounded-[1.4rem] bg-white p-5 sm:p-8">
+              <h3 className="font-display text-3xl font-extrabold leading-tight">NIP-01: Basic protocol flow</h3>
+              <p className="mt-6 font-display text-xl font-bold">Event structure</p>
+              <pre className="mt-3 overflow-x-auto rounded-[1.25rem] bg-soap-ink p-5 font-mono text-base leading-relaxed text-white sm:text-lg sm:leading-relaxed">{eventCode}</pre>
             </div>
           </div>
         </div>
-      </section>
+        <Panel tone="mist" className="mt-14 text-lg leading-relaxed">
+          <h3 className="font-display text-2xl font-bold">Markdown and llms.txt support</h3>
+          <p className="mt-1 max-w-3xl">
+            Pages are available as Markdown, and the site follows the llms.txt convention, so scripts and AI
+            tools can read it without scraping.
+          </p>
+        </Panel>
+      </Band>
 
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-3xl mx-auto">
-          <SupportCard />
+      <Band tone="cyan">
+        <Heading title="Topics covered" />
+        <div className="mt-10 border-t-[6px] border-soap-ink">
+          {topics.map((t) => (
+            <section key={t.name} className="grid gap-x-10 gap-y-6 border-b-[6px] border-soap-ink py-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+              <h3 className="font-display text-3xl font-extrabold leading-tight">{t.name}</h3>
+              <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+                {t.items.map((i) => (
+                  <li key={i.name}>
+                    <h4 className="font-display text-xl font-bold leading-tight">
+                      {i.to ? <TextLink to={i.to}>{i.name}</TextLink> : i.name}
+                    </h4>
+                    <p className="mt-1.5 text-lg leading-snug">{"nip" in i && <b>{i.nip}. </b>}{i.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
-      </section>
+        <Pills><Pill to="https://nostrbook.dev">Browse the docs <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill></Pills>
+      </Band>
 
-      <Footer />
-    </div>
+      <Band tone="mist" id="setup">
+        <Heading title="Connect Nostrbook to your AI">
+          <p>
+            Once it's installed, you can ask your assistant something like "What is the structure of a Nostr
+            Kind 1 event?" and it answers from the live documentation.
+          </p>
+        </Heading>
+        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="min-w-0">
+            <h3 className="font-display text-3xl font-extrabold">Goose</h3>
+            <ol className="mt-6 text-lg leading-relaxed">
+              {[
+                <>Run {code("goose configure")}</>,
+                <>Choose "Add Extension"</>,
+                <>Choose "Command-line Extension"</>,
+                <>Enter "nostr" as the name</>,
+                <>Enter the command {code("npx -y xjsr @nostrbook/mcp")}</>,
+                <>Enter "10" seconds for the timeout</>,
+              ].map((s, i, all) => (
+                <li key={i} className="relative flex gap-5 pb-5 last:pb-0">
+                  {i < all.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[18px] top-4 w-[8px] bg-soap-blue" />}
+                  <span aria-hidden="true" className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[5px] border-soap-blue bg-white font-display font-extrabold">{i + 1}</span>
+                  <span className="min-w-0 pt-2">{s}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-display text-3xl font-extrabold">Copilot in VS Code</h3>
+            <p className="mt-6 text-lg">Create {code(".vscode/mcp.json")}:</p>
+            <pre className="mt-4 overflow-x-auto rounded-[1.5rem] bg-soap-ink p-5 font-mono text-sm leading-relaxed text-white sm:p-7 sm:text-base sm:leading-relaxed">{vscodeCode}</pre>
+            <h3 className="mt-10 font-display text-3xl font-extrabold">Other MCP clients</h3>
+            <p className="mt-3 text-lg leading-relaxed">Use the command {code("npx -y xjsr @nostrbook/mcp")}</p>
+            <Pill to="https://nostrbook.dev/mcp" look="line" className="mt-6">Full setup guide <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+          </div>
+        </div>
+      </Band>
+
+      <ConnectsTo id="nostrbook" tone="violet" />
+
+      <Band tone="lime">
+        <Heading title="Explore the documentation" size="xl">
+          <p>Nostrbook is free to read, whether you're a developer, a researcher, or somebody's AI agent.</p>
+        </Heading>
+        <Pills>
+          <Pill to="https://nostrbook.dev">Browse the docs <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+          <Pill to="https://nostrbook.dev/mcp" look="line">Set up MCP</Pill>
+        </Pills>
+      </Band>
+
+      <Band className="py-10 sm:py-14">
+        <SupportCard />
+      </Band>
+    </Layout>
   );
 }

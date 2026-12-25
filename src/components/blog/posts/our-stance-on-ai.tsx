@@ -63,7 +63,7 @@ export default function OurStanceOnAI() {
       <ul>
         <li><strong>It improves human thriving.</strong> This means solving problems, removing barriers, taking away the boring and tedious parts of jobs, speeding up processes, and enhancing human creations. AI should serve people, not replace them.</li>
         <li><strong>It is not controlled by corporations with profits as their motive.</strong> When AI development is driven by community needs rather than quarterly earnings, it serves human interests instead of corporate ones.</li>
-        <li><strong>It is <a href="https://opensource.org/ai" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">open source</a>, with open parameters, and available to anyone.</strong> We understand that hosting AI may cost money—but the models themselves should be transparent, inspectable, and freely distributable.</li>
+        <li><strong>It is <a href="https://opensource.org/ai" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">open source</a>, with open parameters, and available to anyone.</strong> We understand that hosting AI may cost money—but the models themselves should be transparent, inspectable, and freely distributable.</li>
       </ul>
 
       <p>
@@ -73,7 +73,7 @@ export default function OurStanceOnAI() {
       <h2>AI and the Open Source Movement</h2>
 
       <p>
-        We're already seeing how AI coding agents can empower everyone to build and improve <a href="https://opensource.org" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">open source</a> software. This includes groups that have been historically marginalized and pushed out of technical positions.
+        We're already seeing how AI coding agents can empower everyone to build and improve <a href="https://opensource.org" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">open source</a> software. This includes groups that have been historically marginalized and pushed out of technical positions.
       </p>
 
       <p>
@@ -81,7 +81,7 @@ export default function OurStanceOnAI() {
       </p>
 
       <p>
-        AI is <Link to="/blog/build-without-coding" className="text-azure hover:text-azure-600 underline">democratizing creation</Link>. The barriers between imagination and implementation are dissolving. You no longer need years of programming education to bring your ideas to life. You just need the idea.
+        AI is <Link to="/blog/build-without-coding" className="text-soap-line hover:text-soap-line underline">democratizing creation</Link>. The barriers between imagination and implementation are dissolving. You no longer need years of programming education to bring your ideas to life. You just need the idea.
       </p>
 
       <p>
@@ -93,7 +93,7 @@ export default function OurStanceOnAI() {
       <h2>What Does Open AI Actually Mean?</h2>
 
       <p>
-        The <a href="https://opensource.org" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Open Source Initiative</a> (OSI) has done excellent work defining what makes AI truly open. According to their <a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Open Source AI Definition</a>, open source AI must provide the freedoms to use, study, modify, and share the system for any purpose.
+        The <a href="https://opensource.org" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Open Source Initiative</a> (OSI) has done excellent work defining what makes AI truly open. According to their <a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Open Source AI Definition</a>, open source AI must provide the freedoms to use, study, modify, and share the system for any purpose.
       </p>
 
       <div className="not-prose my-8 flex justify-center">
@@ -111,7 +111,7 @@ export default function OurStanceOnAI() {
       </p>
 
       <ul>
-        <li><strong>Open source code:</strong> The code that builds and runs the AI should be transparent and modifiable, as defined by the <a href="https://www.gnu.org/philosophy/free-sw.en.html" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Free Software Definition</a>.</li>
+        <li><strong>Open source code:</strong> The code that builds and runs the AI should be transparent and modifiable, as defined by the <a href="https://www.gnu.org/philosophy/free-sw.en.html" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Free Software Definition</a>.</li>
         <li><strong>Open data:</strong> Sufficiently detailed information about the training data must be available to understand and recreate the system.</li>
         <li><strong>Open parameters:</strong> The model parameters (weights and other configuration) should be freely available, allowing anyone to run and modify the model.</li>
         <li><strong>Open access:</strong> While hosting costs money, the tools should be available to anyone without gatekeeping or arbitrary restrictions.</li>
@@ -134,8 +134,8 @@ export default function OurStanceOnAI() {
       </p>
 
       <ul>
-        <li><strong>Building open source tools.</strong> All <a href="https://gitlab.com/groups/soapbox-pub" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">our projects</a> are <Link to="/blog/free-software-free-societies" className="text-azure hover:text-azure-600 underline">free software</Link> that respects the Four Essential Freedoms.</li>
-        <li><strong>Supporting open AI models.</strong> We integrate with and promote truly open AI models and providers that meet the <a href="https://opensource.org/ai" target="_blank" rel="noopener noreferrer" className="text-azure hover:text-azure-600 underline">Open Source AI</a> criteria.</li>
+        <li><strong>Building open source tools.</strong> All <a href="https://gitlab.com/groups/soapbox-pub" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">our projects</a> are <Link to="/blog/free-software-free-societies" className="text-soap-line hover:text-soap-line underline">free software</Link> that respects the Four Essential Freedoms.</li>
+        <li><strong>Supporting open AI models.</strong> We integrate with and promote truly open AI models and providers that meet the <a href="https://opensource.org/ai" target="_blank" rel="noopener noreferrer" className="text-soap-line hover:text-soap-line underline">Open Source AI</a> criteria.</li>
         <li><strong>Decentralizing infrastructure.</strong> We build on Nostr and other decentralized protocols to prevent single points of control.</li>
         <li><strong>Prioritizing user freedom over profit.</strong> When faced with a choice between maximizing revenue or maximizing user freedom, we choose freedom.</li>
       </ul>
@@ -163,7 +163,7 @@ export default function OurStanceOnAI() {
       <h2>Related Reading</h2>
 
       <ul>
-        <li><Link to="/ethics" className="text-azure hover:text-azure-600 underline">Our Software Ethics Pledge</Link></li>
+        <li><Link to="/ethics" className="text-soap-line hover:text-soap-line underline">Our Software Ethics Pledge</Link></li>
         <li><Link to="/blog/free-software-free-societies">Free Software: Free Societies</Link></li>
         <li><Link to="/blog/build-without-coding">Build Anything Without Coding: AI's Revolution is For Everyone</Link></li>
         <li><Link to="/blog/announcing-shakespeare-act-2">Shakespeare Act 2: Build Freely</Link></li>

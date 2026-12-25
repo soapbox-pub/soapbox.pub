@@ -36,7 +36,7 @@ export const meta: BlogPostMeta = {
 };
 
 const codeBlock =
-  'bg-gray-100 text-gray-800 p-4 rounded-lg text-sm overflow-x-auto';
+  'bg-soap-mist text-soap-ink p-4 rounded-2xl text-sm overflow-x-auto';
 
 /**
  * A command block, optionally captioned. Card shells and heading colours are the
@@ -45,21 +45,21 @@ const codeBlock =
 const CODE_TONES = {
   neutral: {
     card: 'border-2 border-gray-200',
-    head: 'text-gray-900',
+    head: 'text-soap-ink',
   },
   blue: {
     card:
-      'border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-cyan-50',
-    head: 'text-blue-800',
+      'bg-soap-mist',
+    head: 'text-soap-line',
   },
   green: {
     card:
-      'border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50',
+      'bg-soap-lime/25',
     head: 'text-green-800',
   },
   purple: {
     card:
-      'border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50',
+      'bg-soap-pink/15',
     head: 'text-purple-800',
   },
   orange: {
@@ -96,8 +96,8 @@ function CodeCard({
 /** Blue aside, the note block from debugging-in-shakespeare. */
 function Note({ children }: { children: React.ReactNode }) {
   return (
-    <div className="not-prose my-6 rounded-lg border border-blue-200 bg-blue-50 p-4">
-      <p className="m-0 text-sm text-blue-900">{children}</p>
+    <div className="not-prose my-6 rounded-2xl border border-border bg-soap-mist p-4">
+      <p className="m-0 text-sm text-soap-line">{children}</p>
     </div>
   );
 }
@@ -112,7 +112,7 @@ function Success({
 }) {
   return (
     <div className="not-prose my-6">
-      <Card className="border-green-200 bg-green-50">
+      <Card className="border-border bg-soap-lime/25">
         <CardContent className="p-6">
           <h4 className="m-0 mb-2 font-semibold text-green-800">
             {title}
@@ -136,7 +136,7 @@ function Warning({
 }) {
   return (
     <div className="not-prose my-8">
-      <Card className="border-2 border-orange-200 bg-orange-50">
+      <Card className="border-2 border-border bg-soap-yellow/25">
         <CardContent className="flex items-start gap-3 p-6">
           <AlertTriangle className="mt-1 h-6 w-6 flex-shrink-0 text-orange-600" />
           <div className="space-y-2">
@@ -155,7 +155,7 @@ function Warning({
 function PullQuote({ children }: { children: React.ReactNode }) {
   return (
     <div className="not-prose my-8">
-      <Card className="border-l-4 border-[#d9e00b] bg-[#d9e00b]/10">
+      <Card className="border-[#d9e00b] bg-[#d9e00b]/10 bg-soap-mist rounded-2xl">
         <CardContent className="p-6">
           <blockquote className="m-0 text-xl font-semibold italic text-foreground">
             {children}
@@ -172,53 +172,53 @@ export default function LeavingGitHub() {
 
       <div className="not-prose mb-8">
         <div className="mb-4 flex flex-wrap gap-2">
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className="bg-soap-mist text-purple-800">
             🐙 GitHub
           </Badge>
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className="bg-soap-mist text-soap-line">
             ⚡ Nostr
           </Badge>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-soap-lime/25 text-green-800">
             🔀 Git
           </Badge>
-          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+          <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800">
             🚢 Armada
           </Badge>
-          <Badge variant="secondary" className="bg-red-100 text-red-800">
+          <Badge variant="secondary" className="bg-soap-yellow/25 text-red-800">
             🔧 Self-hosting
           </Badge>
         </div>
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-gray-200 bg-gray-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h3 className="mb-4 text-lg font-bold text-gray-900">
+            <h3 className="mb-4 text-lg font-bold text-soap-ink">
               🧭 What is in this post
             </h3>
             <div className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm md:grid-cols-2">
               <div className="flex flex-col space-y-2">
                 <a
                   href="#section-1"
-                  className="block cursor-pointer py-1 text-blue-600 hover:text-blue-800 hover:underline"
+                  className="block cursor-pointer py-1 text-soap-line hover:text-soap-line hover:underline"
                 >
                   1. The case against GitHub
                 </a>
                 <a
                   href="#section-2"
-                  className="block cursor-pointer py-1 text-blue-600 hover:text-blue-800 hover:underline"
+                  className="block cursor-pointer py-1 text-soap-line hover:text-soap-line hover:underline"
                 >
                   2. What replaces it
                 </a>
                 <a
                   href="#section-3"
-                  className="block cursor-pointer py-1 text-blue-600 hover:text-blue-800 hover:underline"
+                  className="block cursor-pointer py-1 text-soap-line hover:text-soap-line hover:underline"
                 >
                   3. How it actually works
                 </a>
                 <a
                   href="#section-4"
-                  className="block cursor-pointer py-1 text-blue-600 hover:text-blue-800 hover:underline"
+                  className="block cursor-pointer py-1 text-soap-line hover:text-soap-line hover:underline"
                 >
                   4. What Buzz adds
                 </a>
@@ -226,19 +226,19 @@ export default function LeavingGitHub() {
               <div className="flex flex-col space-y-2">
                 <a
                   href="#section-5"
-                  className="block cursor-pointer py-1 text-blue-600 hover:text-blue-800 hover:underline"
+                  className="block cursor-pointer py-1 text-soap-line hover:text-soap-line hover:underline"
                 >
                   5. Reading a repository inside Armada
                 </a>
                 <a
                   href="#section-6"
-                  className="block cursor-pointer py-1 text-blue-600 hover:text-blue-800 hover:underline"
+                  className="block cursor-pointer py-1 text-soap-line hover:text-soap-line hover:underline"
                 >
                   6. Moving your project
                 </a>
                 <a
                   href="#section-7"
-                  className="block cursor-pointer py-1 text-blue-600 hover:text-blue-800 hover:underline"
+                  className="block cursor-pointer py-1 text-soap-line hover:text-soap-line hover:underline"
                 >
                   7. Now is the time to do this
                 </a>
@@ -363,7 +363,7 @@ export default function LeavingGitHub() {
         <img
           src="/assets/blog/leaving-github/github-uptime-april.jpg"
           alt="The Missing GitHub Status Page, showing 85.51% uptime and 95 incidents over the last 90 days"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -514,7 +514,7 @@ export default function LeavingGitHub() {
         <img
           src="/assets/blog/leaving-github/grasp-protocol.png"
           alt="A hand-drawn diagram of the GRASP protocol in six numbered steps: alice pushes her repository and a signed state event to her own GRASP servers; bob clones from any of them and verifies alice's signature; bob opens an issue as a signed message published to her servers and copied to his own; carol sends a patch as a signed diff; carol pushes a larger feature branch to her own GRASP server and sends alice a pointer to it; alice pulls from carol's server, merges locally, and pushes the updated state back to her own"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -574,7 +574,7 @@ export default function LeavingGitHub() {
         <img
           src="/assets/blog/leaving-github/gitworkshop-armada-repo.png"
           alt="The Team Soapbox armada repository on gitworkshop.dev: Code, Issues 41, PRs 18, Actions and About tabs, a file tree, a Clone button, the maintainer list, and a sidebar panel listing five GRASP servers and two other relays"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -781,45 +781,45 @@ ngit sync -t   # state event  <- servers       (servers win)`}</code>
       <div className="not-prose my-8 overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-blue-100 text-blue-900">
-              <th className="border border-gray-300 px-4 py-3 text-left">
+            <tr className="bg-soap-mist text-soap-line">
+              <th className="border border-border px-4 py-3 text-left">
                 Query
               </th>
-              <th className="border border-gray-300 px-4 py-3 text-left">
+              <th className="border border-border px-4 py-3 text-left">
                 Result
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 <code>ngit pr list</code> (open and draft)
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 14
               </td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 <code>ngit pr list --status open,draft,closed,applied</code>
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 35
               </td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 <code>ngit issue list</code> (open)
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 40
               </td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 <code>ngit issue list --status open,closed,resolved</code>
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 93
               </td>
             </tr>
@@ -875,7 +875,7 @@ ngit sync -t   # state event  <- servers       (servers win)`}</code>
         <img
           src="/assets/blog/leaving-github/armada-ci-status-cards.png"
           alt="Two green CI status cards in the Armada channel: deploy-web succeeded on e8cb0ff and desktop succeeded on e8cb0ff, both from a push, each with an expandable job row linking out to the run"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -974,53 +974,53 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
       <div className="not-prose my-8 overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-blue-100 text-blue-900">
-              <th className="border border-gray-300 px-4 py-3 text-left">
+            <tr className="bg-soap-mist text-soap-line">
+              <th className="border border-border px-4 py-3 text-left">
                 Artifact
               </th>
-              <th className="border border-gray-300 px-4 py-3 text-left">
+              <th className="border border-border px-4 py-3 text-left">
                 Destination
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 Signed Android APK and AAB
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 ngit-ci run artifacts, visible on gitworkshop.dev
               </td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 Signed APK
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 Zapstore, via <code>zsp --json publish</code>
               </td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 AAB
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 Google Play production track, via <code>fastlane supply</code>
               </td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 Linux AppImage and deb, Windows NSIS and portable
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 ngit-ci run artifacts
               </td>
             </tr>
             <tr>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 Web client
               </td>
-              <td className="border border-gray-300 px-4 py-3">
+              <td className="border border-border px-4 py-3">
                 rsync over SSH to armada.buzz
               </td>
             </tr>
@@ -1099,7 +1099,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/buzz-create-project.png"
           alt="Buzz's Create a new project dialog with four fields: Name, an optional Description, an optional Clone URL showing a relay-hosted git URL as its placeholder, and an optional Web URL"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1113,7 +1113,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/buzz-projects-repositories.png"
           alt="Buzz's Projects view on the Repositories tab, showing cards for Armada, Soapbox Website, Agora and Onyx, each with a description and per-repository commit, pull request and issue counts"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1138,7 +1138,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/armada-repo-activity-channel.png"
           alt="The Armada app showing the #armada channel: a channel list on the left, and a timeline mixing an opened issue, a comment with an image, four status changes, two green deploy-web runs and an opened pull request, with the admin and member roster on the right"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1166,7 +1166,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/armada-create-channel.png"
           alt="Armada's Create a channel dialog offering two options: Text channel, a plain conversation space for your community, and Repository channel, which ties a git repository to the channel with live activity in chat and a Projects view for issues and PRs"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1181,7 +1181,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/armada-choose-repository.png"
           alt="Armada's Choose a repository picker: a search field reading Search repositories, or paste an naddr / nostr:// address, above a Recently Announced list showing gamestr, Nostr Events Chain, alice, and two Akamaister repositories"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1198,7 +1198,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/armada-connected-repositories.png"
           alt="Armada's Connected Repositories panel listing three entries: Team Soapbox / Agora attached to #agora, Team Soapbox / armada attached to #armada, and Team Soapbox / Soapbox Pub attached to #marketing, each with a delete button"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1234,7 +1234,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/armada-issue-comment-card.png"
           alt="An issue comment card in the Armada channel for the issue Improvements to GIF implementation, showing chad's comment about KLIPY as an optional provider, with Earlier comments and Later comments markers and a View conversation in context link"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1282,7 +1282,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/armada-projects-view.png"
           alt="Armada's Projects view for Team Soapbox on the Overview tab: counts reading Repositories 3, Pull requests 18, Issues 65 and People 18, a recent activity feed mixing armada and Agora issues and pull requests with Open, Resolved and Merged states, a people roster and a contribution heatmap"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1331,7 +1331,7 @@ VERSION_CODE="$(( MAJOR * 1000000 + MINOR * 1000 + PATCH ))"   # v0.44.1 -> 4400
         <img
           src="/assets/blog/leaving-github/nostrhub-armada-repo.png"
           alt="The armada repository on nostrhub.io, showing the Code tab with a file tree, the Issues, Merge requests and Discussion tabs, the repository relays and the repository fingerprint"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1565,7 +1565,7 @@ ngit sync -t   # state event <- servers    (servers win)`}</code>
         <img
           src="/assets/blog/leaving-github/gitworkshop-profile.png"
           alt="A gitworkshop.dev profile page for Derek Ross, showing the bio and links, an npub instead of a username, Overview, Activity, Repositories 38, Followed, Starred and Followed Authors tabs, six repository cards, and a recent activity feed"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">
@@ -1615,7 +1615,7 @@ ngit sync -t   # state event <- servers    (servers win)`}</code>
         <img
           src="/assets/blog/leaving-github/gitworkshop-dashboard.png"
           alt="A logged-in gitworkshop.dev home page reading Good afternoon, Derek, with nine notifications about new issues on armada, a Continue where you left off feed grouped by this week, last week and last month, and a My repositories sidebar listing 38 repositories"
-          className="w-full rounded-lg border shadow-md"
+          className="w-full rounded-2xl border"
           loading="lazy"
         />
         <figcaption className="mt-2 text-center text-sm text-muted-foreground">

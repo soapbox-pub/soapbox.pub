@@ -63,16 +63,17 @@ export function PostReactions({
   }, 0);
 
   return (
-    <div className={cn("flex items-center justify-between pt-3 border-t border-gray-100", className)}>
-      <div className="flex items-center space-x-6">
+    <div className={cn("flex items-center justify-between pt-3 border-t-2 border-soap-mist", className)}>
+      <div className="flex flex-1 items-center justify-between sm:justify-start sm:gap-3">
         {/* Like Button */}
         <Button
           variant="ghost"
           size="sm"
           onClick={onLike}
+          aria-label="Like"
           className={cn(
-            "flex items-center space-x-2 text-gray-500 hover:text-red-500 transition-colors",
-            isLiked && "text-red-500"
+            "h-11 gap-1.5 px-2.5 text-soap-ink/80 hover:text-red-700 transition-colors",
+            isLiked && "text-red-700"
           )}
         >
           <Heart className={cn("h-4 w-4", isLiked && "fill-current")} />
@@ -84,7 +85,8 @@ export function PostReactions({
           variant="ghost"
           size="sm"
           onClick={onComment}
-          className="flex items-center space-x-2 text-gray-500 hover:text-blue-500 transition-colors"
+          aria-label="Comment"
+          className="h-11 gap-1.5 px-2.5 text-soap-ink/80 hover:text-soap-line transition-colors"
         >
           <MessageCircle className="h-4 w-4" />
           <span className="text-sm">{commentCount}</span>
@@ -95,7 +97,8 @@ export function PostReactions({
           variant="ghost"
           size="sm"
           onClick={onRepost}
-          className="flex items-center space-x-2 text-gray-500 hover:text-green-500 transition-colors"
+          aria-label="Repost"
+          className="h-11 gap-1.5 px-2.5 text-soap-ink/80 hover:text-green-700 transition-colors"
         >
           <Repeat2 className="h-4 w-4" />
           <span className="text-sm">{repostCount}</span>
@@ -106,7 +109,8 @@ export function PostReactions({
           variant="ghost"
           size="sm"
           onClick={onZap}
-          className="flex items-center space-x-2 text-gray-500 hover:text-orange-500 transition-colors"
+          aria-label="Zap"
+          className="h-11 gap-1.5 px-2.5 text-soap-ink/80 hover:text-orange-700 transition-colors"
         >
           <Zap className="h-4 w-4" />
           <span className="text-sm">

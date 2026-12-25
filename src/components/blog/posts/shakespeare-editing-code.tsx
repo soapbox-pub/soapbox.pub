@@ -39,7 +39,7 @@ export const meta: BlogPostMeta = {
 
 export default function ShakespeareEditingCode() {
   return (
-    <article className="prose prose-lg max-w-none [&_img]:shadow-none [&_img]:border-0">
+    <article className="prose prose-lg max-w-none [&_img]:border-0">
 
       {/* Video Tutorial */}
       <div className="not-prose mb-12">
@@ -49,11 +49,11 @@ export default function ShakespeareEditingCode() {
         />
       </div>
 
-      <p className="text-lg text-gray-700 mb-8">
+      <p className="text-lg text-soap-ink mb-8">
         Shakespeare gives you the freedom to edit your code directly in the web browser and even run a terminal entirely online. Whether you need to make quick adjustments or dive deep into your project files, Shakespeare's built-in tools provide a seamless development experience without leaving your browser.
       </p>
 
-      <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+      <h2 className="text-3xl font-bold mb-6">
         🔧 Editing Code in the Browser
       </h2>
 
@@ -61,12 +61,12 @@ export default function ShakespeareEditingCode() {
         From the preview pane, you can easily access Shakespeare's built-in code editor to make changes to your project files.
       </p>
 
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
-        <h3 className="text-xl font-semibold mb-4 text-blue-800">
+      <div className="bg-soap-mist border border-border rounded-2xl p-6 mb-8">
+        <h3 className="text-xl font-semibold mb-4 text-soap-line">
           📝 How to Access the Code Editor
         </h3>
-        <ol className="list-decimal list-inside space-y-2 text-gray-700">
-          <li>From the preview pane, click the code <code className="bg-gray-200 px-2 py-1 rounded">&lt;&gt;</code> icon in the top right corner</li>
+        <ol className="list-decimal list-inside space-y-2 text-soap-ink">
+          <li>From the preview pane, click the code <code className="bg-soap-mist px-2 py-1 rounded-lg">&lt;&gt;</code> icon in the top right corner</li>
           <li>This opens Shakespeare's simple text editor with mobile support</li>
           <li>Make your changes to the code</li>
           <li>Click <strong>Save</strong> when you're done editing</li>
@@ -79,12 +79,12 @@ export default function ShakespeareEditingCode() {
           src="/assets/images/shakespeare-screenshots/edit-the-code.png"
           alt="Shakespeare code editor interface showing the code icon and editor view"
         />
-        <p className="text-sm text-gray-600 mt-2 text-center">
+        <p className="text-sm text-soap-ink/80 mt-2 text-center">
           The Shakespeare code editor provides a clean, simple interface for editing your project files
         </p>
       </div>
 
-      <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+      <h2 className="text-3xl font-bold mb-6">
         💻 Terminal Access
       </h2>
 
@@ -92,14 +92,14 @@ export default function ShakespeareEditingCode() {
         For more advanced development tasks, Shakespeare also provides terminal access directly in your browser.
       </p>
 
-      <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-8">
+      <div className="bg-soap-lime/25 border border-border rounded-2xl p-6 mb-8">
         <h3 className="text-xl font-semibold mb-4 text-green-800">
           🖥️ How to Access the Terminal
         </h3>
-        <ol className="list-decimal list-inside space-y-2 text-gray-700">
-          <li>From the code editor view, click the terminal icon <code className="bg-gray-200 px-2 py-1 rounded">&gt;_</code> in the top right of the pane</li>
+        <ol className="list-decimal list-inside space-y-2 text-soap-ink">
+          <li>From the code editor view, click the terminal icon <code className="bg-soap-mist px-2 py-1 rounded-lg">&gt;_</code> in the top right of the pane</li>
           <li>This opens a web-based terminal with support for basic terminal commands</li>
-          <li>Use standard commands like <code className="bg-gray-200 px-2 py-1 rounded">ls</code>, <code className="bg-gray-200 px-2 py-1 rounded">cd</code>, etc.</li>
+          <li>Use standard commands like <code className="bg-soap-mist px-2 py-1 rounded-lg">ls</code>, <code className="bg-soap-mist px-2 py-1 rounded-lg">cd</code>, etc.</li>
           <li>Perfect for running build commands, installing packages, or debugging</li>
         </ol>
       </div>
@@ -109,16 +109,16 @@ export default function ShakespeareEditingCode() {
           src="/assets/images/shakespeare-screenshots/shakespeare-terminal.png"
           alt="Shakespeare terminal interface showing command line access in the browser"
         />
-        <p className="text-sm text-gray-600 mt-2 text-center">
+        <p className="text-sm text-soap-ink/80 mt-2 text-center">
           The Shakespeare terminal provides full command-line access without leaving your browser
         </p>
       </div>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🎭</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to Build with Shakespeare?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -129,7 +129,7 @@ export default function ShakespeareEditingCode() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                  className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
                 >
                   <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                     🎭 Try Shakespeare
@@ -139,7 +139,7 @@ export default function ShakespeareEditingCode() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-purple-200 text-purple-700 hover:bg-purple-50 font-semibold px-8 py-3"
+                  className="border-border text-purple-700 hover:bg-soap-yellow font-semibold px-8 py-3"
                 >
                   <a href="/shakespeare-resources">
                     📚 More Resources

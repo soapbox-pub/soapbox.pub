@@ -42,22 +42,22 @@ export default function ShakespeareOriginStory() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-2 border-border bg-soap-mist">
           <CardContent className="p-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">The Evolution Path</h3>
+            <h3 className="text-2xl font-bold text-soap-ink mb-8 text-center">The Evolution Path</h3>
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
               <div className="text-center">
                 <a
                   href="https://block.xyz/inside/block-open-source-introduces-codename-goose"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block bg-transparent border-4 border-gray-900 rounded-2xl p-6 mb-4 shadow-lg flex flex-col items-center hover:shadow-xl hover:border-gray-700 transition-all"
+                  className="block bg-transparent border-4 border-gray-900 rounded-2xl p-6 mb-4 flex flex-col items-center hover:border-gray-700 transition-all"
                 >
                   <img src="/assets/logos/goose-logo.png" alt="Goose Logo" className="w-16 h-16 mb-3 object-contain" />
-                  <h4 className="text-xl font-bold mb-2 text-gray-900">Goose</h4>
-                  <p className="text-sm text-gray-700">Terminal & App</p>
+                  <h4 className="text-xl font-bold mb-2 text-soap-ink">Goose</h4>
+                  <p className="text-sm text-soap-ink">Terminal & App</p>
                 </a>
-                <p className="text-sm text-gray-600">AI agent framework<br />for developers</p>
+                <p className="text-sm text-soap-ink/80">AI agent framework<br />for developers</p>
               </div>
 
               <ArrowRight className="w-8 h-8 text-purple-600 rotate-90 md:rotate-0" />
@@ -67,13 +67,13 @@ export default function ShakespeareOriginStory() {
                   href="https://getstacks.dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block bg-transparent border-4 border-violet-600 rounded-2xl p-6 mb-4 shadow-lg flex flex-col items-center hover:shadow-xl hover:border-violet-500 transition-all"
+                  className="block bg-transparent border-4 border-violet-600 rounded-2xl p-6 mb-4 flex flex-col items-center hover:border-violet-500 transition-all"
                 >
                   <img src="/assets/logos/stacks-logo.png" alt="Stacks Logo" className="w-16 h-16 mb-3 object-contain" />
-                  <h4 className="text-xl font-bold mb-2 text-gray-900">Stacks</h4>
-                  <p className="text-sm text-gray-700">Nostr Templates</p>
+                  <h4 className="text-xl font-bold mb-2 text-soap-ink">Stacks</h4>
+                  <p className="text-sm text-soap-ink">Nostr Templates</p>
                 </a>
-                <p className="text-sm text-gray-600">Template system<br />for Nostr apps</p>
+                <p className="text-sm text-soap-ink/80">Template system<br />for Nostr apps</p>
               </div>
 
               <ArrowRight className="w-8 h-8 text-purple-600 rotate-90 md:rotate-0" />
@@ -83,13 +83,13 @@ export default function ShakespeareOriginStory() {
                   href="https://shakespeare.diy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block bg-transparent border-4 border-[hsl(207,90%,42%)] rounded-2xl p-6 mb-4 shadow-lg flex flex-col items-center hover:shadow-xl hover:border-[hsl(207,90%,50%)] transition-all"
+                  className="block bg-transparent border-4 border-[hsl(207,90%,42%)] rounded-2xl p-6 mb-4 flex flex-col items-center hover:border-[hsl(207,90%,50%)] transition-all"
                 >
                   <img src="/assets/logos/shakespeare-logo.png" alt="Shakespeare Logo" className="w-16 h-16 mb-3 object-contain" />
-                  <h4 className="text-xl font-bold mb-2 text-gray-900">Shakespeare</h4>
-                  <p className="text-sm text-gray-700">Browser-Based</p>
+                  <h4 className="text-xl font-bold mb-2 text-soap-ink">Shakespeare</h4>
+                  <p className="text-sm text-soap-ink">Browser-Based</p>
                 </a>
-                <p className="text-sm text-gray-600">Full development<br />environment</p>
+                <p className="text-sm text-soap-ink/80">Full development<br />environment</p>
               </div>
             </div>
           </CardContent>
@@ -120,13 +120,13 @@ export default function ShakespeareOriginStory() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-gray-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
-              <GitBranch className="w-6 h-6 text-gray-600 flex-shrink-0 mt-1" />
+              <GitBranch className="w-6 h-6 text-soap-ink/80 flex-shrink-0 mt-1" />
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Learn More About Goose</h4>
-                <p className="text-sm text-gray-600 mb-3">
+                <h4 className="font-semibold text-soap-ink mb-2">Learn More About Goose</h4>
+                <p className="text-sm text-soap-ink/80 mb-3">
                   Block's original AI agent framework that inspired the development of Stacks and Shakespeare.
                 </p>
                 <Button variant="outline" size="sm" asChild>
@@ -151,7 +151,7 @@ export default function ShakespeareOriginStory() {
         <img
           src="/assets/blog/shakespeare-origin-story/stacks-terminal.png"
           alt="Stacks terminal interface with Dork AI agent assisting in Nostr development"
-          className="rounded-lg shadow-lg w-full"
+          className="rounded-2xl w-full"
         />
       </div>
 
@@ -174,14 +174,14 @@ export default function ShakespeareOriginStory() {
 
       <div className="not-prose my-12">
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-gray-200">
+          <Card className="border-border">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <Badge className="bg-gray-900 text-white">Goose</Badge>
+                <Badge className="bg-soap-ink text-white">Goose</Badge>
                 General Purpose
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-sm text-gray-700 space-y-2">
+            <CardContent className="text-sm text-soap-ink space-y-2">
               <p>• Terminal & app-based AI agent</p>
               <p>• Any type of software project</p>
               <p>• Model Context Protocol (MCP)</p>
@@ -189,14 +189,14 @@ export default function ShakespeareOriginStory() {
             </CardContent>
           </Card>
 
-          <Card className="border-violet-200 bg-gradient-to-br from-violet-50 to-violet-100/50">
+          <Card className="border-border bg-soap-mist">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <Badge className="bg-violet-600 text-white">Stacks</Badge>
+                <Badge className="bg-[#6b41cf] text-white">Stacks</Badge>
                 Nostr Specialized
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-sm text-gray-700 space-y-2">
+            <CardContent className="text-sm text-soap-ink space-y-2">
               <p>• Terminal-based with Dork agent</p>
               <p>• Nostr application templates</p>
               <p>• Model Context Protocol (MCP)</p>
@@ -228,7 +228,7 @@ export default function ShakespeareOriginStory() {
         <img
           src="/assets/blog/announcing-shakespeare/shakespeare-example-project.png"
           alt="Shakespeare browser-based development environment showing chat interface and live preview"
-          className="rounded-lg shadow-lg border border-gray-200 w-full"
+          className="rounded-2xl border border-border w-full"
         />
       </div>
 
@@ -261,18 +261,18 @@ export default function ShakespeareOriginStory() {
       </p>
 
       <div className="not-prose my-12">
-        <div className="bg-gradient-to-r from-purple-100 to-blue-100 rounded-2xl p-8 border-2 border-purple-200">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6">From Terminal to Browser</h3>
+        <div className="rounded-2xl p-8 border-2 border-border bg-soap-mist">
+          <h3 className="text-2xl font-bold text-soap-ink mb-6">From Terminal to Browser</h3>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center">
               <div className="flex flex-col items-center mb-3">
                 <div className="flex items-center gap-3 mb-1">
                   <img src="/assets/logos/goose-logo.png" alt="Goose Logo" className="w-10 h-10 object-contain" />
-                  <h4 className="font-semibold text-gray-900">Goose</h4>
+                  <h4 className="font-semibold text-soap-ink">Goose</h4>
                 </div>
-                <p className="text-xs text-gray-500">(Terminal & App)</p>
+                <p className="text-xs text-soap-ink/80">(Terminal & App)</p>
               </div>
-              <ul className="text-sm text-gray-700 space-y-1 text-left inline-block">
+              <ul className="text-sm text-soap-ink space-y-1 text-left inline-block">
                 <li>✓ AI assistance</li>
                 <li>✓ Model choice</li>
                 <li>✓ File operations</li>
@@ -284,11 +284,11 @@ export default function ShakespeareOriginStory() {
               <div className="flex flex-col items-center mb-3">
                 <div className="flex items-center gap-3 mb-1">
                   <img src="/assets/logos/stacks-logo.png" alt="Stacks Logo" className="w-10 h-10 object-contain" />
-                  <h4 className="font-semibold text-gray-900">Stacks</h4>
+                  <h4 className="font-semibold text-soap-ink">Stacks</h4>
                 </div>
-                <p className="text-xs text-gray-500">(Terminal)</p>
+                <p className="text-xs text-soap-ink/80">(Terminal)</p>
               </div>
-              <ul className="text-sm text-gray-700 space-y-1 text-left inline-block">
+              <ul className="text-sm text-soap-ink space-y-1 text-left inline-block">
                 <li>✓ AI assistance (Dork)</li>
                 <li>✓ Model choice</li>
                 <li>✓ Nostr templates</li>
@@ -305,7 +305,7 @@ export default function ShakespeareOriginStory() {
                 </div>
                 <p className="text-xs text-purple-600">(Browser)</p>
               </div>
-              <ul className="text-sm text-gray-700 space-y-1 text-left inline-block">
+              <ul className="text-sm text-soap-ink space-y-1 text-left inline-block">
                 <li>✓ AI assistance</li>
                 <li>✓ Model choice</li>
                 <li>✓ Nostr templates</li>
@@ -395,27 +395,27 @@ export default function ShakespeareOriginStory() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-2 border-blue-200">
+        <Card className="border-2 border-border">
           <CardHeader>
             <CardTitle className="text-xl">Timeline of Development</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex gap-4">
-                <div className="text-sm font-semibold text-gray-600 min-w-[120px]">January 2025</div>
-                <div className="text-sm text-gray-700">Block releases Goose AI agent framework</div>
+                <div className="text-sm font-semibold text-soap-ink/80 min-w-[120px]">January 2025</div>
+                <div className="text-sm text-soap-ink">Block releases Goose AI agent framework</div>
               </div>
               <div className="flex gap-4">
-                <div className="text-sm font-semibold text-gray-600 min-w-[120px]">May 2025</div>
-                <div className="text-sm text-gray-700">Soapbox launches Stacks with Dork agent and MKStack template</div>
+                <div className="text-sm font-semibold text-soap-ink/80 min-w-[120px]">May 2025</div>
+                <div className="text-sm text-soap-ink">Soapbox launches Stacks with Dork agent and MKStack template</div>
               </div>
               <div className="flex gap-4">
-                <div className="text-sm font-semibold text-gray-600 min-w-[120px]">July 2025</div>
-                <div className="text-sm text-gray-700">Shakespeare beta launches as browser-based development environment</div>
+                <div className="text-sm font-semibold text-soap-ink/80 min-w-[120px]">July 2025</div>
+                <div className="text-sm text-soap-ink">Shakespeare beta launches as browser-based development environment</div>
               </div>
               <div className="flex gap-4">
-                <div className="text-sm font-semibold text-gray-600 min-w-[120px]">October 2025</div>
-                <div className="text-sm text-gray-700"><a href="/blog/announcing-shakespeare-act-2">Shakespeare Act 2</a> adds local file storage, Git integration, and expanded features</div>
+                <div className="text-sm font-semibold text-soap-ink/80 min-w-[120px]">October 2025</div>
+                <div className="text-sm text-soap-ink"><a href="/blog/announcing-shakespeare-act-2">Shakespeare Act 2</a> adds local file storage, Git integration, and expanded features</div>
               </div>
             </div>
           </CardContent>
@@ -430,7 +430,7 @@ export default function ShakespeareOriginStory() {
       </p>
 
       <div className="not-prose my-16">
-        <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl p-12 text-white text-center">
+        <div className="rounded-3xl p-12 text-white text-center bg-[#6b41cf]">
           <h2 className="text-4xl font-bold text-white mb-6">
             Experience the Evolution
           </h2>
@@ -441,7 +441,7 @@ export default function ShakespeareOriginStory() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button
               size="lg"
-              className="bg-white text-purple-700 hover:bg-purple-50 px-8 py-4 text-lg font-semibold"
+              className="bg-white text-purple-700 hover:bg-soap-yellow px-8 py-4 text-lg font-semibold"
               asChild
             >
               <a

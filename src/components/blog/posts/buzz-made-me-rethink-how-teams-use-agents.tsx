@@ -234,7 +234,7 @@ export default function BuzzMadeMeRethinkHowTeamsUseAgents() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-[#d9e00b] bg-[#d9e00b]/10">
+        <Card className="border-[#d9e00b] bg-[#d9e00b]/10 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-xl font-semibold italic text-foreground">
               Some agents are team infrastructure. Some agents are personal
@@ -315,7 +315,7 @@ export default function BuzzMadeMeRethinkHowTeamsUseAgents() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-[#d9e00b] bg-[#d9e00b]/10">
+        <Card className="border-[#d9e00b] bg-[#d9e00b]/10 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-xl font-semibold italic text-foreground">
               Agents should be themselves when they need to be themselves, and
@@ -368,7 +368,7 @@ export default function BuzzMadeMeRethinkHowTeamsUseAgents() {
             <img
               src="/assets/icons/zapstore.png"
               alt=""
-              className="mr-2 h-5 w-5 rounded"
+              className="mr-2 h-5 w-5 rounded-lg"
             />
             Get on Zap Store
           </a>
@@ -391,7 +391,7 @@ export default function BuzzMadeMeRethinkHowTeamsUseAgents() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="border border-[#d9e00b]/50 bg-gradient-to-br from-[#181021] to-[#100b15] transition-shadow hover:shadow-lg hover:shadow-[#d9e00b]/20">
+          <Card className="border border-[#d9e00b]/50 transition-shadow">
             <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
               <Users className="w-8 h-8 shrink-0 text-[#d9e00b]" />
               <div>

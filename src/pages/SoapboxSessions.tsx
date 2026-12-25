@@ -1,22 +1,115 @@
 import { useState } from "react";
-import { Layout } from "@/components/Layout";
-import { useSEO } from "@/hooks/useSEO";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Mic, Send, ExternalLink, Youtube, Rss, Music, LogIn, UserPlus } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowUpRight, Send } from "lucide-react";
+import type { IconType } from "react-icons";
+import { FaGlobe, FaMusic, FaPodcast, FaRss, FaSpotify, FaYoutube } from "react-icons/fa";
 import { useNostr } from "@nostrify/react";
 import { useNostrLogin, type NUser } from "@nostrify/react/login";
-import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { useToast } from "@/hooks/useToast";
 import { nip19 } from "nostr-tools";
+import { Layout } from "@/components/Layout";
+import { Band, Heading, Panel, Pill, Pills, TextLink } from "@/components/site";
+import { PageHero } from "@/components/network/PageHero";
+import { NetworkField, productNode, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import LoginDialog from "@/components/auth/LoginDialog";
 import SignupDialog from "@/components/auth/SignupDialog";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useSEO } from "@/hooks/useSEO";
+import { useToast } from "@/hooks/useToast";
+import { httpUrl } from "@/lib/utils";
+
+const SHOW = "https://sessions.soapbox.pub/";
+const FEED = "https://sessions.soapbox.pub/rss.xml";
+const YOUTUBE = "https://www.youtube.com/@SoapboxTechnology";
+
+const places: Array<{ name: string; note: string; href: string; icon: IconType; color: string; x: number; y: number; r: number }> = [
+  { name: "YouTube", note: "Full episodes on video", href: YOUTUBE, icon: FaYoutube, color: "#ed4c18", x: 820, y: 200, r: 84 },
+  { name: "Spotify", note: "With the account you already have", href: "https://open.spotify.com/show/1uBFCX46GH0npKB46stxAO?si=3af5295a4f9a472a", icon: FaSpotify, color: "#a6db3c", x: 865, y: 490, r: 76 },
+  { name: "Apple Podcasts", note: "On iPhone, iPad, and Mac", href: "https://podcasts.apple.com/us/podcast/soapbox-sessions/id1837576097", icon: FaPodcast, color: "#ff4f98", x: 690, y: 710, r: 72 },
+  { name: "Fountain", note: "Listen and support the show", href: "https://fountain.fm/show/aq7IaS6bdQ6kF6NWDzzc", icon: FaMusic, color: "#ffd234", x: 390, y: 715, r: 66 },
+  { name: "RSS feed", note: "For any podcast app", href: FEED, icon: FaRss, color: "#19e0ea", x: 120, y: 610, r: 70 },
+];
+
+const ownSite = { name: "Our own site", note: "Listen, and comment with a Nostr account", href: SHOW, icon: FaGlobe, color: "#ffffff" };
+
+/** The two hosts, tied to each other and to the places their show goes out. */
+const heroNodes: FieldNode[] = [
+  ...places.map(({ name, href, icon: Icon, color, x, y, r }): FieldNode => ({
+    id: name, x, y, r, color, href, label: name, rim: true,
+    inside: <Icon className="h-[52%] w-[52%] text-soap-ink" aria-hidden="true" />,
+  })),
+  { id: "heather", x: 215, y: 235, r: 168, photo: "/assets/avatars/heather.jpg", focus: "50% 20%", label: "Heather Larson" },
+  { id: "derek", x: 560, y: 405, r: 155, photo: "/assets/avatars/derek-headshot.jpg", focus: "38% 30%", label: "Derek Ross" },
+];
+const heroEdges: FieldEdge[] = [
+  { a: "heather", b: "derek" },
+  { a: "derek", b: "YouTube" }, { a: "derek", b: "Spotify" }, { a: "derek", b: "Apple Podcasts" },
+  { a: "derek", b: "Fountain" }, { a: "heather", b: "RSS feed" },
+];
+
+const hosts = [
+  {
+    name: "Heather Larson",
+    title: "Marketing Director",
+    photo: "/assets/avatars/heather.jpg",
+    focus: "50% 20%",
+    bio: "Heather is Soapbox's Marketing Director and a champion of building without code. She brings a non-developer's view to the show, and demonstrates how people like her make websites and apps with tools like Shakespeare. She also helps organize events, from Austin conferences to independent music shows.",
+  },
+  {
+    name: "Derek Ross",
+    title: "Developer Relations",
+    photo: "/assets/avatars/derek.jpg",
+    focus: "50% 30%",
+    bio: "Derek leads Developer Relations at Soapbox and is a long-time Nostr advocate. He's been around since before it was cool, going to conferences, \"purple pilling\" members of parliament, and building community platforms. He brings the technical side to the show.",
+  },
+];
+
+/** MKStack made Podstr, and Podstr hosts the show. */
+const madeNodes: FieldNode[] = [
+  productNode("mkstack", 170, 200, 135),
+  { id: "podstr", x: 500, y: 330, r: 128, color: "#ffd234", label: "Podstr", href: "https://podstr.org/", rim: true, inside: <FaPodcast className="h-1/2 w-1/2 text-soap-ink" aria-hidden="true" /> },
+  { id: "sessions", x: 810, y: 175, r: 142, photo: "/assets/blog/announcing-soapbox-sessions-podcast/podcast-cover.png", focus: "50% 60%", label: "Soapbox Sessions", href: SHOW },
+];
+const madeEdges: FieldEdge[] = [{ a: "mkstack", b: "podstr" }, { a: "podstr", b: "sessions" }];
+
+/** "01:07:21" as "67 minutes". */
+function minutes(length: string): string {
+  const seconds = length.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+  return seconds >= 60 ? `${Math.round(seconds / 60)} minutes` : "";
+}
+
+interface Episode {
+  title: string;
+  link: string;
+  date: Date;
+  length: string;
+}
+
+/** The show's most recent episodes, read from its public RSS feed. */
+function useEpisodes(limit: number) {
+  return useQuery<Episode[]>({
+    queryKey: ["soapbox-sessions-episodes", limit],
+    queryFn: async ({ signal }) => {
+      const response = await fetch(FEED, { signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]) });
+      if (!response.ok) throw new Error(`Feed answered ${response.status}`);
+      const xml = new DOMParser().parseFromString(await response.text(), "text/xml");
+      return [...xml.querySelectorAll("item")].slice(0, limit).flatMap((item) => {
+        const text = (tag: string) => item.getElementsByTagName(tag)[0]?.textContent?.trim() ?? "";
+        const link = httpUrl(text("link"));
+        const date = new Date(text("pubDate"));
+        return link && !isNaN(date.getTime()) ? [{ title: text("title"), link, date, length: text("itunes:duration") }] : [];
+      });
+    },
+    staleTime: 60 * 60 * 1000,
+    retry: 1,
+  });
+}
 
 export default function SoapboxSessions() {
-  // Set custom SEO for Soapbox Sessions page
   useSEO({
     title: 'Soapbox Sessions - Weekly Podcast on Nostr, AI & Decentralized Web',
     description: 'Join Derek Ross and Heather Larson for weekly insights on Nostr, AI, and the tools building the decentralized future. Listen on Podstr, Spotify, Apple Podcasts, or watch on YouTube.',
@@ -25,6 +118,7 @@ export default function SoapboxSessions() {
     keywords: 'soapbox sessions, nostr podcast, decentralized web, AI development, derek ross, heather larson, podstr, podcasting 2.0',
   });
 
+  const { data: episodes } = useEpisodes(5);
   const [message, setMessage] = useState("");
   const [subject, setSubject] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,7 +154,7 @@ export default function SoapboxSessions() {
 
     if (!message.trim()) {
       toast({
-        title: "Message Required",
+        title: "Message required",
         description: "Please enter a tip or question.",
         variant: "destructive",
       });
@@ -111,8 +205,8 @@ export default function SoapboxSessions() {
       await nostr.event(eventToPublish, { signal: AbortSignal.timeout(10000) });
 
       toast({
-        title: "Message Sent!",
-        description: "Your message has been sent to the Soapbox Sessions team!",
+        title: "Message sent",
+        description: "Derek and Heather will see it in their messages.",
       });
 
       setMessage("");
@@ -121,7 +215,7 @@ export default function SoapboxSessions() {
       console.error("Failed to send message:", error);
 
       toast({
-        title: "Failed to Send",
+        title: "Failed to send",
         description: `Error: ${error.message}`,
         variant: "destructive",
       });
@@ -185,8 +279,8 @@ export default function SoapboxSessions() {
   const handleLogin = () => {
     setShowLoginDialog(false);
     toast({
-      title: "Logged In",
-      description: "You can now send tips and questions!",
+      title: "Logged in",
+      description: "You can now send tips and questions.",
     });
   };
 
@@ -197,355 +291,143 @@ export default function SoapboxSessions() {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-        <div className="max-w-6xl mx-auto px-4 py-16">
-          {/* Hero Section */}
-          <div className="text-center mb-16">
-            <div className="flex items-center justify-center mb-6">
-              <Mic className="h-16 w-16 text-blue-600 mr-4" />
-              <h1 className="font-display text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Soapbox Sessions
-              </h1>
+      <PageHero
+        tone="violet"
+        title="Soapbox Sessions"
+        actions={
+          <>
+            <Pill to={SHOW} look="yellow">Listen now <ArrowUpRight className="h-5 w-5" aria-hidden="true" /></Pill>
+            <Pill to={YOUTUBE} look="white">Watch on YouTube</Pill>
+          </>
+        }
+        art={<NetworkField width={960} height={800} nodes={heroNodes} edges={heroEdges} lineWidth={32} lively labels labelClassName="text-[0.7rem] sm:text-base" />}
+      >
+        <p>Our podcast about the decentralized web. Derek and Heather talk through what's new in Nostr, AI, and the tools people are building.</p>
+      </PageHero>
+
+      <Band tone="night">
+        <Heading title="Watch the teaser" />
+        <YouTubeEmbed src="https://www.youtube.com/embed/56NebbzJVjw?si=GEeJlrdcA4AJ9jJK" title="Soapbox Sessions Teaser" className="mb-0 mt-10" />
+      </Band>
+
+      <Band>
+        <Heading title="Your hosts" />
+        <div className="relative mt-12 grid gap-x-16 gap-y-14 md:grid-cols-2">
+          {/* The hosts share a line on wide screens. */}
+          <span aria-hidden="true" className="absolute left-32 top-[130px] hidden h-6 w-1/2 bg-soap-violet md:block" />
+          {hosts.map((host) => (
+            <div key={host.name} className="relative">
+              <img src={host.photo} alt={host.name} loading="lazy" style={{ objectPosition: host.focus }} className="aspect-square w-60 rounded-full border-[12px] border-soap-violet object-cover md:w-[284px]" />
+              <h3 className="mt-6 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{host.name}</h3>
+              <p className="mt-1 font-display text-xl font-bold">{host.title}</p>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed">{host.bio}</p>
             </div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Your weekly home for the ever-changing decentralized web. Join Derek and Heather as they explore
-              Nostr, AI, and the tools building the future of the internet.
-            </p>
-          </div>
-
-          {/* Teaser Video */}
-          <div className="mb-16">
-            <Card className="overflow-hidden">
-              <CardHeader>
-                <CardTitle className="text-center">Watch the Teaser</CardTitle>
-              </CardHeader>
-              <CardContent className="p-0">
-                <div className="aspect-video">
-                  <iframe
-                    src="https://www.youtube.com/embed/56NebbzJVjw?si=GEeJlrdcA4AJ9jJK"
-                    title="Soapbox Sessions Teaser"
-                    className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* About the Hosts */}
-          <div className="mb-16">
-            <h2 className="font-display text-3xl font-bold text-center mb-12">Meet Your Hosts</h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="flex items-center space-x-4">
-                    <img
-                      src="/assets/avatars/derek.jpg"
-                      alt="Derek Ross"
-                      className="w-16 h-16 rounded-full object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = `https://api.dicebear.com/7.x/initials/svg?seed=Derek Ross`;
-                      }}
-                    />
-                    <div>
-                      <CardTitle>Derek Ross</CardTitle>
-                      <CardDescription>Developer Relations</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600">
-                    Derek is Soapbox's Developer Relations lead and a long-time Nostr advocate. He's been in the
-                    Nostr space since before it was cool, attending conferences, "purple pilling" members of
-                    parliament, and building community platforms. Derek brings the technical perspective to
-                    Soapbox Sessions, helping navigate the worlds of Nostr and AI development.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="flex items-center space-x-4">
-                    <img
-                      src="/assets/avatars/heather.jpg"
-                      alt="Heather Larson"
-                      className="w-16 h-16 rounded-full object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = `https://api.dicebear.com/7.x/initials/svg?seed=Heather Larson`;
-                      }}
-                    />
-                    <div>
-                      <CardTitle>Heather Larson</CardTitle>
-                      <CardDescription>Marketing Director</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600">
-                    Heather is Soapbox's Marketing Director and champions the no-code future. She brings a
-                    non-developer perspective to the show, demonstrating how tools like Shakespeare make
-                    building websites and apps accessible to everyone. Heather helps organize events, from
-                    Austin conferences to independent music shows at iconic venues.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-
-          {/* Submit Tip/Question */}
-          <div className="mb-16">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Send className="h-5 w-5 mr-2" />
-                  Send a Tip or Question
-                </CardTitle>
-                <CardDescription>
-                  Have a tip for the show or a question for Derek and Heather? Send them a direct message via Nostr.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {user ? (
-                  <>
-                    <div>
-                      <Label htmlFor="subject">Subject (Optional)</Label>
-                      <Input
-                        id="subject"
-                        placeholder="Topic or question subject"
-                        value={subject}
-                        onChange={(e) => setSubject(e.target.value)}
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="message">Your Tip or Question</Label>
-                      <Textarea
-                        id="message"
-                        placeholder="Share your tip, ask a question, or suggest a topic..."
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        rows={4}
-                      />
-                    </div>
-                    <Button
-                      onClick={handleSubmitTip}
-                      disabled={isSubmitting || !message.trim()}
-                      className="w-full"
-                    >
-                      <Send className="h-4 w-4 mr-2" />
-                      {isSubmitting ? "Sending..." : "Send Private Message"}
-                    </Button>
-                    <p className="text-xs text-gray-500 text-center">
-                      Your message will be sent privately{user?.signer?.nip44 ? ' using NIP-17 gift wrap encryption' : ' using NIP-04 encryption'}
-                    </p>
-                  </>
-                ) : (
-                  <div className="text-center space-y-4">
-                    <p className="text-gray-600">
-                      To send a tip or question, you need a Nostr account
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <Button
-                        onClick={() => setShowLoginDialog(true)}
-                        variant="outline"
-                        className="flex-1"
-                      >
-                        <LogIn className="h-4 w-4 mr-2" />
-                        Log In
-                      </Button>
-                      <Button
-                        onClick={() => setShowSignupDialog(true)}
-                        className="flex-1"
-                      >
-                        <UserPlus className="h-4 w-4 mr-2" />
-                        Create Account
-                      </Button>
-                    </div>
-                    <p className="text-xs text-gray-500">
-                      Nostr accounts are decentralized and give you full control of your data
-                    </p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Podstr Section */}
-          <div className="mb-16">
-            <Card className="bg-gradient-to-r from-purple-50 to-pink-50">
-              <CardHeader>
-                <CardTitle className="text-2xl">Built with Soapbox Tools: Podstr</CardTitle>
-                <CardDescription>
-                  We practice what we preach! Soapbox Sessions is hosted on Podstr, a decentralized podcast
-                  platform built with MKStack.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="font-semibold mb-3">What is Podstr?</h4>
-                    <p className="text-gray-600 mb-4">
-                      Podstr is a decentralized podcast platform built using MKStack, demonstrating how
-                      powerful Nostr applications can be created with AI-first development. It features
-                      Podcasting 2.0 technology including wallet splits and value time splits.
-                    </p>
-                    <div className="space-y-2">
-                      <Button variant="outline" className="w-full" asChild>
-                        <a href="https://podstr.org/" target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="h-4 w-4 mr-2" />
-                          Visit Podstr.org
-                        </a>
-                      </Button>
-                      <Button variant="outline" className="w-full" asChild>
-                        <a href="https://sessions.soapbox.pub/" target="_blank" rel="noopener noreferrer">
-                          <Mic className="h-4 w-4 mr-2" />
-                          Soapbox Sessions on Podstr
-                        </a>
-                      </Button>
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-3">Podcasting 2.0 Features</h4>
-                    <ul className="space-y-2 text-gray-600">
-                      <li>• Self-hosted and decentralized</li>
-                      <li>• Wallet splits for value distribution</li>
-                      <li>• Value time splits for contributors</li>
-                      <li>• Direct listener support</li>
-                      <li>• No platform lock-in</li>
-                      <li>• Built by non-developers using MKStack</li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Listen Links */}
-          <div className="mb-16">
-            <h2 className="font-display text-3xl font-bold text-center mb-8">Where to Listen</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Rss className="h-5 w-5 mr-2 text-orange-500" />
-                    RSS Feed
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">
-                    Subscribe directly with your favorite podcast app
-                  </p>
-                  <Button variant="outline" className="w-full" asChild>
-                    <a href="https://sessions.soapbox.pub/rss.xml" target="_blank" rel="noopener noreferrer">
-                      <Rss className="h-4 w-4 mr-2" />
-                      RSS Feed
-                    </a>
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Music className="h-5 w-5 mr-2 text-orange-500" />
-                    Fountain
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">
-                    Listen and support the show with Fountain
-                  </p>
-                  <Button variant="outline" className="w-full" asChild>
-                    <a href="https://fountain.fm/show/aq7IaS6bdQ6kF6NWDzzc" target="_blank" rel="noopener noreferrer">
-                      <Music className="h-4 w-4 mr-2" />
-                      Open in Fountain
-                    </a>
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Music className="h-5 w-5 mr-2 text-green-500" />
-                    Spotify
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">
-                    Listen on Spotify with your existing account
-                  </p>
-                  <Button variant="outline" className="w-full" asChild>
-                    <a href="https://open.spotify.com/show/1uBFCX46GH0npKB46stxAO?si=3af5295a4f9a472a" target="_blank" rel="noopener noreferrer">
-                      <Music className="h-4 w-4 mr-2" />
-                      Open in Spotify
-                    </a>
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Music className="h-5 w-5 mr-2 text-gray-500" />
-                    Apple Podcasts
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">
-                    Listen on Apple Podcasts for iOS and Mac
-                  </p>
-                  <Button variant="outline" className="w-full" asChild>
-                    <a href="https://podcasts.apple.com/us/podcast/soapbox-sessions/id1837576097" target="_blank" rel="noopener noreferrer">
-                      <Music className="h-4 w-4 mr-2" />
-                      Open in Apple Podcasts
-                    </a>
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-
-          {/* YouTube Section */}
-          <div className="text-center">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center justify-center">
-                  <Youtube className="h-6 w-6 mr-2 text-red-500" />
-                  Watch on YouTube
-                </CardTitle>
-                <CardDescription>
-                  Prefer video? Catch the full episodes on our YouTube channel
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button size="lg" asChild>
-                  <a href="https://www.youtube.com/@SoapboxTechnology" target="_blank" rel="noopener noreferrer">
-                    <Youtube className="h-5 w-5 mr-2" />
-                    Subscribe on YouTube
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+          ))}
         </div>
-      </div>
+      </Band>
 
-      {/* Login Dialog */}
-      <LoginDialog
-        isOpen={showLoginDialog}
-        onClose={() => setShowLoginDialog(false)}
-        onLogin={handleLogin}
-        onSignup={handleSignup}
-      />
+      {episodes && episodes.length > 0 && (
+        <Band tone="yellow">
+          <Heading title="Recent episodes" />
+          <ol className="mt-10 border-b-[3px] border-soap-ink">
+            {episodes.map((episode) => (
+              <li key={episode.link} className="border-t-[3px] border-soap-ink">
+                <a href={episode.link} target="_blank" rel="noopener noreferrer" className="group grid items-baseline gap-x-8 gap-y-1 py-5 outline-none md:grid-cols-[minmax(0,1fr)_10rem_7rem_auto]">
+                  <span className="font-display text-2xl font-bold leading-tight group-hover:underline group-hover:decoration-[3px] group-hover:underline-offset-4 group-focus-visible:underline sm:text-3xl">{episode.title}</span>
+                  <span className="text-lg font-medium">{episode.date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
+                  <span className="text-lg font-medium">{minutes(episode.length)}</span>
+                  <ArrowUpRight className="hidden h-7 w-7 self-center md:block" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ol>
+          <Pills><Pill to={SHOW} className="hover:border-white hover:bg-white">All episodes</Pill></Pills>
+        </Band>
+      )}
 
-      {/* Signup Dialog */}
-      <SignupDialog
-        isOpen={showSignupDialog}
-        onClose={() => setShowSignupDialog(false)}
-      />
+      <Band tone="mist">
+        <Heading title="Where to listen" />
+        <ul className="mt-12 grid gap-x-10 gap-y-5 md:grid-cols-2">
+          {[ownSite, ...places].map(({ name, note, href, icon: Icon, color }) => (
+            <li key={name}>
+              <a href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 rounded-full bg-white p-3 pr-7 outline-none transition-colors hover:bg-soap-yellow focus-visible:ring-4 focus-visible:ring-soap-blue">
+                <span className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: color === "#ffffff" ? "#e9f4ff" : color }}>
+                  <Icon className="h-9 w-9" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-2xl font-bold leading-tight">{name}</span>
+                  <span className="block text-lg leading-snug">{note}</span>
+                </span>
+                <ArrowUpRight className="h-7 w-7 shrink-0" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band tone="cyan">
+        <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-2">
+          <div>
+            <Heading title="Hosted on Podstr, built with MKStack">
+              <p>
+                Soapbox Sessions is hosted on <TextLink to="https://podstr.org/">Podstr</TextLink>, a
+                decentralized podcast platform that people who aren't developers built
+                with <TextLink to="/mkstack">MKStack</TextLink>.
+              </p>
+              <p className="mt-4">
+                Podstr is self-hosted, so the show isn't tied to one company's platform. It supports
+                Podcasting 2.0: listeners can pay the show directly, and payments are split between
+                contributors, even for just the part of an episode they were in.
+              </p>
+            </Heading>
+            <Pills>
+              <Pill to="https://podstr.org/">Visit Podstr</Pill>
+              <Pill to={SHOW} look="line">Our show on Podstr</Pill>
+            </Pills>
+          </div>
+          <NetworkField width={980} height={500} nodes={madeNodes} edges={madeEdges} lineWidth={30} lively labels labelClassName="text-xs sm:text-lg" className="-mx-2 sm:mx-0" />
+        </div>
+      </Band>
+
+      <Band tone="pink">
+        <div className="grid items-start gap-x-16 gap-y-10 lg:grid-cols-2">
+          <Heading title="Send us a tip or a question">
+            <p>It goes to Derek and Heather as a private message on Nostr.</p>
+          </Heading>
+          <Panel tone="white">
+            {user ? (
+              <form onSubmit={(e) => { e.preventDefault(); handleSubmitTip(); }} className="space-y-6">
+                <div>
+                  <Label htmlFor="subject" className="mb-2 block font-display text-lg font-bold">Subject (optional)</Label>
+                  <Input id="subject" value={subject} onChange={(e) => setSubject(e.target.value)} className="h-12 px-5 text-base md:text-base" />
+                </div>
+                <div>
+                  <Label htmlFor="message" className="mb-2 block font-display text-lg font-bold">Your tip or question</Label>
+                  <Textarea id="message" value={message} onChange={(e) => setMessage(e.target.value)} rows={5} className="rounded-3xl border-2 px-5 py-3 text-base" />
+                </div>
+                <Button type="submit" size="lg" disabled={isSubmitting || !message.trim()}>
+                  <Send aria-hidden="true" /> {isSubmitting ? "Sending..." : "Send private message"}
+                </Button>
+                <p className="text-base">
+                  Your message is encrypted with {user?.signer?.nip44 ? "NIP-17 gift wrap" : "NIP-04"}.
+                </p>
+              </form>
+            ) : (
+              <>
+                <h3 className="font-display text-2xl font-bold">You'll need a Nostr account</h3>
+                <p className="mt-2 text-lg leading-relaxed">It isn't run by any one company, and your data stays under your control.</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button size="lg" onClick={() => setShowSignupDialog(true)}>Create account</Button>
+                  <Button size="lg" variant="outline" onClick={() => setShowLoginDialog(true)}>Log in</Button>
+                </div>
+              </>
+            )}
+          </Panel>
+        </div>
+      </Band>
+
+      <LoginDialog isOpen={showLoginDialog} onClose={() => setShowLoginDialog(false)} onLogin={handleLogin} onSignup={handleSignup} />
+      <SignupDialog isOpen={showSignupDialog} onClose={() => setShowSignupDialog(false)} />
     </Layout>
   );
 }

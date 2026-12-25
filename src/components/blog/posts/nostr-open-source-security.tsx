@@ -114,7 +114,7 @@ function PromptBlock({ prompt }: { prompt: string }) {
 
   return (
     <div className="not-prose relative my-6">
-      <pre className="whitespace-pre-wrap break-words rounded-lg border border-zinc-700 bg-zinc-900 p-4 pr-16 text-sm text-zinc-100 leading-relaxed">
+      <pre className="whitespace-pre-wrap break-words rounded-2xl border border-zinc-700 bg-soap-ink p-4 pr-16 text-sm text-white/85 leading-relaxed">
         <code>{prompt}</code>
       </pre>
       <button
@@ -122,7 +122,7 @@ function PromptBlock({ prompt }: { prompt: string }) {
         onClick={handleCopy}
         aria-label={copied ? 'Copied' : 'Copy prompt'}
         title={copied ? 'Copied' : 'Copy prompt'}
-        className="absolute top-3 right-3 rounded-md border border-zinc-700 bg-zinc-800 p-2 text-zinc-300 hover:text-zinc-100 hover:bg-zinc-700 transition-colors"
+        className="absolute top-3 right-3 rounded-xl border border-zinc-700 bg-soap-ink p-2 text-white/85 hover:text-white/85 hover:bg-soap-ink transition-colors"
       >
         {copied ? (
           <Check className="h-4 w-4 text-green-600" />
@@ -203,7 +203,7 @@ export default function NostrOpenSourceSecurity() {
       </p>
 
       <div className="not-prose my-10">
-        <div className="rounded-xl border bg-card shadow-sm p-5 space-y-4">
+        <div className="rounded-3xl border bg-card p-5 space-y-4">
           <div className="flex items-center gap-3">
             <img
               src="/assets/avatars/derek.jpg"
@@ -218,13 +218,13 @@ export default function NostrOpenSourceSecurity() {
             </div>
           </div>
           <p className="text-sm text-foreground leading-relaxed">
-            <span className="text-azure">@Alex Gleason</span>'s talk from
+            <span className="text-soap-line">@Alex Gleason</span>'s talk from
             Bitcoin++ is now live. Open Source is Dead!{' '}
             <a
               href="https://www.youtube.com/watch?v=w7KQl6qh4yM"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-azure hover:underline break-all"
+              className="text-soap-line hover:underline break-all"
             >
               https://www.youtube.com/watch?v=w7KQl6qh4yM
             </a>
@@ -238,14 +238,14 @@ export default function NostrOpenSourceSecurity() {
             <img
               src="https://img.youtube.com/vi/w7KQl6qh4yM/maxresdefault.jpg"
               alt="Open Source is Dead: Alex Gleason's talk at Bitcoin++, watch on YouTube"
-              className="rounded-lg border w-full"
+              className="rounded-2xl border w-full"
             />
           </a>
           <a
             href="https://ditto.pub/nevent1qgsr7acdvhf6we9fch94qwhpy0nza36e3tgrtkpku25ppuu80f69kfqqyq543faq4ascul9xk8vsyj0ztl9hdg7hwc4e23m3dynlhrl07eul5x8a2cm"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-azure hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-medium text-soap-line hover:underline"
           >
             View post on Ditto &rarr;
           </a>
@@ -296,7 +296,7 @@ export default function NostrOpenSourceSecurity() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <p className="text-lg font-semibold text-foreground m-0">
               A Nostr client has exactly two security jobs: validate events,
@@ -345,7 +345,7 @@ export default function NostrOpenSourceSecurity() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-amber-200 bg-amber-50">
+        <Card className="border-border bg-soap-yellow/25">
           <CardContent className="p-6">
             <p className="text-sm text-amber-900 m-0">
               On desktop, we recommend the{' '}
@@ -480,7 +480,7 @@ export default function NostrOpenSourceSecurity() {
       </p>
 
       <div className="not-prose my-10">
-        <div className="rounded-xl border bg-card shadow-sm p-5 space-y-4">
+        <div className="rounded-3xl border bg-card p-5 space-y-4">
           <div className="flex items-center gap-3">
             <img
               src="/assets/avatars/alex.png"
@@ -500,14 +500,14 @@ export default function NostrOpenSourceSecurity() {
               href="https://ditto.pub/npub1ye5ptcxfyyxl5vjvdjar2ua3f0hynkjzpx552mu5snj3qmx5pzjscpknpr"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-azure hover:underline"
+              className="text-soap-line hover:underline"
             >
               @hzrd149
             </a>{' '}
             won this bounty. $1k in Bitcoin dispatched. 🫡 Armada being
             updated!
           </p>
-          <div className="rounded-lg border bg-muted/40 p-4 space-y-2">
+          <div className="rounded-2xl border bg-muted/40 p-4 space-y-2">
             <div className="flex items-center gap-2">
               <img
                 src="/assets/avatars/alex.png"
@@ -525,7 +525,7 @@ export default function NostrOpenSourceSecurity() {
                 href="https://armada.buzz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-azure hover:underline"
+                className="text-soap-line hover:underline"
               >
                 https://armada.buzz/
               </a>{' '}
@@ -538,7 +538,7 @@ export default function NostrOpenSourceSecurity() {
             href="https://ditto.pub/nevent1qgsqgc0uhmxycvm5gwvn944c7yfxnnxm0nyh8tt62zhrvtd3xkj8fhgqyzhsecl7npqrwm86gmsvgsekm2tddzuf3dsxlulqz038qlgw60x62r7lhwa"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-azure hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-medium text-soap-line hover:underline"
           >
             View post on Ditto &rarr;
           </a>

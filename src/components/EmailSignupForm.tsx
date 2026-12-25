@@ -79,13 +79,13 @@ export function EmailSignupForm({ className, tags: _tags, tagId = '8981074' }: E
     <form onSubmit={handleSubmit} className={cn("space-y-2", className)}>
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 h-4 w-4" />
+          <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-soap-ink/70 h-4 w-4" />
           <Input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email address"
-            className="pl-10 text-gray-900 placeholder:text-gray-500 bg-white border-gray-300"
+            className="pl-10 text-soap-ink placeholder:text-soap-ink/60 bg-white border-white"
             disabled={disabled}
             required
           />
@@ -93,20 +93,20 @@ export function EmailSignupForm({ className, tags: _tags, tagId = '8981074' }: E
         <Button
           type="submit"
           disabled={disabled}
-          className="px-6"
+          className="bg-soap-yellow px-5 text-soap-ink hover:bg-white"
         >
           {status === 'loading' ? 'Signing up...' : 'Sign up'}
         </Button>
       </div>
       
       {status === 'error' && message && (
-        <div className="text-red-500 text-sm mt-2">
+        <div className="font-semibold text-soap-pink text-sm mt-2">
           {message}
         </div>
       )}
       
       {status === 'success' && message && (
-        <div className="text-green-500 text-sm mt-2">
+        <div className="font-semibold text-soap-lime text-sm mt-2">
           {message}
         </div>
       )}

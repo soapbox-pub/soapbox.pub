@@ -43,16 +43,16 @@ export default function AnnouncingShakespeare() {
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-8">
         <div className="flex flex-wrap gap-2 mb-4">
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className="bg-soap-mist text-purple-800">
             🎭 Shakespeare
           </Badge>
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className="bg-soap-mist text-soap-line">
             🤖 AI-Powered
           </Badge>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-soap-lime/25 text-green-800">
             🗽 Truly Free
           </Badge>
-          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+          <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800">
             ⚡ Now Available
           </Badge>
         </div>
@@ -65,7 +65,7 @@ export default function AnnouncingShakespeare() {
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-purple-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
               <h3 className="text-xl font-bold mb-4 text-purple-700">
                 🚀 Try Shakespeare Now
@@ -75,7 +75,7 @@ export default function AnnouncingShakespeare() {
               </p>
               <Button
                 asChild
-                className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                className="w-full bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Visit shakespeare.diy →
@@ -84,9 +84,9 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
-              <h3 className="text-xl font-bold mb-4 text-blue-700">
+              <h3 className="text-xl font-bold mb-4 text-soap-line">
                 📧 Join the Community
               </h3>
               <p className="text-muted-foreground mb-4">
@@ -95,7 +95,7 @@ export default function AnnouncingShakespeare() {
               <Button
                 asChild
                 variant="outline"
-                className="w-full border-blue-200 text-blue-700 hover:bg-blue-50"
+                className="w-full border-border text-soap-line hover:bg-soap-yellow"
               >
                 <a href="#community-form">
                   Join Community Below ↓
@@ -107,15 +107,15 @@ export default function AnnouncingShakespeare() {
       </div>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+        <Card className="border-dashed border-2 border-border bg-soap-mist">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               🎬 Watch the Tutorial
             </h3>
             <p className="text-muted-foreground mb-4">
               Watch Shakespeare build a complete website with Derek Ross
             </p>
-            <div className="aspect-video rounded-lg overflow-hidden">
+            <div className="aspect-video rounded-2xl overflow-hidden">
               <iframe
                 className="w-full h-full"
                 src="https://www.youtube.com/embed/pK9gHjQr7nc?si=aoT84KgpSJ3iruZw"
@@ -133,11 +133,11 @@ export default function AnnouncingShakespeare() {
       <h2>What is Shakespeare?</h2>
 
       <p>
-        <strong>Shakespeare is a web interface where you can build websites through conversation with AI assistants. It combines the power of AI with the freedom of the <a href="/blog/nostr101" className="text-blue-600 hover:underline">Nostr protocol</a>, allowing you to create dynamic web apps without any coding or technical expertise.</strong>
+        <strong>Shakespeare is a web interface where you can build websites through conversation with AI assistants. It combines the power of AI with the freedom of the <a href="/blog/nostr101" className="text-soap-line hover:underline">Nostr protocol</a>, allowing you to create dynamic web apps without any coding or technical expertise.</strong>
       </p>
 
       <p>
-        Unlike similar proprietary and centralized services like <strong>Lovable</strong>, Shakespeare offers true freedom through user choice. While other website builders lock you into their platforms, with Shakespeare you can choose from multiple <a href="/blog/understanding-nostr-service-providers" className="text-blue-600 hover:underline">Nostr Service Providers (NSPs)</a> to power your AI conversations. This means you can select the AI capabilities that best fit your needs, including the available tools and the price you want to pay.
+        Unlike similar proprietary and centralized services like <strong>Lovable</strong>, Shakespeare offers true freedom through user choice. While other website builders lock you into their platforms, with Shakespeare you can choose from multiple <a href="/blog/understanding-nostr-service-providers" className="text-soap-line hover:underline">Nostr Service Providers (NSPs)</a> to power your AI conversations. This means you can select the AI capabilities that best fit your needs, including the available tools and the price you want to pay.
       </p>
 
       <p>
@@ -159,7 +159,7 @@ export default function AnnouncingShakespeare() {
       <img
         src="/assets/blog/announcing-shakespeare/shakespeare-example-project.png"
         alt="Shakespeare Example Project"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <h3>Instant Deployment</h3>
@@ -180,17 +180,17 @@ export default function AnnouncingShakespeare() {
 
       <h3>Transparent Pay-Per-Use</h3>
       <p>
-        No subscriptions, no hidden fees. Pay only for actual AI generation time with real-time cost tracking. Pay <a href="/blog/understanding-nostr-service-providers" className="text-blue-600 hover:underline">Nostr Service Providers (NSPs)</a> directly with USD via Stripe or Bitcoin Lightning. Shakespeare only takes a cut if you use our paid NSP: MKStack + Claude Sonnet 4.
+        No subscriptions, no hidden fees. Pay only for actual AI generation time with real-time cost tracking. Pay <a href="/blog/understanding-nostr-service-providers" className="text-soap-line hover:underline">Nostr Service Providers (NSPs)</a> directly with USD via Stripe or Bitcoin Lightning. Shakespeare only takes a cut if you use our paid NSP: MKStack + Claude Sonnet 4.
       </p>
 
       <h2>How Shakespeare Works</h2>
 
       <div className="not-prose my-8">
         <div className="space-y-6">
-          <Card className="border-l-4 border-blue-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-blue-100 rounded-full p-2 text-blue-600 font-bold text-sm min-w-[2rem] text-center">1</div>
+                <div className="bg-soap-mist rounded-full p-2 text-soap-line font-bold text-sm min-w-[2rem] text-center">1</div>
                 <div>
                   <h3 className="font-semibold mb-2">🗽 Connect with Freedom</h3>
                   <p className="text-sm text-muted-foreground">
@@ -201,24 +201,24 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-green-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-green-100 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">2</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">2</div>
                 <div>
                   <h3 className="font-semibold mb-2">🤖 Choose Your AI Assistant</h3>
                   <p className="text-sm text-muted-foreground">
-                    Browse available <a href="/blog/understanding-nostr-service-providers" className="text-blue-600 hover:underline">Nostr Service Providers (NSPs)</a>, each offering different AI capabilities, specializations, and pricing. Choose freely from a competitive marketplace instead of being locked into one vendor.
+                    Browse available <a href="/blog/understanding-nostr-service-providers" className="text-soap-line hover:underline">Nostr Service Providers (NSPs)</a>, each offering different AI capabilities, specializations, and pricing. Choose freely from a competitive marketplace instead of being locked into one vendor.
                   </p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-purple-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-purple-100 rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">3</div>
+                <div className="bg-soap-mist rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">3</div>
                 <div>
                   <h3 className="font-semibold mb-2">💬 Start Building</h3>
                   <p className="text-sm text-muted-foreground">
@@ -229,10 +229,10 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-orange-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-orange-100 rounded-full p-2 text-orange-600 font-bold text-sm min-w-[2rem] text-center">4</div>
+                <div className="bg-soap-yellow/25 rounded-full p-2 text-orange-600 font-bold text-sm min-w-[2rem] text-center">4</div>
                 <div>
                   <h3 className="font-semibold mb-2">🔄 Iterate & Refine</h3>
                   <p className="text-sm text-muted-foreground">
@@ -243,10 +243,10 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-red-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-red-100 rounded-full p-2 text-red-600 font-bold text-sm min-w-[2rem] text-center">5</div>
+                <div className="bg-soap-yellow/25 rounded-full p-2 text-red-600 font-bold text-sm min-w-[2rem] text-center">5</div>
                 <div>
                   <h3 className="font-semibold mb-2">🚀 Deploy & Share</h3>
                   <p className="text-sm text-muted-foreground">
@@ -267,7 +267,7 @@ export default function AnnouncingShakespeare() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-purple-200">
+        <Card className="border-border">
           <CardContent className="p-6 text-center">
             <h3 className="text-xl font-bold mb-4 text-purple-700">
               🎨 View Live Examples
@@ -277,7 +277,7 @@ export default function AnnouncingShakespeare() {
             </p>
             <Button
               asChild
-              className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+              className="w-full bg-[#6b41cf]"
             >
               <a href="/showcase" rel="noopener noreferrer">
                 Visit Showcase →
@@ -291,7 +291,7 @@ export default function AnnouncingShakespeare() {
 
       <div className="not-prose my-8">
         <div className="space-y-4">
-          <Card className="bg-gradient-to-r from-purple-50 to-pink-50">
+          <Card className="bg-soap-mist">
             <CardContent className="p-4">
               <p className="text-sm italic">
                 "Build a modern portfolio website for a web developer with project showcases, an about section, and a contact form. Use a dark theme with blue accents."
@@ -299,7 +299,7 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-r from-blue-50 to-cyan-50">
+          <Card className="bg-soap-mist">
             <CardContent className="p-4">
               <p className="text-sm italic">
                 "Create a Twitter-like social media app for Nostr with user profiles, real-time feeds, and the ability to post notes and images."
@@ -307,7 +307,7 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-r from-green-50 to-emerald-50">
+          <Card className="bg-soap-lime/25">
             <CardContent className="p-4">
               <p className="text-sm italic">
                 "Design a travel blog with comments, and the ability to like and share posts."
@@ -331,7 +331,7 @@ export default function AnnouncingShakespeare() {
 {/*
       <div className="not-prose my-8">
         <div className="space-y-4">
-          <Card className="bg-gradient-to-r from-green-50 to-blue-50">
+          <Card className="bg-soap-lime/25">
             <CardContent className="p-4">
               <p className="text-sm italic">
                 "Import https://github.com/username/my-portfolio and help me add a dark mode toggle to the navigation."
@@ -339,7 +339,7 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-r from-purple-50 to-pink-50">
+          <Card className="bg-soap-mist">
             <CardContent className="p-4">
               <p className="text-sm italic">
                 "Load https://gitlab.com/project/awesome-app and add a new user authentication system with login and signup forms."
@@ -347,7 +347,7 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-r from-orange-50 to-red-50">
+          <Card className="bg-soap-yellow/25">
             <CardContent className="p-4">
               <p className="text-sm italic">
                 "Import this React component library and help me create a new date picker component that matches the existing design system."
@@ -359,10 +359,10 @@ export default function AnnouncingShakespeare() {
 
       <div className="not-prose my-8">
         <div className="space-y-6">
-          <Card className="border-l-4 border-green-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-green-100 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">1</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">1</div>
                 <div>
                   <h4 className="font-semibold mb-2">📥 Import Project</h4>
                   <p className="text-sm text-muted-foreground">
@@ -373,10 +373,10 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-blue-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-blue-100 rounded-full p-2 text-blue-600 font-bold text-sm min-w-[2rem] text-center">2</div>
+                <div className="bg-soap-mist rounded-full p-2 text-soap-line font-bold text-sm min-w-[2rem] text-center">2</div>
                 <div>
                   <h4 className="font-semibold mb-2">🤖 AI-Assisted Editing</h4>
                   <p className="text-sm text-muted-foreground">
@@ -387,10 +387,10 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-purple-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-purple-100 rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">3</div>
+                <div className="bg-soap-mist rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">3</div>
                 <div>
                   <h4 className="font-semibold mb-2">🔄 Live Testing</h4>
                   <p className="text-sm text-muted-foreground">
@@ -401,10 +401,10 @@ export default function AnnouncingShakespeare() {
             </CardContent>
           </Card>
 {/*
-          <Card className="border-l-4 border-orange-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-orange-100 rounded-full p-2 text-orange-600 font-bold text-sm min-w-[2rem] text-center">4</div>
+                <div className="bg-soap-yellow/25 rounded-full p-2 text-orange-600 font-bold text-sm min-w-[2rem] text-center">4</div>
                 <div>
                   <h4 className="font-semibold mb-2">📤 Submit Pull Request</h4>
                   <p className="text-sm text-muted-foreground">
@@ -424,9 +424,9 @@ export default function AnnouncingShakespeare() {
       </p>
 {/*
       <div className="not-prose my-6">
-        <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h4 className="font-semibold mb-3 text-blue-900">🌟 Contribution Examples</h4>
+            <h4 className="font-semibold mb-3 text-soap-line">🌟 Contribution Examples</h4>
             <ul className="text-sm space-y-2 text-muted-foreground">
               <li>• <strong>Bug Fixes:</strong> "This button doesn't work on mobile — can you fix the responsive layout?"</li>
               <li>• <strong>Feature Additions:</strong> "Add a search function to this documentation site"</li>
@@ -452,15 +452,15 @@ export default function AnnouncingShakespeare() {
       <img
         src="/assets/blog/announcing-shakespeare/choose-nsp.png"
         alt="Shakespeare Example Project"
-        className="rounded-lg shadow-md"
+        className="rounded-2xl"
       />
 
       <p>
-        The <strong>MKStack NSP</strong> brings the full power of our <a href="/tools/mkstack" className="text-blue-600 hover:underline">MKStack framework</a> directly to your browser through Shakespeare, providing comprehensive Nostr development capabilities with 50+ NIPs, React components, and instant deployment.
+        The <strong>MKStack NSP</strong> brings the full power of our <a href="/tools/mkstack" className="text-soap-line hover:underline">MKStack framework</a> directly to your browser through Shakespeare, providing comprehensive Nostr development capabilities with 50+ NIPs, React components, and instant deployment.
       </p>
 
       <div className="not-prose my-6">
-        <Card className="border-purple-200">
+        <Card className="border-border">
           <CardContent className="p-6">
             <h4 className="font-semibold mb-3 text-purple-700">🚀 Free Gemini Flash NSP</h4>
             <p className="text-muted-foreground mb-4">
@@ -469,7 +469,7 @@ export default function AnnouncingShakespeare() {
             <Button
               asChild
               variant="outline"
-              className="border-purple-200 text-purple-700 hover:bg-purple-50"
+              className="border-border text-purple-700 hover:bg-soap-yellow"
             >
               <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                 Try Free Gemini Flash NSP →
@@ -480,15 +480,15 @@ export default function AnnouncingShakespeare() {
       </div>
 
       <div className="not-prose my-6">
-        <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h4 className="font-semibold mb-3 text-blue-900">🔍 Learn More About NSPs</h4>
+            <h4 className="font-semibold mb-3 text-soap-line">🔍 Learn More About NSPs</h4>
             <p className="text-sm text-muted-foreground mb-4">
               Discover how to choose the right NSP for your projects and learn how developers can create their own NSPs.
             </p>
             <Button
               asChild
-              className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
+              className="w-full bg-soap-line"
             >
               <a href="/blog/understanding-nostr-service-providers">
                 📚 Complete Guide to NSPs →
@@ -519,7 +519,7 @@ export default function AnnouncingShakespeare() {
         <Card>
           <CardContent className="p-6">
             <h4 className="font-semibold mb-3">📸 Future Vision Screenshot</h4>
-            <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
+            <div className="aspect-video rounded-2xl flex items-center justify-center bg-soap-mist">
               <div className="text-center">
                 <div className="text-3xl mb-2">🔮</div>
                 <p className="text-sm text-muted-foreground">The future of web development</p>
@@ -541,10 +541,10 @@ export default function AnnouncingShakespeare() {
       </div>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200">
+        <Card className="border-dashed border-2 border-border">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🎭</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to Build the Future?
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -554,7 +554,7 @@ export default function AnnouncingShakespeare() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3"
+                className="text-white font-semibold px-8 py-3 bg-[#6b41cf]"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   🚀 Start Building at shakespeare.diy

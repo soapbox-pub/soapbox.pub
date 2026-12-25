@@ -56,19 +56,19 @@ export default function AnnouncingShakespeareCommunity() {
         <div className="flex flex-wrap gap-2 mb-4">
           <Badge
             variant="secondary"
-            className="bg-purple-100 text-purple-800"
+            className="bg-soap-mist text-purple-800"
           >
             Shakespeare
           </Badge>
           <Badge
             variant="secondary"
-            className="bg-blue-100 text-blue-800"
+            className="bg-soap-mist text-soap-line"
           >
             Community
           </Badge>
           <Badge
             variant="secondary"
-            className="bg-green-100 text-green-800"
+            className="bg-soap-lime/25 text-green-800"
           >
             Events
           </Badge>
@@ -123,16 +123,16 @@ export default function AnnouncingShakespeareCommunity() {
       </p>
 
       <div className="not-prose my-8 grid md:grid-cols-3 gap-6">
-        <Card className="overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+        <Card className="overflow-hidden group transition-shadow flex flex-col">
           <div className="aspect-[4/3] overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
               alt="Community chat"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              className="w-full h-full object-cover transition-transform duration-300"
             />
           </div>
           <CardHeader className="flex-1">
-            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center mb-2">
               <MessageCircle className="h-5 w-5 text-primary" />
             </div>
             <CardTitle>Join Community Online</CardTitle>
@@ -155,16 +155,16 @@ export default function AnnouncingShakespeareCommunity() {
           </CardContent>
         </Card>
 
-        <Card className="overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+        <Card className="overflow-hidden group transition-shadow flex flex-col">
           <div className="aspect-[4/3] overflow-hidden">
             <img
               src="/assets/blog/shakespeare-workshop-guide/derek-shakespeare-workshop.jpeg"
               alt="Community events"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              className="w-full h-full object-cover transition-transform duration-300"
             />
           </div>
           <CardHeader className="flex-1">
-            <div className="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 rounded-2xl bg-[#c93d10] flex items-center justify-center mb-2">
               <MapPin className="h-5 w-5 text-orange-600" />
             </div>
             <CardTitle>Connect IRL</CardTitle>
@@ -183,17 +183,17 @@ export default function AnnouncingShakespeareCommunity() {
           </CardContent>
         </Card>
 
-        <Card className="overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+        <Card className="overflow-hidden group transition-shadow flex flex-col">
           <div className="aspect-[4/3] overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80"
               alt="Ambassador program"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              className="w-full h-full object-cover transition-transform duration-300"
               style={{ objectPosition: '50% 60%' }}
             />
           </div>
           <CardHeader className="flex-1">
-            <div className="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 rounded-2xl bg-[#c93d10] flex items-center justify-center mb-2">
               <Award className="h-5 w-5 text-yellow-600" />
             </div>
             <CardTitle>Become an Ambassador</CardTitle>
@@ -222,7 +222,7 @@ export default function AnnouncingShakespeareCommunity() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+        <Card className="border-primary/20">
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <Sparkles className="h-6 w-6 text-primary" />
@@ -230,7 +230,7 @@ export default function AnnouncingShakespeareCommunity() {
               <Badge variant="outline">Live from Nostr</Badge>
             </div>
             <p className="text-muted-foreground">
-              Post on Nostr with the <code className="bg-muted px-1 rounded">#ShakespeareDIY</code>{' '}
+              Post on Nostr with the <code className="bg-muted px-1 rounded-lg">#ShakespeareDIY</code>{' '}
               hashtag to have your content appear on the community feed. Show off what you've built,
               share tips, or ask for feedback from fellow builders.
             </p>
@@ -263,7 +263,7 @@ export default function AnnouncingShakespeareCommunity() {
             <img
               src="/assets/press/satsconf-brazil-2025/alex-workshop.jpeg"
               alt="Shakespeare workshop at SatsConf Brazil"
-              className="w-full rounded-lg mb-4"
+              className="w-full rounded-2xl mb-4"
             />
             <p className="text-muted-foreground text-sm">
               Shakespeare workshops bring together builders of all skill levels to learn AI-powered
@@ -282,9 +282,9 @@ export default function AnnouncingShakespeareCommunity() {
       </p>
 
       <div className="not-prose my-8 grid md:grid-cols-2 gap-6">
-        <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
+        <Card className="border-primary/20">
           <CardHeader>
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-3xl flex items-center justify-center mb-4">
               <Award className="h-6 w-6 text-white" />
             </div>
             <CardTitle className="text-xl">Ambassador Benefits</CardTitle>
@@ -359,11 +359,11 @@ export default function AnnouncingShakespeareCommunity() {
       </p>
 
       <div className="not-prose my-8 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="transition-shadow">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                <Megaphone className="h-4 w-4 text-blue-500" />
+              <div className="w-8 h-8 rounded-2xl bg-soap-line flex items-center justify-center">
+                <Megaphone className="h-4 w-4 text-soap-line" />
               </div>
               <CardTitle className="text-base">#announcements</CardTitle>
             </div>
@@ -376,11 +376,11 @@ export default function AnnouncingShakespeareCommunity() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="transition-shadow">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center">
-                <MessageSquare className="h-4 w-4 text-purple-500" />
+              <div className="w-8 h-8 rounded-2xl bg-[#6b41cf] flex items-center justify-center">
+                <MessageSquare className="h-4 w-4 text-purple-700" />
               </div>
               <CardTitle className="text-base">#feedback</CardTitle>
             </div>
@@ -392,11 +392,11 @@ export default function AnnouncingShakespeareCommunity() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="transition-shadow">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center">
-                <GitBranch className="h-4 w-4 text-green-500" />
+              <div className="w-8 h-8 rounded-2xl bg-soap-ink flex items-center justify-center">
+                <GitBranch className="h-4 w-4 text-green-700" />
               </div>
               <CardTitle className="text-base">#git</CardTitle>
             </div>
@@ -408,11 +408,11 @@ export default function AnnouncingShakespeareCommunity() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="transition-shadow">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center">
-                <Lightbulb className="h-4 w-4 text-yellow-500" />
+              <div className="w-8 h-8 rounded-2xl bg-[#c93d10] flex items-center justify-center">
+                <Lightbulb className="h-4 w-4 text-yellow-700" />
               </div>
               <CardTitle className="text-base">#prompts</CardTitle>
             </div>
@@ -424,11 +424,11 @@ export default function AnnouncingShakespeareCommunity() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="transition-shadow">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center">
-                <Image className="h-4 w-4 text-pink-500" />
+              <div className="w-8 h-8 rounded-2xl bg-[#6b41cf] flex items-center justify-center">
+                <Image className="h-4 w-4 text-pink-700" />
               </div>
               <CardTitle className="text-base">#showcase</CardTitle>
             </div>
@@ -440,11 +440,11 @@ export default function AnnouncingShakespeareCommunity() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="transition-shadow">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center">
-                <LifeBuoy className="h-4 w-4 text-red-500" />
+              <div className="w-8 h-8 rounded-2xl bg-[#c93d10] flex items-center justify-center">
+                <LifeBuoy className="h-4 w-4 text-red-700" />
               </div>
               <CardTitle className="text-base">#support</CardTitle>
             </div>
@@ -469,7 +469,7 @@ export default function AnnouncingShakespeareCommunity() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-blue-600" />
+              <BookOpen className="h-5 w-5 text-soap-line" />
               <CardTitle>Featured Guides</CardTitle>
             </div>
             <CardDescription>Learn tips and tricks from the community</CardDescription>
@@ -477,7 +477,7 @@ export default function AnnouncingShakespeareCommunity() {
           <CardContent className="space-y-3">
             <a
               href="/blog/how-to-prompt-better-projects"
-              className="flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors group"
+              className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted transition-colors group"
             >
               <div>
                 <p className="font-medium group-hover:text-primary transition-colors">
@@ -489,7 +489,7 @@ export default function AnnouncingShakespeareCommunity() {
             </a>
             <a
               href="/blog/shakespeare-deploying-sharing-projects"
-              className="flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors group"
+              className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted transition-colors group"
             >
               <div>
                 <p className="font-medium group-hover:text-primary transition-colors">
@@ -501,7 +501,7 @@ export default function AnnouncingShakespeareCommunity() {
             </a>
             <a
               href="/blog/debugging-in-shakespeare"
-              className="flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors group"
+              className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted transition-colors group"
             >
               <div>
                 <p className="font-medium group-hover:text-primary transition-colors">
@@ -569,9 +569,9 @@ export default function AnnouncingShakespeareCommunity() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-dashed border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+        <Card className="border-dashed border-2 border-primary/20">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               Ready to Join?
             </h3>
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto">

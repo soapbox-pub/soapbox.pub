@@ -1,8 +1,25 @@
-import { Layout } from '@/components/Layout';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { useSEO } from '@/hooks/useSEO';
-import { Mail, ShieldCheck } from 'lucide-react';
+import { Lock, Mail } from "lucide-react";
+import { Layout } from "@/components/Layout";
+import { Band, Heading, Pill } from "@/components/site";
+import { PageHero } from "@/components/network/PageHero";
+import { NetworkField, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
+import { useSEO } from "@/hooks/useSEO";
+import { cn } from "@/lib/utils";
+
+// A private line between whoever found the bug and us.
+const heroNodes: FieldNode[] = [
+  { id: "f1", x: 60, y: 130, r: 60, color: "#7c52e0" },
+  { id: "f2", x: 900, y: 610, r: 80, color: "#19e0ea" },
+  { id: "you", x: 220, y: 430, r: 138, color: "#ff4f98", rim: true, inside: <span className="font-display text-[8cqw] font-extrabold text-soap-ink">You</span> },
+  { id: "lock", x: 500, y: 330, r: 88, color: "#ffd234", rim: true, inside: <Lock className="h-1/2 w-1/2 text-soap-ink" strokeWidth={2.75} aria-hidden="true" /> },
+  { id: "us", x: 770, y: 230, r: 138, color: "#0668c4", icon: "/assets/network/soapbox.svg", iconScale: 0.56 },
+];
+const heroEdges: FieldEdge[] = [
+  { a: "f1", b: "you", far: true },
+  { a: "f2", b: "us", far: true },
+  { a: "you", b: "lock" },
+  { a: "lock", b: "us" },
+];
 
 const SECURITY_EMAIL = 'security@soapbox.pub';
 
@@ -42,96 +59,61 @@ export default function Security() {
     title: 'Security and Bug Bounty - Soapbox',
     description: 'Report security vulnerabilities in Soapbox software to security@soapbox.pub. We pay bounties in Bitcoin, up to $1,000 for private key or wallet theft.',
     type: 'website',
-    image: '/og-image-v2.png',
+    image: '/assets/og/security.jpg',
     keywords: 'soapbox security, bug bounty, vulnerability disclosure, responsible disclosure, bitcoin bug bounty, nostr security',
   });
 
+  const list = "mt-6 list-disc space-y-3 pl-6 text-xl leading-relaxed marker:text-soap-pink";
+
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+      <PageHero
+        tone="ink"
+        title="Security"
+        actions={<Pill to={`mailto:${SECURITY_EMAIL}`} look="yellow"><Mail className="h-5 w-5" aria-hidden="true" /> {SECURITY_EMAIL}</Pill>}
+        art={<NetworkField width={960} height={700} nodes={heroNodes} edges={heroEdges} farLine="#4a3566" lineWidth={32} lively />}
+      >
+        <p>Found a vulnerability? Tell us privately so we can fix it.</p>
+      </PageHero>
 
-        {/* Hero */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-4xl mx-auto text-center">
-            <ShieldCheck className="h-12 w-12 text-azure mx-auto mb-6" />
-            <h1 className="text-5xl md:text-6xl font-bold font-display text-gray-900 mb-6">
-              Security
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Found a vulnerability? Tell us privately so we can fix it.
-            </p>
-            <Button size="lg" className="bg-azure hover:bg-azure-600 text-white mt-8" asChild>
-              <a href={`mailto:${SECURITY_EMAIL}`}>
-                <Mail className="h-5 w-5" />
-                {SECURITY_EMAIL}
-              </a>
-            </Button>
+      <Band tone="yellow">
+        <Heading title="Bounties">
+          <p>Bounties are paid in Bitcoin, up to the amounts shown.</p>
+        </Heading>
+        <ul className="relative mt-14 grid gap-8 md:grid-cols-3 md:items-center">
+          <li aria-hidden="true" className="absolute left-[16%] right-[16%] top-1/2 hidden h-[20px] -translate-y-1/2 bg-white md:block" />
+          {tiers.map((t, i) => (
+            <li
+              key={t.amount}
+              className={cn(
+                "relative mx-auto flex aspect-square w-full flex-col items-center justify-center rounded-full border-[14px] border-white px-9 text-center",
+                ["max-w-[340px] bg-soap-pink", "max-w-[310px] bg-soap-cyan", "max-w-[270px] bg-soap-lime"][i],
+              )}
+            >
+              <span className="font-display text-6xl font-extrabold leading-none lg:text-7xl">{t.amount}</span>
+              <span className="mt-3 text-lg font-bold leading-tight">{t.label}</span>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band>
+        <div className="grid gap-x-16 gap-y-14 md:grid-cols-2">
+          <div>
+            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Rules</h2>
+            <ul className={list}>{rules.map((r) => <li key={r}>{r}</li>)}</ul>
           </div>
-        </section>
-
-        {/* What we pay for */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-6">
-              Bounties
-            </h2>
-            <div className="grid sm:grid-cols-3 gap-4">
-              {tiers.map((tier) => (
-                <Card key={tier.amount}>
-                  <CardContent className="p-6">
-                    <h3 className="font-bold font-display text-azure text-4xl mb-2">{tier.amount}</h3>
-                    <p className="text-gray-600">{tier.label}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <p className="text-gray-600 mt-4">Bounties are paid in Bitcoin, up to the amounts shown.</p>
+          <div>
+            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">What to include</h2>
+            <ul className={list}>{include.map((r) => <li key={r}>{r}</li>)}</ul>
           </div>
-        </section>
+        </div>
+      </Band>
 
-        {/* Rules */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-6">
-              Rules
-            </h2>
-            <ul className="list-disc pl-6 space-y-2 text-gray-600 text-lg">
-              {rules.map((rule) => (
-                <li key={rule}>{rule}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Out of scope */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-6">
-              Out of Scope
-            </h2>
-            <ul className="list-disc pl-6 space-y-2 text-gray-600 text-lg">
-              {outOfScope.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* What to include */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold font-display text-gray-900 mb-6">
-              What to Include
-            </h2>
-            <ul className="list-disc pl-6 space-y-2 text-gray-600 text-lg">
-              {include.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-      </div>
+      <Band tone="mist">
+        <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Out of scope</h2>
+        <ul className={cn(list, "md:columns-2 md:gap-16")}>{outOfScope.map((r) => <li key={r} className="break-inside-avoid">{r}</li>)}</ul>
+      </Band>
     </Layout>
   );
 }

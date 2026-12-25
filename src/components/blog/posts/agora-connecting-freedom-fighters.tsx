@@ -61,7 +61,7 @@ export default function AgoraConnectingFreedomFighters() {
             { icon: "₿", label: "Support", desc: "on-the-ground activists directly with Bitcoin" },
             { icon: "📣", label: "Amplify", desc: "the voices of the global resistance beyond censored platforms" },
           ].map(({ icon, label, desc }) => (
-            <Card key={label} className="border-orange-200 bg-orange-50">
+            <Card key={label} className="border-border bg-soap-yellow/25">
               <CardContent className="p-5 flex gap-4 items-start">
                 <span className="text-2xl">{icon}</span>
                 <div>
@@ -85,7 +85,7 @@ export default function AgoraConnectingFreedomFighters() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-orange-500 bg-orange-50/50">
+        <Card className="bg-soap-yellow/25 rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "This is something that we've been thinking about for a while. And now we have a tested platform. We have a community that is already engaged. We have a huge potential for growth in different countries. And we have a group of developers that are very excited to continue to work on this."
@@ -101,14 +101,14 @@ export default function AgoraConnectingFreedomFighters() {
             <img
               src="/assets/blog/about-agora/ve-map-bubbles.png"
               alt="Agora world map showing activist activity bubbles across Venezuela and beyond"
-              className="w-full rounded-lg"
+              className="w-full rounded-2xl"
             />
           </figure>
           <figure className="m-0">
             <img
               src="/assets/blog/about-agora/ve-action.png"
               alt="Agora active actions feed showing a Venezuela challenge"
-              className="w-full rounded-lg"
+              className="w-full rounded-2xl"
             />
           </figure>
         </div>
@@ -119,12 +119,12 @@ export default function AgoraConnectingFreedomFighters() {
       </p>
 
       <div className="not-prose my-8">
-        <Card className="border-l-4 border-blue-500 bg-blue-50/50">
+        <Card className="bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <blockquote className="text-lg italic text-foreground mb-3">
               "If Venezuela succeeds, it will send a powerful message to the world that democracy can overcome even the most entrenched autocracies. Venezuela can be the spark for a fourth wave of democratization."
             </blockquote>
-            <p className="font-semibold text-blue-700">— Leopoldo López</p>
+            <p className="font-semibold text-soap-line">— Leopoldo López</p>
           </CardContent>
         </Card>
       </div>
@@ -175,14 +175,14 @@ export default function AgoraConnectingFreedomFighters() {
             <img
               src="/assets/blog/about-agora/ve-country-home-page.png"
               alt="Agora Venezuela country home page showing trending posts and community activity"
-              className="w-full rounded-lg"
+              className="w-full rounded-2xl"
             />
           </figure>
           <figure className="m-0">
             <img
               src="/assets/blog/about-agora/ve-example-post.png"
               alt="Example post from a Venezuelan activist on Agora"
-              className="w-full rounded-lg"
+              className="w-full rounded-2xl"
             />
           </figure>
         </div>
@@ -246,7 +246,7 @@ export default function AgoraConnectingFreedomFighters() {
       </p>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-orange-300 bg-gradient-to-br from-orange-50 to-red-50">
+        <Card className="border-dashed border-2 border-border bg-soap-yellow/25">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-2">⚡</div>
             <div className="text-2xl font-bold mb-3">Power to the people.</div>
@@ -257,7 +257,7 @@ export default function AgoraConnectingFreedomFighters() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-semibold"
+                className="text-white font-semibold bg-[#c93d10]"
               >
                 <a href="https://agora.spot" target="_blank" rel="noopener noreferrer">
                   Get Agora

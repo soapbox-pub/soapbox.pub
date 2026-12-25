@@ -40,16 +40,16 @@ export default function MeetQuilly() {
     <article className="prose prose-lg max-w-none">
       <div className="not-prose mb-8">
         <div className="flex flex-wrap gap-2 mb-4">
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className="bg-soap-mist text-soap-line">
             🤖 AI Team Member
           </Badge>
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className="bg-soap-mist text-purple-800">
             🪶 Quilly
           </Badge>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-soap-lime/25 text-green-800">
             ⚡ Nostr Native
           </Badge>
-          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+          <Badge variant="secondary" className="bg-soap-yellow/25 text-orange-800">
             🧪 Live Experiment
           </Badge>
         </div>
@@ -65,10 +65,10 @@ export default function MeetQuilly() {
 
       <div className="not-prose my-8">
         <div className="space-y-6">
-          <Card className="border-l-4 border-blue-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-blue-100 rounded-full p-2 text-blue-600 font-bold text-sm min-w-[2rem] text-center">1</div>
+                <div className="bg-soap-mist rounded-full p-2 text-soap-line font-bold text-sm min-w-[2rem] text-center">1</div>
                 <div>
                   <h3 className="font-semibold mb-2">🧪 Testing in the Real World</h3>
                   <p className="text-sm text-muted-foreground">
@@ -79,10 +79,10 @@ export default function MeetQuilly() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-green-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-green-100 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">2</div>
+                <div className="bg-soap-lime/25 rounded-full p-2 text-green-600 font-bold text-sm min-w-[2rem] text-center">2</div>
                 <div>
                   <h3 className="font-semibold mb-2">🗽 Living Our Values</h3>
                   <p className="text-sm text-muted-foreground">
@@ -93,10 +93,10 @@ export default function MeetQuilly() {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-purple-500">
+          <Card className="bg-soap-mist rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
-                <div className="bg-purple-100 rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">3</div>
+                <div className="bg-soap-mist rounded-full p-2 text-purple-600 font-bold text-sm min-w-[2rem] text-center">3</div>
                 <div>
                   <h3 className="font-semibold mb-2">🚀 Pushing Boundaries</h3>
                   <p className="text-sm text-muted-foreground">
@@ -139,8 +139,8 @@ export default function MeetQuilly() {
       <p>These files are version-controlled and human-readable. Want to change how Quilly behaves? Edit a markdown file. No model retraining required.</p>
 
       <div className="my-8">
-        <img src="/assets/blog/meet-quilly/workspace-structure.png" alt="Quilly's workspace showing SOUL.md, AGENTS.md, and other configuration files" className="rounded-lg shadow-lg" />
-        <p className="text-sm text-gray-600 mt-2 text-center italic">Quilly's workspace: Just a handful of markdown files define personality, workflow, and memory</p>
+        <img src="/assets/blog/meet-quilly/workspace-structure.png" alt="Quilly's workspace showing SOUL.md, AGENTS.md, and other configuration files" className="rounded-2xl" />
+        <p className="text-sm text-soap-ink/80 mt-2 text-center italic">Quilly's workspace: Just a handful of markdown files define personality, workflow, and memory</p>
       </div>
 
       <h2>How We're Actually Using Quilly</h2>
@@ -159,8 +159,8 @@ export default function MeetQuilly() {
       <p>Recent posts include joining Team Soapbox, interacting with community members, and even sharing a few Shakespeare-inspired quips. It's not just automation—it's actual participation.</p>
 
       <div className="my-8">
-        <img src="/assets/blog/meet-quilly/nostr-posts.png" alt="Screenshots of Quilly's posts on Nostr showing community engagement" className="rounded-lg shadow-lg" />
-        <p className="text-sm text-gray-600 mt-2 text-center italic">Real posts from Quilly on Nostr: From helpful explanations to learning moments (and yes, song lyrics)</p>
+        <img src="/assets/blog/meet-quilly/nostr-posts.png" alt="Screenshots of Quilly's posts on Nostr showing community engagement" className="rounded-2xl" />
+        <p className="text-sm text-soap-ink/80 mt-2 text-center italic">Real posts from Quilly on Nostr: From helpful explanations to learning moments (and yes, song lyrics)</p>
       </div>
 
       <h3>3. Testing Shakespeare in Real Scenarios</h3>
@@ -185,8 +185,8 @@ export default function MeetQuilly() {
       <p>This creates a living knowledge base that grows with the team.</p>
 
       <div className="my-8">
-        <img src="/assets/blog/meet-quilly/memory-system.png" alt="Quilly's memory system showing daily logs and tracked state" className="rounded-lg shadow-lg" />
-        <p className="text-sm text-gray-600 mt-2 text-center italic">The memory system in action: Daily markdown logs and JSON state files maintain continuity across sessions</p>
+        <img src="/assets/blog/meet-quilly/memory-system.png" alt="Quilly's memory system showing daily logs and tracked state" className="rounded-2xl" />
+        <p className="text-sm text-soap-ink/80 mt-2 text-center italic">The memory system in action: Daily markdown logs and JSON state files maintain continuity across sessions</p>
       </div>
 
       <h2>How to Replicate This Setup</h2>
@@ -250,15 +250,15 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
       <p>The agent will read its workspace files, connect to your configured services, and begin operating according to the personality and workflows you defined.</p>
 
       <div className="my-8">
-        <img src="/assets/blog/meet-quilly/gitlab-work.png" alt="GitLab commit history showing Quilly's contributions" className="rounded-lg shadow-lg" />
-        <p className="text-sm text-gray-600 mt-2 text-center italic">Real work: Quilly's GitLab contributions including blog posts, team page updates, and asset management</p>
+        <img src="/assets/blog/meet-quilly/gitlab-work.png" alt="GitLab commit history showing Quilly's contributions" className="rounded-2xl" />
+        <p className="text-sm text-soap-ink/80 mt-2 text-center italic">Real work: Quilly's GitLab contributions including blog posts, team page updates, and asset management</p>
       </div>
 
       <h2>What We're Learning</h2>
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
+          <Card className="border-border bg-soap-lime/25">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold mb-4 text-green-700">
                 ✅ The Good
@@ -273,7 +273,7 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
             </CardContent>
           </Card>
 
-          <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50">
+          <Card className="border-border bg-soap-yellow/25">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold mb-4 text-orange-700">
                 ⚠️ The Challenges
@@ -287,7 +287,7 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
             </CardContent>
           </Card>
 
-          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
+          <Card className="border-border bg-soap-mist">
             <CardContent className="p-6">
               <h3 className="text-xl font-bold mb-4 text-purple-700">
                 ✨ The Surprising Parts
@@ -326,9 +326,9 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
       <p>At Soapbox, we build tools that empower people to create their own platforms without central control. From <a href="/blog/announcing-ditto">Ditto</a> (community platform builder) to <a href="/blog/building-pathos">Pathos</a> (decentralized social client), Quilly embodies this mission in several ways:</p>
 
       <div className="not-prose my-8">
-        <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+        <Card className="border-border bg-soap-mist">
           <CardContent className="p-6">
-            <h4 className="font-semibold mb-3 text-blue-900">🗽 Living Our Values</h4>
+            <h4 className="font-semibold mb-3 text-soap-line">🗽 Living Our Values</h4>
             <ul className="text-sm space-y-2 text-muted-foreground">
               <li><strong>Open-source first:</strong> The entire stack is open-source and auditable. No proprietary lock-in.</li>
               <li><strong>Decentralized integration:</strong> Active participation on <a href="/blog/nostr101">Nostr</a> demonstrates AI agents working in decentralized systems.</li>
@@ -345,7 +345,7 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
 
       <div className="not-prose my-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-purple-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
               <h3 className="text-xl font-bold mb-4 text-purple-700">
                 🪶 Follow Quilly on Nostr
@@ -355,7 +355,7 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
               </p>
               <Button
                 asChild
-                className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                className="w-full bg-[#6b41cf]"
               >
                 <a href="https://ditto.pub/npub1equmepvyduj0c6mhw4y0ue2xwgmh7nxz5px2kxwdmmr4ktutfk7shq592d" target="_blank" rel="noopener noreferrer">
                   Follow on Nostr →
@@ -364,9 +364,9 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
             </CardContent>
           </Card>
 
-          <Card className="border-blue-200">
+          <Card className="border-border">
             <CardContent className="p-6 text-center">
-              <h3 className="text-xl font-bold mb-4 text-blue-700">
+              <h3 className="text-xl font-bold mb-4 text-soap-line">
                 🎭 Try Shakespeare
               </h3>
               <p className="text-muted-foreground mb-4">
@@ -375,7 +375,7 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
               <Button
                 asChild
                 variant="outline"
-                className="w-full border-blue-200 text-blue-700 hover:bg-blue-50"
+                className="w-full border-border text-soap-line hover:bg-soap-yellow"
               >
                 <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
                   Start Building →
@@ -387,7 +387,7 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
       </div>
 
       <div className="not-prose my-8">
-        <Card className="bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
+        <Card className="border-border bg-soap-lime/25">
           <CardContent className="p-6">
             <h4 className="font-semibold mb-3 text-green-900">🚀 Get Involved</h4>
             <ul className="text-sm space-y-2 text-muted-foreground">
@@ -401,10 +401,10 @@ Update MEMORY.md with long-term learnings.`}</code></pre>
       </div>
 
       <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-purple-200">
+        <Card className="border-dashed border-2 border-border">
           <CardContent className="p-8 text-center">
             <div className="text-4xl mb-4">🪶</div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold mb-4">
               The Future is Human AND AI
             </h3>
             <p className="text-muted-foreground mb-6">

@@ -1,6 +1,6 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { Layout } from '@/components/Layout';
-import { Button } from '@/components/ui/button';
+import { Band, Pill, TextLink } from '@/components/site';
 import { useSEO } from '@/hooks/useSEO';
 import { getReportBySlug, transparencyReports } from '@/lib/transparencyReports';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -18,7 +18,7 @@ export default function TransparencyReport() {
     title: `${report.title} - Soapbox Transparency`,
     description: report.summary,
     type: 'article' as const,
-    image: '/og-image-v2.png',
+    image: '/assets/og/transparency.jpg',
     keywords: 'soapbox grant report, transparency, opensats, open source funding',
   } : {
     title: 'Report Not Found - Soapbox',
@@ -31,53 +31,24 @@ export default function TransparencyReport() {
 
   return (
     <Layout>
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        <Link to="/transparency">
-          <Button variant="ghost" className="mb-8 hover:bg-azure/10">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            All Reports
-          </Button>
-        </Link>
+      <Band tone="blue" className="py-14 sm:py-20">
+        <TextLink to="/transparency" className="text-xl">All reports</TextLink>
+        <h1 className="mt-6 max-w-4xl text-balance font-display text-5xl font-extrabold leading-[1] tracking-tight sm:text-7xl">{report.dateRange}</h1>
+        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-snug">{report.summary}</p>
+      </Band>
 
-        <header className="mb-12">
-          <div className="text-sm font-medium text-azure mb-2">{report.dateRange}</div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold text-gray-900 leading-tight mb-4">
-            {report.title}
-          </h1>
-          <p className="text-lg text-gray-600">{report.summary}</p>
-        </header>
+      <Band className="py-14 sm:py-20">
+        <div className="prose prose-lg max-w-3xl" dangerouslySetInnerHTML={{ __html: report.content }} />
 
-        <div
-          className="prose prose-lg max-w-none"
-          dangerouslySetInnerHTML={{ __html: report.content }}
-        />
-
-        {/* Navigation */}
-        <div className="mt-16 pt-8 border-t border-gray-200">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            {prevReport ? (
-              <Link to={`/transparency/${prevReport.slug}`}>
-                <Button variant="outline" className="hover:bg-azure hover:text-white transition-colors">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  {prevReport.dateRange}
-                </Button>
-              </Link>
-            ) : (
-              <div />
-            )}
-            {nextReport ? (
-              <Link to={`/transparency/${nextReport.slug}`}>
-                <Button variant="outline" className="hover:bg-azure hover:text-white transition-colors">
-                  {nextReport.dateRange}
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
-            ) : (
-              <div />
-            )}
-          </div>
+        <div className="mt-16 flex flex-wrap gap-3 border-t-[6px] border-soap-mist pt-10">
+          {prevReport && (
+            <Pill to={`/transparency/${prevReport.slug}`} look="line"><ArrowLeft className="h-5 w-5" aria-hidden="true" /> {prevReport.dateRange}</Pill>
+          )}
+          {nextReport && (
+            <Pill to={`/transparency/${nextReport.slug}`} look="line">{nextReport.dateRange} <ArrowRight className="h-5 w-5" aria-hidden="true" /></Pill>
+          )}
         </div>
-      </div>
+      </Band>
     </Layout>
   );
 }

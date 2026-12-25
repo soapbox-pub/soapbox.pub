@@ -51,7 +51,7 @@ export default function Stacks() {
       </figure>
 
       <div style={{ textAlign: 'center', marginBottom: '40px', marginTop: '40px' }}>
-        <a href="https://getstacks.dev" className="inline-flex items-center justify-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">
+        <a href="https://getstacks.dev" className="inline-flex items-center justify-center rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">
           Try AI-first building with Stacks!
         </a>
       </div>
@@ -193,7 +193,7 @@ stacks mkstack</code></pre>
       <EmailSignupForm tags={['Stacks']} />
 
       <div style={{ textAlign: 'center', marginBottom: '40px', marginTop: '40px' }}>
-        <a href="https://soapbox.pub/tools/" className="inline-flex items-center justify-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">
+        <a href="https://soapbox.pub/tools/" className="inline-flex items-center justify-center rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">
           Explore Nostr Development Tools
         </a>
       </div>

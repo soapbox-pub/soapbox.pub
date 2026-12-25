@@ -305,9 +305,9 @@ function SupportIcon({ value }: { value: Support }) {
     return <Check className="mx-auto h-5 w-5 text-emerald-600" aria-hidden />;
   }
   if (value === 'no') {
-    return <X className="mx-auto h-5 w-5 text-rose-500" aria-hidden />;
+    return <X className="mx-auto h-5 w-5 text-rose-700" aria-hidden />;
   }
-  return <Minus className="mx-auto h-5 w-5 text-amber-500" aria-hidden />;
+  return <Minus className="mx-auto h-5 w-5 text-amber-700" aria-hidden />;
 }
 
 const supportText: Record<Support, string> = {
@@ -324,7 +324,7 @@ function ComparisonTable({
   rows: CompRow[];
 }) {
   return (
-    <div className="not-prose my-8 overflow-x-auto">
+    <div className="not-prose relative my-8 overflow-x-auto">
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="border-b-2 border-border">
@@ -627,7 +627,7 @@ export default function BestDiscordAlternatives2026() {
         <img
           src="/assets/blog/armada-open-source-encrypted-discord-alternative/desktop-dark.webp"
           alt="Armada desktop app, an open source encrypted Discord alternative, showing channels, threads, a voice message, bots, and member roles in dark theme"
-          className="w-full rounded-lg border"
+          className="w-full rounded-2xl border"
         />
         <figcaption>
           An encrypted community in Armada: channels, threads, voice messages,
@@ -652,7 +652,7 @@ export default function BestDiscordAlternatives2026() {
         community's name hidden. We trust it enough that Team Soapbox shut down our
         company Signal and moved all internal chat to Armada, and we run a{' '}
         <a
-          href="https://gitlab.com/soapbox-pub/armada"
+          href="https://gitworkshop.dev/soapbox.pub/armada"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -691,7 +691,7 @@ export default function BestDiscordAlternatives2026() {
         <img
           src="/assets/blog/armada-open-source-encrypted-discord-alternative/desktop-light.webp"
           alt="Armada light theme showing an encrypted community channel with a custom emoji picker, GIFs, reactions, and threaded replies, as a private Discord alternative"
-          className="w-full rounded-lg border"
+          className="w-full rounded-2xl border"
         />
         <figcaption>
           The same community in light theme. Armada ships text and voice channels,
@@ -852,7 +852,7 @@ export default function BestDiscordAlternatives2026() {
             <img
               src="/assets/icons/zapstore.png"
               alt=""
-              className="mr-2 h-5 w-5 rounded"
+              className="mr-2 h-5 w-5 rounded-lg"
             />
             Get on Zap Store
           </a>
@@ -870,7 +870,7 @@ export default function BestDiscordAlternatives2026() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="border border-[#ec4899]/50 bg-gradient-to-br from-[#181021] to-[#100b15] transition-shadow hover:shadow-lg hover:shadow-[#ec4899]/20">
+          <Card className="border border-[#ec4899]/50 transition-shadow">
             <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
               <Compass className="w-8 h-8 shrink-0 text-[#ec4899]" />
               <div>

@@ -43,10 +43,10 @@ export default function AnnouncingNostrHub() {
       <p><a href="https://nostrhub.io" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors">NostrHub</a> is your one-stop shop for Nostr development, designed to streamline the developer experience and foster collaboration within the Nostr ecosystem. Whether you're just getting started with Nostr or you're building the next breakthrough application, NostrHub has the resources you need — plus a truly social experience where you can comment and discuss every NIP, app, and repository. Now featuring a <strong>DVM marketplace (beta)</strong> where you can discover and use AI-powered Data Vending Machines for on-demand data processing.</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8 not-prose">
-        <Card className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-blue-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-3">
-              <FileText className="h-5 w-5 text-blue-500" />
+              <FileText className="h-5 w-5 text-soap-line" />
               <h4 className="font-semibold">Submit Your Custom NIPs</h4>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
@@ -60,10 +60,10 @@ export default function AnnouncingNostrHub() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-green-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-green-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-3">
-              <Code className="h-5 w-5 text-green-500" />
+              <Code className="h-5 w-5 text-green-700" />
               <h4 className="font-semibold">List Your App</h4>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
@@ -77,10 +77,10 @@ export default function AnnouncingNostrHub() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-purple-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-purple-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-3">
-              <GitBranch className="h-5 w-5 text-purple-500" />
+              <GitBranch className="h-5 w-5 text-purple-700" />
               <h4 className="font-semibold">Share Your Repository</h4>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
@@ -94,10 +94,10 @@ export default function AnnouncingNostrHub() {
           </CardContent>
         </Card>
 
-        <Card className="border-l-4 border-l-orange-500 hover:shadow-lg transition-all duration-300">
+        <Card className="border-l-orange-500 transition-all duration-300 bg-soap-mist rounded-2xl">
           <CardContent className="p-6">
             <div className="flex items-center gap-2 mb-3">
-              <Users className="h-5 w-5 text-orange-500" />
+              <Users className="h-5 w-5 text-orange-700" />
               <h4 className="font-semibold">Join the Community</h4>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
@@ -130,12 +130,12 @@ export default function AnnouncingNostrHub() {
       <h3>💬 Social Interaction & Comments</h3>
       <p>NostrHub isn't just a directory — it's a <strong>truly social experience</strong>. You can comment on NIPs, apps, and repositories directly on their pages, creating meaningful discussions around Nostr development. Share your implementation experiences, ask questions about specific NIPs, provide feedback on applications, or collaborate on repository improvements. All comments are powered by Nostr, ensuring your discussions are decentralized and censorship-resistant.</p>
 
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg my-6 not-prose border-l-4 border-l-blue-500">
+      <div className="p-6 rounded-2xl my-6 not-prose border-l-blue-500 bg-soap-mist">
         <div className="flex items-start gap-3">
-          <Users className="h-5 w-5 text-blue-500 mt-1 flex-shrink-0" />
+          <Users className="h-5 w-5 text-soap-line mt-1 flex-shrink-0" />
           <div>
-            <h4 className="font-semibold text-blue-900 mb-2">Engage with the Community</h4>
-            <p className="text-blue-800 text-sm">
+            <h4 className="font-semibold text-soap-line mb-2">Engage with the Community</h4>
+            <p className="text-soap-line text-sm">
               Every NIP, app, and repository on NostrHub has its own comment section where you can discuss implementation details, share use cases, report issues, or collaborate with other developers. It's like having a built-in forum for every piece of Nostr technology.
             </p>
           </div>
@@ -149,7 +149,7 @@ export default function AnnouncingNostrHub() {
         <img
           src="/assets/blog/announcing-nostrhub/announcing-nostrhub.png"
           alt="NostrHub NIPs page showing official and custom Nostr Improvement Proposals"
-          className="w-full rounded-lg shadow-lg border"
+          className="w-full rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">Explore official and custom NIPs with comprehensive documentation</p>
       </div>
@@ -161,7 +161,7 @@ export default function AnnouncingNostrHub() {
         <img
           src="/assets/blog/announcing-nostrhub/Nostr-apps.png"
           alt="NostrHub Apps page showing Nostr applications organized by supported event kinds"
-          className="w-full rounded-lg shadow-lg border"
+          className="w-full rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">Discover Nostr apps organized by event kinds they support</p>
       </div>
@@ -173,7 +173,7 @@ export default function AnnouncingNostrHub() {
         <img
           src="/assets/blog/announcing-nostrhub/nostrhub-repos.png"
           alt="NostrHub Repositories page showcasing open-source Nostr projects"
-          className="w-full rounded-lg shadow-lg border"
+          className="w-full rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">Browse and share Nostr repositories with the community</p>
       </div>
@@ -185,7 +185,7 @@ export default function AnnouncingNostrHub() {
         <img
           src="/assets/blog/announcing-nostrhub/nostrhub-community.png"
           alt="NostrHub Community page showing developer discussions and collaboration"
-          className="w-full rounded-lg shadow-lg border"
+          className="w-full rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">Connect with fellow Nostr developers in our NIP-72 community</p>
       </div>
@@ -197,14 +197,14 @@ export default function AnnouncingNostrHub() {
         <img
           src="/assets/blog/announcing-nostrhub/notrhub-dvms.png"
           alt="NostrHub DVM Marketplace showing AI-powered Data Vending Machines for on-demand data processing"
-          className="w-full rounded-lg shadow-lg border"
+          className="w-full rounded-2xl border"
         />
         <p className="text-sm text-muted-foreground text-center mt-2">Explore AI-powered Data Vending Machines in the NostrHub marketplace</p>
       </div>
 
-      <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-lg my-6 not-prose border-l-4 border-l-purple-500">
+      <div className="p-6 rounded-2xl my-6 not-prose border-l-purple-500 bg-soap-mist">
         <div className="flex items-start gap-3">
-          <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+          <div className="w-6 h-6 bg-[#6b41cf] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
             <span className="text-white text-xs font-bold">β</span>
           </div>
           <div>
@@ -221,7 +221,7 @@ export default function AnnouncingNostrHub() {
       <p>NostrHub developers are already using the platform to showcase their work and connect with the community. Check out some of the amazing profiles:</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8 not-prose">
-        <Card className="hover:shadow-lg transition-all duration-300">
+        <Card className="transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center gap-4 mb-4">
               <img
@@ -237,7 +237,7 @@ export default function AnnouncingNostrHub() {
             <img
               src="/assets/blog/announcing-nostrhub/alex-nostrhub-profile.png"
               alt="Alex Gleason's NostrHub profile page"
-              className="w-full rounded-lg shadow-sm border mb-4"
+              className="w-full rounded-2xl border mb-4"
             />
             <Button asChild className="w-full" variant="outline">
               <a href="https://nostrhub.io/npub18ams6ewn5aj2n3wt2qawzglx9mr4nzksxhvrdc4gzrecw7n5tvjqctp424" target="_blank" rel="noopener noreferrer">
@@ -248,7 +248,7 @@ export default function AnnouncingNostrHub() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-lg transition-all duration-300">
+        <Card className="transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center gap-4 mb-4">
               <img
@@ -264,7 +264,7 @@ export default function AnnouncingNostrHub() {
             <img
               src="/assets/blog/announcing-nostrhub/derek-nostrhub-profile.png"
               alt="Derek Ross's NostrHub profile page"
-              className="w-full rounded-lg shadow-sm border mb-4"
+              className="w-full rounded-2xl border mb-4"
             />
             <Button asChild className="w-full" variant="outline">
               <a href="https://nostrhub.io/npub1q3sle0kvfsehgsuexttt3ugjd8xdklxfwwkh559wxckmzddywnws6cd26p" target="_blank" rel="noopener noreferrer">
@@ -282,7 +282,7 @@ export default function AnnouncingNostrHub() {
 
       <p>The platform will continue to evolve based on community feedback and needs. We're committed to supporting the Nostr ecosystem's growth while maintaining the principles of decentralization and open development that make Nostr special.</p>
 
-      <div className="bg-gradient-to-br from-blue-50 to-purple-50 p-8 rounded-xl my-8 not-prose border">
+      <div className="p-8 rounded-3xl my-8 not-prose border bg-soap-mist">
         <div className="text-center space-y-4">
           <h3 className="text-xl font-bold">Stay Updated</h3>
           <p className="text-muted-foreground max-w-md mx-auto">

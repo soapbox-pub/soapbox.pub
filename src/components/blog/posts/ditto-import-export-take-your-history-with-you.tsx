@@ -246,7 +246,7 @@ export default function DittoImportExportTakeYourHistoryWithYou() {
           rel="noopener noreferrer"
           className="block no-underline"
         >
-          <Card className="border border-violet-500/50 bg-gradient-to-br from-[#181021] to-[#100b15] transition-shadow hover:shadow-lg hover:shadow-violet-500/20">
+          <Card className="border border-violet-500/50 transition-shadow">
             <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
               <Download className="w-8 h-8 shrink-0 text-violet-400" />
               <div>
@@ -258,7 +258,7 @@ export default function DittoImportExportTakeYourHistoryWithYou() {
                   download your entire post history as one file you own.
                 </p>
               </div>
-              <span className="inline-flex shrink-0 items-center rounded-full bg-violet-600 px-6 py-3 font-bold text-white">
+              <span className="inline-flex shrink-0 items-center rounded-full bg-[#6b41cf] px-6 py-3 font-bold text-white">
                 Open Ditto
               </span>
             </CardContent>
