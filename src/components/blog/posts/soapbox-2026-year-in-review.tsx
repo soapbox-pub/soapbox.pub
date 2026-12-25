@@ -481,7 +481,7 @@ export default function Soapbox2026YearInReview() {
       </Band>
 
       <Band tone="blue" id="community">
-        <Heading title="97 community contributors" size="xl">
+        <Heading title="96 community contributors" size="xl">
           <p>
             Our projects get better because people outside the team pitch in. This year they sent more than 500 code changes, bug reports, and ideas to Soapbox projects. Pick a face to see what that person made better. Thank you.
           </p>

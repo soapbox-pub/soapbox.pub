@@ -39,7 +39,13 @@
   "name": "Cross",
   "pic": true,
   "npub": "npub17f6qhs3afz7gc05tgks8aeyapdhxy9w7u888ja9da60yzttynyss420wwr",
-  "count": 15
+  "count": 16
+ },
+ {
+  "id": "dsanich",
+  "name": "Dmitry E.",
+  "pic": true,
+  "count": 14
  },
  {
   "id": "f5c22b18",
@@ -163,6 +169,18 @@
   "name": "lividhen",
   "pic": true,
   "npub": "npub1752qunufc6snxgzyeyl4ucjad73ujg2wzfm9e8l233qpj9rsvtese4kwwr",
+  "count": 2
+ },
+ {
+  "id": "cyberfairy",
+  "name": "cyberfairy",
+  "pic": true,
+  "count": 2
+ },
+ {
+  "id": "crockwave",
+  "name": "Curtis",
+  "pic": true,
   "count": 2
  },
  {
@@ -299,6 +317,12 @@
   "count": 1
  },
  {
+  "id": "heatherlarson",
+  "name": "Heather Larson",
+  "pic": true,
+  "count": 1
+ },
+ {
   "id": "thefuzzstone",
   "name": "TheFuzzStone",
   "pic": true,
@@ -306,10 +330,28 @@
   "count": 1
  },
  {
+  "id": "fabiobonfiglio",
+  "name": "Fabio Bonfiglio",
+  "pic": true,
+  "count": 1
+ },
+ {
+  "id": "ashdemai",
+  "name": "Ashdemai",
+  "pic": true,
+  "count": 1
+ },
+ {
   "id": "friedger",
   "name": "friedger",
   "pic": true,
   "npub": "npub1w7gpn2mmzslfq5zaunupdx4p9aqrh5dvx2xgw9mc9mqsamhfkdlqny98zd",
+  "count": 1
+ },
+ {
+  "id": "certifiedhq",
+  "name": "J Onto",
+  "pic": true,
   "count": 1
  },
  {
@@ -323,6 +365,12 @@
   "name": "SondreB",
   "pic": true,
   "npub": "npub1zl3g38a6qypp6py2z07shggg45cu8qex992xpss7d8zrl28mu52s4cjajh",
+  "count": 1
+ },
+ {
+  "id": "dallenbaldwin",
+  "name": "Dallen Baldwin",
+  "pic": true,
   "count": 1
  },
  {
@@ -392,12 +440,6 @@
   "count": 16
  },
  {
-  "id": "dsanich",
-  "name": "dsanich",
-  "pic": false,
-  "count": 14
- },
- {
   "id": "23a142cf",
   "name": "Eduardo Raizer",
   "pic": false,
@@ -448,13 +490,13 @@
  },
  {
   "id": "advorzhak",
-  "name": "advorzhak",
+  "name": "Andrii Dvorzhak",
   "pic": false,
   "count": 3
  },
  {
   "id": "barrettoo",
-  "name": "barrettoo",
+  "name": "Barrett Oo",
   "pic": false,
   "count": 2
  },
@@ -495,18 +537,6 @@
  {
   "id": "rastislavcore",
   "name": "Rastislav Vasicka",
-  "pic": false,
-  "count": 2
- },
- {
-  "id": "cyberfairy",
-  "name": "cyberfairy",
-  "pic": false,
-  "count": 2
- },
- {
-  "id": "crockwave",
-  "name": "crockwave",
   "pic": false,
   "count": 2
  },
@@ -564,68 +594,32 @@
   "count": 1
  },
  {
-  "id": "heatherlarson",
-  "name": "heatherlarson",
-  "pic": false,
-  "count": 1
- },
- {
-  "id": "fabiobonfiglio",
-  "name": "fabiobonfiglio",
-  "pic": false,
-  "count": 1
- },
- {
   "id": "nilosats",
   "name": "Nilo",
   "pic": false,
   "count": 1
  },
  {
-  "id": "ashdemai",
-  "name": "ashdemai",
-  "pic": false,
-  "count": 1
- },
- {
   "id": "jiangyusheng1995",
-  "name": "jiangyusheng1995",
-  "pic": false,
-  "count": 1
- },
- {
-  "id": "dillfrescott",
-  "name": "dillfrescott",
+  "name": "Chuck Shepherd",
   "pic": false,
   "count": 1
  },
  {
   "id": "cruz14",
-  "name": "cruz14",
-  "pic": false,
-  "count": 1
- },
- {
-  "id": "certifiedhq",
-  "name": "certifiedhq",
+  "name": "Cruz Morales",
   "pic": false,
   "count": 1
  },
  {
   "id": "aruizvasquez",
-  "name": "aruizvasquez",
+  "name": "Adrian Ruiz Vasquez",
   "pic": false,
   "count": 1
  },
  {
   "id": "maximef7",
   "name": "Maxime Franchot",
-  "pic": false,
-  "count": 1
- },
- {
-  "id": "dallenbaldwin",
-  "name": "dallenbaldwin",
   "pic": false,
   "count": 1
  },

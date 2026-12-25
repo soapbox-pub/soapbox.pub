@@ -1845,6 +1845,92 @@
 "url": "https://gitworkshop.dev/nevent1qqsz4ktz7sr8t9x76pe8v843nqps8v9twv9dt323953z7uedegq62fcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcml0v64"
 }
 ],
+"f2740bc2": [
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Suppress focused community notifications"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Hide muted DM conversations immediately"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Suppress focused and outgoing DM notifications"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Enable composer-wide image paste"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add KLIPY picker and closable DMs"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Deliver DM notifications outside focused windows"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Suppress duplicate outgoing notifications"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Harden DM loading and chat attachments"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Query focused pages before DM push"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Sync favorite GIFs across devices"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Scope push subscription IDs by owner and domain"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Page freeze when using KLIPY as GIF provider on latest commit.",
+"url": "https://gitworkshop.dev/nevent1qqsvm8lwcape6r3uen2w9wsscvyx4ut97jp68rt5xtf9pz3jann27vgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcyddrrn"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "DM's take a good 10 seconds to load",
+"url": "https://gitworkshop.dev/nevent1qqs89f9tjufs4y3nwvgy8t6a0rvcta3p57vh260yyznzvd38nhsg9dcpz3mhxue69uhhyetvv9ujumn8d96zuer9wc7j48pf"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Request: Dedicated button to download media attachments.",
+"url": "https://gitworkshop.dev/nevent1qqsy7dgv8fd09mw733gj50h5pze7l052jrc9avv9tn9ywastjk6w8vspz3mhxue69uhhyetvv9ujumn8d96zuer9wcq8kcpq"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Request to make KLIPY the default gif provider on armada.buzz",
+"url": "https://gitworkshop.dev/nevent1qqs0u2pxyslujq6g9gyu9huqqj2cycucdm09tvs64tqanprzwmsxrvgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcut82zr"
+},
+{
+"kind": "issue",
+"project": "Armada's relay",
+"title": "Question"
+}
+],
 "d7cb200e": [
 {
 "kind": "issue",
@@ -1941,87 +2027,6 @@
 "project": "Armada",
 "title": "Read webxdc-topic as a session-id alias for cross-client Mini App sessions",
 "url": "https://gitworkshop.dev/nevent1qqsx4lchcxssf060mf8aze8h6sc8hsl53uu9tzytnrv0rr62x3huwygpz3mhxue69uhhyetvv9ujumn8d96zuer9wcpelk08"
-}
-],
-"f2740bc2": [
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Suppress focused community notifications"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Hide muted DM conversations immediately"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Suppress focused and outgoing DM notifications"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Enable composer-wide image paste"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Add KLIPY picker and closable DMs"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Deliver DM notifications outside focused windows"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Suppress duplicate outgoing notifications"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Harden DM loading and chat attachments"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Query focused pages before DM push"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Sync favorite GIFs across devices"
-},
-{
-"kind": "commit",
-"project": "Armada",
-"title": "Scope push subscription IDs by owner and domain"
-},
-{
-"kind": "issue",
-"project": "Armada",
-"title": "Page freeze when using KLIPY as GIF provider on latest commit.",
-"url": "https://gitworkshop.dev/nevent1qqsvm8lwcape6r3uen2w9wsscvyx4ut97jp68rt5xtf9pz3jann27vgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcyddrrn"
-},
-{
-"kind": "issue",
-"project": "Armada",
-"title": "DM's take a good 10 seconds to load",
-"url": "https://gitworkshop.dev/nevent1qqs89f9tjufs4y3nwvgy8t6a0rvcta3p57vh260yyznzvd38nhsg9dcpz3mhxue69uhhyetvv9ujumn8d96zuer9wc7j48pf"
-},
-{
-"kind": "issue",
-"project": "Armada",
-"title": "Request: Dedicated button to download media attachments.",
-"url": "https://gitworkshop.dev/nevent1qqsy7dgv8fd09mw733gj50h5pze7l052jrc9avv9tn9ywastjk6w8vspz3mhxue69uhhyetvv9ujumn8d96zuer9wcq8kcpq"
-},
-{
-"kind": "issue",
-"project": "Armada",
-"title": "Request to make KLIPY the default gif provider on armada.buzz",
-"url": "https://gitworkshop.dev/nevent1qqs0u2pxyslujq6g9gyu9huqqj2cycucdm09tvs64tqanprzwmsxrvgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcut82zr"
 }
 ],
 "dsanich": [
@@ -3336,13 +3341,6 @@
 "kind": "issue",
 "project": "Soapbox Signer",
 "title": "Uploading media to Blossom often fails on the first attempt"
-}
-],
-"dillfrescott": [
-{
-"kind": "issue",
-"project": "Armada's relay",
-"title": "Question"
 }
 ],
 "cruz14": [
