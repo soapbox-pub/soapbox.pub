@@ -1,0 +1,3485 @@
+{
+"66675158": [
+{
+"kind": "pr",
+"project": "Ditto",
+"title": "Render nostrbox representations packaged in PNGs",
+"url": "https://gitworkshop.dev/nevent1qqspa9540tymrktanxym3cfk4n434yve5xde4jx59dhkycdnmc8qjhgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcsud7t2"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "On a computer with two GPUs, ANGLE's Vulkan draws on the one the screen is on",
+"url": "https://gitworkshop.dev/nevent1qqsyh4tvs78xu7w4r40rhv3nx4rvxa36tra04v7m3acl2awrs96h7tqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcm4wx7j"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Three-finger touchpad swipe between workspaces, with configurable workspace animations",
+"url": "https://gitworkshop.dev/nevent1qqsw6pvmyxsa3zesa5gxhkzxjh23seg4vv8repqmkaua4krx8cjr26spz3mhxue69uhhyetvv9ujumn8d96zuer9wcurgg0n"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Tailscale in Settings, Wi-Fi, built in to DinOS and off until turned on",
+"url": "https://gitworkshop.dev/nevent1qqsdes7jz7f58n36xdmaspht5tc02cvwxz3uzhfkxwx9a39hmaarwmgpz3mhxue69uhhyetvv9ujumn8d96zuer9wct5gcpl"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Show only the current workspace's windows in the Dock and taskbar",
+"url": "https://gitworkshop.dev/nevent1qqs08ly45utu6ef9qw47cq83kgtdnvj62hgeeqxzsmxza8pntpf9axcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcecnecn"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Manage OpenCode skills in Assistant settings",
+"url": "https://gitworkshop.dev/nevent1qqsdf2u9mx0cfqjg8n97wprnn3ls3f0239pa3034fcr3lvnwre9qswspz3mhxue69uhhyetvv9ujumn8d96zuer9wckw2lp4"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Focus tiles on hover, split them on drop and let users rebind shortcuts",
+"url": "https://gitworkshop.dev/nevent1qqs2lw6lxe6u94maq04h3lphs4h9fc6rtz2dq36esrrvh270zme4tnqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc3ua9z4"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Choose OpenCode or Oh My Pi for new Assistant chats",
+"url": "https://gitworkshop.dev/nevent1qqsw2ku6ajhfdtwgf3jkrn6aeu8cv7lr5mca7ylv5ld28dmxpguszxgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcq6na6x"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Render Kitty graphics and Nerd Font icons in Terminal",
+"url": "https://gitworkshop.dev/nevent1qqsymswqes5q9nz4vv942eepqft2gq9v8g8zutmak7rzrpcl0cay32spz3mhxue69uhhyetvv9ujumn8d96zuer9wc5dk9zu"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Let users center the app launcher",
+"url": "https://gitworkshop.dev/nevent1qqs2qwtyhmhtrqv3dvzt5plf8q003jxjee79ssmsu9h8470lsvmy2kspz3mhxue69uhhyetvv9ujumn8d96zuer9wcrk4y2s"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Close tiled windows from their last tile bounds",
+"url": "https://gitworkshop.dev/nevent1qqsfs3mfenm30xy63pedaudz3drfkrhhz35rg9k97lgmyaj29040zrgpz3mhxue69uhhyetvv9ujumn8d96zuer9wclxcajy"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Render torrent attachments in chat",
+"url": "https://gitworkshop.dev/nevent1qqs966ra2h2wzkc6srkrhh4pxjrxz2uz8ujnwr72hjpxzg50dg68asgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcc7m46z"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Add Framework LED Panels to Din",
+"url": "https://gitworkshop.dev/nevent1qqsv0ehaagyxa97da8462sfztmh5cmvkd8vcke7e9xv859dgew0flyqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc30dk3t"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Add an Omarchy-style scratchpad workspace",
+"url": "https://gitworkshop.dev/nevent1qqs2lt9kja8zsy24dscgtclz9yn8w84z3060dseqnkw0fne0kfmnhecpz3mhxue69uhhyetvv9ujumn8d96zuer9wc656zr4"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Keep Picture-in-Picture above DinOS workspaces",
+"url": "https://gitworkshop.dev/nevent1qqsr6pcwqmrvsznuqlwhdvr6l0fmugdkuegw7esr6l422dhsqs8sctqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcaz0shm"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Let Files mount secondary drives",
+"url": "https://gitworkshop.dev/nevent1qqsrzsj7yn83zxhpqhw9ymnjk4euqynsv3pn5llx22gr5n3lz33lhpgpz3mhxue69uhhyetvv9ujumn8d96zuer9wceakccw"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Tile native windows with their own title bars",
+"url": "https://gitworkshop.dev/nevent1qqstsywmxekpw3a5hdyd3ztf54hkhutqutjve7zwdufwqvlhmfspu4spz3mhxue69uhhyetvv9ujumn8d96zuer9wcapu2qq"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Unlock the DinOS lock screen with a fingerprint",
+"url": "https://gitworkshop.dev/nevent1qqsrlz58kt3yluerpnwdmh5muz6vyd2kn2hl6dt9a2ajq97v99kjpdqpz3mhxue69uhhyetvv9ujumn8d96zuer9wck7q8xe"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Improve Din’s tiling with Omarchy-style controls",
+"url": "https://gitworkshop.dev/nevent1qqs8s9vm8r2s4ueenfjk5cr2dgcggfnt22s9jvhg45wjdtvlrdcpc6spz3mhxue69uhhyetvv9ujumn8d96zuer9wcd952w5"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Add OpenPGP signatures to Files",
+"url": "https://gitworkshop.dev/nevent1qqsw4ssnqfuu9jakp3wrwa98n8ep6ckv0ece5sgsa80pvv4rmnffwdqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcp03seu"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Group tiled windows into tabs",
+"url": "https://gitworkshop.dev/nevent1qqs84q6h03r2m2lrpmdzlhyffezdvfvwx5mpjwqt35ypup0dgv2zjdgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcy5q6cx"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Add a GPG Keys app to DinOS",
+"url": "https://gitworkshop.dev/nevent1qqstftr3h5u0w2h3y9pnr9zqt4jzejnzpgyszdjd5xqcrfd88u4v3ggpz3mhxue69uhhyetvv9ujumn8d96zuer9wcxeyrgu"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Add Monero support to Wallet",
+"url": "https://gitworkshop.dev/nevent1qqspce9cu7a7pse4w6wu82j22g7lzmk7tcupkw0hh4d3yrcz9yjxxfcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcjtkymk"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Add project skill presets to Assistant",
+"url": "https://gitworkshop.dev/nevent1qqstyr75q63cm5gpwgd7u6pnqulnqahlua89nr4qydnnvnrskfx0y0gpz3mhxue69uhhyetvv9ujumn8d96zuer9wc7lffm2"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Customize the menu bar, Dock, and taskbar",
+"url": "https://gitworkshop.dev/nevent1qqsy82d25pq9ewzkalf64hd3grlkv8jzvxeydydnuqpna64frusrsuqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcf5rtwk"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Support Japanese text composition on DinOS",
+"url": "https://gitworkshop.dev/nevent1qqsvvttj2a5zh58mexaagdupj5cs4hrw8yjvduxwgtmwz348t85h30qpz3mhxue69uhhyetvv9ujumn8d96zuer9wca88jka"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Keep workspace shortcuts and App Search on the active monitor",
+"url": "https://gitworkshop.dev/nevent1qqsy966z56drm42sxxf7cg3zthd980q4h5me73lu735646vp0uewl9spz3mhxue69uhhyetvv9ujumn8d96zuer9wc52ha0l"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Cancel clipboard selections the compositor refuses",
+"url": "https://gitworkshop.dev/nevent1qqst2szpumpxswjwqz45avg5ayjhhrvq2d5mrwh23detuqdkefh95agpz3mhxue69uhhyetvv9ujumn8d96zuer9wcq6lgge"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Settings, Firewall: turn Remote Login (SSH) on and off",
+"url": "https://gitworkshop.dev/nevent1qqs2g4nvl72c90g9sgtxaktahmy648cy2c7cvsyepz9rjxpahj6nmtcpz3mhxue69uhhyetvv9ujumn8d96zuer9wc905y5u"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Let the Web Browser's search engine be chosen",
+"url": "https://gitworkshop.dev/nevent1qqsfff7jzuu2cd8qd0rkkp8kfap3phttpek0r7mj0c3ezf3ay89elzspz3mhxue69uhhyetvv9ujumn8d96zuer9wc9tcmck"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "The Web Browser zooms a tab on Ctrl+wheel",
+"url": "https://gitworkshop.dev/nevent1qqsqf3q29035ltk6q7wcjs26055fky4nd43fl9fcjg2vxkxl7wxupyqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcv0aawq"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Window changes re-render only what shows them, and background hosts load after the first frame",
+"url": "https://gitworkshop.dev/nevent1qqs2zzxkz5gtae0twpppa84lu6z9vx24p5ll43mdt0xvxx7krxz5nlgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcm3h3zp"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "The Web Browser opens a word ending in / as an address",
+"url": "https://gitworkshop.dev/nevent1qqs0cl5w5se52gda84ylvguf5wd3ptkvpwc383wx3vj3yx5a2cv378spz3mhxue69uhhyetvv9ujumn8d96zuer9wcl9ypw7"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Settings, About: name the computer, and keep the name across restarts",
+"url": "https://gitworkshop.dev/nevent1qqstm20f3x9quvhhc2pcu66gj02v0zlz8pj6k03vk3gy3ethxcr3qpgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcp9d77j"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Let the computer be renamed, on DinOS too",
+"url": "https://gitworkshop.dev/nevent1qqsw9mqltsnjvls36rgmr7h6pjamf385qvr86dfhaeua8yrk5av7kzgpz3mhxue69uhhyetvv9ujumn8d96zuer9wca47t7n"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Update DinOS to Linux 7.3.7",
+"url": "https://gitworkshop.dev/nevent1qqs2r77xxt2rnd0u2ljcvm60dktw3aqx7y7qsns4mnqyrrzf986aufgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcl9ss9y"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Composite native windows in din-shell",
+"url": "https://gitworkshop.dev/nevent1qqspxf8xgtwz2tr392ufswsrpsncqlgrnld0vu5cnm79rt5qum09w6cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcyrucuy"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Turn Remote Login (SSH) on and off from Settings",
+"url": "https://gitworkshop.dev/nevent1qqspj2k899ngujajklyp3nvrhlg28v0rcq0twxtacceuqyj3etjt2jcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcaexmeh"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Choose the Web Browser's search engine",
+"url": "https://gitworkshop.dev/nevent1qqsz4fdnr9q8rgw0hy5egpp02jmulzlavmsx4drdhwls247a66qrawgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcgkdy39"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Zoom any app's windows with Ctrl+Shift+=, Ctrl+Shift+- and Ctrl+Shift+0",
+"url": "https://gitworkshop.dev/nevent1qqsya928kfap3njhugf3t2p7hyamnajfg06zkkhav6ssd8nha3a3lmgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcf44avj"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Ask where a browser download goes, in Din's save picker",
+"url": "https://gitworkshop.dev/nevent1qqsp4urrvhw6tp6pgxatntzpqs68z22373f30vqze8y4uv2ynkqfseqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc4yzjg8"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "A video in a frame inside a page goes full screen on its monitor, where it filled only its window",
+"url": "https://gitworkshop.dev/nevent1qqsdt98g8vp9ur86nv5vleh9nk7h2jjuy5h4jgs746f2negtje42guspz3mhxue69uhhyetvv9ujumn8d96zuer9wc75nshv"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Din idles in 6 processes and 393 MB, and draws on din-shell's frame callbacks",
+"url": "https://gitworkshop.dev/nevent1qqsq2qd7xne8f9wsjhqk04z222tljhs6qvjfw25xvkmva5q23tyup9qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcj8dgyr"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "Add PlayStation memory card (kind 38192) support"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "Add simple memory-card management: download, copy block, clone card"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Focus the tile under the moving mouse before handling window shortcuts"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Split the destination tile on drag instead of swapping windows"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Use the monospace Nerd Fonts symbols as a Terminal fallback"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Add a shared scratchpad workspace"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Going to another workspace is animated, and a touchpad's three-finger swipe moves it by hand"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Three fingers swiped sideways on a touchpad go to the workspace beside, and on to the next as they keep..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Let users rebind tiling, window, and workspace shortcuts"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Let users change the App Search shortcut"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "The Dock and the taskbar show only the windows on the workspace each monitor is showing"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Align scratchpad effect calls with their blocks"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Keep PiP proportional and use the desktop spring model"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Resize and wobble Picture-in-Picture windows on DinOS"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Open the scratchpad even when it has no windows"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Dim and blur the desktop behind the scratchpad"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Keep browser Picture-in-Picture visible across workspaces"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Framework's LED Matrix modules (Framework Laptop 16) can be driven by the user over USB serial"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Fix PiP scanout and resize on DinOS"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Customize the menu bar and offer a desktop without the Dock"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Preserve layout chord modifiers if the IME disconnects"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Keep menu bar indicators reachable on narrow displays"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Let users reposition items along the taskbar"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Settings, About: name the computer, and keep the name"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Let users hide individual taskbar items"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Label the Japanese input source Japanese"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Organize taskbar items in a drag-and-drop layout editor"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Enable Mozc for Japanese input on DinOS"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "The Web Browser zooms a tab on Ctrl+wheel, as Ctrl+= and Ctrl+- do"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Saving a file in the browser asks where it goes, in Din's own picker"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Avahi follows the computer's name across restarts, and a test for it"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "A video in a frame inside a page (an embedded YouTube or Twitch player, in the Web Browser, an installed..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Din hears NetworkManager's changes on the system bus instead of through a resident `nmcli monitor` (3-13..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Renderers map the fonts they fall back to instead of each getting a copy of them, and threads keep their..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Minimizing, restoring and closing a window no longer spends 14 ms setting up a WebGL context before the..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Reading the wallpaper's tone for the menu bar no longer keeps two more decoded copies of the wallpaper..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Each of the system worker's resident monitors (nmcli, pactl, gsettings) is one process instead of three"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Din no longer leaves a `udevadm monitor` behind every time it quits"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "The startup chime no longer leaves ~31 MB in the desktop for half a minute after it plays"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Din follows GSettings (X apps' interface and window manager settings, GNOME's keyboard layouts) through..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Din hears the sound server's changes on its own socket instead of through a resident `pactl subscribe`..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "The desktop's preload is kept at half the memory in every desktop renderer"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Render alternate representations packaged inside PNG attachments (nostrbox)",
+"url": "https://gitworkshop.dev/nevent1qqsx6xezdrmk6tntnkrhjkykjvl8yyql9glvy6gtzvgw52qpshw5z6cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcq7ecfz"
+}
+],
+"a0299cff": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix channel rekey delivery and key history continuity",
+"url": "https://gitworkshop.dev/nevent1qqs8ddnzllcy9alre0n4cv2a0ln7gjyptpaj9dplp3pdks4mk9guemgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc74kjnu"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Read receipts: ephemeral markers with an avatar stack",
+"url": "https://gitworkshop.dev/nevent1qqsqeyzg55f8d28yrau3f5f5ee44nth8y99ct64llrc895tf0hhuaeqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc80266n"
+},
+{
+"kind": "patch",
+"project": "Armada",
+"title": "Order channels in the sidebar CORD-03 gives a Channel no ordering field, so sidebar order is the...",
+"url": "https://gitworkshop.dev/nevent1qqs0sujn9ekrjwel745zxt2qq3ytvlyyts8sncw4v3exznmz6wrtmpqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcepjqr8"
+},
+{
+"kind": "patch",
+"project": "Armada",
+"title": "Search the member list by name or npub A roster is only scannable while it's short",
+"url": "https://gitworkshop.dev/nevent1qqsq3zq09u6yec7wv6cnx7u37dz0n87jsskzhn4q4c75v6fhy4mcdtspz3mhxue69uhhyetvv9ujumn8d96zuer9wctnz4tt"
+},
+{
+"kind": "patch",
+"project": "Armada",
+"title": "Show who's been active, without a presence beacon The member panel has a status dot and almost nothing...",
+"url": "https://gitworkshop.dev/nevent1qqs8mxjp5zgvpm3g9j8dnuyne0sen325wpyf62wczrdyawc9eqcdhngpz3mhxue69uhhyetvv9ujumn8d96zuer9wceeqd9s"
+},
+{
+"kind": "patch",
+"project": "Armada",
+"title": "Group channels into categories CORD-03 has no notion of grouping, so a sidebar of twenty channels is...",
+"url": "https://gitworkshop.dev/nevent1qqsz2h8eq4p6jtuxa2l3vrw5wd5qdjf4a7wnx3krzpwf2u2w9gxu0scpz3mhxue69uhhyetvv9ujumn8d96zuer9wcgc7u77"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Improve Home Screen push notification support",
+"url": "https://gitworkshop.dev/nevent1qqs08ntq70hu0d92wtjte2nc22fekz5700r9h98fws98zjcge9kpr0qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcjajhhn"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add configurable notification sounds and tab alerts",
+"url": "https://gitworkshop.dev/nevent1qqsp6nlr5jhzxnpa7z8sru9qp02klnv4ylclgu49ldhutnhemdum5aqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc5l5f78"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add signed relay discovery and portable setup sync",
+"url": "https://gitworkshop.dev/nevent1qqsylkc3vntu9l6wwrfkpff8us9gt6v3zrz3du24z06j5nwe9x0e7ycpz3mhxue69uhhyetvv9ujumn8d96zuer9wc8r798g"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add screen-share and boosted playback volume",
+"url": "https://gitworkshop.dev/nevent1qqs2pnp22urjfwf7nxy2sm9yefw2yxr6wfyvqmx36zwtupcr44fvs6qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcdn5yks"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Smooth direct message live updates",
+"url": "https://gitworkshop.dev/nevent1qqsydgrwtcevgnw9nsrxcnrh3w5f44fet4jwzrlflfv5s4pgzx0hjhqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcdlcmzs"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add community notification navigation controls",
+"url": "https://gitworkshop.dev/nevent1qqsta6ktc36adu4eyh7ss7eyvmn5vdafr9wymtxpszr0p8vn4nhuutqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcvnvtfs"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add manual portable setup pull",
+"url": "https://gitworkshop.dev/nevent1qqstk8ncjsz367qtgz6tckvz8r7pny8pf5g3zueg28e70qn8cxew8sgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcu6myfl"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add desktop updates, Flatpak, sharing audio, and push to talk",
+"url": "https://gitworkshop.dev/nevent1qqs2u2z6z2d7ves787yyug2868ruely74ym20sar68h47u04qfe4vzcpz3mhxue69uhhyetvv9ujumn8d96zuer9wce8hezq"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Synchronize portable client settings",
+"url": "https://gitworkshop.dev/nevent1qqszh55ly8nja5hkj79m4wkx8h0mhla8aeyf7ngln9yaf8daljjx6qqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcu7qanr"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Prevent deleted private channels from reappearing",
+"url": "https://gitworkshop.dev/nevent1qqstxrqz8jhhpxhq74uwkstcs42shaedhmluhgyy4ktlwxlf8a6jqgcpz3mhxue69uhhyetvv9ujumn8d96zuer9wc5a36vt"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Clarify empty channel relay retry state",
+"url": "https://gitworkshop.dev/nevent1qqsqr9wsj9fp73ay43566lre6ksnjtc4f5cjpcekhjnwual3fxg3qzqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcwn4nat"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Respect Android battery optimization choice",
+"url": "https://gitworkshop.dev/nevent1qqsthld2p4azdp4cuhvx6mh23hkd23axct58p54lc8ymewu68q3dh7gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcgcnx8a"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix DM inbox discovery and readiness status",
+"url": "https://gitworkshop.dev/nevent1qqszpj0uk4f3k3cy8kevehhh3yzwhslr3y9yuazg00rsdeuxvl66umcpz3mhxue69uhhyetvv9ujumn8d96zuer9wclt8l05"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Keep iOS calls alive and make touch UI app-like",
+"url": "https://gitworkshop.dev/nevent1qqsxy9heu2m2lztfxte59pph3mtwkc9htus6k2jhyu698e36yf7rz7qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcyp07xw"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix settings sync row layout",
+"url": "https://gitworkshop.dev/nevent1qqsd6dchsedc7a3krermxn96m9czgpn8yllsacs6gh42rqgggjgcgdcpz3mhxue69uhhyetvv9ujumn8d96zuer9wctznhmg"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Recover DM sync independently per relay",
+"url": "https://gitworkshop.dev/nevent1qqswajdk6dek72lz6caqw6sq3xlg3tg4yyrpc52293wspl3j0jg9easpz3mhxue69uhhyetvv9ujumn8d96zuer9wcyxfuhc"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add configurable high-quality screen sharing",
+"url": "https://gitworkshop.dev/nevent1qqs9cgxkkjejslq5pwnupa36x0ukv2h6ca23f36ha59p6k5ncvyylespz3mhxue69uhhyetvv9ujumn8d96zuer9wcl8c3c2"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix message search jumps and timeline backfill",
+"url": "https://gitworkshop.dev/nevent1qqstwgt4ehvjd67e4ctjvpp82px5w7h6tg8ssvu4t2363dsh8ef004cpz3mhxue69uhhyetvv9ujumn8d96zuer9wc8zsgy0"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Use Armada repository for Flatpak updates",
+"url": "https://gitworkshop.dev/nevent1qqs8df9df9vm8z0nuk3l4w062q0gqn56xjlxhfd2a99k2dtcsdwxp5cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcun22d3"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Restore desktop updater delivery",
+"url": "https://gitworkshop.dev/nevent1qqszvztrpcd5k3sttzlyq64mxjtvnf3ekqwwvgxvcs8hxvmt7zgf99qpz3mhxue69uhhyetvv9ujumn8d96zuer9wct2uwgs"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix YouTube embeds in packaged apps",
+"url": "https://gitworkshop.dev/nevent1qqstka983v043dumx9el3w8ce6h0749xfc3nmsagse2qwaumajqnf5gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcxh8m6m"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add DM conversations to quick switcher",
+"url": "https://gitworkshop.dev/nevent1qqsxa92u07vm98smpu8af0536fu527xqq8m6jn6cxw4fpwhc6ekslccpz3mhxue69uhhyetvv9ujumn8d96zuer9wca6v7z5"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Sync community and DM lists through NIP-65 relays",
+"url": "https://gitworkshop.dev/nevent1qqsyrymer7xazvv63d6w6dmc425mdfzzyv0fa7ahgssspkeqxt4crgspz3mhxue69uhhyetvv9ujumn8d96zuer9wcckaq7u"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add fullscreen screen-share controls",
+"url": "https://gitworkshop.dev/nevent1qqsqq2vmvhjxplpudwfflvskz0acfsjw55cdlvpvndywhfw8h8lgkqgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc5nm9pc"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Sign Flatpak updates with a pinned release key",
+"url": "https://gitworkshop.dev/nevent1qqsf7x6c9hn6swccq3dp04s2ktydf47xlcgnyqwepdqu7jnpv4gg5hcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcussuqg"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add notification center and unread DM rail",
+"url": "https://gitworkshop.dev/nevent1qqsgj2n4874rk5u6hqgmtg6m80x8j6h6tfcl4et62p3ez3rxpy08axcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcmhghfk"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix cross-platform notification reliability",
+"url": "https://gitworkshop.dev/nevent1qqstn4awwugxnr3ps34rcf0w29lw2rhymdjcl7danm0mjrp30j3yghspz3mhxue69uhhyetvv9ujumn8d96zuer9wc3hvlnw"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Refresh Concord call presence on open",
+"url": "https://gitworkshop.dev/nevent1qqszh4tuul6gurxu2jpusunwwhwra4yz5s9se66vtajmsjgmenq0ekgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcc92f32"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add authorized Concord @everyone mentions",
+"url": "https://gitworkshop.dev/nevent1qqsz87mwnw2jq86ukuweufh5w78j0qvngr07c7260ga0p3d0ntpwsxcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcc33nvy"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Search the member list by name or npub"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Group channels into categories"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add signed relay bootstrap discovery"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Sync portable account setup records"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Keep initial sync running after relay adoption"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Dismiss stale relay discovery prompt"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add desktop updates, Linux share audio, and Flatpak packaging"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Support immutable-host Flatpak builds"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Allow packaged renderer media permissions"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "List Linux application audio sources"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Bridge desktop screen picker over IPC"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Bundle Flatpak-compatible screen audio"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Preserve authorized Linux screen capture sources"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add NIP-17 DM message editing"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Switch active screen share tracks"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Make Linux close-to-tray registration safe"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Reopen legacy portal shortcut chooser"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Handle Wayland shortcut portal capabilities"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Use finished Linux launcher icon"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Harden desktop release packaging"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add desktop push to talk"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Respect Wayland push-to-talk bindings"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Stage current web bundle for desktop builds"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add per-device settings sync toggle"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Show unread DM counts in the rail"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Keep DMs out of notification center"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add notification center and recent DM rail"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "DMs Rerender per message causing flashes of light.",
+"url": "https://gitworkshop.dev/nevent1qqs24gwytu6g0tq5ktpf7fm0lvv0k7ahe0l2r3yyysjqnd4pfnmymmgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc5lc2mr"
+}
+],
+"266815e0": [
+{
+"kind": "pr",
+"project": "NostrHub",
+"title": "Store protocol experts in a kind 12022 replaceable event",
+"url": "https://gitworkshop.dev/nevent1qqsww9xxhk69zhm8s2y0cjd6y66jx7llcutmcwwwp2e5zl8lsdufd6cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcmztz7l"
+},
+{
+"kind": "pr",
+"project": "NostrHub",
+"title": "Auto-save the experts list instead of a Save button",
+"url": "https://gitworkshop.dev/nevent1qqsf2zepzpcz0p4f4dj5cmgjlnp4wgrdn89rv5uac355xcufkkzs34spz3mhxue69uhhyetvv9ujumn8d96zuer9wcmmmlm3"
+},
+{
+"kind": "pr",
+"project": "NostrHub",
+"title": "Persist NIPs filter selection in the URL",
+"url": "https://gitworkshop.dev/nevent1qqs9wt3prvk7cs2zpkj5rqdjk7tk74ttsrmlzm90va0cpx7kw84aymcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcm2q7ty"
+},
+{
+"kind": "pr",
+"project": "noci",
+"title": "Add editable relays to QR login",
+"url": "https://gitworkshop.dev/nevent1qqs0jzp95whcx6tm3ej3vmjwga7n4gq0stx99nml72whfatm7m24kecpz3mhxue69uhhyetvv9ujumn8d96zuer9wca2gtqu"
+},
+{
+"kind": "pr",
+"project": "noci",
+"title": "Batch Blossom upload authorizations",
+"url": "https://gitworkshop.dev/nevent1qqstnzz4e9umppg5aprxgz70aps8ftw8clewpt3fr277rm6qdfj0akcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcsuz6mj"
+},
+{
+"kind": "pr",
+"project": "noci",
+"title": "Add nix flake and NixOS module",
+"url": "https://gitworkshop.dev/nevent1qqsrgsmave70wn60e5pce68zrqt7th9wsh9enn0ucthns4mun337ukspz3mhxue69uhhyetvv9ujumn8d96zuer9wc47myxw"
+},
+{
+"kind": "pr",
+"project": "noci",
+"title": "Store account secrets in the system keychain",
+"url": "https://gitworkshop.dev/nevent1qqspvqsxk0re6pgk6ewk6lladvmc3ej7nnf8vt2745n9g9mknf5gdccpz3mhxue69uhhyetvv9ujumn8d96zuer9wchuf74r"
+},
+{
+"kind": "pr",
+"project": "npanel",
+"title": "Nix flake, NixOS module, and demo VM",
+"url": "https://gitworkshop.dev/nevent1qqstxhxjdcjtgc36ajffnl0n4f3y7f7qwfvvet0f7gjxhsmfql7pnlqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc2uc75j"
+},
+{
+"kind": "pr",
+"project": "ncontainer",
+"title": "Add Nix flake and NixOS module for ncontainer",
+"url": "https://gitworkshop.dev/nevent1qqsp7fhgurvwugtd4krhad22ue4g5lrgmmxlvmgxsadyxetavtvl8egpz3mhxue69uhhyetvv9ujumn8d96zuer9wc4wyuzj"
+},
+{
+"kind": "pr",
+"project": "noci",
+"title": "Support nbunksec login for CI",
+"url": "https://gitworkshop.dev/nevent1qqsgk42alepewajh0urqyj559sa5vnvsnduu60wxtnawkyumtrec3kqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcc5tpq9"
+},
+{
+"kind": "pr",
+"project": "Ditto Relay",
+"title": "Add NIP-91 AND tag filter support",
+"url": "https://gitworkshop.dev/nevent1qqsxkdq2y3ek0kn9pu8nqd22g508r3m68xwjxhvmgzjdleu2mqddsvspz3mhxue69uhhyetvv9ujumn8d96zuer9wcs2fzc6"
+},
+{
+"kind": "pr",
+"project": "Ditto Blossom",
+"title": "Support BUD-13 path-based PUT uploads",
+"url": "https://gitworkshop.dev/nevent1qqsrfmevvdc7auheyz7wq4x6w74qce4ucsel9faggag70szcrnlclmcpz3mhxue69uhhyetvv9ujumn8d96zuer9wczpedlj"
+},
+{
+"kind": "pr",
+"project": "NostrHub",
+"title": "Experiment: migrate Nostrify to Applesauce v7 for performance comparison",
+"url": "https://gitworkshop.dev/nevent1qqsr6n9zqgk3v7kd3j3jkv0jzalfjxtgndckk2erxp23vzmgvy8mzygpz3mhxue69uhhyetvv9ujumn8d96zuer9wc29sv6u"
+},
+{
+"kind": "pr",
+"project": "NostrHub",
+"title": "Drive NostrHub from any agent with WebMCP",
+"url": "https://gitworkshop.dev/nevent1qqs0e4qdxe4usveuhl4g26vp7cjp5ncfxrnp04gwkajc7tptxm86wwcpz3mhxue69uhhyetvv9ujumn8d96zuer9wckllx77"
+},
+{
+"kind": "pr",
+"project": "Ditto Relay",
+"title": "Support NIP-91 AND tag filters across relay operations",
+"url": "https://gitworkshop.dev/nevent1qqs8rrr68wkdhxckn4h9nu78uml5y3kwjktuldmnes7ctp332g3lx8gpz3mhxue69uhhyetvv9ujumn8d96zuer9wc5waj6a"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Add first-class napplet apps and shared NAP hosting",
+"url": "https://gitworkshop.dev/nevent1qqsgcvnxyj06rt06775skmhrxuxlqhmwf37y8x0vkdr8ptu8eud977qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcmt4f9l"
+},
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Add a standalone NixOS desktop module and example VM",
+"url": "https://gitworkshop.dev/nevent1qqs0jyd03lsxr8f43dv7qcr98r3gr276jxh4dew7jqhhynzwujdfrdgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc6jxlvg"
+},
+{
+"kind": "pr",
+"project": "ikaros",
+"title": "Rewrite app with support for NIP-17 and channels"
+},
+{
+"kind": "pr",
+"project": "Ditto Relay",
+"title": "feat: add NIP-91 AND tag filter support",
+"url": "https://gitlab.com/soapbox-pub/ditto-relay/-/merge_requests/4"
+},
+{
+"kind": "commit",
+"project": "Shakespeare",
+"title": "Cleanup nsite deployment config"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "Update nsite deployment",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/104"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "Include `source` tags in nsite deployments",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/105"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "Add Capacitor Android native signer login (Amber, etc.)"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "Add nostrconnect:// QR code login for NIP-46 remote signers",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/114"
+},
+{
+"kind": "commit",
+"project": "Shakespeare",
+"title": "Unify login dialog inputs and gate QR code behind a button"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "Add support for nsite snapshot versions",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/115"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat(account): add `connect` command as alias for `login -i`"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat(login): unify interactive bunker connect screen"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "Use new Capacitor Nostr signer plugin"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "Fix Android \"localhost refused to connect\" on app launch"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "Add signPsbt to Android native signer"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "Sync AI settings to Nostr via NIP-78",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/116"
+},
+{
+"kind": "commit",
+"project": "Nostrify",
+"title": "perf(nostrify): sign Blossom auth event once when reused across servers"
+},
+{
+"kind": "pr",
+"project": "Nostrify",
+"title": "feat(nostrify): upgrade BlossomUploader to latest Blossom spec",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/merge_requests/142"
+},
+{
+"kind": "commit",
+"project": "Ditto Extension",
+"title": "Rename Chrome npm scripts"
+},
+{
+"kind": "commit",
+"project": "Ditto Extension",
+"title": "Organize browser build outputs"
+},
+{
+"kind": "commit",
+"project": "Ditto Extension",
+"title": "Add Firefox extension packaging"
+},
+{
+"kind": "commit",
+"project": "Ditto Extension",
+"title": "Fix Firefox content script loading"
+},
+{
+"kind": "pr",
+"project": "Ditto Extension",
+"title": "Firefox build",
+"url": "https://gitlab.com/soapbox-pub/ditto-extension/-/merge_requests/1"
+},
+{
+"kind": "pr",
+"project": "Nostrify",
+"title": "add NIP-46 logout method to NConnectSigner",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/merge_requests/143"
+},
+{
+"kind": "commit",
+"project": "Ditto Extension",
+"title": "Add sources task"
+},
+{
+"kind": "pr",
+"project": "Ditto Extension",
+"title": "Fix account switcher menu instantly closing in Firefox",
+"url": "https://gitlab.com/soapbox-pub/ditto-extension/-/merge_requests/2"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "Update lockfile version"
+},
+{
+"kind": "commit",
+"project": "NostrHub",
+"title": "Add profile-search autocomplete to the experts input"
+},
+{
+"kind": "commit",
+"project": "NostrHub",
+"title": "Add an Experts tab to the profile view"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "Fix Android build: remove stale duplicate block in SpaRouteProcessor"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add native Android signer (NIP-55) login support"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "Ignore nix build results"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat(skill): add global and system install scopes with prompts"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat: defer relay authentication until required"
+},
+{
+"kind": "pr",
+"project": "Nostrify",
+"title": "feat: support NIP-91 AND tag filters (`&t`)",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/merge_requests/144"
+},
+{
+"kind": "commit",
+"project": "Nostrbook",
+"title": "Update MCP dependencies and harden tools with Node 24/26 integration tests"
+},
+{
+"kind": "commit",
+"project": "Nostrbook",
+"title": "Fix relay cleanup hangs and add community NIP discovery"
+},
+{
+"kind": "commit",
+"project": "Nostrbook",
+"title": "Release 0.6.0 with changelog"
+},
+{
+"kind": "pr",
+"project": "Nostrbook",
+"title": "Update MCP server, support Node 24/26, and prepare v0.6.0",
+"url": "https://gitlab.com/soapbox-pub/nostrbook-mcp/-/merge_requests/1"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Direct Invites: seal signature is never verified, so the inviter can be spoofed",
+"url": "https://gitworkshop.dev/nevent1qqs8gcmrxn820p3vrwe9m8zfuqh9gdjz689fl7zavvv8ml7qc6rzz9qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcypzchv"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Root rekey watcher reads stored chunks under the community id instead of the all-zero scope",
+"url": "https://gitworkshop.dev/nevent1qqsghhasy36klzagtrh6wf60zaqj3hlw27ydafxc8j0mmtygjlel5wqpz3mhxue69uhhyetvv9ujumn8d96zuer9wccc29qn"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Deletes always tag k=9 and reactions carry no k tag",
+"url": "https://gitworkshop.dev/nevent1qqsf38jpqgry4gz46qas8qcwqlfjuxsuxfv22se980efvgrwjmumegcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcd6klvc"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Direct Invite rumors have no id, so standard NIP-59 readers drop them",
+"url": "https://gitworkshop.dev/nevent1qqsflnjl3gdnqt8ve34q7fhwuh67pdp8jtyyzukp77alutwf0e3kd3qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcv6q2vc"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Role edits drop fields Armada doesn't know (round-trip)",
+"url": "https://gitworkshop.dev/nevent1qqsflqc4ctv8vqqqsmcyvn8vxlp3gafdtdxcq072vvtr88rsala4zlgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcwa8ldj"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Chat send can seal to a stale read key: no fold recheck between route choice and broadcast",
+"url": "https://gitworkshop.dev/nevent1qqsty9tpqjnvkmqal5jde4nkdca59m0vwv29jqs9sk06jaup2lk9uacpz3mhxue69uhhyetvv9ujumn8d96zuer9wcw6tfs9"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Removals publish with no Tenure when the whole-plane read fails (CORD-04 §6 vs §9)",
+"url": "https://gitworkshop.dev/nevent1qqs8n9wp38vvy8m0k42agx64thg6fjmaaz5k0pmw0ecya82j992ashgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcgehcp4"
+}
+],
+"e853a2c2": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Notifications don't work on Windows 10",
+"url": "https://gitworkshop.dev/nevent1qqsf48u9f3m024yd6e79ul7kkj0d3884krhj84tx838nrma4prhjvtspz3mhxue69uhhyetvv9ujumn8d96zuer9wcq8uuln"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "User to User calls don't work",
+"url": "https://gitworkshop.dev/nevent1qqs8n44mh5pvvadqsfkegu6nnv5ematau9xlfx05f9a4wn7pr7qh06cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcc5afss"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Reduce embed rounding",
+"url": "https://gitworkshop.dev/nevent1qqszjw9c9ttt0tk8au8g6494hymwkx06pkn3ws95uvp4mtc8mwlfxmgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc2n7758"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "zap/wallet functions",
+"url": "https://gitworkshop.dev/nevent1qqs98upv3p4m98h8phnvq030pcwl4dnvzyhqmx5jw6ejj0lkft6d57qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcknf46e"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "UI feedback for logging out",
+"url": "https://gitworkshop.dev/nevent1qqsr6vg4x35ac9xtgpptwlh6penlkzkm3kwtstat0pngmkuvy8fn2cspz3mhxue69uhhyetvv9ujumn8d96zuer9wc33qq6k"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Import discord dms from data package",
+"url": "https://gitworkshop.dev/nevent1qqs00mq0e6ltrkqs46s9jun8htm430paj537hgc57vv06vwrzt0dxaspz3mhxue69uhhyetvv9ujumn8d96zuer9wceu7j36"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Message time formatting",
+"url": "https://gitworkshop.dev/nevent1qqspl7l36a9rhwffc8we3m6z027kkrpduzs6zxx8yrgg638emxl4tzgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcswmw85"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "klipy.com links don't embed",
+"url": "https://gitworkshop.dev/nevent1qqsvz4g5nd2vd9t38kzwep3qgcddxxpmuuvgyfsmqc9n7w98sr57h0qpz3mhxue69uhhyetvv9ujumn8d96zuer9wclx3lmx"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Autorun",
+"url": "https://gitworkshop.dev/nevent1qqsdk8gn0v8elud6ywqn5r24amr3gy8lrca9sqrs4xrm5us63p3ugvqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc7m3f3d"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Note changes in the update prompt",
+"url": "https://gitworkshop.dev/nevent1qqsregm88sw6vm874s3n0qe594k90k7yuzer6ar77zwj2y508l7pe2spz3mhxue69uhhyetvv9ujumn8d96zuer9wcsn9e0s"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Adding another account from the settings doesn't work",
+"url": "https://gitworkshop.dev/nevent1qqs2uf0260v2qeq30zyrajd4ty5w6y2ymyft0swywpea3czkx9psk0spz3mhxue69uhhyetvv9ujumn8d96zuer9wc24dz9m"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Logging out of all identities causes the client to forget the configuration for all identities",
+"url": "https://gitworkshop.dev/nevent1qqsvaql2wk0l402wjtgkz2u0jd76mkqel77jth799sg8m92hvn89hsspz3mhxue69uhhyetvv9ujumn8d96zuer9wc0y0s7u"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "add per user options to the messages panel",
+"url": "https://gitworkshop.dev/nevent1qqsrpphazndenwqqkg0tf0p9lctfsd4l9ded9qchyddun4r5f4yeujgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc2c7kyr"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Youtube embed UI is broken",
+"url": "https://gitworkshop.dev/nevent1qqs22nnjvc37u66v5m8rryj4tq48mejxhnep8e7f2ktpeeal0nx4fjspz3mhxue69uhhyetvv9ujumn8d96zuer9wc6uswtn"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Theme discovery",
+"url": "https://gitworkshop.dev/nevent1qqsxda7csruxn3saj76zq6evtrw3adsxlw40tm6fywfzn0l0p867t0cpz3mhxue69uhhyetvv9ujumn8d96zuer9wchuqm49"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Settings store relay",
+"url": "https://gitworkshop.dev/nevent1qqsp8e08sxl6f992da42j6e2qwjck8aqhvhvptkr36459ma0ajgscncpz3mhxue69uhhyetvv9ujumn8d96zuer9wcv5zgth"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "More display options for the zap wallet",
+"url": "https://gitworkshop.dev/nevent1qqsqmhujmfppvyqchagwugma54ax30p24r0ackh7agpvlvz67yhgxkspz3mhxue69uhhyetvv9ujumn8d96zuer9wcn288zd"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Pause embeds when the client windows is closed",
+"url": "https://gitworkshop.dev/nevent1qqsq0z0mgmurstfx5qfu5v0a3r55jryq0a300tynm6at2qmfddrenzspz3mhxue69uhhyetvv9ujumn8d96zuer9wce3c53s"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Make the messages panel resizable/hideable",
+"url": "https://gitworkshop.dev/nevent1qqswu4rkfz7c0wuuejfwq5d7c5m82wf93yz6yhwd3zrr83cll747lwqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcycn2z5"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Make the settings button a toggle",
+"url": "https://gitworkshop.dev/nevent1qqsyzxxz8pap9w4vvrwnm2hhxvyt4emlvsp7elw08emkq9jyfs2mtjqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcruguxx"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Prevent selection of emoji suggestions",
+"url": "https://gitworkshop.dev/nevent1qqsdpnd2d54fzpfr9tdsfxj4vs75fjal8w3us8kzj3c4p66dfmqgqcspz3mhxue69uhhyetvv9ujumn8d96zuer9wc4gtx8m"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Autocomplete typed out emoji names",
+"url": "https://gitworkshop.dev/nevent1qqsz9n7sunpn2tdp7636ucwhnzudhwuqxws98mytcy4z8sfpp7fz99gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcptxa4z"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Do not load the \"get armada\" element on the client login screen",
+"url": "https://gitworkshop.dev/nevent1qqs0vypfmu8n387p3x84z2nvyt5xw4z0f4kpycwlkaysp566xcm5ehqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcwdzzg4"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Add a back button to the setup restoration screen",
+"url": "https://gitworkshop.dev/nevent1qqspzvdr40fs2pjrln235rc3yezpqmjlqvfv3u6z5ptwduhrm3z78wspz3mhxue69uhhyetvv9ujumn8d96zuer9wcsg2vst"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Secure defaults for server configuration",
+"url": "https://gitworkshop.dev/nevent1qqsrwdula7am85m3hqr6y6ptm2m7u4ev3gyxvttcuchj8687m77f65gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcw7jekg"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Replies don't reload consistently for older messages",
+"url": "https://gitworkshop.dev/nevent1qqswhgyqpk7v85ukdw8hm8q36ntlmu6l3h6fjxxmeanun796txdj48gpz3mhxue69uhhyetvv9ujumn8d96zuer9wc8gpx9n"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Add jump to message to the message search ui options",
+"url": "https://gitworkshop.dev/nevent1qqs8w5z5vg0wffj0qtkmhfx8qjvae2t7kxg46r8akqgm2muj3xe4e9qpz3mhxue69uhhyetvv9ujumn8d96zuer9wchv3kz0"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "options for images overlap if the image is open",
+"url": "https://gitworkshop.dev/nevent1qqspcspy53lwn695gc04q4cmxa2nxmtv4vrcza65y2tzs5fl575hdkgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc4je980"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Change the account standing text",
+"url": "https://gitworkshop.dev/nevent1qqst452fkduzwp7fe7z8lj9kxrv0vp6d76mk2l37z0lfywwnqz94m2cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcjz8lal"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Skeleton load incomplete content",
+"url": "https://gitworkshop.dev/nevent1qqsp5d4tx3w562uc5scg5nrpfku4gq4w4dguqyq2egupr7uev45ulmspz3mhxue69uhhyetvv9ujumn8d96zuer9wcqelyzz"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Logging in on a fresh client causes the ui to flash briefly",
+"url": "https://gitworkshop.dev/nevent1qqs0cuvasctjhadv9el2zjgfavam0apns3dc39n2yv9gymfq2rhcwfspz3mhxue69uhhyetvv9ujumn8d96zuer9wc4kyldt"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "desktop notifications should take you to the message when clicked",
+"url": "https://gitworkshop.dev/nevent1qqstm7372f4uvntm04wnrheakuxt6ss2zsvljdnqm32ade9eqw7pfjgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc09snal"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "\"People using other Nostr apps can't message you yet\" popup option missing in settings",
+"url": "https://gitworkshop.dev/nevent1qqswgxfp3c5rue6289grgl3gzjcr0ds03yy9ddjq6dhjdjf47v5h3mqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc4rfmmj"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "What do the blinking lights in the relay list mean?",
+"url": "https://gitworkshop.dev/nevent1qqsyznt37uj7vgn4fzpjg6uccrl7m756ehun0e3gf9lrs5xvryxdt0qpz3mhxue69uhhyetvv9ujumn8d96zuer9wctkx5g6"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Incorrect \"Message didn't reach their inbox\" warning",
+"url": "https://gitworkshop.dev/nevent1qqspedk62w64m9d4tuh7f24j8aexnagfnwpc3zgew5pq4k6aly0fadgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc924zmu"
+}
+],
+"d3de41d4": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "P2P WebRTC",
+"url": "https://gitworkshop.dev/nevent1qqsx40jckc47gmmgfcyahxz96xjg3hdq7vwfw6wrdpsp2enm4w5elagpz3mhxue69uhhyetvv9ujumn8d96zuer9wcvqgjkn"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "WebXDC: Download spam fix",
+"url": "https://gitworkshop.dev/nevent1qqszl2n0v2g3gwtn9v3d507965m2x3eyfpttk9djj5995ga6gzdm4rspz3mhxue69uhhyetvv9ujumn8d96zuer9wcntshnp"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Increase WebXDC limit to 500mb",
+"url": "https://gitworkshop.dev/nevent1qqsq3xmpe4ky0ggxrnh7qu2xyw8eeyz5esyjpvqnd9s6852q3avgrhqpz3mhxue69uhhyetvv9ujumn8d96zuer9wct4xh32"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Allow precompiled wasm in the repo",
+"url": "https://gitworkshop.dev/nevent1qqs9xrwrydzmayj6uyakhmvywqhkar6fvuhhvauadf0xtyp89wqwflcpz3mhxue69uhhyetvv9ujumn8d96zuer9wchzyfec"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "WebXDC's work in DM",
+"url": "https://gitworkshop.dev/nevent1qqs9gv7kfen0cd0h6j6ch7qnt28jy52katllg95j736ytsgamcndjngpz3mhxue69uhhyetvv9ujumn8d96zuer9wclxvuc2"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Character Card Support",
+"url": "https://gitworkshop.dev/nevent1qqsf5jkus78fukhgaxrj4jvz7ugfn4rzv0352z6hhvnmmh27ek6gcxgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcwsgh8j"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Odysee & PeerTube Embeds",
+"url": "https://gitworkshop.dev/nevent1qqsruczgrsn0zeqlqsrpntkrhk3360ftpd85qm2rlgw7qpy85skn63spz3mhxue69uhhyetvv9ujumn8d96zuer9wcr0zsdd"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Hear Vector's peer-to-peer voice Channel calls over iroh, linking to members off LiveKit and falling...",
+"url": "https://gitworkshop.dev/nevent1qqs0k7r79fgs8ayllg035pvkc40r7may3a6ul29rv33gl8uz7c0ajpcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcguysfj"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "WebXDC-DM: Notification Filter"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "WebXDC DM event parsing"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "WebXDC-DM: Cleaning"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Hide webxdc event spam"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Vector compatible Iroh in DMs"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "WebXDC-DM : Fix test fail"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "WebXDC-DM : Revert gossip change"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "WebXDC-DM: Use WebXDC event for data"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "WebXDC-DM : Cleanup"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Language polish 2"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Language polish p2p calls"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "WebXDC downloads are spammed",
+"url": "https://gitworkshop.dev/nevent1qqsfadckcq42jzjy2p47hw3y3spn0xnnugl04z68z3tyvjwk0peqrwqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcc5703s"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Videos no longer work",
+"url": "https://gitworkshop.dev/nevent1qqsgd3y8t0ek4gw6n2zk9uv8uz7lzdjghhgdzewceh0lnx6nnmzfrzcpz3mhxue69uhhyetvv9ujumn8d96zuer9wc3u4psu"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Banned users can still mention",
+"url": "https://gitworkshop.dev/nevent1qqsr4898mc3e9fg4w4fld7w32wygxut2ddprycepa36wlful0rlupyspz3mhxue69uhhyetvv9ujumn8d96zuer9wcpk7w45"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Messages ahead of the current time are sticky",
+"url": "https://gitworkshop.dev/nevent1qqszruew28zmhse2529n2paa3y6n7p03ara9qr64672wulcjwxre67cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcsq2hdt"
+},
+{
+"kind": "issue",
+"project": "Armada's Matrix bridge",
+"title": "Usernames do not updates",
+"url": "https://gitworkshop.dev/nevent1qqszhvf59srwyr9jx4nmkyluy62765e5g6trqq7qg2vu8gkn9p0gjjgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc9ce6zc"
+},
+{
+"kind": "issue",
+"project": "Armada's Matrix bridge",
+"title": "Nostr account tags do not parse",
+"url": "https://gitworkshop.dev/nevent1qqsf6lh32c53kx84pglvf3scwjn4pz9mqr70z66dgyz0aljmr4n6gxgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcns3kny"
+},
+{
+"kind": "issue",
+"project": "Armada's Matrix bridge",
+"title": "Option to use community id's instead of Invite Links",
+"url": "https://gitworkshop.dev/nevent1qqsfqj73u5jzwxqxqvqenl492uny4dx5z2u00uwhcaypgw63tjm8v5qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcvvwu8u"
+},
+{
+"kind": "issue",
+"project": "Armada's Matrix bridge",
+"title": "Privacy friendly mode",
+"url": "https://gitworkshop.dev/nevent1qqswey9027qhy2kued5tz82r77x3a7ncrra7dph4hauettuwqk9uarspz3mhxue69uhhyetvv9ujumn8d96zuer9wc85j7r0"
+},
+{
+"kind": "issue",
+"project": "Shakespeare",
+"title": "My findings using this project",
+"url": "https://github.com/soapbox-pub/shakespeare/issues/1"
+}
+],
+"619af6a6": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "PC: click on reply is not automatically focusing on input but should",
+"url": "https://gitworkshop.dev/nevent1qqsgdhrvlc9vyaknp6h24am35x2dcrssxlu7mqnvmk6xvvq7wkh72pqpz3mhxue69uhhyetvv9ujumn8d96zuer9wctun78l"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "PC: If I click to reply, click esc button should dismiss it",
+"url": "https://gitworkshop.dev/nevent1qqswah89fda9e3p4dfskfd53ds0zv50fe0wnhgw3pr9guy3qt2uf78gpz3mhxue69uhhyetvv9ujumn8d96zuer9wc24386h"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "PC: when we open armada, should automatically focus on input field",
+"url": "https://gitworkshop.dev/nevent1qqsf8gx3un8ct203p8u8wlagthsls0nc3lv7886uy0zk8f7k46wgrfqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcc304a8"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "When we mention someone, shouldn't show the npub..., instead should show on input the username",
+"url": "https://gitworkshop.dev/nevent1qqsg4qq6h499kk028r0cqxm05y82eyl8s5mytsrdvhj0zj9qck9n7kgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcy2r089"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Should have a persistent indication on browser tab when there's a new notification",
+"url": "https://gitworkshop.dev/nevent1qqs8sfjrjl6d5spss3t8uuxpa0wlqfexf80hq78gnedv302nu36swugpz3mhxue69uhhyetvv9ujumn8d96zuer9wc2wvnst"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "When we open a group, reactions do not show instantly but should",
+"url": "https://gitworkshop.dev/nevent1qqswkjp5lrfacd0h47cdhnlyplyw80m3a89cv999z4eh8sqxnv0puscpz3mhxue69uhhyetvv9ujumn8d96zuer9wcvtd5y2"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Mobile PWA: Clicking on Android back button should close just the half modal",
+"url": "https://gitworkshop.dev/nevent1qqsvcqs6q5vletrw72qyqmdnasd0jphxajhjs9yy3p4aecukrsenhxgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcmdnpk2"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Mobile: click on android back button should close just the emoji modal",
+"url": "https://gitworkshop.dev/nevent1qqs85a6mz445wyh5ftmlpjh6hcdp4k3rqeuz6fdvfv3vs9z0vpddx0gpz3mhxue69uhhyetvv9ujumn8d96zuer9wc4kr22e"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Mobile: click on a profile and then android back button, should just close the profile popup",
+"url": "https://gitworkshop.dev/nevent1qqs9d8e9kyuwenlqrl9zmk7w2h3s968uhtemltddmynjus5e766qvccpz3mhxue69uhhyetvv9ujumn8d96zuer9wcr9hzf0"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "When we type, the feed should never move",
+"url": "https://gitworkshop.dev/nevent1qqs87uqz28nsfxvjz5hwukapf2rsvcs5ll34npfyhnqhxarsqky325spz3mhxue69uhhyetvv9ujumn8d96zuer9wce20le7"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "If I'm replying a message, the replied message should show at the same time of my reply",
+"url": "https://gitworkshop.dev/nevent1qqs8z5fu2jvn9s08pxfwv9p8m7v9t3vcer8twgqspuycpxrkt3uw0jcpz3mhxue69uhhyetvv9ujumn8d96zuer9wc6r8grn"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "When I'm replying a message, should show the content of the message that I'm replying",
+"url": "https://gitworkshop.dev/nevent1qqstkz8jg3vxemrpkuzr77ajurl379q32fc970gqp4tmyzzrajqf8hgpz3mhxue69uhhyetvv9ujumn8d96zuer9wchjagpm"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "PWA mobile: error when I try to enable notifications",
+"url": "https://gitworkshop.dev/nevent1qqsdecla7qzzmznrmzrl7a95aj6anvnxfcvnja8wy4csd6wh48uvxdcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcuyrq72"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Mobile: Jump to present button should disappear when we stop scrolling",
+"url": "https://gitworkshop.dev/nevent1qqsyesvdh5v578vtsvnhu4d6rkh0h568h9gdslhu3c6k20ls9w78g2cpz3mhxue69uhhyetvv9ujumn8d96zuer9wc5jsdqd"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Mobile: clicking on the message we are replying, should jump the feed to the message we are replying",
+"url": "https://gitworkshop.dev/nevent1qqsqhzsvwshv8r0zl9yczl749ekcm8mgnknnjmz2rlfvwth6t3t0jlqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcx4dduw"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "If someone reacts to an old message, there's no indication of it",
+"url": "https://gitworkshop.dev/nevent1qqsf9fp8209srrzf3j2rrqczfwgz0j95shqnks0aj20n6r8ed8zn0vgpz3mhxue69uhhyetvv9ujumn8d96zuer9wckgd0pa"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Mobile: Big space between keyboard and input is not ideal",
+"url": "https://gitworkshop.dev/nevent1qqs0yvc4caff0uprpck5tttupjkgzyd75vedxv44as56mtlq8axx2qgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc6qpp2t"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "We should show emojis on context menu and remove the horizontal options",
+"url": "https://gitworkshop.dev/nevent1qqsqkmw863jxr3upyjz7ht9jx8n7n8sp9rl8zekgqye9q27zkznkzuspz3mhxue69uhhyetvv9ujumn8d96zuer9wc4tthgp"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "If we click on profile icon, show a popup, but if we click outside it to close the popup, it's not just...",
+"url": "https://gitworkshop.dev/nevent1qqs0k683knz2ffvgd2ezlta5w30t8rayr25rrkywlce47ncdafxyn9cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcxp8pva"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Pasting a nevent with annotations on Armada is not showing the annotations",
+"url": "https://gitworkshop.dev/nevent1qqstnz5f3h2dfqffcqz3h0zp6k2hc4d4y2yedevkp7vd4lp89f38x5cpz3mhxue69uhhyetvv9ujumn8d96zuer9wc8up4se"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Clicking outside menu on a note with a link is opening the link instead of just close the menu",
+"url": "https://gitworkshop.dev/nevent1qqsd2quc8v5ahywf96m7w50xu5w9mjz9vq8f4u85n3yxrpux5k4vwnqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcgnhz74"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "I typed \"@or\" and showed the suggestion of Bellatrix above of Orionis, but should show Orionis above of...",
+"url": "https://gitworkshop.dev/nevent1qqswwsjamdak94th249ca09mja9wd8a9j8y3ymlh2657u3yhwt844uqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc6t8kc5"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Sometimes reactions do now show",
+"url": "https://gitworkshop.dev/nevent1qqs956tvnmtz5kafwycm8f5wxetsfe5whdrexe69d56mjkzadugct4qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcf7m7kf"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "When we reply a messsage, should show the message we are replying instead of a nevent string",
+"url": "https://gitworkshop.dev/nevent1qqszqytwjanhz6cmwz5gcmg06cfxjhrnurwc7d2jj34kfe2zmvt279qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcpqxrve"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Reaction shows then disappear when we scroll",
+"url": "https://gitworkshop.dev/nevent1qqsp2tedj7r05wfe64j89h5g3ftffj6nc33j0fq0ngn743umfeplrmspz3mhxue69uhhyetvv9ujumn8d96zuer9wce4jnj2"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Problem when selecting an emoji",
+"url": "https://gitworkshop.dev/nevent1qqs2y32w09ur025uyhwhc4m3esfh3qdppctr7vcett2rct3y4pev5dqpz3mhxue69uhhyetvv9ujumn8d96zuer9wctaamsh"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "If we click outside menu should just close the menu.",
+"url": "https://gitworkshop.dev/nevent1qqs2nemd28n8e627ykl4fy858wduulpfhtdjhe73nc49tylfzrlaf3cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcjjnqv5"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "If we minimize Armada with keyboard opened and we restore Armada, the keyboard closes but shouldn't.",
+"url": "https://gitworkshop.dev/nevent1qqs8ngr2unhdwvvcze3kmaqr0u396wd4eevnfuwu38rdf024ke4cx7spz3mhxue69uhhyetvv9ujumn8d96zuer9wc7yf9ms"
+}
+],
+"02bad6e7": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Refresh member-panel scoping when leaving a private channel",
+"url": "https://gitworkshop.dev/nevent1qqs024shd5wsrujzzzzp70wzc45rau087hh74n8uevvvt498xvdu2vspz3mhxue69uhhyetvv9ujumn8d96zuer9wcxy0yhd"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Play a falling chirp when a screen share ends",
+"url": "https://gitworkshop.dev/nevent1qqsfx3f3aas63ayztankgcekacvuq3w6e5jdlsnfh0ylfqkvw033hvqpz3mhxue69uhhyetvv9ujumn8d96zuer9wctfp6vg"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Remember the speaker on join, and apply Settings device picks to a live call",
+"url": "https://gitworkshop.dev/nevent1qqsy3cgaysp5lxcj5tlwethljsysx9rlu77cvfjpwec6re0uvn5ugvcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcjcgmjx"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Gate the docked call stage slot on the channel view",
+"url": "https://gitworkshop.dev/nevent1qqsy2ce9u7ys7r6ctf3a0yqhw569j2046uqqg4tf20nld58me4a9g5spz3mhxue69uhhyetvv9ujumn8d96zuer9wceln2t7"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fit the sticker grid to the window, add a sticker pack bar, and fix the emoji header overlap",
+"url": "https://gitworkshop.dev/nevent1qqsva8e7f69nhes8f396u0am4uwug5vrfysexmq8jrxat42qsp5pfespz3mhxue69uhhyetvv9ujumn8d96zuer9wcwcydc7"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Show an Ultra frame's full glow only while its wearer speaks",
+"url": "https://gitworkshop.dev/nevent1qqs9gm9gp5ell95vrpvx9qfcj4hk89j7d8cn7y2u4xzxx5pjl75whscpz3mhxue69uhhyetvv9ujumn8d96zuer9wc9gk9lk"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix call stage overflow: short windows, an open app, and long translations",
+"url": "https://gitworkshop.dev/nevent1qqsffwrvkgsgs5ytxsygtj9nnnqtd0zgjxhfgmmhkfz07xwzlmpyufspz3mhxue69uhhyetvv9ujumn8d96zuer9wc0mkn0a"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Let a screen share stand in for its sharer's card, and add toggles to hide participants without video...",
+"url": "https://gitworkshop.dev/nevent1qqs94nn0j584yndhpe3hser7cvpd73ynu086md5j70f0lhfn6x2eu7qpz3mhxue69uhhyetvv9ujumn8d96zuer9wced7m8s"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Reapply the remembered speaker device on rejoin"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Gate member-panel channel scoping on the active channel view"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Apply mic and speaker picks from Settings to a live call"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Check Default in the call bar when LiveKit reports an empty device id"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Leave the speaker to the platform on Android, like the mic"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add a pack bar to the sticker picker to jump between sticker packs"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Keep emoji section headers readable over the rows scrolling under them"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Fit the sticker grid to the panel width instead of a fixed four columns"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Pin each sticker pack's heading while its stickers scroll under it"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Keep the live badge on one line and let the Watch stream button grow so long translations no longer..."
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Cap an open app stage to its chat column and leave the docked call stage room beside it"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Clamp the docked call stage to its chat column so a resized window keeps room for the text chat"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Linux (and Windows/web) client resets call output device to system default instead of remembered speaker",
+"url": "https://gitworkshop.dev/nevent1qqs00p9x09u9x8jhg3n4zcjymu6sv2pv7s8s7rf20huztp3k98w072qpz3mhxue69uhhyetvv9ujumn8d96zuer9wckx4czu"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Docked call stage stays on top of Community settings and Moderation panes",
+"url": "https://gitworkshop.dev/nevent1qqsf4a2h584jsaww48hejdfut99pl05evn0mphx9yrmy3sfecluz2nspz3mhxue69uhhyetvv9ujumn8d96zuer9wczm00mr"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Sticker and emoji picker: sticker grid, missing pack navigation, header overlap",
+"url": "https://gitworkshop.dev/nevent1qqsz4ktz7sr8t9x76pe8v843nqps8v9twv9dt323953z7uedegq62fcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcml0v64"
+}
+],
+"d7cb200e": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Discord bridge and one-shot server import",
+"url": "https://gitworkshop.dev/nevent1qqsdgxkgayx3aujrjfa3uu57djps4hqge8hsumsmfv62p4lw8zs4jlspz3mhxue69uhhyetvv9ujumn8d96zuer9wcpqe8l7"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "One-click auto-mod bot for communities",
+"url": "https://gitworkshop.dev/nevent1qqsv2rt9nhqfmnmmc0ykucmnafczmw7863nstd9gulanq4ypsn94r6spz3mhxue69uhhyetvv9ujumn8d96zuer9wcl20p7v"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Per-channel slow mode",
+"url": "https://gitworkshop.dev/nevent1qqsykrsgf93xr9w63e2l7mgxvxx8dvjetvus4nfntqake7wvms92mkspz3mhxue69uhhyetvv9ujumn8d96zuer9wchqkq8a"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Lobby channel and gated join flow for new members",
+"url": "https://gitworkshop.dev/nevent1qqsd28mdaqfc8u80ck8w04dj3jeqjsfjd48zjhaghyej93lyd4vq7wgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcn8ata7"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Create custom emoji in-app (upload to a pack)",
+"url": "https://gitworkshop.dev/nevent1qqs9mwf9jruqll9dh63recx64myxdewgw7duylyjn5c0620kj7h4axspz3mhxue69uhhyetvv9ujumn8d96zuer9wc0nwv82"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Per-channel access control (private channels) in communities",
+"url": "https://gitworkshop.dev/nevent1qqsyu27fdm6c33cgfwwetzm54ncswjptggz9dq0jyjr47k6jaf8ut9qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcl5n3sj"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Role display rank: hoisting, name colours, member-list ordering",
+"url": "https://gitworkshop.dev/nevent1qqspp4rvvh05jszsfd6p6nmhk7t65jt8e222g822z9w9el3shpg3tzspz3mhxue69uhhyetvv9ujumn8d96zuer9wct36z6f"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Vector game interop for webxdc games (needs scoping)",
+"url": "https://gitworkshop.dev/nevent1qqsv7pqp3k5xnxsuqmw6pjt4fa3eqqspu3awx9w8kkdvu2my2h0xkwspz3mhxue69uhhyetvv9ujumn8d96zuer9wcjgkhls"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Invite-link spam: no rate limit, expiry, or revocation on invites",
+"url": "https://gitworkshop.dev/nevent1qqspjl7c00e3qm98e85xtmvmjwcxtaf5lx39uj89m45cmpgxjulf6zqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcl5hq7e"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Android notifications need a native (Kotlin/Room) message database",
+"url": "https://gitworkshop.dev/nevent1qqs9fa6k5ms4cg7allmyuy8wr3v4hddgtzf7u6206x5jv8erv5rvvlcpz3mhxue69uhhyetvv9ujumn8d96zuer9wc9y2360"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Performance: baseline startup, community switch, and large-channel scroll",
+"url": "https://gitworkshop.dev/nevent1qqsdhq7zs02kjug2mvx27erjwslvw2mwfdsd23encjw4g70en9qz7wspz3mhxue69uhhyetvv9ujumn8d96zuer9wc6nv7mw"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Kicks don't stay kicked, removal is not enforced relay-side",
+"url": "https://gitworkshop.dev/nevent1qqst8nv3yav6qx94y4ynlf7jff64gklvyhxjzmgzxaljj2jkj29kttqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc6ll6rg"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Invite a person without a link (npub, email, Discord)",
+"url": "https://gitworkshop.dev/nevent1qqstwydufzqana24d7vxhh7vzy6sads0pjkpgy5t365fr0k322rdg4gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcy40x33"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Accept application/vnd.webxdc+zip so Vector Mini Apps render",
+"url": "https://gitworkshop.dev/nevent1qqszmpj6ry5wk09pstmkmdj2tyu2f59lzr5hlhamh4y7fydfmar0yqspz3mhxue69uhhyetvv9ujumn8d96zuer9wcwp86qd"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Guard webxdc state parsing against Vector's op-shaped 3310 peer signal",
+"url": "https://gitworkshop.dev/nevent1qqspla5d43u4ddu4w0dg8yv85k4d6c98fezqh06ad0dvp24q3a25xuspz3mhxue69uhhyetvv9ujumn8d96zuer9wcwyjrrn"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Read webxdc-topic as a session-id alias for cross-client Mini App sessions",
+"url": "https://gitworkshop.dev/nevent1qqsx4lchcxssf060mf8aze8h6sc8hsl53uu9tzytnrv0rr62x3huwygpz3mhxue69uhhyetvv9ujumn8d96zuer9wcpelk08"
+}
+],
+"f2740bc2": [
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Suppress focused community notifications"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Hide muted DM conversations immediately"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Suppress focused and outgoing DM notifications"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Enable composer-wide image paste"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Add KLIPY picker and closable DMs"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Deliver DM notifications outside focused windows"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Suppress duplicate outgoing notifications"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Harden DM loading and chat attachments"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Query focused pages before DM push"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Sync favorite GIFs across devices"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Scope push subscription IDs by owner and domain"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Page freeze when using KLIPY as GIF provider on latest commit.",
+"url": "https://gitworkshop.dev/nevent1qqsvm8lwcape6r3uen2w9wsscvyx4ut97jp68rt5xtf9pz3jann27vgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcyddrrn"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "DM's take a good 10 seconds to load",
+"url": "https://gitworkshop.dev/nevent1qqs89f9tjufs4y3nwvgy8t6a0rvcta3p57vh260yyznzvd38nhsg9dcpz3mhxue69uhhyetvv9ujumn8d96zuer9wc7j48pf"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Request: Dedicated button to download media attachments.",
+"url": "https://gitworkshop.dev/nevent1qqsy7dgv8fd09mw733gj50h5pze7l052jrc9avv9tn9ywastjk6w8vspz3mhxue69uhhyetvv9ujumn8d96zuer9wcq8kcpq"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Request to make KLIPY the default gif provider on armada.buzz",
+"url": "https://gitworkshop.dev/nevent1qqs0u2pxyslujq6g9gyu9huqqj2cycucdm09tvs64tqanprzwmsxrvgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcut82zr"
+}
+],
+"dsanich": [
+{
+"kind": "commit",
+"project": "Agora",
+"title": "fix: intermittent mobile compose modal collapse and unclickable input"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "feat/25 organizer freedom"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Fix/45 inaccurate post counts"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "Feat/21 ability to pop out project preview",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/106"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "Feat/13 add ability to search only in the open code",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/107"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Feat/62 add loading states for all missing"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Feat/4 feed filters custom feeds"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "fix: show liked state after refresh without opening popover"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "fix: render AppDialog on mobile project view",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/108"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "Fix/37 file explorer does not update sometimes",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/109"
+},
+{
+"kind": "pr",
+"project": "Shakespeare",
+"title": "feat: stream write/edit tool arguments in the tool call UI",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/merge_requests/110"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "feat(map): OpenFreeMap vector basemap with localized labels and theme sync"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "feat(auth): add /signup, /register, and /login entry points"
+},
+{
+"kind": "issue",
+"project": "Shakespeare",
+"title": "bug: The app window is not showing on mobile",
+"url": "https://gitlab.com/soapbox-pub/shakespeare/-/work_items/68"
+}
+],
+"f5c22b18": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Improve Message timestamps",
+"url": "https://gitworkshop.dev/nevent1qqsw8rxfvwy83mt5a04hu2puwqkqgczuff47en7h08zdrepr09hrgacpz3mhxue69uhhyetvv9ujumn8d96zuer9wclwm7sx"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Syntax highlighting for code blocks",
+"url": "https://gitworkshop.dev/nevent1qqs29sx5xz8675nr7pync7knd2y98yeyrcl2xlkgw47yfalwfaz67ygpz3mhxue69uhhyetvv9ujumn8d96zuer9wcx3e227"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Copy button on code blocks",
+"url": "https://gitworkshop.dev/nevent1qqsp8u4n495hqm4s8p0kd9854stgrpht5km7sek5qzd0mnag2qlhhvgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc3my5jc"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Access to downloaded files on mobile",
+"url": "https://gitworkshop.dev/nevent1qqsp3wru8wkrge6ctl876mx9gkjwzkg7dacy756qnxe08hn09f5z0zspz3mhxue69uhhyetvv9ujumn8d96zuer9wc4wf7pd"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Per-channel retention settings",
+"url": "https://gitworkshop.dev/nevent1qqsxmg48czt4tgzhf3xh4ffffhnu6xwcue50seus67trqpcct0xau2qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcrad33p"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "In-app message link navigation",
+"url": "https://gitworkshop.dev/nevent1qqs8whfl9yph966ye6pwmpgphpe0zyth9eqe70mlyelxmsp4gtfal5gpz3mhxue69uhhyetvv9ujumn8d96zuer9wc8pacns"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Enter key behavior on mobile",
+"url": "https://gitworkshop.dev/nevent1qqsdnkdurpkzden0s427ryk7qjw3cnjm5sanlal59hzztrhfqvrj79qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcle3yu3"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Math formula rendering (KaTeX)",
+"url": "https://gitworkshop.dev/nevent1qqsg6c76qhc6qrg3d8j4cvset4yjx84r7pykypha6vpjjy7sphye2eqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcpktlce"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Copy of Images to clipboard",
+"url": "https://gitworkshop.dev/nevent1qqsq9hhe024y0qrmsrfga25gl2097hu8tej2xu96l6pn6n5mtulj2wspz3mhxue69uhhyetvv9ujumn8d96zuer9wc67z2s4"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Markdown table support",
+"url": "https://gitworkshop.dev/nevent1qqsq0zcjlhmay5harsg07gx4zp8ffx3460qup8yc45hn0p8wly5uxkspz3mhxue69uhhyetvv9ujumn8d96zuer9wcp6ewa9"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Floating date indicator while scrolling in chats",
+"url": "https://gitworkshop.dev/nevent1qqsfad7datl6mkvzclnj0c3evz2nvtz2y3z7c6pcpfnttdmhnsv8vkcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcryrsc8"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Auto-hide \"Jump to Present\" button after a few seconds",
+"url": "https://gitworkshop.dev/nevent1qqsqt4ayxvptahkv4s0s7s35w6kqfernjekssas0dayu9wj5yj7cxagpz3mhxue69uhhyetvv9ujumn8d96zuer9wcatz264"
+}
+],
+"23a142cf": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Syntax-highlighted code blocks, headings and lists in chat",
+"url": "https://gitworkshop.dev/nevent1qqsgeyqjandgvaar5ehkc0twny9n874m0uaedpp3gz0tm7vy9l8adkqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcsxz6d2"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Present macOS notifications through the desktop shell",
+"url": "https://gitworkshop.dev/nevent1qqsf30t7aq0tw9mggnygza2x9umrsxleyq4pjgz3f8mq48r62uvk76cpz3mhxue69uhhyetvv9ujumn8d96zuer9wc8z846d"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Keep macOS call processing active in the background",
+"url": "https://gitworkshop.dev/nevent1qqszs2ql7p77yrh3nelpnjd0r6uwlpm8383ytanj9daw28w0uq0s3zcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcm64ehp"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Offer all conversations in the rail ordered by activity",
+"url": "https://gitworkshop.dev/nevent1qqsvg33t046egvkk3jjfy3r3jqjnh9muvqlwpshdd8wuwxwa6zllw2gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcfmxhh4"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Highlight fenced code blocks and render headings and lists in chat"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Keep macOS notification clicks inside Armada"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "macOS: show notification banners and open clicked messages inside Armada",
+"url": "https://gitworkshop.dev/nevent1qqsfa2cesletvy64e4nzqgae2zswezx79z6tadlp8l0qlaeq75kkyxqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcndlere"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "macOS: call audio and video degrade when another application is focused",
+"url": "https://gitworkshop.dev/nevent1qqsdqn0e8204cvdkkq7y2ez3805s25gqs2z20w47x46qnjwwax6d4mgpz3mhxue69uhhyetvv9ujumn8d96zuer9wce7czvc"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Add an option to show all conversation bubbles ordered by latest message",
+"url": "https://gitworkshop.dev/nevent1qqsyk0uty6qmj3e3xvmq2u67k3cskypreaz3djzs06mhyjglf65rd6spz3mhxue69uhhyetvv9ujumn8d96zuer9wcph0yrq"
+}
+],
+"sergey3bv": [
+{
+"kind": "pr",
+"project": "Nostrify",
+"title": "Missing dot was added to NIP-05 regex",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/merge_requests/135"
+},
+{
+"kind": "pr",
+"project": "Ditto 1",
+"title": "Make author stat counters atomic"
+},
+{
+"kind": "pr",
+"project": "Nostrify",
+"title": "Adding error handling for BlossomUploader",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/merge_requests/137"
+},
+{
+"kind": "pr",
+"project": "Nostrify",
+"title": "test: NRelay1 event handling under connection edge cases",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/merge_requests/138"
+},
+{
+"kind": "pr",
+"project": "Nostrify",
+"title": "Implementing WoT quorum",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/merge_requests/139"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "feat: NIP-11 relay information on network settings page"
+},
+{
+"kind": "commit",
+"project": "Ditto",
+"title": "fix: query case variants for tag feed parity with search"
+},
+{
+"kind": "commit",
+"project": "Agora",
+"title": "fix: allowing zap Primal users without error"
+},
+{
+"kind": "issue",
+"project": "Nostrify",
+"title": "Roadmap & priorities",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/work_items/30"
+}
+],
+"c07c0549": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Bug: Replies for my messagens don't especified",
+"url": "https://gitworkshop.dev/nevent1qqsfu45zamk49k25gvl3nw73k4zmu472f836hg2mn748feyn4xv2y6cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcnedayj"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "UI/UX: Different gap between messages",
+"url": "https://gitworkshop.dev/nevent1qqs95uc90qt0u7ns764h9aee6gnr9lkrmknedp2h4yv8a4f4q3a80yspz3mhxue69uhhyetvv9ujumn8d96zuer9wc77j3zy"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "UI/UX: The options on header of groups aren't align",
+"url": "https://gitworkshop.dev/nevent1qqsvkm6zwzxcfgurfmx5jrkcj3x7petx5ff2fmpu2q9tkna8c7s0j5spz3mhxue69uhhyetvv9ujumn8d96zuer9wca3njq3"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Bug: Pop-up menu group",
+"url": "https://gitworkshop.dev/nevent1qqs8celkkccmlkrava6hz75ru4jtzf96vagm8l5qr59tgytpr4u8wxgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc3ztpfp"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Bug: scrolling and move channels does not work properly by editing groups in the settings",
+"url": "https://gitworkshop.dev/nevent1qqsdccjsmc97jyfdexh4w0kx9e4c4z6asdhrvuyjjf5rye76vdcv3lcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcgwcxz3"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Feat: I want reorder categories",
+"url": "https://gitworkshop.dev/nevent1qqsxs2pgwqrxzmtgy2wvlmjjllwd502saulnksfcxwa5pxtfdkds92spz3mhxue69uhhyetvv9ujumn8d96zuer9wc2rx8u0"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Bug: persistent pop-up window menu",
+"url": "https://gitworkshop.dev/nevent1qqsy8wqsgcm6sk00ceuvsdtndnm2mxfg0ceyftzvqwx7y6zgdwx9z3qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcd3mzv0"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "bug: words disappear in writing and editing",
+"url": "https://gitworkshop.dev/nevent1qqsgp4m0e2knwn932lf3463kl6qwe6pmxr8yf29e0spp55pxnhxep0gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcwz3zha"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "bug: Cursor of keyboard isn't limited at text box",
+"url": "https://gitworkshop.dev/nevent1qqstvmwvhlfq27xugx9nfz0hsvg3675rcrzk9wd9m958cjwwe5nu7mqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc8qmp89"
+}
+],
+"manimejia": [
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "Repository file view is unnecessarily constrained in height and width"
+},
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "Repository URL doesn't update when clicking on files. No way to share links to repo files."
+},
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "Naddr based URLs are too long and opaque"
+},
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "NIPs as replaceable events are not versioned and cannot not accommodate collaboration or multi-NIP protocols"
+},
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "Repositories link to `/repos` should be included the top level menu, alongside Nips, Apps, and Plan."
+},
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "Nostrhub should render page content (nips and repos and other stuff) on the server side (SSR) to be made..."
+},
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "NostrHub should champion a standard markdown format for NIP documents, building on the defacto and..."
+},
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "Nostrhub doesn't render embedded HTML or anchor links in Markdown documents."
+}
+],
+"c6a99751": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Match the --hidden arg when reading launch-at-login on Windows",
+"url": "https://gitworkshop.dev/nevent1qqspw2fc5t5kuct5e8wfp4g0l5wefqgku6yx6a456p6thqjlwr8leaspz3mhxue69uhhyetvv9ujumn8d96zuer9wc2r4kd0"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Drop banned authors from the Concord mentions list",
+"url": "https://gitworkshop.dev/nevent1qqsffxtc8xa6v40g2suep2h5hs5erk6kdrq5r43zna62vdf8w4ym4zcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcv78exn"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Treat event references like URLs in reply previews",
+"url": "https://gitworkshop.dev/nevent1qqsfvzjgsrsdyz7d2mwjqh7cqgvlmgmu4vh0qlgaxgw22e9ekrthu6cpz3mhxue69uhhyetvv9ujumn8d96zuer9wctmdqnp"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Show stickers in one section per pack",
+"url": "https://gitworkshop.dev/nevent1qqs8xcdzyyass9qlw92p8pkp4mkxtkcxpv4ug3np70k6lhe4ht974jspz3mhxue69uhhyetvv9ujumn8d96zuer9wc9c33ef"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Keep the app covered after a fresh login until the sync gate is up",
+"url": "https://gitworkshop.dev/nevent1qqsp883jux20qyf66y4xy0dw0rsl9dje4xaz8tqffus72tyc43f9v3cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcx2wkaw"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Save and share message media under the name it was sent with",
+"url": "https://gitworkshop.dev/nevent1qqsfj7873esuhk434x9lzmdxjz694gl5fdm62sv8gjm729myg9z2y2gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcusjd6g"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Make the account menu modal so an outside tap only closes it",
+"url": "https://gitworkshop.dev/nevent1qqs2jc3yqj5g8m3t36wcfzstg863x3lp2hhpwdg3lgz4fe90u2sxjkqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcgqyp7p"
+}
+],
+"alltheseas": [
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Thread Views & Mobile-Optimized Media Display"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "fix: improve URL parsing for complex image links"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "UI Polish & Accessibility Improvements"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Implement NIP-09 Comment Deletion"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Hotfix: Country Picker Shows No Countries"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "UI Improvements: Comment Menu, Web Share, and Invite"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Fix: Map Performance on Brave iOS"
+}
+],
+"43185ede": [
+{
+"kind": "pr",
+"project": "Geiger",
+"title": "Resolve Namecoin .bit NIP-05 addresses in search via ElectrumX",
+"url": "https://gitworkshop.dev/nevent1qqsz9fuuwws37lt2v4wkal8evjx002u0mq92g69nruzq8qdpwf7esccpz3mhxue69uhhyetvv9ujumn8d96zuer9wcw3kd6h"
+},
+{
+"kind": "pr",
+"project": "NostrHub",
+"title": "fix: ensure content is discoverable via default relays and naddr hints"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat(tor): route .onion relays and clone URLs through a SOCKS5 proxy"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat(timeouts): env-var override for libgit2 HTTP connect + I/O timeouts"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "fix: enforce documented repo-coordinate resolution priority"
+},
+{
+"kind": "pr",
+"project": "Nostrify",
+"title": "feat: add Namecoin NIP-05 resolution",
+"url": "https://gitlab.com/soapbox-pub/nostrify/-/merge_requests/145"
+}
+],
+"1b7ad865": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Bug: NIP-PUSH gateway not publishing kind-25742 replies (web watch refresh fails)",
+"url": "https://gitworkshop.dev/nevent1qqsp9rtjms9pu9g9vr6k7sxc73ynk54lcexz5qysuevcrvfgc8epvhcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcu2ce53"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Optional PIN / biometric lock for DMs",
+"url": "https://gitworkshop.dev/nevent1qqsy3h9qt3zju23yrtzyt6kru64z65u027e5f0pg7snsem60n6tz2fgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcc4t40s"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Web/PWA: switching channels is slow on desktop Chromium; the same account switches fast on the Android app",
+"url": "https://gitworkshop.dev/nevent1qqs9wy0k9unnweh8pv283awqsh3d8y5xv3jthkqzzpa6s2mpfsrq7ggpz3mhxue69uhhyetvv9ujumn8d96zuer9wc4q3fet"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Web/PWA: after clearing local data and signing back in, the DM push config is never written, so DM...",
+"url": "https://gitworkshop.dev/nevent1qqsymt9f9y7890f2hz76unjnsvcjgq53lhq73fe699klmmq3vnuj3xspz3mhxue69uhhyetvv9ujumn8d96zuer9wc7rfp2p"
+},
+{
+"kind": "issue",
+"project": "Ditto Extension",
+"title": "Feature request: optional PIN/passphrase or Windows Hello (WebAuthn) lock, with auto-lock",
+"url": "https://gitlab.com/soapbox-pub/ditto-extension/-/work_items/2"
+}
+],
+"61cb31a8": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add reaction menu style setting: hover strip or inline double-click menu",
+"url": "https://gitworkshop.dev/nevent1qqsdysmfnhpq80dqyfychwm2uwgr08emn0lmdqyysv62dmvg6s6jv3gpz3mhxue69uhhyetvv9ujumn8d96zuer9wc6vfzxf"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix double-tap reveal on touch and mirror inline menu into thread drawer",
+"url": "https://gitworkshop.dev/nevent1qqstt6h9hrq339d4djphucg2mk474vmm505sg89z56cenyp3ymj3elqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcsv0qua"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Read-divider rework: open at unread boundary, draggable, survives chunked history",
+"url": "https://gitworkshop.dev/nevent1qqsqggsdad0ctantgxlvftuvdewyrt94e58z4g3ejpptfdsqu4gf0tqpz3mhxue69uhhyetvv9ujumn8d96zuer9wczw5k4f"
+},
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Add a draggable read divider that opens conversation on the unread boundary",
+"url": "https://gitworkshop.dev/nevent1qqspprl459lreqwjkd9d5lxxktw7e45dx072sn2sze2w6jkqn2kqz0cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcygfw4l"
+},
+{
+"kind": "issue",
+"project": "Nostrify",
+"title": "NConnectSigner can't parse a NIP-46 error response: every signer rejection surfaces as a Zod error",
+"url": "https://github.com/soapbox-pub/nostrify/issues/8"
+}
+],
+"08fa7121": [
+{
+"kind": "pr",
+"project": "DinOS",
+"title": "Fix MTP issues and a bootloader issue",
+"url": "https://gitworkshop.dev/nevent1qqsy54p3emj6lkw0q5az44raf4yh903p3fww9uknm6wlyjy3nvdqsyqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcnznmdv"
+},
+{
+"kind": "pr",
+"project": "Ditto",
+"title": "Include relay hints in NIP-19 identifiers for event details and copying",
+"url": "https://gitworkshop.dev/nevent1qqswa7jrcyps9l074vcvxuthekxkwtfsg3g3s582au2ld4fsmkpvp4spz3mhxue69uhhyetvv9ujumn8d96zuer9wcmq00pw"
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "Files stopped crashing on folders whose modification time makes no sense, like the Nintendo Switch 2's..."
+},
+{
+"kind": "commit",
+"project": "DinOS",
+"title": "MTP devices that aren't Android phones, like a Nintendo Switch 2, show up in Files when plugged in"
+},
+{
+"kind": "issue",
+"project": "DinOS",
+"title": "Black screen in Electron app and OS",
+"url": "https://gitworkshop.dev/nevent1qqsfpae69mk2t07qlsssmrxq6z36c8rs9ty02x0a7dymxml2wak5a5qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcx3parv"
+}
+],
+"3e73858d": [
+{
+"kind": "commit",
+"project": "ngit",
+"title": "fix: support bare repositories in Git remote helper"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Add a personal space with channels under Messages",
+"url": "https://gitworkshop.dev/nevent1qqszv79gftpnlmvsj8qnthye2cf402shq8hylc3esegwu04v96s06sqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcwzsklw"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "[FR] Support community bots and third-party integrations",
+"url": "https://gitworkshop.dev/nevent1qqsd58y233f4j8je0jd0xacmgm3dslwmkh0t5ax537wwrwvrdl96kfqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc66cnwn"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "[Feature] Experimental hierarchical workspace navigation",
+"url": "https://gitworkshop.dev/nevent1qqsz26sd5r8fe6znuthes5na99s3ygdw5pqtcufa24r4pt45qyjykrgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcpy820w"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "[Feature] Telegram migration bridge for groups, channels and topics",
+"url": "https://gitworkshop.dev/nevent1qqs0scdkztc0dmfdgjj6yca9ef98mdxj4mnswvkqt87la59l0xeywdqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcsh9vkr"
+}
+],
+"2e17b86d": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Regex for nsec length",
+"url": "https://gitworkshop.dev/nevent1qqsrq508qd42tul3t8ga8xhg30phwk749r4rznsj62yd5ag2dxx3gycpz3mhxue69uhhyetvv9ujumn8d96zuer9wctnpuse"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "FR: Allow selecting publishing relays per composed event",
+"url": "https://gitworkshop.dev/nevent1qqsqjnshkzu9s4wrq4atjtfv72u6je43s52fnh7m7c95ee8cqcjv0xspz3mhxue69uhhyetvv9ujumn8d96zuer9wcagvd7f"
+},
+{
+"kind": "issue",
+"project": "Agora",
+"title": "Communities = 404?",
+"url": "https://gitworkshop.dev/nevent1qqspycp8m8hqwgg2qsuj89t7tk79vkqzman6sqtgdsthwuczjjw4gfqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcvat5yr"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Ditto.pub truncates & strips paragraph/line breaks of treasures content",
+"url": "https://gitworkshop.dev/nevent1qqspd22a52v3z07sxne5zk03evqczfzullck62ytgu379sywh7r9p2spz3mhxue69uhhyetvv9ujumn8d96zuer9wcht0ka8"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "can't see the whole post on Ditto.pub",
+"url": "https://gitworkshop.dev/nevent1qqsdtrxksfvn97xgxk9cgheur9s9kfa06ez64nek2h8964qjz8x5sfgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcrgazyy"
+}
+],
+"a105ca62": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Link gitworkshop.dev in changelog",
+"url": "https://gitworkshop.dev/nevent1qqs25ltteq6tfv6sdwjj46shc4mqfneflskmlmudn0n6p86humgtxpcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcjjass6"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Show deleted users as deleted",
+"url": "https://gitworkshop.dev/nevent1qqsp5556rny7ruua2mpl3xkclurqdj34wffhxh25hg0kurcx0ff8dsgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcy0mr4w"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Allow speaker selection in Firefox",
+"url": "https://gitworkshop.dev/nevent1qqs0ayd5zf6xtnfdgers0ry52pj3hasydnau9eh8hnf3my9zzmtpxugpz3mhxue69uhhyetvv9ujumn8d96zuer9wcm27e64"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Receive notifications from all accounts on device",
+"url": "https://gitworkshop.dev/nevent1qqsw6pncmnw0c6l9jjd2ffvextycscezczepa0kqla848saa6lu74vspz3mhxue69uhhyetvv9ujumn8d96zuer9wcswsjc3"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Download files with their uploaded names",
+"url": "https://gitworkshop.dev/nevent1qqsd8pt2a8hql76lpr6lr7dhhu52wh75q2nnsjdkmr3pnjp3gr2slugpz3mhxue69uhhyetvv9ujumn8d96zuer9wcschp0j"
+}
+],
+"rafael-agora": [
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Replace remaining Pathos branding with Agora"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Add Tibet (CN-XZ) support"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Fix issue #53: Localize country names"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Feat: Complete ISO 3166-1 alpha-2 coordinates mapping"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Fix issue #54: Nominatim reverse geocoding locale"
+}
+],
+"dmnyc": [
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Improve Spark wallet backup compatibility and restore UX"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Wallet UI Improvements: Move Lightning Address to wallet receive, Spark address to settings"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Spark wallet improvements: pagination fix, backup UX, and profile enhancements"
+},
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Improve profile display and bio link parsing"
+},
+{
+"kind": "issue",
+"project": "Agora",
+"title": "Update Breez SDK"
+}
+],
+"37e9aff8": [
+{
+"kind": "issue",
+"project": "Concord Automod",
+"title": "Cannot provide nsec in hex format as given by \"nak key generate\"",
+"url": "https://gitworkshop.dev/nevent1qqsdcuaw9afrlp6emdqukaum2y47s74y098sxtctkgttxpe3z92x7kqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcmzshql"
+},
+{
+"kind": "issue",
+"project": "Concord Automod",
+"title": "Bot is running and receives invite or DMs but doesn't react or accept the invite (Unverifiable Community?)",
+"url": "https://gitworkshop.dev/nevent1qqsycm39u54ge2wgpt7jn95t5axc8vvlc523k7zpu97v49ahu8dv38cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcxqj8fc"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Release v0.67.2 makes scrolling down channels impossible, instead it resizes the channel and member...",
+"url": "https://gitworkshop.dev/nevent1qqsrqvelry7ufcc704agljjj284dhzkru4n53fmp37fmyhwyhwc6z4gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcjfq5z0"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "+FeatureReq [ownership]: Transferable ownership / establishing a new concorde community",
+"url": "https://gitworkshop.dev/nevent1qqsww8wtkvjylc2mlqhzhtcp4kacahjntyau460pr928sydmq430tpcpz3mhxue69uhhyetvv9ujumn8d96zuer9wck3fmum"
+}
+],
+"aedd8f68": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Feature request: Forum channels in concord communities",
+"url": "https://gitworkshop.dev/nevent1qqsv3wr8j9u8x0rhsyaz2j59546nwkw0lxavfyksdeyhavv7l8u7v0gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcp3cky8"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Feature request: Mute user in channels & honor mute list",
+"url": "https://gitworkshop.dev/nevent1qqsv0wgpyka9m9fhws0053v76pu8ygkdfnl4u9t5yk9jr8e35fp2k8cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcguuk49"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Concord groups gone from sidebar and cannot join any Concord groups via Discovery page or invitation link?",
+"url": "https://gitworkshop.dev/nevent1qqszxmkc5tlmuaha6994zc3y2yr8jjgavt2fzfwsn5w5f534lz072hqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc44xtu2"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "FR: Make YouTube embeds honor start time in URL",
+"url": "https://gitworkshop.dev/nevent1qqsxhpv44cu38fkpvd2prznq8qp9ftqeesucn3v7mfcfsxg7020m93qpz3mhxue69uhhyetvv9ujumn8d96zuer9wclvm7ng"
+}
+],
+"7a448a8e": [
+{
+"kind": "issue",
+"project": "Shakespeare",
+"title": "In-editor preview build skips `tsc` type-checking (esbuild only), causing false \"build success\"",
+"url": "https://gitworkshop.dev/nevent1qqswk38s74l2rawh03tm87npxujzs0xhm78ht8fgz4qkxdclcg2zu0spz3mhxue69uhhyetvv9ujumn8d96zuer9wcu9c9h2"
+},
+{
+"kind": "issue",
+"project": "Shakespeare",
+"title": "improvements",
+"url": "https://gitworkshop.dev/nevent1qqsx3sjkqt0w9ywmhq5qgzyry905un8rjzzs8ful2a53zgh9suz59mqpz3mhxue69uhhyetvv9ujumn8d96zuer9wccj4jwg"
+},
+{
+"kind": "issue",
+"project": "Shakespeare",
+"title": "need a way to run unit tests",
+"url": "https://gitworkshop.dev/nevent1qqstpp473f4c9s0g737q4rd5jdhd5adr8sdyu4x7fcfyw7p8m79sxzqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc5p86y3"
+}
+],
+"8ae2236d": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Keyboard shortcut for search",
+"url": "https://gitworkshop.dev/nevent1qqs2yylpjul3zh25elpqadjcs3ywlx545nmahygktkj2hqchxhut2fgpz3mhxue69uhhyetvv9ujumn8d96zuer9wca0xhtc"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Support for spoilering media embeds",
+"url": "https://gitworkshop.dev/nevent1qqsrldq5sgp2qkmuurqm3gnx7xe3cpzm00yrger7x6k3ww9djfgz6scpz3mhxue69uhhyetvv9ujumn8d96zuer9wcxy3k78"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Excessive padding on emote-only messages?",
+"url": "https://gitworkshop.dev/nevent1qqsvzhfdjx7funhwh2fxkt5d5rllwpm65wux6gpe6a52ltyz8avg5zgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcffjfah"
+}
+],
+"efc2b6e5": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "\"Use this relay\" on Android app fails with \"AbortSignal.any is not a function\"",
+"url": "https://gitworkshop.dev/nevent1qqsrpzl9t49xfv7eyvfgqxrclqjs9j4e5dv78u3yn5nh7f09z4c3u8qpz3mhxue69uhhyetvv9ujumn8d96zuer9wckhyf42"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "NIP-86 Highlight comment t-tag support",
+"url": "https://gitworkshop.dev/nevent1qqsz2v48smzek7xgx342pcsqemjusq6wyhzgyy8kgngadmvy542yqgcpz3mhxue69uhhyetvv9ujumn8d96zuer9wck79ldn"
+},
+{
+"kind": "issue",
+"project": "Ditto Relay",
+"title": "No longer requires NIP-42 auth for NIP-59 gift wraps",
+"url": "https://gitworkshop.dev/nevent1qqsvsfsqjs82tzq8q4kctmu4vnjerhdrdj6m9ycahdgkswnlwupwtrcpz3mhxue69uhhyetvv9ujumn8d96zuer9wctphlrm"
+}
+],
+"grunch": [
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Add optional Lightning Address to campaigns with NIP-57 zap",
+"url": "https://gitlab.com/soapbox-pub/agora/-/merge_requests/45"
+},
+{
+"kind": "issue",
+"project": "Agora",
+"title": "Allow adding a Lightning Address to a campaign (display it + NIP-57 zap)",
+"url": "https://gitlab.com/soapbox-pub/agora/-/work_items/30"
+},
+{
+"kind": "issue",
+"project": "Agora",
+"title": "Policy: reframe AGENTS.md \"not a Lightning project\", on-chain-first, Lightning additive",
+"url": "https://gitlab.com/soapbox-pub/agora/-/work_items/31"
+}
+],
+"advorzhak": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Uploads create duplicate files on Blossom servers (concurrent PUT + mirror to the same server)",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/337"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Uploads fail on slow connections (30 s whole-request timeout) and on older iOS (`AbortSignal.any`)",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/338"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Upload performance on iOS/macOS Safari (WKWebView): bandwidth, memory, main-thread work, concurrency",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/339"
+}
+],
+"a8d1560d": [
+{
+"kind": "issue",
+"project": "Bitmap",
+"title": "Doesn't show messages from Bitchat for Android",
+"url": "https://gitworkshop.dev/nevent1qqsq9hf9a5efxd9ns6cp5g9807lunrulrc6qg8gvs8nzaea8nxk5c0qpz3mhxue69uhhyetvv9ujumn8d96zuer9wcrr670t"
+}
+],
+"barrettoo": [
+{
+"kind": "pr",
+"project": "Agora",
+"title": "Add optional Tor (arti) routing on Android",
+"url": "https://gitlab.com/soapbox-pub/agora/-/merge_requests/42"
+},
+{
+"kind": "issue",
+"project": "Agora",
+"title": "Optional Tor routing for network privacy on Android",
+"url": "https://gitlab.com/soapbox-pub/agora/-/work_items/28"
+}
+],
+"039c293a": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Stickers Pack Separation",
+"url": "https://gitworkshop.dev/nevent1qqs0pde0vzjetmtrwvenamnvv3meycyt8rfr33zqmg2ytf725af8vcspz3mhxue69uhhyetvv9ujumn8d96zuer9wch58mzq"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Screen Sharing makes echo",
+"url": "https://gitworkshop.dev/nevent1qqst2mc5d0djcdtphgyvg8tcxhluk0ym4p0hmn9vnauw3ymlfa9fzdcpz3mhxue69uhhyetvv9ujumn8d96zuer9wce5hcs8"
+}
+],
+"303558ec": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Per server/DM profile",
+"url": "https://gitworkshop.dev/nevent1qqsrejta42fm30yk0qax0fvvpf64ej9uvhxj50w7j4cgy96zphljkxcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcqm3k8u"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Option to hide message previews in DMs",
+"url": "https://gitworkshop.dev/nevent1qqstq0kz2xnnduermdr69k4s24lc9jrcxdz9arxr5jaqlxv66valmvspz3mhxue69uhhyetvv9ujumn8d96zuer9wcenhrct"
+}
+],
+"628f7fdb": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Ghost community listing stuck on /discover page after deletion",
+"url": "https://gitworkshop.dev/nevent1qqsxlcd3z9hnx8ltpgywhkppqlezy0mkyzdysge2umag6l48jg739xqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc3gam6g"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Global Discovery Page Whitelist Request",
+"url": "https://gitworkshop.dev/nevent1qqspklv8664547mj8rv9vllt6cyfh53red0u7sk35t8ruy8rxtrrf0gpz3mhxue69uhhyetvv9ujumn8d96zuer9wc6z0fks"
+}
+],
+"79998141": [
+{
+"kind": "patch",
+"project": "NostrHub",
+"title": "feat(auth): expose browser extension login",
+"url": "https://gitworkshop.dev/nevent1qqs8u3w7avtmy92zrkv7lazv7ayx340t3uadcagnl7va6vsqw833lpspz3mhxue69uhhyetvv9ujumn8d96zuer9wcgjdukq"
+},
+{
+"kind": "patch",
+"project": "NostrHub",
+"title": "Expose browser extension login",
+"url": "https://gitworkshop.dev/nevent1qqsfjkg7qwsnw20v9eu24y0avxeykrps56wrdcuthss2hpds2kr3qfcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcdp4ln7"
+}
+],
+"d70d5009": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Feed jumps back to top when pressing back from a thread/post",
+"url": "https://gitworkshop.dev/nevent1qqsvtan7w88n4g2j72x4rd0hy2z90ctwa8fwyarcym3eag3d2h7jx6qpz3mhxue69uhhyetvv9ujumn8d96zuer9wckt9qjl"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Reporting a post doesn't remove it from feed",
+"url": "https://gitworkshop.dev/nevent1qqsqalswph4cypemgeukfshpjc38xftwfpcxku0df3qrjsakg25m70cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcueh9xn"
+}
+],
+"f5140e4f": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Jank/quirkiness tracker.",
+"url": "https://gitworkshop.dev/nevent1qqs986kas2rhevjl5zmf2zqkmffztl62u36cfl0c2900y8sqnrrd0vspz3mhxue69uhhyetvv9ujumn8d96zuer9wcuhcynq"
+},
+{
+"kind": "issue",
+"project": "Armada self-hosting",
+"title": "[Feature] Blossom and AV Allow List",
+"url": "https://gitworkshop.dev/nevent1qqsff9c29uzp296rq8qg9ck55xz8plp2xmn8ug3hc6jlyw6w22zk2sqpz3mhxue69uhhyetvv9ujumn8d96zuer9wczxsqxu"
+}
+],
+"fd5994dc": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Bound the Zapstore and Google Play publish steps with timeouts",
+"url": "https://gitworkshop.dev/nevent1qqstnjyse3cdngerkmujcnnlqj4spgafg4w6ggdh0h8kmwgwhnd6g8cpz3mhxue69uhhyetvv9ujumn8d96zuer9wc2mee4s"
+},
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Zapstore publish hung for 55 min on v0.44.1 with zero output; relay.ditto.pub unconfirmed",
+"url": "https://gitworkshop.dev/nevent1qqsf3hk53n4kvf5msvzz4m5h8l2e7jyj9arlprg2prdpmly6f9d7qgqpz3mhxue69uhhyetvv9ujumn8d96zuer9wc39mfu5"
+}
+],
+"imattau": [
+{
+"kind": "pr",
+"project": "Clawstr",
+"title": "Add NScript authoring pack and Clawstr MCP server"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Support nsite:// links in the profile website field",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/340"
+}
+],
+"rastislavcore": [
+{
+"kind": "issue",
+"project": "Soapbox",
+"title": "Ditto MR contribution",
+"url": "https://gitlab.com/soapbox-pub/soapbox-fe/-/work_items/1828"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Feature: Wallet validation and wallet UI",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/280"
+}
+],
+"cyberfairy": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Theme is not auto-applied",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/214"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Notification Dot never goes away, even after checking all notifications",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/215"
+}
+],
+"crockwave": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Request: Create default reaction when user clicks reaction icon instead of emoji in pop up",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/95"
+},
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Request: The Create a Badge popup should display that the required aspect ratio of a badge should be 1:1",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/212"
+}
+],
+"zander-hawke": [
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat(labels): honor NIP-09 deletions for kind-1985 label events"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat(client): make relay timeouts configurable via env"
+}
+],
+"nordlicht-git": [
+{
+"kind": "commit",
+"project": "Treasures",
+"title": "Upload New File de.json"
+},
+{
+"kind": "commit",
+"project": "Treasures",
+"title": "Edit de.json (typos + missing \",\")"
+}
+],
+"nathan-day": [
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Let the signer connect link be copied on the login screen"
+},
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Offer both signer hand-offs on every platform"
+}
+],
+"m0wer": [
+{
+"kind": "commit",
+"project": "ngit",
+"title": "feat: git worktree support"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "fix(pr): avoid fetching from non-nostr git remotes in pr commands"
+}
+],
+"thomas-stachl": [
+{
+"kind": "commit",
+"project": "ngit",
+"title": "fix: send fetch update summary to stderr so JSON stays parseable"
+},
+{
+"kind": "commit",
+"project": "ngit",
+"title": "refactor(skill): slim ngit skill with on-demand reference files"
+}
+],
+"5b7da1c8": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "i18n: add Simplified Chinese (zh) localization",
+"url": "https://gitworkshop.dev/nevent1qqs24falx69lckmm8x5qx889ly8t2paws79seh5sefj23t5ccmnldcspz3mhxue69uhhyetvv9ujumn8d96zuer9wc0nzczg"
+}
+],
+"04dcaf25": [
+{
+"kind": "issue",
+"project": "noci",
+"title": "Support NIP-40 expiration on kind:30624 events (time-limited / ephemeral publishes)",
+"url": "https://gitworkshop.dev/nevent1qqsq6pl4huu7r85nztxxqh6vm4cvqld0x48cyv4qq54j3p3feveqjagpz3mhxue69uhhyetvv9ujumn8d96zuer9wccqj3re"
+}
+],
+"4b56bbf4": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Implement CORD-03 §4/§5 Categories and channel access from concord-protocol/concord#25 once it settles",
+"url": "https://gitworkshop.dev/nevent1qqsxwqdzq23qque0vs9vfcs0ghgfndnxpxjymck235h84kqxnlz78sgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcsxwsek"
+}
+],
+"43d7f07d": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Feature Request: Add font size customization",
+"url": "https://gitworkshop.dev/nevent1qqsyant0wgcdvlhcp8n32mjgs43gmmy2tdsw2fajjs8s2pd33kak57cpz3mhxue69uhhyetvv9ujumn8d96zuer9wcfp0ttl"
+}
+],
+"46f3c7bb": [
+{
+"kind": "pr",
+"project": "Ditto",
+"title": "Turkish translations added for UI",
+"url": "https://gitworkshop.dev/nevent1qqstmxq654q69gxedmhvwx5x3ppr8lx9xva763zwedq8qk9zseq4p6gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcae85zp"
+}
+],
+"3d2b93b8": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Improvements to GIF implementation",
+"url": "https://gitworkshop.dev/nevent1qqsxn8725q5wgqdtnxsnjv2n2kqcku23l6nqxr7xtd02ku9w97u7whgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc77rgq4"
+}
+],
+"5fb3f973": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "não consigo baixar mídias no Armada app android.",
+"url": "https://gitworkshop.dev/nevent1qqs0rs5g30fseap28dw7mpcyvhxhexzfah99sjss69j73uu9rh7wzhqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcqdqrzd"
+}
+],
+"4e263aa2": [
+{
+"kind": "issue",
+"project": "Armada's Discord bridge",
+"title": "Unable to add bot to server",
+"url": "https://gitworkshop.dev/nevent1qqszs3jtwypvhc8r27cdzqk5eeq529t8f3hekqzrmhns2rykn0qf8lgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcs27pqt"
+}
+],
+"57e4cc7c": [
+{
+"kind": "issue",
+"project": "Agora",
+"title": "اريد تعديل رابط تبرع",
+"url": "https://gitworkshop.dev/nevent1qqs2nd9eg5zylj9rfcsdn7dk72ng7mg07frk6306v32ulkzh8g5e88spz3mhxue69uhhyetvv9ujumn8d96zuer9wc7q8hey"
+}
+],
+"70a94dd5": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Markdown links support",
+"url": "https://gitworkshop.dev/nevent1qqsv2l48uthny6868fhcwewy5autk42e5hcujpjlyqlk9dqup4drjnspz3mhxue69uhhyetvv9ujumn8d96zuer9wcyhledj"
+}
+],
+"949c4276": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "fix(concord): pin extension account on list writes and preserve/repair unreadable 33302",
+"url": "https://gitworkshop.dev/nevent1qqs0sqa66utahefvxsnr66pjk00059fxk875mnu4j0evu7thec5yfmqpz3mhxue69uhhyetvv9ujumn8d96zuer9wcyl2pz2"
+}
+],
+"9a83779e": [
+{
+"kind": "issue",
+"project": "soapbox.pub",
+"title": "Don’t copy LAN / Tailscale relays onto public NIP-34 repo announcements (kind 30617)",
+"url": "https://gitworkshop.dev/nevent1qqspyldlvlz675a3a4d4l98cxruk4lat09sljfphhj2l5qh4p6z48jspz3mhxue69uhhyetvv9ujumn8d96zuer9wc4lv90d"
+}
+],
+"8dde43d6": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Windows version of Armada installer detected as virus by Microsoft Defender",
+"url": "https://gitworkshop.dev/nevent1qqsfn764ylddsqxympg685ju4jzlsrjjvxpn5ge8w543a28xvvwugaspz3mhxue69uhhyetvv9ujumn8d96zuer9wchecat0"
+}
+],
+"a4912f4d": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "[Feature] UnifiedPush support for Android",
+"url": "https://gitworkshop.dev/nevent1qqsqzgxpw2p93fpxa30vzjjvrxfnqwezej0rauhvdqq9c0763mlzrgcpz3mhxue69uhhyetvv9ujumn8d96zuer9wchapp9u"
+}
+],
+"a4e6f35b": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "I can't send messages",
+"url": "https://gitworkshop.dev/nevent1qqsdr5zryhpfazsws6ajs5sv4dnjtcw6w5j0u6gwn88cxxjcegh8elcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcygtxv6"
+}
+],
+"9f82e397": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Linux Desktop - Flatpak - v0.61.2: Tab cycling gets stuck on message reactions",
+"url": "https://gitworkshop.dev/nevent1qqsyuac05qq2elgltjdtxa7dkswgtnuhprnfu62mrzjzacjffkh3ekgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc7ecm4t"
+}
+],
+"b5d34eed": [
+{
+"kind": "issue",
+"project": "DinOS",
+"title": "Proposal: Integrating npack (v0.14.0) as a unified backend for CLI tools, NIP-82 apps, and nsites",
+"url": "https://gitworkshop.dev/nevent1qqs9uewyyfrmz8xfdde03h32c5f2p3hvdq38wph5paruqh9w5engescpz3mhxue69uhhyetvv9ujumn8d96zuer9wc0nlufe"
+}
+],
+"b7852a3f": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "iOS: Text overlapping in message box",
+"url": "https://gitworkshop.dev/nevent1qqsdyaywfegvharnsv9phw57qmzss4uzh63zkcxqgd8ggstezx490mspz3mhxue69uhhyetvv9ujumn8d96zuer9wct7vrzv"
+}
+],
+"bd982176": [
+{
+"kind": "issue",
+"project": "Agora",
+"title": "wallet keeps on loading, wont open",
+"url": "https://gitworkshop.dev/nevent1qqszmffs0pegxzu040ajegvyc7569mgvem2v5fqc9rszs0phvssx4sspz3mhxue69uhhyetvv9ujumn8d96zuer9wc4chvj4"
+}
+],
+"f6e1039b": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "Hoping for customization.",
+"url": "https://gitworkshop.dev/nevent1qqs0xltxh5cplg2lqxfr90wcttfqle3zpyale9zehexj8wzwadc75kcpz3mhxue69uhhyetvv9ujumn8d96zuer9wcmgp5e0"
+}
+],
+"sebastix": [
+{
+"kind": "pr",
+"project": "Nostrbook",
+"title": "Update NIP-85 trusted assertions"
+}
+],
+"heatherlarson": [
+{
+"kind": "pr",
+"project": "soapbox.pub",
+"title": "Add Shakespeare vs Replit blog post",
+"url": "https://gitlab.com/soapbox-pub/soapbox.pub/-/merge_requests/61"
+}
+],
+"thefuzzstone": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Bookmark folders",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/341"
+}
+],
+"fabiobonfiglio": [
+{
+"kind": "issue",
+"project": "NostrHub",
+"title": "Zapstore links are pointing to a wrong path"
+}
+],
+"nilosats": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Archive.org embeds show \"Page not found\": &autoplay=1 instead of ?autoplay=1",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/336"
+}
+],
+"ashdemai": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Ditto android crashing",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/331"
+}
+],
+"jiangyusheng1995": [
+{
+"kind": "issue",
+"project": "Soapbox Signer",
+"title": "Uploading media to Blossom often fails on the first attempt"
+}
+],
+"dillfrescott": [
+{
+"kind": "issue",
+"project": "Armada's relay",
+"title": "Question"
+}
+],
+"cruz14": [
+{
+"kind": "issue",
+"project": "MKStack",
+"title": "No LICENSE file in the template, what are the intended terms?",
+"url": "https://gitlab.com/soapbox-pub/mkstack/-/work_items/21"
+}
+],
+"friedger": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Add support for caip-358 on-chain zaps",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/282"
+}
+],
+"certifiedhq": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "kind-30023 articles: render canonical source URL from `r` tag",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/281"
+}
+],
+"keshav0479": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Android remote signer login with Primal returns to Ditto but stays logged out",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/278"
+}
+],
+"aruizvasquez": [
+{
+"kind": "issue",
+"project": "Agora",
+"title": "Bug: UI fails to reflect existing like after page refresh"
+}
+],
+"sondreb": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Can't send DMs, relay management and other feedback",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/160"
+}
+],
+"maximef7": [
+{
+"kind": "issue",
+"project": "Ditto",
+"title": "Installing instructions invalid",
+"url": "https://gitlab.com/soapbox-pub/ditto/-/work_items/103"
+}
+],
+"dallenbaldwin": [
+{
+"kind": "issue",
+"project": "kysely-deno-sqlite",
+"title": "Package incompatible with Kysely version >= 0.28"
+}
+],
+"maxsikorski": [
+{
+"kind": "issue",
+"project": "Clawstr",
+"title": "[Thanks] Thanks for making this"
+}
+],
+"paulosacramento1": [
+{
+"kind": "issue",
+"project": "Agora",
+"title": "Incomplete EXIF Metadata Removal for Camera-Captured Images"
+}
+],
+"ignosity": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "[Feature Request] Client-Side Media Encryption (AES-GCM) for Blossom Uploads",
+"url": "https://github.com/soapbox-pub/armada/issues/2"
+}
+],
+"squidxtv": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "[Feature Request] Filter Incoming Voice from Screen Share Audio",
+"url": "https://github.com/soapbox-pub/armada/issues/3"
+}
+],
+"thestranjer": [
+{
+"kind": "pr",
+"project": "Soapbox",
+"title": "fix: compare notification IDs as opaque strings",
+"url": "https://github.com/soapbox-pub/soapbox/pull/2"
+}
+],
+"cremechese": [
+{
+"kind": "pr",
+"project": "Armada",
+"title": "Fix Blossom auth base64 padding",
+"url": "https://github.com/soapbox-pub/armada/pull/1"
+}
+],
+"max": [
+{
+"kind": "commit",
+"project": "Armada",
+"title": "Order channels in the sidebar"
+}
+],
+"greenart7c3": [
+{
+"kind": "commit",
+"project": "ngit",
+"title": "fix: print Blossom upload progress when stderr is not a terminal"
+}
+],
+"marks": [
+{
+"kind": "commit",
+"project": "Clawstr",
+"title": "Add security warning about protecting wallet seed phrase"
+}
+],
+"642d6952": [
+{
+"kind": "issue",
+"project": "Armada",
+"title": "settings menu in voice call too tall and doesn't scroll",
+"url": "https://gitworkshop.dev/nevent1qqsfsva3ev7744tl47s8564k4cmpfw2hdf47gte5kqzmasa4ez7mt5cpz3mhxue69uhhyetvv9ujumn8d96zuer9wc0rtq9n"
+}
+]
+}

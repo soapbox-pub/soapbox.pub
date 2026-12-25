@@ -289,7 +289,8 @@ scene(60, C.ink, C.white, { from: [960, 660], cam: (q) => ({ x: Math.sin(q * 40)
 scene(67, C.yellow, C.ink, { from: [300, 540], cam: (q) => ({ rz: mix(-2, 2, q / 6), s: mix(1.08, 1, out(q / 2)) }), exit: [960, 540] }, (s) => {
   network(s, "#ffe27c", [C.white, "#ffe27c", C.amber, "#ffe27c"], { seed: 4, spark: C.orange, drift: [50, -20] });
   // Each logo carries the faces of the teammates whose code it merged.
-  const L = [["openclaw", "OpenClaw", ["alex"]], ["nostr.svg", "Nostr", ["alex", "chad", "dan"]], ["plausible", "Plausible", ["alex"]], ["libgit2.png", "libgit2", ["dan"]], ["divine", "Divine", ["alex"]], ["concord", "Concord", ["alex", "chad"]], ["marmot-protocol.png", "Marmot", ["derek"]], ["monerots", "monero-ts", ["alex"]], ["nbd-wtf.png", "nostr-tools", ["alex", "lemon"]], ["esm", "esm.sh", ["alex"]], ["lnbits.png", "LNbits", ["danidfra"]], ["amethyst", "Amethyst", ["alex"]]];
+  // Three And Other Stuff partners land first, across the top.
+  const L = [["whitenoise.png", "White Noise", ["alex"]], ["divine", "Divine", ["alex"]], ["marmot-protocol.png", "Marmot", ["derek"]], ["openclaw", "OpenClaw", ["alex"]], ["nostr.svg", "Nostr", ["alex", "chad", "dan"]], ["concord", "Concord", ["alex", "chad"]], ["plausible", "Plausible", ["alex"]], ["libgit2.png", "libgit2", ["dan"]], ["nbd-wtf.png", "nostr-tools", ["alex", "lemon"]], ["esm", "esm.sh", ["alex"]], ["lnbits.png", "LNbits", ["danidfra"]], ["amethyst", "Amethyst", ["alex"]]];
   const spots = [[950, 190], [1280, 160], [1620, 190], [880, 500], [1160, 480], [1440, 480], [1730, 510], [560, 870], [860, 830], [1160, 850], [1450, 830], [1740, 860]];
   L.forEach(([f, name, by], i) => {
     const t = 0.9 + i * 0.17, e = el({ textAlign: "center" }, s.rig); el({ width: "190px", height: "190px", borderRadius: "50%", border: `13px solid ${C.white}`, boxSizing: "border-box", overflow: "hidden", background: C.white, margin: "0 auto", boxShadow: "0 24px 40px rgba(90,60,0,.25)" }, e, `<img src="${LG}/${f}" style="width:100%;height:100%;object-fit:cover;display:block">`);
@@ -297,7 +298,7 @@ scene(67, C.yellow, C.ink, { from: [300, 540], cam: (q) => ({ rz: mix(-2, 2, q /
     by.forEach((w, m) => { const a = el({ position: "absolute", left: px(172 + m * 20), top: px(-16 + m * 62), width: "92px", height: "92px", borderRadius: "50%", border: "6px solid #1fa84f", boxSizing: "border-box", overflow: "hidden", background: C.white, zIndex: 4 - m }, e, `<img src="${ST}/f_${w}.png" style="width:100%;height:100%;object-fit:cover;display:block">`); s.on((q) => { a.style.transform = `scale(${Math.max(0, spring(q - t - 0.5 - m * 0.12, 14, 8))})`; }); });
     s.fly(e, { x: spots[i][0], y: spots[i][1], w: 260, h: 230, t, from: { x: (i % 2 ? 1 : -1) * 500, y: -900, rz: 200 }, f: 7, d: 5, seed: i });
   });
-  s.sticker(129, "contributions from<br>Team Soapbox to other<br>related open source projects", { x: 372, y: 400, w: 640, h: 460, t: 0.3, bg: C.ink, fg: C.white, size: 270, small: 41 });
+  s.sticker(131, "contributions from<br>Team Soapbox to other<br>related open source projects", { x: 372, y: 400, w: 640, h: 460, t: 0.3, bg: C.ink, fg: C.white, size: 270, small: 41 });
 });
 
 /* ---------------------------------------------------------------- 1:06 The community's side of it */

@@ -263,7 +263,7 @@ export function StageRaising() {
               <div className="lg:col-span-2">
                 <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Press a button to add your piece</h2>
                 <p className="mt-2 max-w-3xl text-lg leading-relaxed sm:text-xl">
-                  In 2026, 95 volunteers sent us more than 400 code changes, bug reports, and ideas. Choose what you like to do, and we'll show you where to start.
+                  In 2026, 97 volunteers sent us more than 500 code changes, bug reports, and ideas. Choose what you like to do, and we'll show you where to start.
                 </p>
               </div>
             )}

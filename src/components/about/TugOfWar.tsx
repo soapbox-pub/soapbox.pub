@@ -8,8 +8,8 @@ const LOOP = 17;
 const HEAVES = [
   { at: 2.6, big: "600+", small: "releases shipped" },
   { at: 4.8, big: "346 million", small: "posts stored on our relay" },
-  { at: 7, big: "129", small: "fixes for other projects" },
-  { at: 9.2, big: "95", small: "volunteers join in" },
+  { at: 7, big: "131", small: "fixes for other projects" },
+  { at: 9.2, big: "97", small: "volunteers join in" },
 ];
 const FALL = 11.2;
 /** Twelve on the rope, front to back. */
@@ -117,7 +117,7 @@ export function TugOfWar() {
     <Scene
       start={start}
       still={13.7}
-      label="Twelve small neighbors play tug-of-war against a giant in a suit with a padlock for a head. With each heave a number appears: over 600 releases shipped, 346 million posts stored, 129 fixes for other projects, and 95 volunteers. The giant topples into a tub of soap suds, and the tiny team wins."
+      label="Twelve small neighbors play tug-of-war against a giant in a suit with a padlock for a head. With each heave a number appears: over 600 releases shipped, 346 million posts stored, 131 fixes for other projects, and 97 volunteers. The giant topples into a tub of soap suds, and the tiny team wins."
       className="h-[440px] sm:h-[min(600px,62svh)]"
     />
   );

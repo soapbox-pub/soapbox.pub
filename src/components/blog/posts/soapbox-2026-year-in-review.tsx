@@ -5,7 +5,7 @@ import { NetworkField, productNode, type FieldEdge, type FieldNode } from '@/com
 import { ProductDot } from '@/components/network/Connections';
 import { DinFace } from '@/components/din/DinFace';
 import { LaptopFilm } from '@/components/scene/LaptopFilm';
-import { RemoteRide } from '@/components/din/RemoteRide';
+import { ContributorWall } from '@/components/blog/scenes/ContributorWall';
 import { SecretVault } from '@/components/blog/scenes/SecretVault';
 import { getProduct } from '@/lib/ecosystem';
 import { formatDate } from '@/lib/blog/utils';
@@ -14,8 +14,8 @@ import { cn } from '@/lib/utils';
 const ASSETS = '/assets/blog/soapbox-2026-year-in-review';
 /** The 1440p video is 120 MB, too big for the repository, so two Blossom servers hold copies. */
 const VIDEO = [
-  'https://blossom.ditto.pub/881c9341abc2267594119e154e86745f6f6c3e51b7ae4c2d31410dbd158a0489.mp4',
-  'https://blossom.primal.net/881c9341abc2267594119e154e86745f6f6c3e51b7ae4c2d31410dbd158a0489.mp4',
+  'https://blossom.ditto.pub/eae4eab405173c1f00b6c55c05b6dd57ca50fa5311a5d666abcf082b9b5a5fba.mp4',
+  'https://blossom.primal.net/eae4eab405173c1f00b6c55c05b6dd57ca50fa5311a5d666abcf082b9b5a5fba.mp4',
 ];
 
 export const meta: BlogPostMeta = {
@@ -137,18 +137,11 @@ const causes: Array<{ img: string; place: string; raised: string; what: string }
   { img: 'venezuela', place: 'Venezuela', raised: '$700', what: 'Helping young people register to vote' },
 ];
 
-/** Projects that merged our code, and the teammates who wrote it. */
+/** Projects that merged our code, and the teammates who wrote it. And Other Stuff partners come first. */
 const merged: Array<[img: string, name: string, by: string]> = [
-  ['openclaw.webp', 'OpenClaw', 'Alex'], ['nostr.svg', 'Nostr specs', 'Alex, Chad, and Dan'], ['plausible.webp', 'Plausible', 'Alex'], ['libgit2.webp', 'libgit2', 'Dan'],
-  ['divine.webp', 'Divine', 'Alex'], ['concord.webp', 'Concord', 'Alex and Chad'], ['marmot.webp', 'Marmot', 'Derek'], ['monerots.webp', 'monero-ts', 'Alex'],
+  ['whitenoise.webp', 'White Noise', 'Alex'], ['divine.webp', 'Divine', 'Alex'], ['marmot.webp', 'Marmot', 'Derek'], ['openclaw.webp', 'OpenClaw', 'Alex'],
+  ['nostr.svg', 'Nostr specs', 'Alex, Chad, and Dan'], ['concord.webp', 'Concord', 'Alex and Chad'], ['plausible.webp', 'Plausible', 'Alex'], ['libgit2.webp', 'libgit2', 'Dan'],
   ['nostr-tools.webp', 'nostr-tools', 'Alex and Lemon'], ['esm.webp', 'esm.sh', 'Alex'], ['lnbits.webp', 'LNbits', 'Danidfra'], ['amethyst.webp', 'Amethyst', 'Alex'],
-];
-
-/** Some of the people who sent code and bug reports, by the start of their Nostr public key. */
-const community = [
-  '02bad6e7', '04dcaf25', '08fa7121', '1b7ad865', '266815e0', '43185ede', '43d7f07d', '46f3c7bb',
-  '5fb3f973', '619af6a6', '61cb31a8', '642d6952', '66675158', '70a94dd5', '79998141', '9a83779e',
-  'a8d1560d', 'aedd8f68', 'bd982176', 'd3de41d4', 'd70d5009', 'efc2b6e5', 'f5140e4f', 'f5c22b18',
 ];
 
 /** Everyone in the Team Soapbox follow pack, and Derek, whose account there has moved. */
@@ -453,9 +446,9 @@ export default function Soapbox2026YearInReview() {
       </Band>
 
       <Band tone="yellow">
-        <Heading title="129 contributions to other open source projects" size="xl">
+        <Heading title="131 contributions to other open source projects" size="xl">
           <p>
-            Nostr only works when its apps work together, so we fix problems wherever we find them. This year more than 40 projects run by other people merged pull requests from Team Soapbox. Some are Nostr apps, and some, like OpenClaw and Plausible, are popular far beyond Nostr.
+            Nostr only works when its apps work together, so we fix problems wherever we find them. This year more than 40 projects run by other people merged pull requests from Team Soapbox. White Noise, Divine, and Marmot are fellow <TextLink to="https://andotherstuff.org">And Other Stuff</TextLink> projects. Others, like OpenClaw and Plausible, are popular far beyond Nostr.
           </p>
         </Heading>
         <ul className="mt-14 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
@@ -488,16 +481,12 @@ export default function Soapbox2026YearInReview() {
       </Band>
 
       <Band tone="blue" id="community">
-        <Heading title="95 community contributors" size="xl">
+        <Heading title="97 community contributors" size="xl">
           <p>
-            Our projects get better because people outside the team pitch in. This year they sent more than 400 code changes, bug reports, and ideas to Soapbox projects. Thank you.
+            Our projects get better because people outside the team pitch in. This year they sent more than 500 code changes, bug reports, and ideas to Soapbox projects. Pick a face to see what that person made better. Thank you.
           </p>
         </Heading>
-        <ul className="mt-12 flex flex-wrap gap-3 sm:gap-4" aria-label="Profile pictures of some of the contributors">
-          {community.map((id) => (
-            <li key={id}><img src={`${ASSETS}/community/${id}.webp`} alt="" loading="lazy" width={160} height={160} className="h-16 w-16 rounded-full border-[5px] border-white bg-white object-cover sm:h-24 sm:w-24 sm:border-[7px]" /></li>
-          ))}
-        </ul>
+        <ContributorWall />
       </Band>
 
       <Band>
@@ -547,8 +536,6 @@ export default function Soapbox2026YearInReview() {
           <LaptopFilm src="/assets/din/hack.mp4" poster="/assets/din/hack-start.webp" still="/assets/din/hack-still.webp" label="A recording of DinOS resizing its dock, tiling windows, setting the mouse on fire, and turning the desktop into a galaxy, a mountain lake, and a rainforest" className="mb-14" />
         </div>
       </Band>
-
-      <div className="bg-soap-blue"><RemoteRide /></div>
 
       <Band tone="violet" className="isolate">
         <Heading title={<><span className="whitespace-nowrap">Future-proof</span> Nostr</>} size="xl">
@@ -610,7 +597,7 @@ export default function Soapbox2026YearInReview() {
           <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Sources for these numbers</h2>
           <div className="mt-5 space-y-4 text-lg leading-relaxed">
             <p>We collected the figures on December 24, 2026. Relay totals come from <TextLink to="https://relay.ditto.pub/stats">relay.ditto.pub/stats</TextLink>, and Mostr accounts come from <TextLink to="https://mostr.pub/nodeinfo/2.1">mostr.pub</TextLink>. On Nostrdex, 10,855 people list our relay. The next relay that supports search (NIP-50) has 1,355. The counts of people using Ditto and Armada are accounts whose public Nostr events carry each app&apos;s client tag, counted on our relay for 2026: 7,914 for Ditto and 9,419 for Armada. Ditto&apos;s rating is from the United States App Store, compared with Nostr social apps that have at least 10 ratings. Shakespeare&apos;s total is the 2,122 repositories, by 521 accounts, announced on Nostr with a copy at git.shakespeare.diy, including some of our own.</p>
-            <p>The speed tests for Ditto Relay, npanel, and Ditto Blossom are our own. The relay test used 2 million real events and 33,613 real requests, with 16 connections. Releases are version tags in our public repositories, and we left out Nostrify&apos;s because each of its packages is tagged separately. Pull requests are those merged on GitHub outside the Soapbox organization, leaving out projects run by the person who wrote the code. Community contributors are people outside the team, not counting bots, who opened an issue or sent code to a Soapbox project on Nostr, GitHub, or GitLab in 2026. Donation totals are what each fundraiser&apos;s public Bitcoin address received after it opened, in dollars at the price that day. Gifts sent to private Silent Payment addresses can&apos;t be counted. Small apps are listed by the month they launched or, for a few, the month work began. Agora&apos;s countries are the 44 that people chose when they created a fundraiser, and a few of those fundraisers were tests.</p>
+            <p>The speed tests for Ditto Relay, npanel, and Ditto Blossom are our own. The relay test used 2 million real events and 33,613 real requests, with 16 connections. Releases are version tags in our public repositories, and we left out Nostrify&apos;s because each of its packages is tagged separately. Pull requests are those merged on GitHub outside the Soapbox organization, leaving out projects run by the person who wrote the code. Alex&apos;s <TextLink to="https://github.com/marmot-protocol/whitenoise-linux/commit/f5bd365877f393aeb6d071c4fb8d88660dfa4e71">White Noise fix</TextLink> merged through Nostr on December 12, 2026, so the count leaves out that one. Community contributors are people outside the team, not counting bots, who opened an issue or sent code to a Soapbox project on Nostr, GitHub, or GitLab in 2026. Donation totals are what each fundraiser&apos;s public Bitcoin address received after it opened, in dollars at the price that day. Gifts sent to private Silent Payment addresses can&apos;t be counted. Small apps are listed by the month they launched or, for a few, the month work began. Agora&apos;s countries are the 44 that people chose when they created a fundraiser, and a few of those fundraisers were tests.</p>
             <p>The music in the video is &quot;Digital Lemonade&quot; by Kevin MacLeod (<TextLink to="https://incompetech.com">incompetech.com</TextLink>), licensed under <TextLink to="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</TextLink>.</p>
           </div>
         </div>

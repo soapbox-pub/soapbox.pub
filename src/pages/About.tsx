@@ -15,8 +15,8 @@ const ditto = (npub: string) => `https://ditto.pub/${npub}`;
 const numbers = [
   { value: "600+", label: "releases in 2026, in public code repositories", link: { to: "https://github.com/soapbox-pub", label: "See the code" } },
   { value: "346 million", label: "posts and other events stored on our free relay", link: { to: "https://relay.ditto.pub/stats", label: "See the live count" } },
-  { value: "129", label: "code contributions merged by other open source projects in 2026", link: { to: "https://github.com/spesmilo/electrum/pull/11331", label: "See one in Electrum" } },
-  { value: "95", label: "volunteers who sent us code, bug reports, and ideas in 2026", link: { to: "/get-involved", label: "Join them" } },
+  { value: "131", label: "code contributions merged by other open source projects in 2026", link: { to: "https://github.com/spesmilo/electrum/pull/11331", label: "See one in Electrum" } },
+  { value: "97", label: "volunteers who sent us code, bug reports, and ideas in 2026", link: { to: "/get-involved", label: "Join them" } },
 ];
 
 const funders = [
