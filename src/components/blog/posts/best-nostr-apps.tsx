@@ -497,7 +497,7 @@ export default function BestNostrApps() {
         </li>
         <li>
           <strong>Photo scrapbooks:</strong>{' '}
-          <a href="https://polaroids.shakespeare.wtf" target="_blank" rel="noopener noreferrer">
+          <a href="https://polaroids.club" target="_blank" rel="noopener noreferrer">
             Polaroids
           </a>
           , photos taped, captioned, and dated the analog way.

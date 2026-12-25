@@ -175,7 +175,7 @@ const homeScreenExtras = [
   { name: "ZapTrax", icon: "/assets/toybox/zaptrax-icon.png", url: "https://zaptrax.app" },
   { name: "Podstr", icon: "/assets/toybox/podstr-icon.svg", url: "https://podstr.org" },
   { name: "Espy", icon: "/assets/toybox/espy-icon.png", url: "https://espy.you/" },
-  { name: "Polaroids", icon: "/assets/toybox/polaroids-icon.jpg", url: "https://polaroids.shakespeare.wtf/" },
+  { name: "Polaroids", icon: "/assets/toybox/polaroids-icon.jpg", url: "https://polaroids.club/" },
   { name: "Blobbi", icon: "/assets/toybox/blobbi-island-icon.png", url: "https://blobbi-island.vercel.app/" },
   { name: "Mi", icon: "/assets/toolbox/mi-icon.png", url: "https://mi.shakespeare.wtf/" },
   { name: "Mostr", icon: "/assets/toolbox/mostr-icon.svg", url: "https://mostr.pub/" },

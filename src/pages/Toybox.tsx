@@ -184,7 +184,7 @@ const apps: ShowcaseApp[] = [
     tagline: "A scrapbook for your photos — taped, captioned, and dated, the analog way.",
     icon: "/assets/toybox/polaroids-icon.jpg",
     screenshot: "/assets/toybox/polaroids-screenshot.png",
-    url: "https://polaroids.shakespeare.wtf/",
+    url: "https://polaroids.club/",
     builder: "MK",
     status: "wip",
     pill: "Ditto support",
