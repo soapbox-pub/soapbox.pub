@@ -6,6 +6,7 @@ import { ProductDot } from '@/components/network/Connections';
 import { DinFace } from '@/components/din/DinFace';
 import { LaptopFilm } from '@/components/scene/LaptopFilm';
 import { RemoteRide } from '@/components/din/RemoteRide';
+import { SecretVault } from '@/components/blog/scenes/SecretVault';
 import { getProduct } from '@/lib/ecosystem';
 import { formatDate } from '@/lib/blog/utils';
 import { cn } from '@/lib/utils';
@@ -549,12 +550,13 @@ export default function Soapbox2026YearInReview() {
 
       <div className="bg-soap-blue"><RemoteRide /></div>
 
-      <Band tone="violet">
-        <Heading title="Future-proof Nostr" size="xl">
+      <Band tone="violet" className="isolate">
+        <Heading title={<><span className="whitespace-nowrap">Future-proof</span> Nostr</>} size="xl">
           <p className="text-2xl leading-snug">
-            People are trusting Nostr with their identities, their friendships, and their money, so the protocol has to last for decades. We&apos;re working on what comes next, and we&apos;ll share more in 2027.
+            People are trusting Nostr with their identities, their friendships, and their money, so the protocol has to last for decades. We&apos;re working on a secret new proposal, coming soon!
           </p>
         </Heading>
+        <div className="mt-10"><SecretVault /></div>
       </Band>
 
       <Band tone="yellow">
