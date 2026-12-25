@@ -39,12 +39,12 @@ export const meta: BlogPostMeta = {
   "keywords": "how to export nostr keys from divine, export nsec from divine, backup divine nostr key, divine nsec, how to back up nsec, nostr private key, how to save nsec, divine key management, export nostr private key, divine account backup, how to find my nsec, nostr key security, move divine account, switch nostr apps, nostr keys explained",
   "faq": [
     { "question": "Where do I find my private key in Divine?", "answer": "Open the Divine app, go to Settings, then tap Key Management under the Profile section. In the Nostr Keys screen, you'll see a Backup Your Key section with a Copy My Private Key (nsec) button." },
-    { "question": "What is an nsec?", "answer": "An nsec is your Nostr private key — the credential that proves you own your Nostr account. It looks like a long string starting with nsec1. Treat it like a master password: anyone who has it can post as you." },
+    { "question": "What is an nsec?", "answer": "An nsec is your Nostr private key, the credential that proves you own your Nostr account. It looks like a long string starting with nsec1. Treat it like a master password: anyone who has it can post as you." },
     { "question": "Can I use my Divine key on other Nostr apps?", "answer": "Yes. Your Divine nsec works on Ditto, Damus, Primal, Amethyst, noStrudel, and dozens of other Nostr apps. Your profile, followers, and posts travel with you." },
     { "question": "What happens if I lose my nsec?", "answer": "If you lose your private key and haven't backed it up, your account is permanently lost. There is no password reset, no customer support, no account recovery. Back up your nsec immediately after exporting it." },
     { "question": "How should I store my nsec securely?", "answer": "Save your nsec in an encrypted password manager like 1Password, Bitwarden, or Dashlane. Keep a second backup written on paper in a fireproof safe. Never store it in plain-text notes, cloud documents, screenshots, or messaging apps." },
     { "question": "Can I share my nsec with Divine support?", "answer": "No. No legitimate support team will ever ask for your nsec. Anyone with your nsec controls your account completely. Divine support never needs your private key to help you." },
-    { "question": "What if my nsec is compromised?", "answer": "If someone else has your nsec, your account is compromised permanently — Nostr has no way to revoke or rotate keys. Create a new Nostr account with a new key, announce from the new account that your old account was compromised, and rebuild your following list." }
+    { "question": "What if my nsec is compromised?", "answer": "If someone else has your nsec, your account is compromised permanently, because Nostr has no way to revoke or rotate keys. Create a new Nostr account with a new key, announce from the new account that your old account was compromised, and rebuild your following list." }
   ],
   "howTo": {
     "name": "How to export your Nostr keys from Divine and back them up",
@@ -54,7 +54,7 @@ export const meta: BlogPostMeta = {
       { "name": "Open Divine Settings and navigate to Key Management", "text": "Launch the Divine app, open Settings, and under the Profile section tap Key Management." },
       { "name": "Copy your private key (nsec)", "text": "On the Nostr Keys screen, find the Backup Your Key section and tap Copy My Private Key (nsec). Your nsec is now on your clipboard." },
       { "name": "Paste into a password manager", "text": "Immediately paste your nsec into an encrypted password manager like 1Password, Bitwarden, or Dashlane. Do not store it in plain-text notes." },
-      { "name": "Create a physical backup", "text": "Write your nsec on paper and store it somewhere secure — a fireproof safe or a safety deposit box. Keep a second copy in a separate physical location." },
+      { "name": "Create a physical backup", "text": "Write your nsec on paper and store it somewhere secure, such as a fireproof safe or a safety deposit box. Keep a second copy in a separate physical location." },
       { "name": "Optional: move to a signer app", "text": "For multi-device access without re-pasting your key, move your nsec into a remote signer like nsec.app or a native signer like Amber on Android. Then log in to new Nostr apps via the signer instead of pasting your nsec." }
     ]
   }

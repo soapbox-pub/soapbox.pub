@@ -8,7 +8,7 @@ export const meta: BlogPostMeta = {
   slug: 'building-zuka',
   title: "Building Zuka: A Voice That Can't Be Killed",
   excerpt:
-    "We built an AI persona platform for activists in 48 hours at HRF's second AI Hack for Freedom. It protects the humans behind the voice — and makes the voice impossible to silence.",
+    "We built an AI persona platform for activists in 48 hours at HRF's second AI Hack for Freedom. It protects the humans behind the voice, and makes the voice impossible to silence.",
   coverImage: '/assets/blog/building-zuka/cover.jpg',
   date: '2026-05-12',
   author: {
@@ -36,7 +36,7 @@ export const meta: BlogPostMeta = {
     {
       question: 'What is Zuka?',
       answer:
-        "Zuka is an AI persona platform built for activists living under authoritarian regimes. Each persona has its own Nostr identity, its own self-custodial Lightning wallet, and pays for its own AI inference. The architecture decouples the persona from the human operating it, so the regime has no one to track down — and the voice can't be silenced. Zuka means \"rebirth\" in Kinyarwanda.",
+        "Zuka is an AI persona platform built for activists living under authoritarian regimes. Each persona has its own Nostr identity, its own self-custodial Lightning wallet, and pays for its own AI inference. The architecture decouples the persona from the human operating it, so the regime has no one to track down, and the voice can't be silenced. Zuka means \"rebirth\" in Kinyarwanda.",
     },
     {
       question: 'Where did Zuka come from?',

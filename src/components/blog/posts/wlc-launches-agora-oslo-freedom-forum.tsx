@@ -23,7 +23,7 @@ export interface BlogPostMeta {
 export const meta: BlogPostMeta = {
   slug: "wlc-launches-agora-oslo-freedom-forum",
   title: "World Liberty Congress Launches Agora at Oslo Freedom Forum to Power Global Support for Human Rights Movements",
-  excerpt: "At the 2026 Oslo Freedom Forum, the World Liberty Congress launched Agora — a global Bitcoin-powered platform helping activists, political prisoners, and human rights movements receive direct international support.",
+  excerpt: "At the 2026 Oslo Freedom Forum, the World Liberty Congress launched Agora, a global Bitcoin-powered platform helping activists, political prisoners, and human rights movements receive direct international support.",
   coverImage: "/assets/blog/wlc-launches-agora-oslo/cover.png",
   date: "2026-06-02",
   author: {

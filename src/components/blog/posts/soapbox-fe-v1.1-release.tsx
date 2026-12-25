@@ -14,7 +14,7 @@ export interface BlogPostMeta {
 export const meta: BlogPostMeta = {
   "slug": "soapbox-fe-v1.1-release",
   "title": "Soapbox FE v1.1 Released",
-  "excerpt": "This release is so solid it makes v1.0 feel unfinished. Truly, Soapbox FE was put to the ultimate test — a real social network with 14,000 users. 185 issues were closed. Major new features were added. This update brings us up to speed with the latest Pleroma, released last month.",
+  "excerpt": "This release is so solid it makes v1.0 feel unfinished. Truly, Soapbox FE was put to the ultimate test: a real social network with 14,000 users. 185 issues were closed. Major new features were added. This update brings us up to speed with the latest Pleroma, released last month.",
   "coverImage": "/assets/blog/soapbox-fe-v1.1-release/v-1-1-thumb.png",
   "date": "2020-10-05",
   "author": {

@@ -8,7 +8,7 @@ import { FAQSection } from '@/components/blog/FAQSection';
 export const meta: BlogPostMeta = {
   "slug": "how-to-login-divine-without-invite-code",
   "title": "How to Log In to Divine Without an Invite Code (Using Nostr)",
-  "excerpt": "Divine launches today. No invite code? Skip it: create a free Nostr account on Ditto, then log in to Divine with your nsec — no waitlist.",
+  "excerpt": "Divine launches today. No invite code? Skip it: create a free Nostr account on Ditto, then log in to Divine with your nsec. There's no waitlist.",
   "coverImage": "/assets/blog/how-to-login-divine-without-invite-code/how-to-log-into-divine-no-invite-code-with-nostr-cover.png",
   "date": "2026-04-29",
   "author": {
@@ -40,17 +40,17 @@ export const meta: BlogPostMeta = {
   "faq": [
     { "question": "Do I need an invite code to use Divine?", "answer": "No. Divine's sign-up flow requires an invite code, but signing in with an existing Nostr account does not. Create a Nostr account anywhere (we recommend Ditto), then log in to Divine with your nsec." },
     { "question": "How do I skip the Divine waitlist or invite code?", "answer": "You don't need to wait for an invite. Create a free Nostr account on Ditto (ditto.pub), save your nsec, then tap 'Sign in with a different account' in the Divine app and import your Nostr key. You're in, no invite code required." },
-    { "question": "What is Divine?", "answer": "Divine is a short-form video app built on the decentralized Nostr protocol. It's often described as a spiritual successor to Vine, letting anyone post, watch, and discover looping videos — with an account that works across the whole Nostr ecosystem." },
+    { "question": "What is Divine?", "answer": "Divine is a short-form video app built on the decentralized Nostr protocol. It's often described as a spiritual successor to Vine, letting anyone post, watch, and discover looping videos, with an account that works across the whole Nostr ecosystem." },
     { "question": "Is Divine like Vine?", "answer": "Yes. Divine is a short-form looping-video app often called the spiritual successor to Vine, but built on Nostr so your account and content aren't locked to a single company." },
-    { "question": "How do I get a Divine invite code?", "answer": "Two options: get a code from an existing Divine user, or use your Nostr account to sign in — which bypasses the invite-code requirement entirely. Logging in with Nostr is faster than waiting for an invite, and it gives you a portable account you can take to other apps." },
+    { "question": "How do I get a Divine invite code?", "answer": "Two options: get a code from an existing Divine user, or use your Nostr account to sign in, which bypasses the invite-code requirement entirely. Logging in with Nostr is faster than waiting for an invite, and it gives you a portable account you can take to other apps." },
     { "question": "Is Divine free?", "answer": "Yes. Divine is a free app available in the Apple App Store and Google Play." },
     { "question": "Can I use Divine on iPhone and Android?", "answer": "Yes. Divine is available on both the Apple App Store (iOS) and Google Play (Android). You can also find download links at divine.video." },
-    { "question": "What is an nsec?", "answer": "An nsec is your Nostr private key — the credential that proves you own your Nostr account. It looks like a long string starting with nsec1. Treat it like a master password: anyone who has it can post as you." },
+    { "question": "What is an nsec?", "answer": "An nsec is your Nostr private key, the credential that proves you own your Nostr account. It looks like a long string starting with nsec1. Treat it like a master password: anyone who has it can post as you." },
     { "question": "Is it safe to paste my nsec into Divine?", "answer": "Divine is built by our partners at And Other Stuff and is designed around open Nostr standards. As a general rule, you should only paste your nsec into apps you trust. For extra safety, you can use a remote signer app like nsec.app or Amber instead of pasting your key directly." },
-    { "question": "Can I use my Divine account on other apps?", "answer": "Yes — that's exactly the point of Nostr. The same account works on Ditto, Damus, Primal, Amethyst, and many more. Your followers and profile follow you everywhere." },
-    { "question": "What is Nostr and how does it relate to Divine?", "answer": "Divine is built on Nostr, a decentralized social protocol. The account you make on Ditto works on Divine — and on Damus, Primal, Amethyst, and dozens more. No phone number, no email, no invite codes. You own your identity." },
-    { "question": "What is Ditto?", "answer": "Ditto is a free, open-source Nostr client built by Soapbox at ditto.pub. It runs in any browser and is also available as a native app for iOS and Android. Because Ditto is built on Nostr, the account you create on Ditto works on Divine, Damus, Primal, Amethyst, and every other Nostr app — one identity, every app. Learn more at soapbox.pub/ditto." },
-    { "question": "What happens to my Ditto profile when I log in to Divine?", "answer": "Nothing bad. Your profile, username, posts, and follower list come with you automatically — they aren't stored on Ditto. They live on the Nostr network, and Divine is just a different way to view the same data." },
+    { "question": "Can I use my Divine account on other apps?", "answer": "Yes, that's exactly the point of Nostr. The same account works on Ditto, Damus, Primal, Amethyst, and many more. Your followers and profile follow you everywhere." },
+    { "question": "What is Nostr and how does it relate to Divine?", "answer": "Divine is built on Nostr, a decentralized social protocol. The account you make on Ditto works on Divine, and on Damus, Primal, Amethyst, and dozens more. No phone number, no email, no invite codes. You own your identity." },
+    { "question": "What is Ditto?", "answer": "Ditto is a free, open-source Nostr client built by Soapbox at ditto.pub. It runs in any browser and is also available as a native app for iOS and Android. Because Ditto is built on Nostr, the account you create on Ditto works on Divine, Damus, Primal, Amethyst, and every other Nostr app. Learn more at soapbox.pub/ditto." },
+    { "question": "What happens to my Ditto profile when I log in to Divine?", "answer": "Nothing bad. Your profile, username, posts, and follower list come with you automatically. They aren't stored on Ditto. They live on the Nostr network, and Divine is just a different way to view the same data." },
     { "question": "Where can I watch divines without downloading Divine?", "answer": "At ditto.pub/vines, right in your browser. Every public divine posted on Nostr shows up in that feed, and you can comment using the Ditto account you created above." }
   ],
   "howTo": {
@@ -60,7 +60,7 @@ export const meta: BlogPostMeta = {
     "steps": [
       { "name": "Create a free Nostr account on Ditto", "text": "Go to ditto.pub in any browser (or download the Ditto app). Tap Sign up, then Generate my key. On the Your secret key screen, tap Save Key to download your nsec as a file.", "url": "https://ditto.pub" },
       { "name": "Download the Divine app", "text": "Install Divine from the Apple App Store (iOS) or Google Play (Android). You can find both download links at divine.video.", "url": "https://divine.video" },
-      { "name": "Log in with your Nostr nsec", "text": "Open Divine. On the welcome screen, tap Sign in with a different account. On the Sign in screen, scroll down and tap Import Nostr key. Paste your nsec into the Private key or bunker URL field and tap Import Nostr key. You're in — no invite code required." }
+      { "name": "Log in with your Nostr nsec", "text": "Open Divine. On the welcome screen, tap Sign in with a different account. On the Sign in screen, scroll down and tap Import Nostr key. Paste your nsec into the Private key or bunker URL field and tap Import Nostr key. You're in, with no invite code." }
     ]
   }
 };

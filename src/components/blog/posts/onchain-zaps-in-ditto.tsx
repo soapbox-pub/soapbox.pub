@@ -4,7 +4,7 @@ export const meta: BlogPostMeta = {
   slug: 'onchain-zaps-in-ditto',
   title: 'Onchain Zaps in Ditto: Bitcoin Tipping Without Lightning',
   excerpt:
-    "Ditto 2.12 ships an onchain Bitcoin wallet that uses Nostr keys as Bitcoin addresses. No Lightning, no setup — send Bitcoin tips to any Nostr user, immediately.",
+    "Ditto 2.12 ships an onchain Bitcoin wallet that uses Nostr keys as Bitcoin addresses. No Lightning, no setup. Send Bitcoin tips to any Nostr user, immediately.",
   coverImage: '/assets/blog/onchain-zaps-in-ditto/cover.jpg',
   date: '2026-05-25',
   author: {
@@ -32,7 +32,7 @@ export const meta: BlogPostMeta = {
     {
       question: 'What are onchain zaps?',
       answer:
-        "Onchain zaps are Bitcoin tips sent directly to a user's Nostr public key, which is also a valid Bitcoin address. Unlike traditional zaps, they don't use the Lightning Network — they settle on the Bitcoin base layer. Senders and receivers need no additional setup; any Nostr user can receive one immediately.",
+        "Onchain zaps are Bitcoin tips sent directly to a user's Nostr public key, which is also a valid Bitcoin address. Unlike traditional zaps, they don't use the Lightning Network. They settle on the Bitcoin base layer. Senders and receivers need no additional setup; any Nostr user can receive one immediately.",
     },
     {
       question: 'Which Ditto version shipped onchain zaps?',
@@ -42,7 +42,7 @@ export const meta: BlogPostMeta = {
     {
       question: 'Are onchain zap fees too high?',
       answer:
-        "No. Bitcoin's base layer is uncongested compared to 2017, and on-chain fees have been roughly $0.24 per transaction. That's fine when you're sending real value — $1, $5, $100 — instead of $0.02 likes that are uneconomic to spend anyway.",
+        "No. Bitcoin's base layer is uncongested compared to 2017, and on-chain fees have been roughly $0.24 per transaction. That's fine when you're sending real value ($1, $5, or $100) instead of $0.02 likes that are uneconomic to spend anyway.",
     },
     {
       question: 'What about privacy? Isn\u2019t Bitcoin a public ledger?',
@@ -52,7 +52,7 @@ export const meta: BlogPostMeta = {
     {
       question: 'What are Silent Payments and how do they fit in?',
       answer:
-        "Silent Payments are a Bitcoin technique that makes onchain payments more private, similar to how Monero works, without changing the Bitcoin protocol. Tim Bouma discovered that a silent payment address can be derived directly from a Nostr public key, making them a possible drop-in alternative to onchain zaps. They are slower to receive — your wallet must scan the chain — but no recipient setup is required. Ditto may offer them as an option in the future, alongside public onchain zaps.",
+        "Silent Payments are a Bitcoin technique that makes onchain payments more private, similar to how Monero works, without changing the Bitcoin protocol. Tim Bouma discovered that a silent payment address can be derived directly from a Nostr public key, making them a possible drop-in alternative to onchain zaps. They are slower to receive, since your wallet must scan the chain, but no recipient setup is required. Ditto may offer them as an option in the future, alongside public onchain zaps.",
     },
   ],
 };

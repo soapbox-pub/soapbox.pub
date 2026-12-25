@@ -12,8 +12,6 @@ import { StreetOfLights } from '@/components/agora/StreetOfLights';
 
 const DONATE = 'https://agora.spot/campaigns';
 const START = 'https://agora.spot/campaigns/new';
-const DONOR_GUIDE = 'https://agora.spot/help/donors';
-const ACTIVIST_GUIDE = 'https://agora.spot/help/activists';
 const FORBES = 'https://www.forbes.com/sites/digital-assets/2026/07/16/when-the-financial-system-cant-reach-people-in-crisis-bitcoin-can/';
 const GAZA_POST = '/blog/gaza-families-bitcoin-crowdfunding-agora';
 
@@ -40,25 +38,6 @@ const facts: Array<{ name: string; value: ReactNode }> = [
   { name: 'What stays off the blockchain', value: "Your name and location aren't recorded there. The service where you bought Bitcoin may still know who you are, and other people may be able to link an address to you." },
   { name: 'Verified campaigns', value: "A verified badge shows who vouches for a campaign. Agora doesn't run background checks, and a badge is no guarantee, so read the story before you give." },
   { name: 'Your account', value: 'One secret key opens your account and your wallet, and nobody can reset a lost key. Save the key somewhere safe, along with your wallet\'s 24 backup words.' },
-];
-
-const guides = [
-  {
-    image: '/assets/agora/donor-guide-freedom-libertad.jpeg',
-    alt: "Hooded protesters in a European city street at dusk, holding red flares and 'FREEDOM' and 'LIBERTAD' banners",
-    title: 'For donors',
-    body: 'Open a campaign, scan the code, and pay from any Bitcoin wallet you already have.',
-    href: DONOR_GUIDE,
-    label: 'Read the donor guide',
-  },
-  {
-    image: '/assets/agora/activist-guide-unity.png',
-    alt: "Thousands of protesters in a city square at night, seen from above, with 'UNITY IN DARKNESS' projected on a building",
-    title: 'For activists',
-    body: 'Learn how to receive gifts, protect your wallet, and turn Bitcoin into cash or groceries.',
-    href: ACTIVIST_GUIDE,
-    label: 'Read the activist guide',
-  },
 ];
 
 export default function Agora() {
@@ -178,7 +157,7 @@ export default function Agora() {
             </p>
           </Heading>
           <Pills><Pill to={START}>Start a campaign</Pill></Pills>
-          <p className="mt-5 text-lg"><TextLink to="#safety" className="hover:decoration-soap-ink">High-risk activists: read the privacy guide first</TextLink></p>
+          <p className="mt-5 text-lg"><TextLink to="#safety" className="hover:decoration-soap-ink">High-risk activists: read the safety note first</TextLink></p>
         </div></div>
         <div className="mt-6"><CrowdFinish /></div>
         <div className="bg-soap-ink px-5 pb-20 pt-14 text-white sm:px-8 sm:pb-24"><div className="mx-auto max-w-7xl">
@@ -217,26 +196,13 @@ export default function Agora() {
         </dl>
         <Panel tone="yellow" className="mt-14 scroll-mt-24">
           <div id="safety" className="scroll-mt-28">
-            <h3 className="font-display text-2xl font-bold">High-risk activists: read the privacy guide first</h3>
+            <h3 className="font-display text-2xl font-bold">Safety note for high-risk activists</h3>
             <p className="mt-2 max-w-4xl text-lg leading-relaxed">
-              We recommend Agora only for above-ground activism. If you or your donors require extreme
-              privacy, including from state actors, read the <TextLink to={DONOR_GUIDE}>donor guide</TextLink>{' '}
-              and the <TextLink to={ACTIVIST_GUIDE}>activist guide</TextLink> before you take part. There's
-              more about this design, and why we chose it, in{' '}
-              <TextLink to="https://agora.spot/help">Agora's help pages</TextLink>.
+              We recommend Agora only for above-ground activism. Bitcoin gifts are public, so don't use
+              Agora if you or your donors require extreme privacy, including from state actors.
             </p>
           </div>
         </Panel>
-        <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-10">
-          {guides.map((g) => (
-            <div key={g.title} className="flex flex-col items-start">
-              <img src={g.image} alt={g.alt} loading="lazy" className="aspect-[16/9] w-full rounded-[1.75rem] object-cover" />
-              <h3 className="mt-6 font-display text-3xl font-extrabold">{g.title}</h3>
-              <p className="mb-6 mt-2 text-xl leading-snug">{g.body}</p>
-              <Pill to={g.href} className="mt-auto">{g.label}</Pill>
-            </div>
-          ))}
-        </div>
       </Band>
 
       <Band tone="night">

@@ -9,7 +9,7 @@ import { FAQSection } from '@/components/blog/FAQSection';
 export const meta: BlogPostMeta = {
   "slug": "divine-open-source-tech",
   "title": "The Open Source Technology Behind Divine (MKStack + Nostr)",
-  "excerpt": "Divine, the Nostr-powered short-form video app, is built with MKStack — Soapbox's open source framework. Here's the stack that made it possible.",
+  "excerpt": "Divine, the Nostr-powered short-form video app, is built with MKStack, Soapbox's open source framework. Here's the stack that made it possible.",
   "coverImage": "/assets/blog/mkstack_tutorial/mkstack-divine.png",
   "date": "2026-03-25",
   "author": {
@@ -41,9 +41,9 @@ export const meta: BlogPostMeta = {
   "faq": [
     { "question": "Is Divine open source?", "answer": "Yes. Divine is fully open source. The web client is at github.com/divinevideo/divine-web and the native mobile app is at github.com/divinevideo/divine-mobile. Anyone can view the code, fork it, or contribute." },
     { "question": "Where can I find Divine's source code?", "answer": "Divine's source code is hosted on GitHub at github.com/divinevideo. The main repositories are divine-web (the web client built on MKStack) and divine-mobile (the native iOS and Android app built with Flutter)." },
-    { "question": "What is MKStack?", "answer": "MKStack is Soapbox's open source framework for building Nostr applications. It provides a production-ready template with React 18, TypeScript, TailwindCSS, ShadCN UI, Vite, and Nostrify for Nostr protocol integration — so developers can build Nostr apps in weeks instead of months." },
-    { "question": "Can I fork Divine and run my own version?", "answer": "Yes. Because Divine is open source and built on the permissionless Nostr protocol, anyone can fork the codebase and run their own version — with different relays, different features, or a different design. Content published from any Divine fork remains interoperable with the original Divine community via Nostr." },
-    { "question": "What is Nostrify?", "answer": "Nostrify is a TypeScript framework for Nostr development used by MKStack. It handles the low-level protocol work — event signing, relay WebSocket connections, subscriptions, NIP implementations — so you don't have to." },
+    { "question": "What is MKStack?", "answer": "MKStack is Soapbox's open source framework for building Nostr applications. It provides a production-ready template with React 18, TypeScript, TailwindCSS, ShadCN UI, Vite, and Nostrify for Nostr protocol integration, so developers can build Nostr apps in weeks instead of months." },
+    { "question": "Can I fork Divine and run my own version?", "answer": "Yes. Because Divine is open source and built on the permissionless Nostr protocol, anyone can fork the codebase and run their own version, with different relays, different features, or a different design. Content published from any Divine fork remains interoperable with the original Divine community via Nostr." },
+    { "question": "What is Nostrify?", "answer": "Nostrify is a TypeScript framework for Nostr development used by MKStack. It handles the low-level protocol work (event signing, relay WebSocket connections, subscriptions, and NIP implementations), so you don't have to." },
     { "question": "Do I need to know how to code to build a Nostr app?", "answer": "No. With Shakespeare, our AI-powered browser-based development environment, you can build Nostr apps by describing what you want in plain language. Shakespeare comes pre-configured with MKStack and handles the code generation and deployment for you." }
   ]
 };

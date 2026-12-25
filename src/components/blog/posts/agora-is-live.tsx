@@ -559,15 +559,7 @@ P_k          = B_spend + t_k * G              # the Taproot output key`}</code><
         Anyone can create a campaign on Agora. That's intentional: no central
         authority decides who gets to ask for help. But donors, especially
         institutional ones, reasonably want to know a campaign is who it claims
-        to be. (
-        <a
-          href="https://agora.spot/about/activists"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn how Agora works for activists
-        </a>
-        .)
+        to be.
       </p>
 
       <p>

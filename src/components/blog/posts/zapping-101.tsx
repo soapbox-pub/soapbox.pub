@@ -16,7 +16,7 @@ export interface BlogPostMeta {
 export const meta: BlogPostMeta = {
   slug: 'zapping-101',
   title: 'Zapping 101: How to Send (and Receive) Bitcoin Tips on Nostr',
-  excerpt: "New to Nostr? Learn what zaps are, how to set up a Lightning wallet, and how to send your first Bitcoin tip — even if you've never touched Bitcoin before.",
+  excerpt: "New to Nostr? Learn what zaps are, how to set up a Lightning wallet, and how to send your first Bitcoin tip, even if you've never touched Bitcoin before.",
   coverImage: '/assets/blog/zapping-101/cover.png',
   date: '2026-03-11',
   author: {

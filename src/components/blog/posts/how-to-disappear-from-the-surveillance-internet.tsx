@@ -20,7 +20,7 @@ export const meta: BlogPostMeta = {
   slug: 'how-to-disappear-from-the-surveillance-internet',
   title: 'How to Disappear From the Surveillance Internet',
   excerpt:
-    "The UK's under-16 social media ban means age-checks for everyone. Here's how to opt out with Nostr, Bitcoin, NostrVPN & a $5 VPS — tools nobody can revoke.",
+    "The UK's under-16 social media ban means age-checks for everyone. Here's how to opt out with Nostr, Bitcoin, NostrVPN & a $5 VPS. Nobody can revoke these tools.",
   coverImage:
     '/assets/blog/how-to-disappear-from-the-surveillance-internet/cover.jpg',
   date: '2026-06-16',

@@ -17,7 +17,7 @@ export interface BlogPostMeta {
 export const meta: BlogPostMeta = {
   "slug": "stacks",
   "title": "AI-First Development with Stacks",
-  "excerpt": "Stacks is a new way to share AI project templates on Nostr. Browse starter kits, remix your own, and deploy lightning-fast AI apps — all from the terminal.",
+  "excerpt": "Stacks is a new way to share AI project templates on Nostr. Browse starter kits, remix your own, and deploy lightning-fast AI apps, all from the terminal.",
   "coverImage": "/assets/images/stacks.png",
   "date": "2025-05-10",
   "author": {

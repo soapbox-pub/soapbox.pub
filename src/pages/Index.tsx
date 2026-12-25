@@ -329,7 +329,7 @@ export default function Index() {
   const posts = getFeaturedPosts().slice(0, 3);
 
   useSEO({
-    title: "Soapbox — Taking back the internet",
+    title: "Soapbox: Taking back the internet",
     description:
       "Soapbox builds free, open source apps and tools that work together: DinOS, the AI operating system; npanel for hosting your own sites; Ditto for social media; and Armada for encrypted chat.",
     type: "website",
