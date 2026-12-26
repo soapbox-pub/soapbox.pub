@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { Band, Heading, Panel, Pill } from "@/components/site";
+import { Band, Heading, Pill, Pills } from "@/components/site";
 import { PageHero } from "@/components/network/PageHero";
 import { NetworkField, type FieldEdge, type FieldNode } from "@/components/network/NetworkField";
 import { useSEO } from "@/hooks/useSEO";
-import { transparencyReports, OCE_URL } from "@/lib/transparencyReports";
-
-const AGORA_DONATE_URL = 'https://agora.spot/naddr1qvzqqqyygupzq7q6z5ns2hm5c8msyv83qwzxpxe52j8c4d4q5m92wsp9sflelkh9qqx8getpd5khxmmpwp3x77q6va4q9';
+import { transparencyReports } from "@/lib/transparencyReports";
 
 const funders = [
   {
@@ -20,7 +18,7 @@ const funders = [
     name: "And Other Stuff (AOS)",
     href: "https://andotherstuff.org/",
     logo: "/assets/logos/aos-andotherstuff-logo-soapbox.png",
-    body: "Our fiscal sponsor. AOS is a collective of open source developers building freedom technology. Donations to Soapbox are made through AOS via Open Collective Europe.",
+    body: "Funded our work and served as our fiscal sponsor. AOS is a collective of open source developers building freedom technology.",
   },
   {
     name: "Human Rights Foundation",
@@ -62,7 +60,7 @@ export default function Transparency() {
       <PageHero
         tone="blue"
         title="How we're funded"
-        actions={<><Pill to="#donate">Donate</Pill><Pill to="#reports" look="white">Read the reports</Pill></>}
+        actions={<><Pill to="/donate">Donate</Pill><Pill to="#reports" look="white">Read the reports</Pill></>}
         art={<NetworkField width={960} height={820} nodes={nodes} edges={edges} lineWidth={30} lively labels labelClassName="text-[11px] sm:text-base" />}
       >
         <p>By grants from nonprofit organizations and by donations. We make no income from our users or our apps.</p>
@@ -93,24 +91,10 @@ export default function Transparency() {
       </Band>
 
       <Band tone="yellow" id="donate" className="scroll-mt-16">
-        <Heading title="Donate to Soapbox" />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <Panel tone="white" className="flex flex-col items-start lg:p-10">
-            <h3 className="font-display text-3xl font-extrabold leading-tight">Dollars and euros</h3>
-            <p className="mb-7 mt-3 text-lg leading-relaxed">
-              Support Soapbox through our fiscal sponsor, AOS, on Open Collective Europe. You can give once or
-              set up a recurring contribution.
-            </p>
-            <Pill to={OCE_URL} className="mt-auto">Open Collective</Pill>
-          </Panel>
-          <Panel tone="orange" className="flex flex-col items-start lg:p-10">
-            <h3 className="font-display text-3xl font-extrabold leading-tight">Bitcoin</h3>
-            <p className="mb-7 mt-3 text-xl font-bold leading-relaxed">
-              Send Bitcoin to Soapbox through Agora, our own donation platform. Donations go from your wallet to ours with no custodian.
-            </p>
-            <Pill to={AGORA_DONATE_URL} look="white" className="mt-auto">Donate on Agora</Pill>
-          </Panel>
-        </div>
+        <Heading title="Donate to Soapbox">
+          <p>Send Bitcoin from your wallet straight to ours.</p>
+        </Heading>
+        <Pills><Pill to="/donate">Donate</Pill></Pills>
       </Band>
 
       <Band id="reports" className="scroll-mt-16">
