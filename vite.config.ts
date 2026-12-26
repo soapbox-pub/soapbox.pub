@@ -39,6 +39,7 @@ export default defineConfig({
         "/blog",
         "/din",
         "/ditto",
+        "/donate",
         "/ecosystem",
         "/ethics",
         "/get-involved",

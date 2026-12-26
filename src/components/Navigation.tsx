@@ -40,6 +40,7 @@ const links = [
 
 const aboutLinks = [
   { label: "How we're funded", to: "/transparency" },
+  { label: "Donate", to: "/donate" },
   { label: "Ethics pledge", to: "/ethics" },
   { label: "Get involved", to: "/get-involved" },
   { label: "Media kit", to: "/media-kit" },

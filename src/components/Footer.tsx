@@ -67,6 +67,7 @@ const columns: Array<{ title: string; links: Array<{ label: string; to: string }
     links: [
       { label: "About Soapbox", to: "/about" },
       { label: "Get involved", to: "/get-involved" },
+      { label: "Donate", to: "/donate" },
       { label: "Ethics pledge", to: "/ethics" },
       { label: "Transparency", to: "/transparency" },
       { label: "Security", to: "/security" },

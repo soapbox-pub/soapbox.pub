@@ -5,9 +5,6 @@ import { PaperPlane } from "@/components/involved/PaperPlane";
 import { StageRaising } from "@/components/involved/StageRaising";
 import { TownClock } from "@/components/involved/TownClock";
 import { useSEO } from "@/hooks/useSEO";
-import { OCE_URL } from "@/lib/transparencyReports";
-
-const AGORA_DONATE_URL = "https://agora.spot/naddr1qvzqqqyygupzq7q6z5ns2hm5c8msyv83qwzxpxe52j8c4d4q5m92wsp9sflelkh9qqx8getpd5khxmmpwp3x77q6va4q9";
 
 const openPositions = [
   {
@@ -206,22 +203,7 @@ export default function GetInvolved() {
             We make no money from our products or our users. Grants and donations pay for everything we build, and our <TextLink to="/transparency">public reports</TextLink> show what we build with them.
           </p>
         </Heading>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <Panel tone="white" className="flex flex-col items-start lg:p-10">
-            <h3 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Dollars and euros</h3>
-            <p className="mb-7 mt-3 text-lg leading-relaxed">
-              Give once or every month on Open Collective Europe, through our fiscal sponsor, And Other Stuff.
-            </p>
-            <Pill to={OCE_URL} className="mt-auto">Donate on Open Collective</Pill>
-          </Panel>
-          <Panel tone="orange" className="flex flex-col items-start lg:p-10">
-            <h3 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Bitcoin</h3>
-            <p className="mb-7 mt-3 text-xl font-bold leading-relaxed">
-              Give through Agora, our own fundraising platform. Bitcoin goes straight from your wallet to ours.
-            </p>
-            <Pill to={AGORA_DONATE_URL} look="white" className="mt-auto">Donate on Agora</Pill>
-          </Panel>
-        </div>
+        <Pills><Pill to="/donate">Donate Bitcoin</Pill></Pills>
       </Band>
     </Layout>
   );

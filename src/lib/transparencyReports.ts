@@ -6,9 +6,6 @@ export interface TransparencyReport {
   content: string;
 }
 
-export const BTC_ADDRESS = 'bc1qzz8wvcv87rstc7t5hfm6reazvwsm39jwvyqv8j';
-export const OCE_URL = 'https://opencollective.com/aos-collective?hostname=opencollective.com';
-
 export const transparencyReports: TransparencyReport[] = [
   {
     slug: 'feb-apr-2026',
