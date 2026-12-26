@@ -241,7 +241,7 @@ const spotTall: Record<string, [number, number, number]> = {
   nairobi: [445, 760, 142], austin: [150, 1140, 128], taipei: [455, 1230, 118],
 };
 
-function placeNodes(spots: Record<string, [number, number, number]>): FieldNode[] {
+function placeNodes(spots: Record<string, [number, number, number]>, titleClass = ""): FieldNode[] {
   return places.map((p) => {
     const [x, y, r] = spots[p.id];
     return {
@@ -249,15 +249,17 @@ function placeNodes(spots: Record<string, [number, number, number]>): FieldNode[
       caption: (
         <>
           <span className="block font-display text-2xl font-extrabold leading-none text-soap-yellow lg:text-3xl">{p.place}</span>
-          <span className="mt-1 block text-[0.95rem] font-semibold leading-tight sm:text-lg sm:leading-snug">{p.title}</span>
+          <span className={cn("mx-auto mt-1 block text-[0.95rem] font-semibold leading-tight sm:text-lg sm:leading-snug", titleClass)}>{p.title}</span>
         </>
       ),
     };
   });
 }
 const placesWide = placeNodes(spotWide);
-const placesTall = placeNodes(spotTall);
-const placeEdges = places.slice(1).map((p, i) => ({ a: places[i].id, b: p.id }));
+const placesTall = placeNodes(spotTall, "max-w-[9.5em]");
+/** Lines run between the bubbles without crossing a caption, so each layout has its own. */
+const placeEdgesWide: FieldEdge[] = [{ a: "oslo", b: "caracas" }, { a: "caracas", b: "gaza" }, { a: "gaza", b: "austin" }, { a: "austin", b: "nairobi" }, { a: "austin", b: "taipei" }];
+const placeEdgesTall: FieldEdge[] = places.slice(1).map((p, i) => ({ a: places[i].id, b: p.id }));
 
 const press = [
   { name: "Forbes", src: "/assets/logos/press/forbes.svg", href: "https://www.forbes.com/sites/digital-assets/2026/07/16/when-the-financial-system-cant-reach-people-in-crisis-bitcoin-can/", height: "h-8" },
@@ -406,8 +408,8 @@ export default function Index() {
             Activists, journalists, censored communities, and families cut off from banks use Soapbox tools around the world.
           </p>
         </Heading>
-        <NetworkField width={1200} height={1060} nodes={placesWide} edges={placeEdges} line="#ffd234" lineWidth={20} className="mt-14 hidden md:block" />
-        <NetworkField width={600} height={1480} nodes={placesTall} edges={placeEdges} line="#ffd234" lineWidth={16} className="mt-12 md:hidden" />
+        <NetworkField width={1200} height={1060} nodes={placesWide} edges={placeEdgesWide} line="#ffd234" lineWidth={20} className="mt-14 hidden md:block" />
+        <NetworkField width={600} height={1480} nodes={placesTall} edges={placeEdgesTall} line="#ffd234" lineWidth={16} className="mt-12 md:hidden" />
         <div className="mt-14 border-t-[3px] border-white/20 pt-10">
           <h3 className="font-display text-xl font-bold">In the news</h3>
           <ul className="mt-6 flex flex-wrap items-center gap-x-12 gap-y-8">
