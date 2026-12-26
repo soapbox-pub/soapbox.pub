@@ -40,7 +40,6 @@ const pages = {
   blog: { path: 'blog', wait: 3000, split: true, wide: true, top: 150, zoom: 1.2, fill: BLUE },
   showcase: { path: 'showcase', wait: 5000, split: true, wide: true },
   'media-kit': { path: 'media-kit', wait: 5000, split: true, wide: true },
-  donate: { path: 'donate', wait: 5000, split: true, wide: true },
   transparency: { path: 'transparency', wait: 5000, split: true, wide: true },
   security: { path: 'security', wait: 5000, split: true, wide: true },
 };

@@ -23,18 +23,12 @@ const heroEdges: FieldEdge[] = [
 
 const SECURITY_EMAIL = 'security@soapbox.pub';
 
-const tiers = [
-  { amount: '$1,000', label: 'Private key or wallet theft' },
-  { amount: '$500', label: 'Impersonating users or getting paid services free' },
-  { amount: '$0', label: 'Everything else' },
-];
-
 const rules = [
-  'First valid report only.',
-  'One bounty per person per quarter, unless both are critical.',
-  'Test the live service or latest main.',
-  'Proof in the email body, not attachments.',
-  'No disclosure deadlines.',
+  'Report privately by email. Please keep the details out of public issues, pull requests, and posts until a fix is out.',
+  'Use only your own accounts and test data. Stop if you reach somebody else\'s.',
+  "Don't damage data, disrupt a service, or ask for payment in exchange for details.",
+  'Test the live service or latest main, and confirm the problem yourself before you write.',
+  'Put the proof in the email body, not in attachments.',
 ];
 
 const outOfScope = [
@@ -44,7 +38,7 @@ const outOfScope = [
   'Denial of service and rate limits.',
   "Attacks that need privileged access or the victim's prior approval.",
   'Legacy or unmaintained projects.',
-  'Unverified scanner or AI output.',
+  'Unverified output from a scanner or an AI tool.',
 ];
 
 const include = [
@@ -56,11 +50,11 @@ const include = [
 
 export default function Security() {
   useSEO({
-    title: 'Security and Bug Bounty - Soapbox',
-    description: 'Report security vulnerabilities in Soapbox software to security@soapbox.pub. We pay bounties in Bitcoin, up to $1,000 for private key or wallet theft.',
+    title: 'Security: Report a Vulnerability - Soapbox',
+    description: 'Found a security vulnerability in Soapbox software? Report it privately to security@soapbox.pub. We read each report, and may offer a bounty for a particularly severe finding.',
     type: 'website',
     image: '/assets/og/security.jpg',
-    keywords: 'soapbox security, bug bounty, vulnerability disclosure, responsible disclosure, bitcoin bug bounty, nostr security',
+    keywords: 'soapbox security, report a vulnerability, vulnerability disclosure, responsible disclosure, nostr security',
   });
 
   const list = "mt-6 list-disc space-y-3 pl-6 text-xl leading-relaxed marker:text-soap-pink";
@@ -73,34 +67,22 @@ export default function Security() {
         actions={<Pill to={`mailto:${SECURITY_EMAIL}`} look="yellow"><Mail className="h-5 w-5" aria-hidden="true" /> {SECURITY_EMAIL}</Pill>}
         art={<NetworkField width={960} height={700} nodes={heroNodes} edges={heroEdges} farLine="#4a3566" lineWidth={32} lively />}
       >
-        <p>Found a vulnerability? Tell us privately so we can fix it.</p>
+        <p>If you find a vulnerability, email us privately so we can fix the problem. Thank you for helping keep people safe.</p>
       </PageHero>
 
       <Band tone="yellow">
-        <Heading title="Bounties">
-          <p>Bounties are paid in Bitcoin, up to the amounts shown.</p>
+        <Heading title="Bounties for severe vulnerabilities" size="xl">
+          <div className="space-y-4 text-2xl leading-snug">
+            <p>We may offer a bounty for a particularly severe vulnerability that is reported ethically, such as a flaw that exposes private keys or lets somebody take another person's money.</p>
+            <p>Bounties aren't guaranteed. We decide case by case, based on the real harm a flaw could cause and the quality of the report. Most reports won't receive one.</p>
+          </div>
         </Heading>
-        <ul className="relative mt-14 grid gap-8 md:grid-cols-3 md:items-center">
-          <li aria-hidden="true" className="absolute left-[16%] right-[16%] top-1/2 hidden h-[20px] -translate-y-1/2 bg-white md:block" />
-          {tiers.map((t, i) => (
-            <li
-              key={t.amount}
-              className={cn(
-                "relative mx-auto flex aspect-square w-full flex-col items-center justify-center rounded-full border-[14px] border-white px-9 text-center",
-                ["max-w-[340px] bg-soap-pink", "max-w-[310px] bg-soap-cyan", "max-w-[270px] bg-soap-lime"][i],
-              )}
-            >
-              <span className="font-display text-6xl font-extrabold leading-none lg:text-7xl">{t.amount}</span>
-              <span className="mt-3 text-lg font-bold leading-tight">{t.label}</span>
-            </li>
-          ))}
-        </ul>
       </Band>
 
       <Band>
         <div className="grid gap-x-16 gap-y-14 md:grid-cols-2">
           <div>
-            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Rules</h2>
+            <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Ethical reporting</h2>
             <ul className={list}>{rules.map((r) => <li key={r}>{r}</li>)}</ul>
           </div>
           <div>

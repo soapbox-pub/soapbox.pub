@@ -108,7 +108,7 @@ export function Pill({
     className,
   );
   if (to.startsWith("/")) return <Link to={to} className={cls}>{children}</Link>;
-  if (/^(mailto:|bitcoin:|#)/.test(to)) return <a href={to} className={cls}>{children}</a>;
+  if (/^(mailto:|#)/.test(to)) return <a href={to} className={cls}>{children}</a>;
   return <a href={to} target="_blank" rel="noopener noreferrer" className={cls}>{children}</a>;
 }
 
@@ -121,7 +121,7 @@ export function Pills({ children, className }: { children: ReactNode; className?
 export function TextLink({ to, children, className }: { to: string; children: ReactNode; className?: string }) {
   const cls = cn("font-bold underline decoration-[3px] underline-offset-4 transition-colors hover:decoration-soap-yellow", className);
   if (to.startsWith("/")) return <Link to={to} className={cls}>{children}</Link>;
-  if (/^(mailto:|bitcoin:|#)/.test(to)) return <a href={to} className={cls}>{children}</a>;
+  if (/^(mailto:|#)/.test(to)) return <a href={to} className={cls}>{children}</a>;
   return <a href={to} target="_blank" rel="noopener noreferrer" className={cls}>{children}</a>;
 }
 

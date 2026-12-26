@@ -23,7 +23,6 @@ import SoapboxSessions from "./pages/SoapboxSessions";
 import HalloweenHackathon from "./pages/HalloweenHackathon";
 import MediaKit from "./pages/MediaKit";
 import SoftwareEthicsPledge from "./pages/SoftwareEthicsPledge";
-import Donate from "./pages/Donate";
 import Transparency from "./pages/Transparency";
 import Security from "./pages/Security";
 import TransparencyReport from "./pages/transparency/TransparencyReport";
@@ -87,7 +86,6 @@ export function AppRouter() {
         <Route path="/halloween-hackathon" element={<HalloweenHackathon />} />
         <Route path="/media-kit" element={<MediaKit />} />
         <Route path="/ethics" element={<SoftwareEthicsPledge />} />
-        <Route path="/donate" element={<Donate />} />
         <Route path="/transparency" element={<Transparency />} />
         <Route path="/transparency/:slug" element={<TransparencyReport />} />
         <Route path="/security" element={<Security />} />
