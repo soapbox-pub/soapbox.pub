@@ -14,16 +14,16 @@ interface Milestone {
   /** Paint and edge colors of the box. */
   paint: string;
   edge: string;
-  /** The balloon that comes along: a logo, or two letters. */
+  /** The balloon that comes along: a logo, or a letter. */
   icon: string;
   bg: string;
 }
 
 /* Dates come from our own posts, the media kit, and the products' first public releases. */
 const milestones: Milestone[] = [
-  { year: "2019", when: "August 2019", title: "Spinster opens", body: "M. K. Fain founds Spinster, a social network for women. The code behind Spinster grows into Soapbox.", link: { to: "https://spinster.xyz/", label: "Visit Spinster" }, paint: "#ff7bb2", edge: "#c22e70", icon: "Sp", bg: C.pink },
+  { year: "2019", when: "August 2019", title: "Spinster opens", body: "M. K. Fain founds Spinster, a social network for women. The code behind Spinster grows into Soapbox.", link: { to: "https://spinster.xyz/", label: "Visit Spinster" }, paint: "#ff7bb2", edge: "#c22e70", icon: "/assets/logos/spinster-logo.png", bg: C.white },
   { year: "2020", when: "June 2020", title: "Soapbox 1.0", body: "Alex Gleason releases software that gives any community a social network with its own name, logo, and colors.", link: { to: "/blog/announcing-soapbox-fe-v1.0", label: "Read the 2020 announcement" }, paint: "#d98838", edge: "#a85c1e", icon: "/assets/network/soapbox.svg", bg: "#0668c4" },
-  { year: "2022", when: "February 2022", title: "Truth Social launches", body: "Truth Social goes live on Soapbox technology, and shows that the software can carry a very large network.", link: { to: "/blog/releasing-soapbox-3.0", label: "Read about Soapbox 3.0" }, paint: C.yellow, edge: "#c79400", icon: "TS", bg: C.yellow },
+  { year: "2022", when: "February 2022", title: "Truth Social launches", body: "Truth Social goes live on Soapbox technology, and shows that the software can carry a very large network.", link: { to: "/blog/releasing-soapbox-3.0", label: "Read about Soapbox 3.0" }, paint: C.yellow, edge: "#c79400", icon: "T", bg: C.yellow },
   { year: "2023", when: "February 2023", title: "The Mostr Bridge", body: "Mostr lets people on Mastodon and Nostr follow and answer each other. More than 64,000 accounts are connected today.", link: { to: "/blog/mostr-fediverse-nostr-bridge", label: "Read why we built Mostr" }, paint: C.cyan, edge: "#0b8f9b", icon: "/assets/toolbox/mostr-icon.svg", bg: C.ink },
   { year: "2023", when: "July 2023", title: "Our first grant", body: "OpenSats funds our work. Alex leaves his job as head of engineering at Truth Social to build Soapbox full time.", link: { to: "/blog/soapbox-awarded-grant", label: "Read the grant announcement" }, paint: "#ffa24d", edge: "#bf5c0a", icon: "$", bg: C.amber },
   { year: "2024", when: "June 2024", title: "Ditto launches", body: "Ditto starts as a community server. In March 2026 we rebuild Ditto from scratch, with themes, games, and virtual pets.", link: { to: "/ditto", label: "Meet Ditto" }, paint: "#a386ee", edge: "#4c28a8", icon: "/assets/network/ditto.svg", bg: C.violet },
@@ -90,7 +90,7 @@ function tower(shared: { current: Shared }, from: number) {
         x.fillStyle = C.white; x.beginPath(); x.moveTo(bx, by + r * 0.95); x.lineTo(bx + r * 0.2, by + r * 1.35); x.lineTo(bx - r * 0.2, by + r * 1.35); x.fill();
         circle(x, bx, by, r * 1.12, C.white); circle(x, bx, by, r, m.bg);
         const pic = pics[i];
-        if (pic?.complete && pic.naturalWidth) { const z = r * (m.icon.includes("din.svg") || m.icon.includes("armada") ? 2 : 1.25), a = pic.naturalWidth / pic.naturalHeight; x.save(); x.beginPath(); x.arc(bx, by, r, 0, 7); x.clip(); x.drawImage(pic, bx - (z * Math.min(1, a)) / 2, by - (z / Math.max(1, a)) / 2, z * Math.min(1, a), z / Math.max(1, a)); x.restore(); }
+        if (pic?.complete && pic.naturalWidth) { const z = r * (/din\.svg|armada|spinster/.test(m.icon) ? 2 : 1.25), a = pic.naturalWidth / pic.naturalHeight; x.save(); x.beginPath(); x.arc(bx, by, r, 0, 7); x.clip(); x.drawImage(pic, bx - (z * Math.min(1, a)) / 2, by - (z / Math.max(1, a)) / 2, z * Math.min(1, a), z / Math.max(1, a)); x.restore(); }
         else if (!m.icon.startsWith("/")) text(x, m.icon, bx, by + r * 0.05, r * (m.icon.length > 1 ? 0.85 : 1.2), C.ink);
       };
       // the boxes

@@ -284,7 +284,7 @@ const milestones = [
     body: <>The <TextLink to="/blog/mostr-fediverse-nostr-bridge">Mostr Bridge</TextLink> connected the Fediverse and Nostr. From here on, Soapbox focused on Nostr.</>,
   },
   {
-    mark: <span className="text-soap-ink">TS</span>, color: "#ffd234", title: "Truth Social launches", date: "February 2022",
+    mark: <span className="text-soap-ink">T</span>, color: "#ffd234", title: "Truth Social launches", date: "February 2022",
     body: "Truth Social deployed using Soapbox technology, which showed it could handle a social network at large scale.",
   },
   {
@@ -292,7 +292,7 @@ const milestones = [
     body: <>Alex Gleason founded <TextLink to="/blog/announcing-soapbox-fe-v1.0">Soapbox</TextLink> to build a friendly, customizable frontend for the Fediverse, centered on communities.</>,
   },
   {
-    mark: <span className="text-soap-ink">Sp</span>, color: "#ff4f98", title: "Spinster launches", date: "August 2019",
+    mark: markIcon("/assets/logos/spinster-logo.png", 100), color: "#ffffff", title: "Spinster launches", date: "August 2019",
     body: <><TextLink to="https://spinster.xyz/">Spinster</TextLink>, a women-focused social platform, was the early version of what became Soapbox: decentralized social media run by its community.</>,
   },
 ];
