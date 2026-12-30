@@ -81,20 +81,10 @@ export function getFeaturedPosts() {
   return mainBlogPosts.filter(post => post.featured);
 }
 
-export function getRandomFeaturedPost() {
-  // Randomly select from featured posts
-  const featuredPosts = getFeaturedPosts();
-  if (featuredPosts.length > 0) {
-    const randomIndex = Math.floor(Math.random() * featuredPosts.length);
-    return featuredPosts[randomIndex];
-  }
-  // If no featured posts, return the latest post
-  return getLatestPost();
-}
-
+/** The newest featured post, or the newest post when none is featured. */
 export function getFeaturedPost() {
-  // Alias for backwards compatibility - returns random featured post
-  return getRandomFeaturedPost();
+  const [newest] = getFeaturedPosts().sort((a, b) => b.date.localeCompare(a.date));
+  return newest ?? getLatestPost();
 }
 
 export function getRecentPostsSkipFirst(limit: number = 3) {
