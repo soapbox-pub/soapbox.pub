@@ -24,7 +24,7 @@ export const meta: BlogPostMeta = {
   excerpt:
     'We rebuilt Ditto, launched Armada and npanel, and run the most used search relay on Nostr.',
   coverImage: `${ASSETS}/cover.jpg`,
-  date: '2026-12-29',
+  date: '2026-12-30',
   author: {
     name: 'Soapbox',
     picture: '/assets/logo.svg',
@@ -33,8 +33,6 @@ export const meta: BlogPostMeta = {
     url: `${ASSETS}/cover.jpg`,
   },
   featured: true,
-  // Not listed on the blog until the post is approved.
-  hidden: true,
   wide: true,
   tags: ['Soapbox', 'Nostr', 'Ditto', 'Armada', 'npanel', 'DinOS', 'Agora', 'Ditto Relay', 'open source'],
   keywords:
