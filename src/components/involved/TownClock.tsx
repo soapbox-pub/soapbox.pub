@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState } from "react";
 import { Scene, type Frame } from "@/components/scene/Scene";
-import { box, C, circle, clamp, confetti, ease, spring, text } from "@/components/scene/draw";
+import { box, C, circle, clamp, confetti, ease, spring } from "@/components/scene/draw";
 import { Pill } from "@/components/site";
 import { cn } from "@/lib/utils";
-import { bunting, crate, FOLKS, GRAIN, LIGHT_WOOD, mark, person, say, tree, WOOD } from "@/components/about/square";
+import { bunting, FOLKS, GRAIN, mark, person, say, tree, WOOD } from "@/components/about/square";
 
 /* Each choice sets the clock on the tower, and a neighbor shows what that much time can do. */
 
@@ -14,7 +14,6 @@ const options: Option[] = [
   { name: "One hour", hours: 1, title: "Find a bug before anybody else", body: "Start a community on Armada, invite somebody, and press every button. When one misbehaves, write down what you did and what happened.", links: [{ to: "https://armada.buzz/downloads", label: "Get Armada" }, { to: "https://gitworkshop.dev/soapbox.pub/armada/issues", label: "Report what you found" }] },
   { name: "One weekend", hours: 9, title: "Launch an app of your own", body: "Describe your idea to Shakespeare, publish your app, and add the finished thing to our showcase, where other people can find it.", links: [{ to: "https://shakespeare.diy", label: "Open Shakespeare" }, { to: "/showcase", label: "Submit to the showcase" }] },
   { name: "Every month", hours: 14, title: "Teach your town to build apps", body: "Host a one-hour workshop at a library, a school, or a meetup. Our guide covers the schedule, the setup, and gift cards with AI credits for your guests.", links: [{ to: "/blog/shakespeare-workshop-guide", label: "Read the workshop guide" }] },
-  { name: "Full time", hours: 20, title: "Join the team", body: "We're hiring developers, a designer, and a marketing consultant. Every job is remote.", links: [{ to: "#open-positions", label: "See open positions" }] },
 ];
 
 function clock(shared: { current: number }) {
@@ -94,7 +93,7 @@ function clock(shared: { current: number }) {
         person(x, px0, ground + s, z, FOLKS[6], { r: done ? [5.5, -19] : [7.6, -15 + Math.sin(t * 12) * 3], l: done ? [-6.4, -23] : [-4, -11], mood: done ? "cheer" : "smile", look: 0.8 });
         if (a > 4.4) say(x, "Mine flies!", px0, ground - s * 34, word * 1.2, { fill: C.white, grow: spring(clamp((a - 4.4) * 5)), lo: tower + s * 6, hi: w - 4 });
         win(3.2);
-      } else if (shown === 3) {
+      } else {
         // a lesson in the square
         const bw = s * 38, bl = cx - bw * 0.42, bt = ground - s * 47;
         for (const e of [0.12, 0.88]) box(x, bl + bw * e - s, bt + s * 8, s * 2, s * 39, s * 0.6, GRAIN);
@@ -105,15 +104,6 @@ function clock(shared: { current: number }) {
         [[2, 11], [15, 9], [28, 1]].forEach(([o, who], i) => { const q = ease(clamp((a - 0.5 - i * 0.35) / 0.8)), sx = bl + s * (5 + o) + (1 - q) * w * 0.5, glad = a > 2.6; person(x, sx, ground + s * 4 - (glad ? Math.abs(Math.sin(t * 6 + i)) * s * 2 : 0), z * 0.92, FOLKS[who], q < 1 ? { step: t * 13, flip: true } : { r: glad ? [6, -24] : [5, -12], l: glad && i === 1 ? [-6, -24] : [-1, -12], mood: glad ? "cheer" : "smile", look: -0.6 }); if (q >= 1 && !glad) box(x, sx - s * 4, ground - s * 8.5 * (FOLKS[who].size ?? 1), s * 8.4, s * 5, s * 0.8, C.ink); });
         if (a > 2.7) say(x, "We made an app!", bl + bw * 0.6, bt - s * 1, word * 1.12, { fill: C.white, grow: spring(clamp((a - 2.7) * 5)), hi: w - 4 });
         win(2.7);
-      } else {
-        // the welcome party
-        const q = ease(clamp(a / 1.2)), jx = cx - s * 2 - (1 - q) * w * 0.35, high = s * 9, hop = clamp((a - 1.3) / 0.4), y = ground - high * hop - Math.sin(hop * Math.PI) * s * 7, glad = a > 1.7;
-        crate(x, cx - s * 2, ground + s, s * 19, high);
-        box(x, jx - s * 14 * hop - s * 11 * (1 - hop), ground - s * 7.4, s * 9.5, s * 7.8, s * 1.2, C.violet); x.strokeStyle = C.ink; x.lineWidth = s * 0.9; x.beginPath(); x.arc(jx - s * 14 * hop - s * 11 * (1 - hop) + s * 4.7, ground - s * 7.4, s * 2, Math.PI, 0); x.stroke();
-        [[-23, 3], [15, 0], [25.5, 2]].forEach(([o, who], i) => person(x, cx + o * s, ground + s * (i % 2 ? -1 : 2) - (glad ? Math.abs(Math.sin(t * 7 + i)) * s * 3 : 0), z * 0.96, FOLKS[who], glad ? { up: 0.8 + Math.sin(t * 9 + i) * 0.2, mood: "cheer" } : { mood: "smile", look: o < 0 ? 0.7 : -0.7 }));
-        person(x, jx, y, z * 1.05, FOLKS[7], glad ? { up: 0.85 + Math.sin(t * 8) * 0.15, mood: "cheer" } : { step: a < 1.2 ? t * 12 : undefined, l: [-6, -9], mood: "smile" });
-        if (glad) { const v = spring(clamp((a - 1.7) * 3)); x.save(); x.translate(cx + s * 2, ground - s * 52); x.rotate(-0.03); x.scale(v, v); const f = Math.max(word * 1.2, s * 6); x.font = `800 ${f}px "Outfit Variable", Outfit, sans-serif`; const bw = x.measureText("Welcome!").width + f * 1.4; box(x, -bw / 2, -f, bw, f * 2, f * 0.5, LIGHT_WOOD); box(x, -bw / 2 + f * 0.16, -f * 0.84, bw - f * 0.32, f * 1.68, f * 0.4, C.white); text(x, "Welcome!", 0, f * 0.05, f, C.ink); x.restore(); }
-        win(1.7);
       }
       paper.draw(x, dt, s * 1.2, h * 0.7);
     };

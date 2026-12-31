@@ -130,7 +130,7 @@ export default function About() {
           <figcaption>
             <span className="block font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">One small team, many time zones</span>
             <span className="mt-4 block text-lg leading-relaxed sm:text-xl">
-              Some of Team Soapbox in Oslo, Norway, in May 2026. All of us work remotely, from several countries, and we're <TextLink to="/get-involved#open-positions">hiring</TextLink>.
+              Some of Team Soapbox in Oslo, Norway, in May 2026. All of us work remotely, from several countries.
             </span>
           </figcaption>
         </figure>
@@ -171,7 +171,7 @@ export default function About() {
           <div>
             <Heading title="Join the project">
               <p>
-                We're looking for active contributors to join our volunteer and freelance community. We also offer paid mentorships for young or new developers who are passionate about free software.
+                We're looking for volunteers to help build free software. Write code, test our apps, or teach a workshop.
               </p>
             </Heading>
             <Pills><Pill to="/get-involved">Get involved</Pill></Pills>
