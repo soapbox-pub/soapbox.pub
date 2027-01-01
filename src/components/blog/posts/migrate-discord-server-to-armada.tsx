@@ -516,8 +516,11 @@ DISCORD_CHANNEL_ID=    # the channel to bridge`}</code>
 
       <p>
         Armada runs in any browser at{' '}
-        <a href="https://armada.buzz">armada.buzz</a>, including on iPhone. A
-        native iOS app is on the way. On Android:
+        <a href="https://armada.buzz">armada.buzz</a>, including on iPhone. An{' '}
+        <a href="https://testflight.apple.com/join/t61a4BFe" target="_blank" rel="noopener noreferrer">
+          iPhone app
+        </a>{' '}
+        is in beta. On Android:
       </p>
 
       <div className="not-prose my-6 flex flex-wrap gap-3">
@@ -550,7 +553,7 @@ DISCORD_CHANNEL_ID=    # the channel to bridge`}</code>
         </li>
         <li>
           <a href="/blog/best-discord-alternatives-2026">
-            The Best Discord Alternatives in 2026
+            The Best Discord Alternatives in 2027, Compared
           </a>
         </li>
         <li>

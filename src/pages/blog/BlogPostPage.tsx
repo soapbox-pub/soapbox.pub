@@ -6,6 +6,7 @@ import { Layout } from '@/components/Layout';
 import { SupportCard } from '@/components/SupportCard';
 import { ShakespeareMailchimpForm } from '@/components/ShakespeareMailchimpForm';
 import { BlogList } from '@/components/blog/BlogList';
+import { NewsletterSignup, NextStep } from '@/components/blog/PostEnd';
 import { ConnectionList, ProductDot } from '@/components/network/Connections';
 import { getProduct, type ProductId } from '@/lib/ecosystem';
 import { getPostBySlug, getAllPosts, formatDate, extractSEOData, authorNameToSlug } from '@/lib/blog/utils';
@@ -83,6 +84,7 @@ export default function BlogPostPage() {
       <Layout>
         <article><post.Component /></article>
         <Band className="py-16 sm:py-24">
+          <NewsletterSignup className="mb-16" />
           <h2 className="mb-10 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Read next</h2>
           <BlogList posts={related} />
         </Band>
@@ -109,6 +111,7 @@ export default function BlogPostPage() {
                 </>
               )}
               <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.updated && <>, updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></>}
             </p>
           </div>
         </header>
@@ -133,13 +136,11 @@ export default function BlogPostPage() {
               )}
             </div>
 
-            {post.tags?.includes('shakespeare-resource') && (
-              <div className="mt-16">
-                <ShakespeareMailchimpForm />
-              </div>
-            )}
-
             <div data-print-hide>
+              {post.nextStep && <NextStep step={post.nextStep} slug={post.slug} />}
+              {post.tags?.includes('shakespeare-resource')
+                ? <ShakespeareMailchimpForm className="mt-16" />
+                : <NewsletterSignup className={post.nextStep ? 'mt-6' : 'mt-14'} />}
               <SupportCard />
             </div>
           </div>

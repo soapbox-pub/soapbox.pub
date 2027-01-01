@@ -108,7 +108,7 @@ const ARMADA_FAQ: Array<{
     answer:
       'If you have used Discord, you already know the layout: communities, channels, threads, voice, and moderation. Armada communities are also end-to-end encrypted, your account is a key instead of an email, and each community lives on several servers at once, so no company can delete your account or your server.',
     link: {
-      href: '/blog/armada-open-source-encrypted-discord-alternative',
+      href: '/blog/best-discord-alternatives-2026',
       label: 'Read the full comparison',
     },
   },

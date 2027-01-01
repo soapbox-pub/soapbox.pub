@@ -73,6 +73,17 @@ export const meta: BlogPostMeta = {
         'No. Nostr apps work without any Bitcoin. Many support zaps, small Bitcoin tips you can send with a tap, but zaps are optional and you never need them to use an app.',
     },
   ],
+  nextStep: {
+    product: 'ditto',
+    title: 'Start with Ditto',
+    body:
+      'Create one account on Ditto, then use the same login in the other apps in this guide. Ditto puts posts, photos, articles, music, and events in one place.',
+    label: 'Create your account',
+    to: 'https://ditto.pub',
+    image: '/assets/ditto/app/cherry-blossom-wide.webp',
+    imageAlt:
+      'Ditto in the Cherry Blossom theme, with a menu on the left and a feed of posts',
+  },
 };
 
 /** The tags let Bookstr count the readers this guide sends. */
@@ -815,43 +826,6 @@ export default function BestNostrApps() {
           </a>
         </li>
       </ul>
-
-      <div className="not-prose my-8 rounded-2xl p-6 sm:p-8 bg-soap-mist">
-        <h3 className="mb-3 text-2xl font-bold text-foreground">
-          New to Nostr? Start with Ditto
-        </h3>
-        <p className="mb-6 leading-relaxed text-foreground/80">
-          <strong>Ditto</strong> is the easiest way to try Nostr, and your
-          homebase once you are in. It creates your account for you and brings
-          posts, photos, articles, music, podcasts, events, and more into one
-          app, with a single login that works across every app in this guide.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="https://ditto.pub"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-2xl bg-[#6b41cf] px-6 py-3 text-base font-semibold text-white no-underline transition-colors duration-150 hover:bg-soap-ink active:bg-soap-ink"
-          >
-            Try Ditto <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a
-            href="https://apps.apple.com/us/app/ditto-fun-social-media/id6761851821"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-2xl border-2 border-violet-600 bg-white px-6 py-3 text-base font-semibold text-violet-600 no-underline transition-colors duration-150 hover:bg-soap-ink hover:text-white active:bg-soap-ink"
-          >
-            <img src="/assets/icons/app-store.svg" alt="" className="h-5 w-5" />
-            App Store
-          </a>
-          <a
-            href="/blog/nostr101"
-            className="inline-flex items-center gap-2 rounded-2xl border-2 border-violet-600 bg-white px-6 py-3 text-base font-semibold text-violet-600 no-underline transition-colors duration-150 hover:bg-soap-ink hover:text-white active:bg-soap-ink"
-          >
-            Read Nostr 101
-          </a>
-        </div>
-      </div>
     </article>
   );
 }

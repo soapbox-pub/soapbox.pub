@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export interface BlogPostMeta {
   slug: string;
@@ -154,9 +153,6 @@ export default function AnnouncingStacks1() {
 
       <h2 className="text-2xl font-bold text-soap-line mt-10 mb-4">Try It Now</h2>
       <p>Ready to experience the new Stacks? Upgrade today and unlock the most powerful, flexible AI-first development workflow yet.</p>
-
-      <h2 className="text-2xl font-bold text-soap-line mt-10 mb-4">Get Notified of New Releases</h2>
-      <EmailSignupForm tags={['Stacks']} />
 
       <div className="not-prose my-12">
         <a

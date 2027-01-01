@@ -1,24 +1,7 @@
-import React from 'react';
 import { Card, CardContent } from '../../ui/card';
-import { Button } from '../../ui/button';
-import { ExternalLink, Zap, Brain, Lightbulb, MessageCircle } from 'lucide-react';
+import { Brain, Lightbulb, MessageCircle } from 'lucide-react';
 
-export interface BlogPostMeta {
-  slug: string;
-  title: string;
-  excerpt: string;
-  coverImage: string;
-  date: string;
-  author: {
-    name?: string;
-    picture?: string;
-  };
-  ogImage: {
-    url?: string;
-  };
-  featured?: boolean;
-  tags?: string[];
-}
+import type { BlogPostMeta } from '@/lib/blog/types';
 
 export const meta: BlogPostMeta = {
   "slug": "coding-doesnt-die",
@@ -34,7 +17,18 @@ export const meta: BlogPostMeta = {
     "url": "/assets/blog/coding-doesnt-die/cover.jpg"
   },
   "featured": false,
-  "tags": ["AI", "Vibe Coding", "Thought Leadership"]
+  "tags": ["AI", "Vibe Coding", "Thought Leadership"],
+  nextStep: {
+    product: 'shakespeare',
+    title: 'Build your app idea with Shakespeare',
+    body:
+      'Describe an app, watch the preview change in your browser, and publish when you like what you see. You own the code.',
+    label: 'Open Shakespeare',
+    to: 'https://shakespeare.diy',
+    image: '/assets/shakespeare/product.webp',
+    imageAlt:
+      'Shakespeare in a browser, with a request typed on the left and the website it is building on the right',
+  },
 };
 
 export default function CodingDoesntDie() {
@@ -234,45 +228,9 @@ export default function CodingDoesntDie() {
 
       <p><strong>Keep thinking.</strong></p>
 
-      <div className="not-prose my-12">
-        <Card className="border-dashed border-2 border-border bg-soap-mist">
-          <CardContent className="p-8 text-center">
-            <div className="flex justify-center mb-4">
-              <Zap className="h-12 w-12 text-purple-600" />
-            </div>
-            <h3 className="text-2xl font-bold mb-4">
-              Keep thinking. Keep building.
-            </h3>
-            <p className="text-muted-foreground mb-2">
-              This is a follow-up to "<a href="/blog/vibe-coding-anniversary" className="text-purple-600 hover:underline">Vibe Coding at One: From Meme to Movement</a>," published February 2, 2026.
-            </p>
-            <p className="text-muted-foreground mb-6">
-              Try Shakespeare and start building the future.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                asChild
-                size="lg"
-                className="text-white font-semibold bg-[#6b41cf]"
-              >
-                <a href="https://shakespeare.diy" target="_blank" rel="noopener noreferrer">
-                  Try Shakespeare
-                  <ExternalLink className="w-4 h-4 ml-2" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-              >
-                <a href="/blog/vibe-coding-anniversary">
-                  Read Part 1: Meme to Movement
-                </a>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      <p>
+        This is a follow-up to <a href="/blog/vibe-coding-anniversary">Vibe Coding at One: From Meme to Movement</a>, published February 2, 2026.
+      </p>
     </article>
   );
 }

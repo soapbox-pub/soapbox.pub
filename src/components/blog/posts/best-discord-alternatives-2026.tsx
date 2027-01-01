@@ -1,21 +1,22 @@
+import type { ReactNode } from 'react';
 import type { BlogPostMeta } from '@/lib/blog/types';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Check, Compass, Minus, X } from 'lucide-react';
+import { FAQSection } from '@/components/blog/FAQSection';
+import { Check, Minus, X } from 'lucide-react';
 
 export const meta: BlogPostMeta = {
   slug: 'best-discord-alternatives-2026',
-  title: 'The Best Discord Alternatives in 2026, Compared',
+  title: 'The Best Discord Alternatives in 2027, Compared',
   excerpt:
-    "Discord's IPO, ID scans, and 2025 data breach have people leaving. We compare the top Discord alternatives on encryption, privacy, and who can shut you down.",
-  coverImage: '/assets/blog/best-discord-alternatives-2026/cover.png',
+    "We compared the best Discord alternatives for 2027 on encryption, price, screen sharing, iPhone apps, and signup, with facts from each app's own site.",
+  coverImage: '/assets/blog/best-discord-alternatives-2026/cover-2027.png',
   date: '2026-07-30',
+  updated: '2027-01-01',
   author: {
     name: 'M. K. Fain',
     picture: '/assets/avatars/mk.jpg',
   },
   ogImage: {
-    url: '/assets/blog/best-discord-alternatives-2026/cover.png',
+    url: '/assets/blog/best-discord-alternatives-2026/cover-2027.png',
   },
   featured: true,
   tags: [
@@ -24,80 +25,98 @@ export const meta: BlogPostMeta = {
     'best discord alternative',
     'encrypted discord alternative',
     'open source discord alternative',
+    'self hosted discord alternative',
+    'discord alternative with screen share',
+    'discord alternative without age verification',
     'matrix vs discord',
     'revolt',
     'stoat',
     'fluxer',
     'nerimity',
     'gamevox',
+    'flotilla',
     'armada',
-    'privacy',
     'decentralized chat',
     'self-hosting',
-    'discord privacy',
   ],
   keywords:
-    'best discord alternatives, discord alternatives 2026, encrypted discord alternative, open source discord alternative, matrix vs discord, revolt vs discord, stoat chat, fluxer chat, nerimity, nerimity discord alternative, gamevox, gamevox discord alternative, decentralized discord alternative, self hosted discord alternative, discord alternative without phone number, private discord alternative, discord data breach, discord age verification, discord ipo, is discord encrypted, armada discord alternative, discord alternative comparison',
+    'best discord alternatives, discord alternatives, discord alternatives 2027, discord alternatives 2026, encrypted discord alternative, open source discord alternative, self hosted discord alternative, discord alternative with screen share, discord alternative without age verification, discord alternative with end to end encryption, discord alternative for gaming, free discord alternatives, fluxer vs discord, fluxer vs stoat, stoat vs discord, matrix vs discord, nerimity, gamevox, armada discord alternative, is discord encrypted, discord age verification',
   faq: [
     {
-      question: 'What is the best Discord alternative in 2026?',
+      question: 'What is the best Discord alternative in 2027?',
       answer:
-        'It depends on what you need. For an encrypted, decentralized, Discord-shaped community app, Armada is the closest match: it has servers, channels, voice, and roles, every community is end-to-end encrypted by default, and no company can shut it down. Matrix is the most mature federated option, and Signal is the strongest pure messenger, but neither is a drop-in Discord replacement.',
+        'For a community app with channels, roles, and calls where messages are end-to-end encrypted, choose Armada. Fluxer comes closest to Discord in layout and features, but nothing on Fluxer is end-to-end encrypted yet. Matrix is the most established federated network, and GameVox suits gaming groups that want free 1080p screen sharing.',
     },
     {
-      question: 'Are Discord alternatives like Revolt and Fluxer end-to-end encrypted?',
+      question: 'Which Discord alternatives are end-to-end encrypted?',
       answer:
-        'No. Revolt (now renamed Stoat) and Fluxer are open source and pleasant to use, but neither offers end-to-end encryption for chat. Their servers can read message history the same way Discord can. Matrix, Signal, and Armada do encrypt chat end to end.',
+        'Armada encrypts community messages, files, calls, and direct messages end to end. Matrix encrypts new private rooms by default, while large public rooms usually are not encrypted. Flotilla encrypts direct messages but not its community spaces. Stoat, Fluxer, Nerimity, and GameVox do not offer end-to-end encryption today, though Fluxer plans encrypted calls and direct messages for early 2027.',
     },
     {
-      question: 'Is Matrix a good Discord alternative?',
+      question: 'Which Discord alternative has no ID check or age verification?',
       answer:
-        'Matrix is the most mature open, federated, end-to-end encrypted option, and Element is a solid client. Its trade-offs are metadata leakage across federated servers, key-management complexity, and weaker moderation and large-community UX than Discord. Armada aims for the same privacy goals with a more Discord-like feel and a Nostr key instead of a homeserver account.',
+        'Armada, Flotilla, GameVox, and Fluxer do not ask for an ID or a face scan. Armada and Flotilla use a Nostr key as your account, and GameVox asks for a username and password. Fluxer lets you look around with only a name, but you need an email address to send messages.',
     },
     {
-      question: 'Which Discord alternative does not require a phone number or email?',
+      question: 'Which Discord alternatives have screen sharing?',
       answer:
-        'Armada and Fluxer both let you sign up without an email or phone number. Armada uses a Nostr key as your account, so there is no email, phone, face scan, or ID at any point. Signal and Telegram both require a phone number, and matrix.org requires an email.',
+        'Armada, Fluxer, Stoat, GameVox, Element, and Flotilla all have screen sharing. GameVox shares at 1080p and 30 fps for free, and Fluxer shares at 720p and 30 fps for free. Flotilla includes calls in its hosted plans, which start at $5 a month.',
+    },
+    {
+      question: 'Which Discord alternatives have an iPhone app?',
+      answer:
+        'Fluxer, GameVox, Element, and Flotilla are in the App Store. Armada has an iPhone beta on TestFlight. Stoat is still building its iPhone app, so for now you add its web app to your home screen.',
     },
     {
       question: 'What happened to Revolt and Guilded?',
       answer:
-        'Revolt renamed itself Stoat in October 2025 after a trademark dispute; it is the same app. Guilded, which Roblox bought in 2021, was shut down in December 2025. Guilded is a reminder that a company-owned alternative can be acquired and then killed, taking your community with it.',
+        'Revolt renamed itself Stoat in October 2025 after a trademark dispute, and passed one million registered users in March 2026. Roblox bought Guilded in 2021 and shut it down in December 2025.',
     },
     {
-      question: 'Can a Discord alternative be shut down or banned like Discord?',
+      question: 'Can I move my Discord server to another app?',
       answer:
-        'Centralized alternatives (Revolt/Stoat, Fluxer, Signal, Telegram) run on one company\'s servers, so that company can ban accounts or go offline. Federated and decentralized options (Matrix, Armada, Flotilla) spread across many independent servers or relays, so no single operator can erase your identity or delete your community everywhere.',
+        "Yes. Armada's import tool copies your channels, roles, and custom emoji, along with message history for servers with 100 members or fewer, and can bridge channels to Discord while your members move. GameVox imports Discord servers too, and Fluxer reads Discord server templates. Members have to join the new community themselves.",
     },
     {
       question: 'Is Armada free and open source?',
       answer:
-        'Yes. Armada is free and open source under the AGPL-3.0 license, with no ads and no paid tier. Use it at armada.buzz or install the Android app from Zap Store.',
+        'Yes. Armada is free and open source under the AGPL-3.0 license, with no ads and no paid tier. Use Armada in your browser at armada.buzz, or install the app for Android, macOS, Linux, or Windows.',
     },
   ],
   howTo: {
     name: 'How to choose a Discord alternative',
     description:
-      'A short checklist for picking a Discord alternative that fits your privacy and community needs.',
+      'Pick a Discord alternative that fits your privacy and community needs.',
     totalTime: 'PT5M',
     steps: [
       {
-        name: 'Decide if you need encrypted chat',
-        text: 'If you want messages nobody but members can read, rule out apps that only encrypt calls or nothing at all. Matrix, Signal, and Armada encrypt chat end to end; Discord, Revolt/Stoat, and Fluxer do not.',
+        name: 'Decide whether you need encrypted chat',
+        text: 'Armada encrypts community chat end to end, and Matrix encrypts private rooms. Discord, Stoat, Fluxer, Nerimity, and GameVox can read text messages on their servers.',
       },
       {
-        name: 'Decide if you need to be un-shutdownable',
-        text: 'If losing your community to a ban or a company shutdown is unacceptable, pick a federated or decentralized option like Matrix or Armada over a single-company app.',
+        name: 'Decide who can shut your community down',
+        text: 'Stoat, Fluxer, Nerimity, and GameVox accounts depend on one service. Matrix, Armada, and Flotilla run across independent servers.',
       },
       {
         name: 'Check the signup requirements',
-        text: 'If you want to avoid handing over a phone number, email, or ID, choose an app that signs you up with a key instead. Armada uses a Nostr key with no personal information.',
+        text: 'Armada and Flotilla accounts are keys, and GameVox asks for a username and password. Stoat, Fluxer, Nerimity, and matrix.org need an email address.',
       },
       {
-        name: 'Try it with your community',
-        text: 'Open the app, create a community, and invite a few members before you move everyone. Armada runs on the web at armada.buzz and on Android, Linux, and Windows.',
+        name: 'Test the app with a few members',
+        text: 'Create a community, invite a few friends, and try a call and a screen share before you move the whole group.',
       },
     ],
+  },
+  nextStep: {
+    product: 'armada',
+    title: 'Try Armada with your group',
+    body:
+      "Open Armada in your browser, create a community, and send a few friends the invite link. You won't need an email, a phone number, or an ID.",
+    label: 'Open Armada',
+    to: 'https://armada.buzz',
+    image: '/assets/armada/crews/raid-crew.webp',
+    imageAlt:
+      'A gaming group chatting in an Armada community, with channels on the left and members on the right',
   },
 };
 
@@ -110,112 +129,121 @@ interface CompRow {
   cells: { value: Support; label: string }[];
 }
 
-const LOGO_DIR = '/assets/blog/best-discord-alternatives-2026/logos';
+const LOGOS = {
+  armada: '/assets/network/armada.svg',
+  discord: '/assets/blog/best-discord-alternatives-2026/logos/discord.svg',
+  element: '/assets/blog/best-discord-alternatives-2026/logos/element.svg',
+  stoat: '/assets/blog/best-discord-alternatives-2026/logos/stoat.svg',
+  fluxer: '/assets/blog/best-discord-alternatives-2026/logos/fluxer.png',
+  nerimity: '/assets/blog/best-discord-alternatives-2026/logos/nerimity.png',
+  gamevox: '/assets/blog/best-discord-alternatives-2026/logos/gamevox.png',
+  flotilla: '/assets/blog/best-discord-alternatives-2026/logos/flotilla.png',
+};
 
 const columns = [
   'Open source',
-  'E2E Encrypted',
-  'No company kill switch',
+  'End-to-end encrypted chat',
+  'No single company in control',
   'Self-hostable',
-  'Sign up without personal info',
+  'Signup without an email or phone',
   'No ads',
 ];
 
 const rows: CompRow[] = [
   {
     app: 'Armada',
-    logo: `${LOGO_DIR}/armada.svg`,
+    logo: LOGOS.armada,
     highlight: true,
     cells: [
       { value: 'yes', label: 'AGPL-3.0' },
-      { value: 'yes', label: 'End-to-end by default' },
-      { value: 'yes', label: 'Decentralized on Nostr relays' },
-      { value: 'yes', label: 'Run your own relay' },
-      { value: 'yes', label: 'Nostr key, no email' },
-      { value: 'yes', label: 'No ads, no paid tier' },
+      { value: 'yes', label: 'Chat, files, and calls' },
+      { value: 'yes', label: 'Runs on many Nostr relays' },
+      { value: 'yes', label: 'Free, one install command' },
+      { value: 'yes', label: 'Your account is a key' },
+      { value: 'yes', label: 'No ads' },
     ],
   },
   {
     app: 'Discord',
-    logo: `${LOGO_DIR}/discord.svg`,
+    logo: LOGOS.discord,
     cells: [
       { value: 'no', label: 'Proprietary' },
-      { value: 'no', label: 'Calls only, not text' },
+      { value: 'no', label: 'Calls only' },
       { value: 'no', label: 'One company' },
       { value: 'no', label: 'Hosted only' },
-      { value: 'no', label: 'Email or phone, ID in some regions' },
+      { value: 'no', label: 'Email or phone, plus age checks for some' },
       { value: 'no', label: 'Quests and video ads' },
     ],
   },
   {
     app: 'Matrix / Element',
-    logo: `${LOGO_DIR}/element.svg`,
+    logo: LOGOS.element,
     cells: [
-      { value: 'yes', label: 'AGPL / Apache' },
-      { value: 'yes', label: 'On for new private rooms' },
-      { value: 'yes', label: 'Federated homeservers' },
-      { value: 'yes', label: 'Run a homeserver' },
-      { value: 'partial', label: 'matrix.org needs email; other servers vary' },
-      { value: 'yes', label: 'No ads' },
-    ],
-  },
-  {
-    app: 'Stoat (ex-Revolt)',
-    logo: `${LOGO_DIR}/stoat.svg`,
-    cells: [
-      { value: 'yes', label: 'AGPLv3' },
-      { value: 'no', label: 'Not encrypted' },
-      { value: 'no', label: 'Central; self-hosts are islands' },
-      { value: 'yes', label: 'Yes, but no federation' },
-      { value: 'no', label: 'Email required' },
+      { value: 'yes', label: 'AGPL-3.0' },
+      { value: 'partial', label: 'New private rooms, rarely public ones' },
+      { value: 'yes', label: 'Federated servers' },
+      { value: 'yes', label: 'Free' },
+      { value: 'partial', label: 'Set by each server; matrix.org needs an email' },
       { value: 'yes', label: 'No ads' },
     ],
   },
   {
     app: 'Fluxer',
-    logo: `${LOGO_DIR}/fluxer.png`,
+    logo: LOGOS.fluxer,
     cells: [
-      { value: 'yes', label: 'AGPLv3' },
+      { value: 'yes', label: 'AGPL-3.0' },
+      { value: 'no', label: 'DMs planned for early 2027' },
+      { value: 'no', label: 'Federation planned for early 2027' },
+      { value: 'yes', label: 'Free' },
+      { value: 'no', label: 'Email needed to send messages' },
+      { value: 'yes', label: 'No ads' },
+    ],
+  },
+  {
+    app: 'Stoat (ex-Revolt)',
+    logo: LOGOS.stoat,
+    cells: [
+      { value: 'yes', label: 'AGPL-3.0' },
       { value: 'no', label: 'Not offered' },
-      { value: 'no', label: 'Central; self-hosts are islands' },
-      { value: 'yes', label: 'Yes, but no federation' },
-      { value: 'yes', label: 'No email needed' },
+      { value: 'no', label: 'One company; no federation' },
+      { value: 'yes', label: 'Free' },
+      { value: 'no', label: 'Email required' },
       { value: 'yes', label: 'No ads' },
     ],
   },
   {
     app: 'Nerimity',
-    logo: `${LOGO_DIR}/nerimity.png`,
+    logo: LOGOS.nerimity,
     cells: [
       { value: 'yes', label: 'GPL-3.0' },
       { value: 'no', label: 'Not offered' },
-      { value: 'no', label: 'Central; self-hosts are islands' },
-      { value: 'yes', label: 'Yes, but no federation' },
+      { value: 'no', label: 'One service; no federation' },
+      { value: 'yes', label: 'Code is public' },
       { value: 'no', label: 'Email required' },
-      { value: 'yes', label: 'Donation funded' },
+      { value: 'yes', label: 'Runs on donations' },
     ],
   },
   {
     app: 'GameVox',
-    logo: `${LOGO_DIR}/gamevox.png`,
+    logo: LOGOS.gamevox,
     cells: [
       { value: 'no', label: 'Proprietary' },
-      { value: 'no', label: 'Calls only, not text' },
-      { value: 'no', label: 'One company; cloud login' },
-      { value: 'partial', label: 'Yes, but cloud auth required' },
-      { value: 'yes', label: 'Username only, no email' },
-      { value: 'yes', label: 'Paid tiers, no ads' },
+      { value: 'no', label: 'Not offered' },
+      { value: 'no', label: 'One company' },
+      { value: 'partial', label: 'Free, but sign-in uses their cloud' },
+      { value: 'yes', label: 'Username and password' },
+      { value: 'yes', label: 'No ads' },
     ],
   },
   {
     app: 'Flotilla',
-    logo: `${LOGO_DIR}/flotilla.png`,
+    logo: LOGOS.flotilla,
     cells: [
-      { value: 'yes', label: 'AGPL' },
-      { value: 'partial', label: 'DMs yes, spaces no' },
-      { value: 'yes', label: 'Decentralized on Nostr relays' },
-      { value: 'yes', label: 'Run your own relay' },
-      { value: 'yes', label: 'Nostr key, no email' },
+      { value: 'yes', label: 'MIT' },
+      { value: 'partial', label: 'DMs, not community spaces' },
+      { value: 'yes', label: 'Runs on Nostr relays' },
+      { value: 'yes', label: 'Free' },
+      { value: 'yes', label: 'Your account is a key' },
       { value: 'yes', label: 'No ads' },
     ],
   },
@@ -225,7 +253,7 @@ const featureColumns = [
   'Voice chat',
   'Video and screen share',
   'Custom emoji',
-  'GIF keyboard',
+  'GIF picker',
   'Threads',
   'Events',
   'Bots',
@@ -234,70 +262,81 @@ const featureColumns = [
 const featureRows: CompRow[] = [
   {
     app: 'Armada',
-    logo: `${LOGO_DIR}/armada.svg`,
+    logo: LOGOS.armada,
     highlight: true,
     cells: [
       { value: 'yes', label: 'Voice channels' },
-      { value: 'yes', label: 'With screen share' },
-      { value: 'yes', label: 'Custom emoji' },
-      { value: 'yes', label: 'Built-in picker' },
+      { value: 'yes', label: 'Both' },
+      { value: 'yes', label: 'Per community' },
+      { value: 'yes', label: 'Built in' },
       { value: 'yes', label: 'Yes' },
-      { value: 'yes', label: 'Community events' },
-      { value: 'yes', label: 'Concord bot SDK' },
-    ],
-  },
-  {
-    app: 'Matrix / Element',
-    logo: `${LOGO_DIR}/element.svg`,
-    cells: [
-      { value: 'yes', label: 'Element Call' },
-      { value: 'yes', label: 'With screen share' },
-      { value: 'yes', label: 'Custom emoji' },
-      { value: 'partial', label: 'Via integrations' },
-      { value: 'yes', label: 'Yes' },
-      { value: 'no', label: 'No native events' },
-      { value: 'yes', label: 'Bots and bridges' },
+      { value: 'yes', label: 'With RSVPs' },
+      { value: 'yes', label: 'Bots and slash commands' },
     ],
   },
   {
     app: 'Fluxer',
-    logo: `${LOGO_DIR}/fluxer.png`,
+    logo: LOGOS.fluxer,
     cells: [
       { value: 'yes', label: 'Voice channels' },
-      { value: 'yes', label: 'With screen share' },
-      { value: 'yes', label: 'Emotes and stickers' },
-      { value: 'no', label: 'No' },
-      { value: 'yes', label: 'Yes' },
-      { value: 'no', label: 'No' },
+      { value: 'yes', label: 'Both' },
+      { value: 'yes', label: '500 per community' },
+      { value: 'yes', label: 'Built in' },
+      { value: 'yes', label: 'Yes, and forums' },
+      { value: 'no', label: 'Planned for early 2027' },
       { value: 'yes', label: 'Discord-style API' },
     ],
   },
   {
-    app: 'Flotilla',
-    logo: `${LOGO_DIR}/flotilla.png`,
+    app: 'Matrix / Element',
+    logo: LOGOS.element,
     cells: [
-      { value: 'yes', label: 'Voice channels' },
-      { value: 'partial', label: 'Video, no screen share' },
-      { value: 'no', label: 'No' },
-      { value: 'no', label: 'No' },
+      { value: 'yes', label: 'Element Call' },
+      { value: 'yes', label: 'Both' },
+      { value: 'partial', label: 'In some Matrix apps' },
+      { value: 'partial', label: 'Through integrations' },
       { value: 'yes', label: 'Yes' },
-      { value: 'yes', label: 'Event calendar' },
-      { value: 'no', label: 'No' },
+      { value: 'no', label: 'Not built in' },
+      { value: 'yes', label: 'Bots and bridges' },
     ],
   },
   {
     app: 'Stoat (ex-Revolt)',
-    logo: `${LOGO_DIR}/stoat.svg`,
+    logo: LOGOS.stoat,
     cells: [
       { value: 'yes', label: 'Voice channels' },
-      { value: 'no', label: 'Voice only' },
-      { value: 'yes', label: 'Custom emoji' },
+      { value: 'yes', label: 'Both, added in 2026' },
+      { value: 'yes', label: 'Free' },
+      { value: 'yes', label: 'Gifbox' },
       { value: 'no', label: 'No' },
-      { value: 'no', label: 'No threads' },
       { value: 'no', label: 'No' },
       { value: 'yes', label: 'Bot API' },
     ],
   },
+  {
+    app: 'Flotilla',
+    logo: LOGOS.flotilla,
+    cells: [
+      { value: 'yes', label: 'Voice rooms' },
+      { value: 'yes', label: 'Both' },
+      { value: 'yes', label: 'Yes' },
+      { value: 'no', label: 'No' },
+      { value: 'yes', label: 'Yes' },
+      { value: 'yes', label: 'Calendar with RSVPs' },
+      { value: 'no', label: 'No' },
+    ],
+  },
+];
+
+const priceRows: { app: string; logo: string; highlight?: boolean; price: string; phone: string; computer: string }[] = [
+  { app: 'Armada', logo: LOGOS.armada, highlight: true, price: 'Free, with no paid tier', phone: 'Android; iPhone in beta', computer: 'Web, Windows, macOS, Linux' },
+  { app: 'Discord', logo: LOGOS.discord, price: 'Free; Nitro is $9.99 a month', phone: 'Android, iPhone', computer: 'Web, Windows, macOS, Linux' },
+  { app: 'Matrix / Element', logo: LOGOS.element, price: 'Free; paid plans for organizations', phone: 'Android, iPhone', computer: 'Web, Windows, macOS, Linux' },
+  { app: 'Fluxer', logo: LOGOS.fluxer, price: 'Free; Plutonium is $4.99 a month', phone: 'Android, iPhone', computer: 'Web, Windows, macOS, Linux' },
+  { app: 'Stoat', logo: LOGOS.stoat, price: 'Free, with no paid tier', phone: 'Android in early access; web app on iPhone', computer: 'Web, Windows, macOS, Linux' },
+  { app: 'Nerimity', logo: LOGOS.nerimity, price: 'Free, funded by donations', phone: 'Android download', computer: 'Web, Windows, macOS, Linux' },
+  { app: 'GameVox', logo: LOGOS.gamevox, price: 'Free; server upgrades from $3 a month', phone: 'Android, iPhone', computer: 'Web, Windows, macOS, Linux' },
+  { app: 'Flotilla', logo: LOGOS.flotilla, price: 'Free; hosting from $5 a month', phone: 'Android, iPhone', computer: 'Web, Windows, macOS, Linux' },
 ];
 
 function SupportIcon({ value }: { value: Support }) {
@@ -324,12 +363,12 @@ function ComparisonTable({
   rows: CompRow[];
 }) {
   return (
-    <div className="not-prose relative my-8 overflow-x-auto">
-      <table className="w-full border-collapse text-sm">
+    <div className="not-prose relative my-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Comparison table">
+      <table className="w-full min-w-[768px] border-collapse text-sm [overflow-wrap:normal]">
         <thead>
           <tr className="border-b-2 border-border">
             <th
-              className="sticky left-0 bg-background p-3 align-middle font-semibold"
+              className="sticky left-0 bg-background px-2 py-3 align-middle font-semibold"
               style={{ textAlign: 'center' }}
             >
               App
@@ -337,7 +376,7 @@ function ComparisonTable({
             {columns.map((col) => (
               <th
                 key={col}
-                className="p-3 align-middle font-semibold text-muted-foreground"
+                className="px-2 py-3 align-middle font-semibold text-muted-foreground"
                 style={{ textAlign: 'center' }}
               >
                 {col}
@@ -359,8 +398,8 @@ function ComparisonTable({
                 scope="row"
                 className={
                   row.highlight
-                    ? 'sticky left-0 bg-[#fdf2f8] p-3 text-center align-top'
-                    : 'sticky left-0 bg-background p-3 text-center align-top'
+                    ? 'sticky left-0 bg-[#fdf2f8] px-2 py-3 text-center align-top'
+                    : 'sticky left-0 bg-background px-2 py-3 text-center align-top'
                 }
               >
                 <div className="flex flex-col items-center text-center">
@@ -368,7 +407,7 @@ function ComparisonTable({
                     src={row.logo}
                     alt={`${row.app} logo`}
                     loading="lazy"
-                    className="mb-1.5 h-7 w-7 object-contain"
+                    className="mb-1.5 h-7 w-7 rounded-lg object-contain"
                   />
                   <span
                     className={
@@ -391,7 +430,7 @@ function ComparisonTable({
                 </div>
               </th>
               {row.cells.map((cell, i) => (
-                <td key={columns[i]} className="p-3 text-center align-top">
+                <td key={columns[i]} className="px-2 py-3 text-center align-top">
                   <SupportIcon value={cell.value} />
                   <span className="sr-only">{supportText[cell.value]}. </span>
                   <span className="mt-1 block text-xs leading-tight text-muted-foreground">
@@ -407,512 +446,424 @@ function ComparisonTable({
   );
 }
 
+function PriceTable() {
+  return (
+    <div className="not-prose relative my-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Prices and platforms">
+      <table className="w-full min-w-[640px] border-collapse text-base">
+        <thead>
+          <tr className="border-b-2 border-border">
+            {['App', 'Price', 'Phone', 'Computer'].map((col) => (
+              <th key={col} className="p-3 font-semibold" style={{ textAlign: 'left' }}>{col}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {priceRows.map((row) => (
+            <tr key={row.app} className={row.highlight ? 'border-b border-border bg-[#fdf2f8]' : 'border-b border-border'}>
+              <th scope="row" className="p-3 align-top font-semibold" style={{ textAlign: 'left' }}>
+                <span className="flex items-center gap-2.5">
+                  <img src={row.logo} alt="" loading="lazy" className="h-7 w-7 shrink-0 rounded-lg object-contain" />
+                  {row.app}
+                </span>
+              </th>
+              <td className="p-3 align-top">{row.price}</td>
+              <td className="p-3 align-top">{row.phone}</td>
+              <td className="p-3 align-top">{row.computer}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function A({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
 export default function BestDiscordAlternatives2026() {
   return (
     <article className="prose prose-lg max-w-none">
-      <h2>Why People Are Leaving Discord in 2026</h2>
-
-      <p>
-        In a breach disclosed in October 2025, attackers compromised one of
-        Discord's third-party customer support vendors and took data belonging to
-        users who had contacted support, including roughly 70,000 government ID
-        photos that people had uploaded for age-verification appeals. Those IDs
-        existed to be stolen only because Discord collected them in the first
-        place. Discord disputes the attackers' larger claims about the haul, but
-        the government IDs are confirmed.
+      <p className="lead">
+        The best Discord alternative depends on what your group needs. Armada is
+        the one to pick for encrypted community chat, Fluxer looks and works the
+        most like Discord, and Matrix is the most established network you can
+        host yourself.
       </p>
 
       <p>
-        The collection is expanding. Under the UK's Online Safety Act, Discord
-        began requiring UK users to verify their age with a face scan or an ID
-        upload in 2025, with similar checks in Australia by the end of the year. In
-        early 2026, Discord announced it would take age verification global,
-        defaulting accounts to a teen experience until the user proves they are an
-        adult, partly through an AI model that guesses your age from your activity.
-        The backlash was loud enough that Discord delayed the worldwide rollout to
-        the second half of 2026, the window we are in now.
+        Soapbox, the team behind this guide, makes Armada. We checked the facts
+        about every app here against its own website, help pages, or source code
+        on January 1, 2027.
       </p>
 
-      <h3>Is Discord Encrypted? Your Text Isn't</h3>
-
-      <p>
-        Discord introduced end-to-end encryption for voice and video with its DAVE
-        protocol in 2024 and made it the default for every call in 2026. Text
-        messages got nothing. Your DMs, your server chat, and your full channel
-        history sit on Discord's servers in a form the company can read, scan, and
-        hand over in response to legal requests. Discord's VP of core technology
-        confirmed there are no current plans to encrypt text. If you have ever
-        asked whether Discord can read your messages, the answer is yes, all of
-        them, going back years.
-      </p>
-
-      <h3>Automated Bans That Are Hard to Appeal</h3>
-
-      <p>
-        Search "banned from Discord for no reason" and you will find years of
-        near-identical stories: an account disabled overnight, an appeal that
-        returns an automated denial or nothing at all, and no human to reach. A
-        Discord ban is platform-wide, so you lose every server and DM at once, even
-        if the supposed problem was in one server you barely used. This is a widely
-        voiced user grievance rather than a measured statistic, but the pattern of
-        automated moderation with weak human appeals is exactly why an unbannable
-        account appeals to so many people.
-      </p>
-
-      <h3>An IPO, and the Ads That Come With It</h3>
-
-      <p>
-        Discord spent years saying it would never run ads, then shipped sponsored
-        Quests in 2024 and video ads on mobile in 2025, and partnered with ad
-        measurement firms to track how those ads perform. In January 2026,
-        Bloomberg reported Discord had confidentially filed for a US IPO. Going
-        public raises the pressure to squeeze more revenue out of users, and the ad
-        business already built points in one direction. Discord says it does not
-        sell your personal information, but it does target ads using your account
-        activity, and that is the model a public company will be asked to grow.
-      </p>
-
-      <h2>What to Look For in a Discord Alternative</h2>
-
-      <p>
-        Most "best Discord alternative" lists rank apps by feature checklists. The
-        questions that actually protect you are different, and they are the columns
-        in the chart below:
-      </p>
+      <h2>Our picks for 2027</h2>
 
       <ul>
-        <li>
-          <strong>Is group chat end-to-end encrypted?</strong> Not just calls, and
-          not just one-to-one DMs. The messages your whole community sends.
-        </li>
-        <li>
-          <strong>Can one company shut it down?</strong> If the app runs on a
-          single company's servers, that company can ban you or simply switch it
-          off, as Roblox did with Guilded in December 2025.
-        </li>
-        <li>
-          <strong>Is it open source, and can you self-host?</strong> So you can
-          audit it, fork it, and run it on hardware you control.
-        </li>
-        <li>
-          <strong>Does signup demand personal information?</strong> A phone number,
-          an email, or an ID is a record that can leak, as Discord's did.
-        </li>
-        <li>
-          <strong>Are there ads?</strong> Ads mean your attention and your activity
-          are the product.
-        </li>
+        <li><strong>Encrypted communities:</strong> <a href="#armada">Armada</a></li>
+        <li><strong>Closest match to Discord:</strong> <a href="#fluxer">Fluxer</a></li>
+        <li><strong>Federated servers:</strong> <a href="#matrix">Matrix and Element</a></li>
+        <li><strong>Free with no paid tier, since 2021:</strong> <a href="#stoat">Stoat</a>, formerly Revolt</li>
+        <li><strong>Gaming and free 1080p screen sharing:</strong> <a href="#gamevox">GameVox</a></li>
+        <li><strong>Clubs with a shared calendar:</strong> <a href="#flotilla">Flotilla</a></li>
+        <li><strong>A small, donation-funded app:</strong> <a href="#nerimity">Nerimity</a></li>
       </ul>
 
-      <h2>Discord Alternatives Compared</h2>
+      <h2>Discord alternatives compared on privacy and control</h2>
 
       <p>
-        Here is how the popular options stack up on the questions that matter. A
-        green check is a clear yes, red is a no, and amber is a qualified or
-        partial answer, explained in the notes below the table.
+        A green check is a yes, a red X is a no, and an amber dash is a partial
+        answer.
       </p>
 
       <ComparisonTable columns={columns} rows={rows} />
 
       <p className="text-sm text-muted-foreground">
-        Notes: Revolt renamed itself Stoat in October 2025; it is the same app.
-        Guilded (owned by Roblox) shut down in December 2025 and is left off the
-        chart. Matrix rooms are encrypted by default only for new private
-        conversations; large public rooms usually are not. Flotilla is another
-        Nostr app: its direct messages are encrypted, but its community "spaces"
-        are not end-to-end encrypted.
+        Encrypted chat means text messages that the company running the servers
+        can't read. Self-hosted Fluxer, Stoat, and Nerimity servers don't connect
+        to each other, so members need an account on each one.
       </p>
 
-      <h2>What Each Discord Alternative Offers</h2>
+      <h2>Prices and platforms</h2>
 
-      <h3>Matrix and Element</h3>
+      <PriceTable />
 
       <p>
-        Matrix is the most mature open, federated, encrypted option, and Element is
-        a capable client. Rooms can be end-to-end encrypted, and because the
-        network is federated, no single company can take it down. The trade-offs
-        are real: federated servers still see metadata like who is in a room and
-        when they post, key management and device verification are fiddly, and
-        moderation and large-community features lag behind Discord. If you want the
-        most battle-tested decentralized option and do not mind running or trusting
-        a homeserver, Matrix is the one to beat.
+        Discord's paid plan is <A href="https://discord.com/nitro">Nitro</A>.{' '}
+        <A href="https://fluxer.com/plutonium">Fluxer Plutonium</A> raises upload
+        and streaming limits,{' '}
+        <A href="https://gamevox.com/pricing">GameVox power-ups</A> upgrade a
+        whole server, and{' '}
+        <A href="https://flotilla.social/pricing">Flotilla's hosted plans</A> add
+        calls and file storage.
       </p>
 
-      <h3>Revolt, Now Stoat</h3>
+      <h2>Open source Discord alternatives with the most features</h2>
 
       <p>
-        Revolt is an open source Discord clone that feels familiar right away, and
-        it renamed itself Stoat in October 2025 after a trademark dispute. It is
-        AGPL licensed and self-hostable. Two caveats matter: it is not end-to-end
-        encrypted, so its servers can read chat history the same way Discord can,
-        and self-hosted instances do not federate, so each one is an island. It has
-        also struggled to stay up during the traffic surges that follow every
-        Discord controversy.
-      </p>
-
-      <h3>Fluxer</h3>
-
-      <p>
-        Fluxer is a newer open source Discord clone out of Sweden, AGPL licensed,
-        with a genuinely nice touch: you can sign up in seconds without an email.
-        It is self-hostable and ad-free. Like Revolt, though, it does not offer
-        end-to-end encryption, and its architecture is a central instance with
-        self-hosts that do not federate. It is a good pick if your priority is a
-        low-friction, no-email Discord clone rather than encryption.
-      </p>
-
-      <h3>Nerimity</h3>
-
-      <p>
-        Nerimity is a community-run open source Discord clone, GPL-3.0 licensed
-        and funded by donations rather than ads. Both the SolidJS frontend and the
-        backend are public, so you can self-host your own instance, though like
-        Revolt and Fluxer those instances do not federate with each other. It is
-        not end-to-end encrypted, and registration asks for an email. It is a
-        reasonable pick if you want a familiar, donation-backed clone and encryption
-        is not a requirement.
-      </p>
-
-      <h3>GameVox</h3>
-
-      <p>
-        GameVox is a gaming-focused voice, video, and text app from LightSpeed
-        Gaming, built as a native app rather than an Electron wrapper. Its strong
-        points are a low-friction signup (a username and password, no email, phone,
-        or ID) and a self-hosted server option that keeps your voice, chat, and
-        files on your own hardware. The caveats: it is proprietary, not open source;
-        end-to-end encryption covers voice only, not text; and even a self-hosted
-        server still logs members in through GameVox's cloud, so the company remains
-        in the loop. It is aimed at gaming communities that want a TeamSpeak-style
-        voice tool without ID checks, not at people who need encrypted text.
-      </p>
-
-      <h2>Which Open Source Discord Alternative Has the Most Features?</h2>
-
-      <p>
-        If you are trying to work out which open source option comes closest to
-        Discord, the chart below stacks up Armada, Matrix, Fluxer, Flotilla, and
-        Stoat on the features people use most: voice, video, custom emoji, GIFs,
-        threads, events, and bots. Green is a yes, amber is partial, red is a no.
+        Armada, Fluxer, Matrix, Stoat, and Flotilla all have channels, roles, and
+        file sharing. The table below covers the features where they differ.
       </p>
 
       <ComparisonTable columns={featureColumns} rows={featureRows} />
 
-      <p className="text-sm text-muted-foreground">
-        Notes: All five cover servers, channels, roles, and file sharing, so the
-        table focuses on where they differ. Armada is the only one with the whole
-        set: voice, video with screen share, custom emoji, a GIF picker, threads,
-        events, and bots. Matrix matches most of it, but has no native events and
-        gets GIFs through integrations. Fluxer adds screen sharing and a
-        Discord-compatible bot API, without events or a GIF picker. Flotilla has
-        an event calendar plus voice and video, but no custom emoji, GIF picker,
-        or bots. Stoat has voice, custom emoji, and bots, but no video, threads,
-        or events.
+      <p>
+        Armada is the only app in the table with all seven. Fluxer is missing
+        events, which its <A href="https://fluxer.com/roadmap">roadmap</A> puts in
+        early 2027, and Stoat is missing threads and events.
       </p>
 
-      <h2>Armada: Encrypted, Unstoppable Discord Alternative</h2>
+      <h2 id="armada">Armada: the encrypted Discord alternative</h2>
 
       <p>
-        Armada is the only option in the chart that is a Discord-shaped community
-        app, encrypted by default, un-shutdownable, open source, self-hostable, and
-        signup-free of personal information, all at once. It is built by{' '}
-        <a href="/">Soapbox</a> on <a href="/blog/nostr101">Nostr</a>, an open
-        protocol that works like email: many independent servers, one identity you
-        own, and no company in the middle. If you have used Discord, the layout is
-        instantly familiar: communities on the left, channels in a sidebar, chat in
-        the middle, members on the right.
+        Armada has the layout you know from Discord, with communities on the left,
+        channels in a sidebar, chat in the middle, and members on the right.
+        Unlike the other apps here, Armada is open source, encrypts community
+        chat by default, lets you host your own server, and signs you up without
+        any personal information. <a href="/">Soapbox</a> builds Armada on{' '}
+        <a href="/blog/nostr101">Nostr</a>, an open protocol that works like
+        email: many independent servers, and one identity that you own.
       </p>
 
       <figure className="m-0">
         <img
-          src="/assets/blog/armada-open-source-encrypted-discord-alternative/desktop-dark.webp"
-          alt="Armada desktop app, an open source encrypted Discord alternative, showing channels, threads, a voice message, bots, and member roles in dark theme"
+          src="/assets/armada/crews/book-club.webp"
+          alt="Armada, an open source encrypted Discord alternative, showing a book club's channels, replies, and member roles"
           className="w-full rounded-2xl border"
+          loading="lazy"
         />
-        <figcaption>
-          An encrypted community in Armada: channels, threads, voice messages,
-          bots, and roles, in a layout anyone from Discord already knows.
-        </figcaption>
+        <figcaption>A book club's encrypted community in Armada</figcaption>
       </figure>
 
-      <h3>Every Community Is Encrypted by Default</h3>
+      <h3>End-to-end encrypted communities</h3>
 
       <p>
-        Where Discord encrypts only calls, and where Revolt and Fluxer encrypt
-        nothing, Armada encrypts every community end to end using the open{' '}
-        <a
-          href="https://github.com/concord-protocol/concord"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Concord protocol
-        </a>
-        . Messages are locked on your device before they leave it, and the relays
-        that carry them see only sealed ciphertext, with the sender and even the
-        community's name hidden. We trust it enough that Team Soapbox shut down our
-        company Signal and moved all internal chat to Armada, and we run a{' '}
-        <a
-          href="https://gitworkshop.dev/soapbox.pub/armada"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          public bug bounty
-        </a>{' '}
-        on the implementation. The first payout, $1,000, went out in June for a
-        role-revocation flaw that was fixed the same day it was reported.
+        Armada encrypts messages, files, calls, channel names, and member lists
+        using the open{' '}
+        <A href="https://github.com/concord-protocol/concord">Concord protocol</A>.
+        Messages are locked on your device before they leave, and the servers that
+        carry them can't read them. Team Soapbox shut down our company Signal and
+        moved our internal chat to Armada. In June 2026, we paid a researcher
+        $1,000 for finding a role-revocation flaw, and fixed the flaw the same day.
       </p>
 
-      <h3>No Company, No Kill Switch</h3>
+      <h3>Accounts no company can delete</h3>
 
       <p>
-        Your Armada account is a cryptographic key you hold, the same kind of key
-        used across Nostr. Since no company issued it, no company can revoke it, so
-        a platform-wide ban is technically impossible. Communities get the same
-        treatment: a Concord community publishes to several independent relays at
-        once, and if one relay drops the community or goes down, clients reroute to
-        the others and nothing is lost. There is no headquarters to pressure. Guilded's shutdown is the cautionary tale on the
-        other side of this: when a company owns your community, it can end it.
-      </p>
-
-      <h3>Sign Up With No Email, Phone, or ID</h3>
-
-      <p>
-        Signing up for Armada takes about a minute: open the app, tap sign up, and
-        a key is generated for you. That key is the whole account. There is no
-        email confirmation, no SMS code, and no age-verification selfie, so there
-        is no database of your documents waiting to leak. The same key logs you in
-        on the web, on Android, and on desktop, and it works across other Nostr
-        apps too. Back it up carefully, because the flip side of an unbannable
-        account is that you are the one holding the key. Our guide to{' '}
+        Your Armada account is a cryptographic key that you hold. Community owners
+        can remove you from their own communities, but nobody can delete your
+        account. Each community publishes to several independent servers at once,
+        so if one goes down, Armada keeps working through the others. Back up your
+        key, since nobody can reset it for you. Our guide to{' '}
         <a href="/blog/managing-nostr-keys">managing your Nostr key</a> covers how.
       </p>
 
-      <figure className="m-0">
-        <img
-          src="/assets/blog/armada-open-source-encrypted-discord-alternative/desktop-light.webp"
-          alt="Armada light theme showing an encrypted community channel with a custom emoji picker, GIFs, reactions, and threaded replies, as a private Discord alternative"
-          className="w-full rounded-2xl border"
-        />
-        <figcaption>
-          The same community in light theme. Armada ships text and voice channels,
-          threads, roles, events, bots, custom emoji, and more than a dozen theme
-          presets.
-        </figcaption>
-      </figure>
+      <h3>Discord import and bridge</h3>
 
-      <h3>Things Even Other Alternatives Can't Do</h3>
+      <p>
+        Armada can{' '}
+        <a href="/blog/migrate-discord-server-to-armada">import a Discord server</a>,
+        including channels, roles, and custom emoji. You can keep a two-way bridge
+        open while your members move. Bridged channels are mirrored to Discord, so
+        they aren't end-to-end encrypted until you turn the bridge off.
+      </p>
+
+      <h3>Features you won't find on Discord</h3>
 
       <ul>
         <li>
-          <strong>Bluetooth mesh chat.</strong> On Android, phones near each other
-          relay messages over Bluetooth with no internet at all, at a protest, a
-          festival, or during a blackout. It is compatible with bitchat.
+          Bluetooth mesh chat on Android passes messages between nearby phones
+          with no internet, and works with bitchat.
         </li>
         <li>
-          <strong>Notifications without Google.</strong> Pings on Android arrive
-          directly from your community instead of through Google's push servers, so
-          no third party learns who messages you.
+          Android notifications can arrive straight from your community, without
+          Google's push servers.
         </li>
         <li>
-          <strong>Buzz workspaces.</strong> Armada also connects to{' '}
-          <a href="/blog/armada-buzz-communities">Buzz communities</a>, Block's
-          open source team chat, with forums, git projects, and AI agents.
+          Armada opens{' '}
+          <a href="/blog/armada-buzz-communities">Buzz communities</a>, Block's open
+          source team chat with forums, git projects, and AI agents.
         </li>
         <li>
-          <strong>A Discord bridge.</strong> You do not have to move everyone at
-          once. A{' '}
-          <a href="/armada">two-way bridge</a> can mirror a Discord server into an
-          Armada community while people migrate.
-        </li>
-        <li>
-          <strong>An identity that outlives the app.</strong> Your key works across
-          the whole Nostr ecosystem, so your profile, name, contacts, and DMs are
-          yours even if you stop using Armada.
+          Your key signs you in to other Nostr apps, so your profile and contacts
+          stay yours if you stop using Armada.
         </li>
       </ul>
 
-      <h2>Armada Is in Open Beta</h2>
+      <p>
+        Armada is in open beta ahead of version 1.0, so expect occasional rough
+        edges and frequent updates. Use Armada in your browser, get the{' '}
+        <A href="https://play.google.com/store/apps/details?id=buzz.armada.app">Android app</A>,
+        join the{' '}
+        <A href="https://testflight.apple.com/join/t61a4BFe">iPhone beta</A>, or{' '}
+        <A href="https://armada.buzz/downloads">download the desktop app</A> for
+        Windows, macOS, or Linux. You can also{' '}
+        <a href="/blog/how-to-self-host-armada">host your own Armada server</a>.
+      </p>
+
+      <h2 id="fluxer">Fluxer</h2>
 
       <p>
-        Fair warning: Armada is early software, version 0.x, with releases landing
-        almost daily on the road to v1.0. Everything above works today on the web,{' '}
-        <a
-          href="https://armada.buzz/downloads"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Android, Linux, and Windows
-        </a>
-        . There is no iOS app yet, though the web app
-        works fine on an iPhone, and some Discord conveniences are still catching
-        up, so expect occasional rough edges. The trade for that is that the
-        features people ask for this month tend to ship the next. The full story of how it was built,
-        including every protocol tried and abandoned, is in{' '}
-        <a href="/blog/building-an-armada-voyage-to-encrypted-communities">
-          Building an Armada
-        </a>
+        <A href="https://fluxer.com">Fluxer</A> is an open source chat app from
+        Sweden that looks and works the most like Discord. Communities get voice
+        channels, stage channels, threads, forums, polls, and up to 500 custom
+        emoji for free. Fluxer has apps for Android, iPhone, and desktop, imports
+        Discord server templates, and is free to host yourself.
+      </p>
+
+      <p>
+        Fluxer's own help page says{' '}
+        <A href="https://fluxer.com/help/encryption">
+          nothing on Fluxer is end-to-end encrypted today
+        </A>
+        . Encrypted calls and direct messages are planned for early 2027, with
+        community channels later. You can look around with only a name, but you{' '}
+        <A href="https://fluxer.com/help/claim-account">
+          need an email address to send messages
+        </A>
+        . Free accounts share their screens at up to 720p and 30 fps and upload
+        files up to 25 MB. Plutonium costs $4.99 a month or $49.99 a year, and
+        raises the limits to 4K at 120 fps and 500 MB.
+      </p>
+
+      <h2 id="matrix">Matrix and Element</h2>
+
+      <p>
+        <A href="https://matrix.org">Matrix</A> is a federated network, and Element
+        is the best-known app for it. People on different servers can talk to each
+        other, and no single company can take the network down. New private rooms
+        are end-to-end encrypted by default, while large public rooms usually
+        aren't. Servers still see who is in a room and when they post.
+      </p>
+
+      <p>
+        The project's own lead{' '}
+        <A href="https://matrix.org/blog/2026/02/welcome-discord/">
+          told Discord users in February 2026
+        </A>{' '}
+        that no Matrix app is a full replacement for Discord yet, and pointed them
+        to Cinny and Commet for a closer feel. The{' '}
+        <A href="https://matrix.org/legal/terms-and-conditions/">
+          matrix.org server
+        </A>{' '}
+        requires you to be 18 and have a verified email, and other servers set
+        their own rules. Choose Matrix if somebody in your group is happy to run a
+        server.
+      </p>
+
+      <h2 id="stoat">Stoat, formerly Revolt</h2>
+
+      <p>
+        Revolt became <A href="https://stoat.chat">Stoat</A> in October 2025 after
+        a trademark dispute, and{' '}
+        <A href="https://stoat.chat/updates">passed one million registered users</A>{' '}
+        in March 2026. Stoat is open source, has no ads, and has no paid tier.
+        Video calls and screen sharing arrived in 2026, and custom emoji, GIFs, and
+        bots are included.
+      </p>
+
+      <p>
+        Chat on Stoat isn't end-to-end encrypted, and you need{' '}
+        <A href="https://support.stoat.chat/kb/getting-started/creating-an-account">
+          an email address to sign up
+        </A>
+        . The Android app is in early access, and the{' '}
+        <A href="https://stoat.chat/download/ios">iPhone app is still being built</A>,
+        so iPhone owners add the web app to their home screen.
+      </p>
+
+      <h2 id="gamevox">GameVox</h2>
+
+      <p>
+        <A href="https://gamevox.com">GameVox</A> is a voice, video, and text app
+        for gaming groups, now in open beta. Signup takes a username and password,
+        with no email, phone number, or ID. Screen sharing at 1080p and 30 fps is
+        free, and so are file uploads up to 500 MB. GameVox can import a Discord
+        server, and adds proximity voice for games like Arma 3. Custom emoji start
+        with the Silver level, which costs $4.99 a month for the whole server.
+      </p>
+
+      <p>
+        GameVox is closed source, and its help center says the app{' '}
+        <A href="https://gamevox.com/help/is-gamevox-encrypted/">
+          isn't end-to-end encrypted
+        </A>
+        . You can host your own server for free, but members still sign in through
+        GameVox's cloud, so{' '}
+        <A href="https://gamevox.com/help/can-members-join-a-self-hosted-server-if-gamevox-is-down/">
+          nobody can connect while the cloud is down
+        </A>
         .
       </p>
 
-      <h2>Frequently Asked Questions</h2>
-
-      <h3>What is the best Discord alternative in 2026?</h3>
-      <p>
-        It depends on your priorities. For an encrypted, decentralized,
-        Discord-shaped community app, Armada is the closest match. Matrix is the
-        most mature federated option, and Signal is the strongest pure messenger,
-        but neither is a drop-in replacement for a server-and-channel community.
-      </p>
-
-      <h3>Are Revolt, Stoat, and Fluxer encrypted?</h3>
-      <p>
-        No. Revolt (now Stoat) and Fluxer are open source and easy to use, but
-        neither encrypts chat end to end, so their servers can read message history
-        the way Discord can. Matrix, Signal, and Armada do encrypt chat end to end.
-      </p>
-
-      <h3>Which Discord alternative needs no phone number or email?</h3>
-      <p>
-        Armada and Fluxer both let you sign up without an email or phone number.
-        Armada uses a Nostr key, so there is no email, phone, face scan, or ID at
-        any point. Signal and Telegram require a phone number.
-      </p>
-
-      <h3>What happened to Revolt and Guilded?</h3>
-      <p>
-        Revolt renamed itself Stoat in October 2025 after a trademark dispute; it
-        is the same app. Guilded, bought by Roblox in 2021, was shut down in
-        December 2025, a reminder that a company-owned alternative can be acquired
-        and then killed.
-      </p>
-
-      <h3>Can a Discord alternative be shut down like Discord?</h3>
-      <p>
-        Centralized ones can. Revolt/Stoat, Fluxer, Signal, and Telegram all run on
-        one company's servers. Federated and decentralized options like Matrix,
-        Armada, and Flotilla spread across many independent servers or relays, so no
-        single operator can erase your identity or delete your community everywhere.
-      </p>
-
-      <h3>Is Armada free and open source?</h3>
-      <p>
-        Yes. Armada is free and open source under the AGPL-3.0 license, with no ads
-        and no paid tier. Use it at armada.buzz or install the Android app from Zap
-        Store.
-      </p>
-
-      <h2>Try It With Us</h2>
+      <h2 id="flotilla">Flotilla</h2>
 
       <p>
-        The easiest way to judge Armada against everything above is to open it and
-        look around. Grab the app, then browse the encrypted communities already
-        running on it.
+        <A href="https://flotilla.social">Flotilla</A> is another Nostr app, made
+        by Coracle Social. Communities are called spaces, and each space has chat
+        rooms, threads, polls, a member directory, and an event calendar with
+        RSVPs. Flotilla is open source, with apps for Android, iPhone, and desktop,
+        and the same Nostr key works in Flotilla and Armada.
       </p>
 
-      <div className="not-prose mt-8 flex flex-wrap justify-center gap-3">
-        <Button
-          size="lg"
-          className="bg-[#ec4899] px-8 py-3 text-lg font-bold text-white hover:bg-[#db2777]"
-          asChild
-        >
-          <a href="https://armada.buzz" target="_blank" rel="noopener noreferrer">
-            Try Armada on the Web
-          </a>
-        </Button>
-        <Button
-          size="lg"
-          variant="outline"
-          className="border-[#ec4899] px-8 py-3 text-lg font-bold text-[#ec4899] hover:bg-[#ec4899] hover:text-white"
-          asChild
-        >
-          <a
-            href="https://play.google.com/store/apps/details?id=buzz.armada.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="/assets/icons/google-play.svg"
-              alt=""
-              className="mr-2 h-5 w-5"
-            />
-            Get on Google Play
-          </a>
-        </Button>
-        <Button
-          size="lg"
-          variant="outline"
-          className="border-[#ec4899] px-8 py-3 text-lg font-bold text-[#ec4899] hover:bg-[#ec4899] hover:text-white"
-          asChild
-        >
-          <a
-            href="https://zapstore.dev/apps/buzz.armada.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="/assets/icons/zapstore.png"
-              alt=""
-              className="mr-2 h-5 w-5 rounded-lg"
-            />
-            Get on Zap Store
-          </a>
-        </Button>
-      </div>
-
-      <p className="mt-3 text-center text-sm text-muted-foreground">
-        An iOS app is coming soon. For now, the web app works on iPhone.
+      <p>
+        Direct messages on Flotilla are end-to-end encrypted, and community spaces
+        aren't. Flotilla's free plan covers chat, events, and moderation. Voice and
+        video calls come with hosted plans, which start at $5 a month for up to 100
+        members.
       </p>
 
-      <div className="not-prose my-10">
-        <a
-          href="https://armada.buzz/invite/naddr1qvzqqqyzz5pzp0flk57hwj8x6a969ys0m7f50tl9jlunnadhuxjaqlx4hgh5scktqqqq3w62qc#BAACAwSD_R2taBjMMDl8Ybd670Lq"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block no-underline"
-        >
-          <Card className="border border-[#ec4899]/50 transition-shadow">
-            <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
-              <Compass className="w-8 h-8 shrink-0 text-[#ec4899]" />
-              <div>
-                <p className="m-0 font-semibold text-white">
-                  Discover communities on Armada
-                </p>
-                <p className="m-0 text-sm text-white/70">
-                  Browse public, end-to-end encrypted communities already running
-                  on Armada, including the one where the team that builds it hangs
-                  out. Signing up takes a minute, with a key you create on the spot.
-                </p>
-              </div>
-              <span className="inline-flex shrink-0 items-center rounded-full bg-[#ec4899] px-6 py-3 font-bold text-white">
-                Discover communities
-              </span>
-            </CardContent>
-          </Card>
-        </a>
-      </div>
+      <h2 id="nerimity">Nerimity</h2>
 
-      <h2>Related Reading</h2>
+      <p>
+        <A href="https://nerimity.com">Nerimity</A> is a small open source chat app
+        that runs on donations. Animated avatars and emoji are free, people can
+        publish posts on their profiles, and you can browse public communities.
+        Nerimity has a web app, desktop apps, and an Android download. Signup asks
+        for an email address, and chat isn't end-to-end encrypted.
+      </p>
+
+      <h2>Reasons to leave Discord</h2>
+
+      <h3>Age checks and leaked IDs</h3>
+
+      <p>
+        In a breach disclosed in October 2025, attackers got into a customer
+        support vendor Discord used and{' '}
+        <A href="https://arstechnica.com/security/2025/10/discord-says-hackers-stole-government-ids-of-70000-users/">
+          stole about 70,000 government ID photos
+        </A>{' '}
+        that people had uploaded for age appeals.
+      </p>
+
+      <p>
+        In September 2026, Discord{' '}
+        <A href="https://discord.com/blog/safer-for-teens-same-discord-for-adults">
+          launched age checks worldwide
+        </A>
+        . Discord now sorts accounts into adult and teen groups using signals like
+        the age of your account and the servers you belong to. Discord says more
+        than 90% of users won't be asked to confirm their age. Adults placed in the
+        wrong group can use a credit card, an app store, a face scan, or an ID.
+      </p>
+
+      <h3>Text messages Discord can read</h3>
+
+      <p>
+        Discord now{' '}
+        <A href="https://discord.com/blog/every-voice-and-video-call-on-discord-is-now-end-to-end-encrypted">
+          encrypts voice and video calls end to end
+        </A>
+        , except for stage channels. Text messages aren't included, and Discord
+        says it has "no current plans" to add them. Your DMs and server history sit
+        on Discord's servers in a form the company can read and hand over in
+        response to legal requests.
+      </p>
+
+      <h3>Bans that are hard to appeal</h3>
+
+      <p>
+        Search "banned from Discord for no reason" and you will find years of
+        similar stories: an account disabled overnight, an automated denial, and no
+        human to reach. A Discord ban covers the whole platform, so you lose all of
+        your servers and DMs at once.
+      </p>
+
+      <h3>Ads, and a possible IPO</h3>
+
+      <p>
+        Discord launched sponsored Quests in 2024 and brought video ads to phones
+        in 2025. In January 2026,{' '}
+        <A href="https://www.reuters.com/business/chat-platform-discord-confidentially-file-us-ipo-bloomberg-news-reports-2026-01-06/">
+          Bloomberg reported
+        </A>{' '}
+        that Discord had filed confidentially to go public. Discord still had no
+        public filing with the{' '}
+        <A href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001763840">
+          Securities and Exchange Commission
+        </A>{' '}
+        on January 1, 2027. Discord says it doesn't sell your personal information,
+        but it does target ads using your activity.
+      </p>
+
+      <h2>How to choose a Discord alternative</h2>
+
+      <ol>
+        <li>
+          Decide whether you need encrypted group chat. Armada encrypts community
+          chat, and Matrix encrypts private rooms.
+        </li>
+        <li>
+          Ask who can shut the app down. Roblox closed Guilded in December 2025, and
+          its communities went with it.
+        </li>
+        <li>
+          Check what signup asks for. An email, a phone number, or an ID is a record
+          that can leak.
+        </li>
+        <li>
+          Test a call and a screen share with a few friends before you move the
+          whole group.
+        </li>
+      </ol>
+
+      <FAQSection items={meta.faq ?? []} title="Discord alternatives FAQ" />
+
+      <h2>Related reading</h2>
 
       <ul>
+        <li>
+          <a href="/blog/migrate-discord-server-to-armada">
+            How to Migrate Your Discord Server to Armada
+          </a>
+        </li>
         <li>
           <a href="/blog/armada-open-source-encrypted-discord-alternative">
             Armada: The Open Source, Encrypted Discord Alternative
           </a>
         </li>
         <li>
-          <a href="/blog/building-an-armada-voyage-to-encrypted-communities">
-            Building an Armada: Our Voyage to Encrypted Communities on Nostr
-          </a>
-        </li>
-        <li>
-          <a href="/blog/armada-buzz-communities">
-            Use Buzz on Your Phone: Armada Adds Buzz Communities
-          </a>
-        </li>
-        <li>
-          <a href="/blog/nostr101">
-            Nostr 101: A Beginner Guide to the Decentralized Social Network
-          </a>
+          <a href="/blog/how-to-self-host-armada">How to Self-host Armada</a>
         </li>
         <li>
           <a href="/blog/how-to-disappear-from-the-surveillance-internet">

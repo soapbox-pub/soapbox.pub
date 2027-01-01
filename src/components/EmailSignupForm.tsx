@@ -8,11 +8,13 @@ import { cn } from '@/lib/utils';
 interface EmailSignupFormProps {
   className?: string;
   tags?: string[]; // For compatibility with existing usage
-  /** Mailchimp tag id to attach to the subscriber. Defaults to the Soapbox tag. */
+  /** Mailchimp tag id to attach to the subscriber, or several with commas. Defaults to the Soapbox tag. */
   tagId?: string;
+  /** Use dark borders and messages, for a white or mist background. */
+  onLight?: boolean;
 }
 
-export function EmailSignupForm({ className, tags: _tags, tagId = '8981074' }: EmailSignupFormProps) {
+export function EmailSignupForm({ className, tags: _tags, tagId = '8981074', onLight = false }: EmailSignupFormProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
@@ -25,7 +27,7 @@ export function EmailSignupForm({ className, tags: _tags, tagId = '8981074' }: E
       // Create a hidden iframe for the form submission
       const iframe = document.createElement('iframe');
       iframe.style.display = 'none';
-      iframe.name = 'hidden_iframe';
+      iframe.name = 'signup_' + Date.now();
       document.body.appendChild(iframe);
 
       // Create and submit the form. Mailchimp reads the account (u), list
@@ -37,7 +39,7 @@ export function EmailSignupForm({ className, tags: _tags, tagId = '8981074' }: E
       form.action =
         'https://pub.us7.list-manage.com/subscribe/post?u=f1f718a93795f42a604d558d8&id=f7271442a0&f_id=00ffa3e4f0';
       form.method = 'post';
-      form.target = 'hidden_iframe';
+      form.target = iframe.name;
 
       // Add form fields
       const fields = {
@@ -58,14 +60,14 @@ export function EmailSignupForm({ className, tags: _tags, tagId = '8981074' }: E
       document.body.appendChild(form);
       form.submit();
 
-      // Clean up
+      // Removing the iframe cancels the request, so leave slow connections time to finish.
       setTimeout(() => {
         document.body.removeChild(form);
         document.body.removeChild(iframe);
-      }, 1000);
+      }, 30000);
 
       setStatus('success');
-      setMessage('Thanks for subscribing! Check your email to confirm.');
+      setMessage('Thanks for subscribing!');
       setEmail('');
     } catch {
       setStatus('error');
@@ -85,7 +87,9 @@ export function EmailSignupForm({ className, tags: _tags, tagId = '8981074' }: E
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email address"
-            className="pl-10 text-soap-ink placeholder:text-soap-ink/60 bg-white border-white"
+            aria-label="Your email address"
+            autoComplete="email"
+            className={cn("pl-10 text-soap-ink placeholder:text-soap-ink/60 bg-white", onLight ? "border-[3px] border-soap-ink" : "border-white")}
             disabled={disabled}
             required
           />
@@ -93,20 +97,20 @@ export function EmailSignupForm({ className, tags: _tags, tagId = '8981074' }: E
         <Button
           type="submit"
           disabled={disabled}
-          className="bg-soap-yellow px-5 text-soap-ink hover:bg-white"
+          className={cn("px-5", onLight ? "bg-soap-ink text-white hover:bg-soap-yellow hover:text-soap-ink" : "bg-soap-yellow text-soap-ink hover:bg-white")}
         >
           {status === 'loading' ? 'Signing up...' : 'Sign up'}
         </Button>
       </div>
       
       {status === 'error' && message && (
-        <div className="font-semibold text-soap-pink text-sm mt-2">
+        <div role="alert" className={cn("mt-2 font-semibold", onLight ? "text-lg text-soap-ink" : "text-sm text-soap-pink")}>
           {message}
         </div>
       )}
       
       {status === 'success' && message && (
-        <div className="font-semibold text-soap-lime text-sm mt-2">
+        <div role="status" className={cn("mt-2 font-semibold", onLight ? "text-lg text-soap-ink" : "text-sm text-soap-lime")}>
           {message}
         </div>
       )}

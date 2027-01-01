@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export interface BlogPostMeta {
   slug: string;
@@ -61,9 +60,6 @@ export default function NostrbookMcp() {
         <li>Generate contextual examples for any part of the protocol</li>
         <li>Power LLM agents with reliable, up-to-date source material</li>
       </ul>
-
-      <h3>Get notified of new releases!</h3>
-      <EmailSignupForm tags={['Nostrbook']} />
 
       <hr />
 

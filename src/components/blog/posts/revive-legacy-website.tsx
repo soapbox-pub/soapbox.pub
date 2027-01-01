@@ -11,7 +11,6 @@ import {
   RefreshCw,
   Sparkles,
 } from "lucide-react";
-import { EmailSignupForm } from "../../EmailSignupForm";
 
 export interface BlogPostMeta {
   slug: string;
@@ -717,14 +716,6 @@ export default function ReviveLegacyWebsite() {
             </Button>
           </div>
 
-          <div className="mb-8">
-            <h3 className="text-xl font-semibold text-white mb-4">
-              Get notified of new releases!
-            </h3>
-            <div className="max-w-md mx-auto">
-              <EmailSignupForm tags={["MKStack"]} />
-            </div>
-          </div>
         </div>
       </div>
 

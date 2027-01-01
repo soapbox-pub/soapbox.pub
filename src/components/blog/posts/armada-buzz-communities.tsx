@@ -446,18 +446,31 @@ export default function ArmadaBuzzCommunities() {
 
       <div className="not-prose my-10 rounded-3xl border border-border p-6 bg-soap-pink/15">
         <h3 className="text-xl font-bold mb-1 text-soap-ink">
-          Get notified when Armada comes to iOS
+          Get the iOS launch email
         </h3>
         <p className="text-sm text-soap-ink/80 mb-4">
-          There is no iPhone app yet. Drop your email and we will tell you the
-          day it ships.
+          The iPhone app is in public beta on{' '}
+          <a
+            href="https://testflight.apple.com/join/t61a4BFe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold underline"
+          >
+            TestFlight
+          </a>
+          . Leave your email, and we'll write to you once, on launch day.
         </p>
-        <EmailSignupForm tagId="8983956" />
+        <EmailSignupForm onLight tagId="8983956" />
       </div>
 
       <h2>Related Reading</h2>
 
       <ul>
+        <li>
+          <a href="/blog/best-discord-alternatives-2026">
+            The Best Discord Alternatives in 2027, Compared
+          </a>
+        </li>
         <li>
           <a href="/blog/what-is-ngit">
             What is Ngit? The BUZZy New Git Protocol Taking On GitHub

@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export interface BlogPostMeta {
   slug: string;
@@ -71,8 +70,6 @@ export default function Ditto11() {
       <h2>What's Next</h2>
       <p>Ditto's goal is to serve large communities online. Before we can do that, there is still some groundwork to be done.</p>
       <p>While 1.1 fixes basic server performance, 1.2 will fix Nostr support by switching to a custom relay pool implementation with full outbox support. This will improve our ability to pull events from other relays, as well as fix problems with follower lists getting overriden.</p>
-      <h3>Get notified of new releases!</h3>
-      <EmailSignupForm tags={['Ditto']}  />
       <h2>Special Thanks</h2>
       <p>Thank you to our team: patrickReiis, shantaram, and MK! And thank you to the Nostr community for your outpouring of support for Ditto. This is just the beginning. 🚀</p>
     </article>

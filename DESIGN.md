@@ -116,6 +116,11 @@ Toybox is a toy box. All 18 apps are toys drawn in `toybox/drawToys.ts`, with a 
 
 `src/lib/ecosystem.ts` holds every product and connection. Only add a connection you can point to in code, in the app, or in a post.
 
+`src/components/blog/PostEnd.tsx`
+
+- `NextStep` is the one action after a post, in the color of the product it opens. Set `nextStep` in the post's `meta`. Links to our other sites get utm tags with the post's slug, so npanel can count the readers each post sends.
+- `NewsletterSignup` follows every post, so posts don't need a newsletter form of their own.
+
 Pages use `Layout`, which adds the navigation and footer.
 
 ## Copy

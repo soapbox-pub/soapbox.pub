@@ -1,15 +1,4 @@
-import React from 'react';
-
-export interface BlogPostMeta {
-  slug: string;
-  title: string;
-  excerpt: string;
-  coverImage: string;
-  date: string;
-  author: { name?: string; picture?: string; };
-  ogImage: { url?: string; };
-  tags?: string[];
-}
+import type { BlogPostMeta } from '@/lib/blog/types';
 
 export const meta: BlogPostMeta = {
   "slug": "comparing-protocols",
@@ -24,7 +13,18 @@ export const meta: BlogPostMeta = {
   "ogImage": {
     "url": "/assets/blog/protocols.png"
   },
-  "tags": ["nostr", "protocol", "comparison"]
+  "tags": ["nostr", "protocol", "comparison"],
+  nextStep: {
+    product: 'ditto',
+    title: 'Follow Nostr, Mastodon, and Bluesky from one app',
+    body:
+      'Ditto shows Nostr posts next to accounts from the Fediverse and Bluesky, which the Mostr Bridge brings over. Your account is a key you own, so no server can take it away.',
+    label: 'Try Ditto',
+    to: 'https://ditto.pub',
+    image: '/assets/ditto/app/cherry-blossom-wide.webp',
+    imageAlt:
+      'Ditto in the Cherry Blossom theme, with a menu on the left and a feed of posts',
+  },
 };
 
 export default function ComparingProtocols() {

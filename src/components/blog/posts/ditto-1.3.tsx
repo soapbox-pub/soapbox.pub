@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export interface BlogPostMeta {
   slug: string;
@@ -107,8 +106,6 @@ export default function Ditto13() {
       <p>We’re already working on big upgrades for the next release. Soon, Ditto will support <strong>Cashu Nutzaps</strong>, adding user wallet configuration, and letting you split zap revenue across posts with an intuitive new UI.</p>
       <p>Admins will get a <strong>brand-new dashboard</strong>, complete with NIP-05 management tools, improved stats, and more options for customizing Soapbox instances. Expect features like global language filter defaults, better admin notifications, onboarding for new instances, and UI for managing suggested accounts. You’ll even be able to offer paid NIP-05s using Cashu.</p>
       <p>We're also revamping the <strong>onboarding flow</strong> to help new users get connected faster. Community-specific prompts, default relay suggestions, wallet setup, and a local timeline for users without follows will make getting started smoother. Plus, a new “Follow All” option makes it easy to connect with your community from day one.</p>
-      <h3>Get notified of new releases!</h3>
-      <EmailSignupForm tags={['Ditto']}   />
       <h2>Special Thanks</h2>
       <p>Thank you to our awesome team, and to OpenSats for their continued support! </p></article>
   );

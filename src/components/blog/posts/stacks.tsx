@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 
 export interface BlogPostMeta {
@@ -188,9 +187,6 @@ stacks mkstack</code></pre>
         <li><strong>Nostrify</strong> – Bring your projects to life on Nostr with simple tools for relays, storage, signers, moderation policies, and more. <a href="https://nostrify.dev/" target="_blank" rel="noopener noreferrer">Try Nostrify →</a></li>
         <li><strong>Nostrbook MCP</strong> – A Comprehensive Registry of Nostr Documentation. Structured, detailed knowledge about Nostr for both humans and AI. <a href="https://nostrbook.dev/" target="_blank" rel="noopener noreferrer">Try Nostrbook →</a></li>
       </ul>
-
-      <h3>Get notified of new releases!</h3>
-      <EmailSignupForm tags={['Stacks']} />
 
       <div style={{ textAlign: 'center', marginBottom: '40px', marginTop: '40px' }}>
         <a href="https://soapbox.pub/tools/" className="inline-flex items-center justify-center rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">

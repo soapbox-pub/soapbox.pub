@@ -54,6 +54,17 @@ export const meta: BlogPostMeta = {
       },
     ],
   },
+  nextStep: {
+    product: 'armada',
+    title: 'Bring your Discord server to Armada',
+    body:
+      'Our import guide shows how to copy your channels, roles, and custom emoji into an Armada community, then invite your members. Message history comes along for servers with 100 members or fewer.',
+    label: 'Read the import guide',
+    to: '/blog/migrate-discord-server-to-armada',
+    image: '/assets/blog/migrate-discord-server-to-armada/review-channels.png',
+    imageAlt:
+      'The Armada import tool listing the channels and roles of a Discord server',
+  },
 };
 
 export default function HowToSelfHostArmada() {

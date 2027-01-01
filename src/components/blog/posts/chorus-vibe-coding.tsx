@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export interface BlogPostMeta {
   slug: string;
@@ -125,8 +124,6 @@ export default function ChorusVibeCoding() {
     allowFullScreen
    />
       </div>
-      <h3>Get notified of new releases!</h3>
-      <EmailSignupForm tags={['Stacks']} />
       <div style={{ textAlign: 'center', marginBottom: '40px', marginTop: '40px' }}>
       <a href="https://soapbox.pub/tools/" className="inline-flex items-center justify-center rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">Explore Nostr Development Tools</a>
       </div>

@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 import { Button } from '../../ui/button';
 import { Card, CardContent } from '../../ui/card';
 import { ExternalLink, Code, Users, GitBranch, FileText, Search, Star } from 'lucide-react';
@@ -281,18 +280,6 @@ export default function AnnouncingNostrHub() {
       <p><a href="https://nostrhub.io" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors">NostrHub</a> represents our vision for a more connected and collaborative Nostr ecosystem. By bringing together NIPs, apps, repositories, and developers in one place, we're making it easier than ever to build on Nostr.</p>
 
       <p>The platform will continue to evolve based on community feedback and needs. We're committed to supporting the Nostr ecosystem's growth while maintaining the principles of decentralization and open development that make Nostr special.</p>
-
-      <div className="p-8 rounded-3xl my-8 not-prose border bg-soap-mist">
-        <div className="text-center space-y-4">
-          <h3 className="text-xl font-bold">Stay Updated</h3>
-          <p className="text-muted-foreground max-w-md mx-auto">
-            Want to be notified when new features launch? Sign up for our newsletter to get the latest updates on NostrHub and the broader Nostr ecosystem.
-          </p>
-          <div className="max-w-md mx-auto">
-            <EmailSignupForm tags={['NostrHub', 'Nostr Development']} />
-          </div>
-        </div>
-      </div>
 
       <h2 className="text-center">Start Building with NostrHub 🚀</h2>
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export interface BlogPostMeta {
   slug: string;
@@ -39,9 +38,6 @@ export default function SoapboxAwardedGrant() {
       <p>In February, Soapbox deployed "Mostr," a bridge between Mastodon and Nostr. The bridge is a free service that allows users to communicate seamlessly between the two networks. It proved to be a great success, impacting the discussions (and culture) on both networks. With Mastodon, individual servers can interoperate. With the Mostr bridge, two entire decentralized networks of different protocols can interoperate. Ditto continues the ideas set forth by the bridge, seeking to bridge the gap between protocols further.</p>
       <p>OpenSats has agreed to fund Soapbox for 1 year out of its Nostr fund, which Jack Dorsey donated $5M to earlier this year. In addition, I have stepped down from my role as Head of Engineering at Truth Social to pursue this mission full time.</p>
       <p>We believe that the future of social media is decentralized, and that building bridges is the path to take us there.</p>
-      <p>Ditto is open-source software licensed under the GNU AGPL. It is being developed <a href="https://gitlab.com/soapbox-pub/ditto" target="_blank" rel="noopener noreferrer">in the open</a> and has a <a href="https://ditto.pub/" target="_blank" rel="noopener noreferrer">proof-of-concept</a> demo.</p>
-      <h3>Want updates?</h3>
-      <p>Sign up for our newsletter to get updates on Ditto's development.</p>
-      <EmailSignupForm tags={['Ditto']}   /></article>
+      <p>Ditto is open-source software licensed under the GNU AGPL. It is being developed <a href="https://gitlab.com/soapbox-pub/ditto" target="_blank" rel="noopener noreferrer">in the open</a> and has a <a href="https://ditto.pub/" target="_blank" rel="noopener noreferrer">proof-of-concept</a> demo.</p></article>
   );
 }

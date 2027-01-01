@@ -1,8 +1,5 @@
 import type { BlogPostMeta } from '@/lib/blog/types';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { EmailSignupForm } from '@/components/EmailSignupForm';
-import { MessagesSquare } from 'lucide-react';
 
 export const meta: BlogPostMeta = {
   slug: 'armada-open-source-encrypted-discord-alternative',
@@ -11,6 +8,7 @@ export const meta: BlogPostMeta = {
     'Banned from Discord? Done with ID scans and data breaches? Armada is a free, open source, end-to-end encrypted Discord alternative, now in early access.',
   coverImage: '/assets/blog/armada-open-source-encrypted-discord-alternative/cover.png',
   date: '2026-07-22',
+  updated: '2027-01-01',
   author: {
     name: 'M. K. Fain',
     picture: '/assets/avatars/mk.jpg',
@@ -75,7 +73,7 @@ export const meta: BlogPostMeta = {
     {
       question: 'Does Armada work on iPhone?',
       answer:
-        'There is no iOS app yet. The web app at armada.buzz works on iPhone in the browser, and native apps exist for Android, Linux, and Windows.',
+        'Yes, in beta. Install the iPhone app through TestFlight, or use the web app at armada.buzz. Native apps are also available for Android, macOS, Linux, and Windows.',
     },
     {
       question: 'Can I self-host a Discord alternative with Armada?',
@@ -106,6 +104,17 @@ export const meta: BlogPostMeta = {
         text: 'Share an invite link or invite people directly by name. Friends join from the browser or the app after the same one-minute signup.',
       },
     ],
+  },
+  nextStep: {
+    product: 'armada',
+    title: 'Join the Soapbox community on Armada',
+    body:
+      'Meet the team that builds Armada, ask us questions, and look around an encrypted community before you start your own. Signing up takes about a minute.',
+    label: 'Join the community',
+    to: 'https://armada.buzz/invite/naddr1qvzqqqyzz5pzp0flk57hwj8x6a969ys0m7f50tl9jlunnadhuxjaqlx4hgh5scktqqqq3w62qc#BAACAwSD_R2taBjMMDl8Ybd670Lq',
+    image: '/assets/armada/crews/book-club.webp',
+    imageAlt:
+      'A book club chatting in an Armada community, with channels on the left and members on the right',
   },
 };
 
@@ -503,11 +512,13 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Android, Linux, and Windows
+          Android, macOS, Linux, and Windows
         </a>
-        . There is no iOS app yet, though the web
-        app works fine on an iPhone in the meantime, and some Discord
-        conveniences are still catching up, so expect occasional rough
+        , and an{' '}
+        <a href="https://testflight.apple.com/join/t61a4BFe" target="_blank" rel="noopener noreferrer">
+          iPhone app
+        </a>{' '}
+        is in beta. Some Discord conveniences are still catching up, so expect occasional rough
         edges. Being this early has an upside: the{' '}
         <a
           href="https://gitworkshop.dev/soapbox.pub/armada/tree/main/CHANGELOG.md"
@@ -594,14 +605,17 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
 
       <h3>Does Armada work on iPhone?</h3>
       <p>
-        There is no iOS app yet. The web app at armada.buzz works on iPhone,
-        and{' '}
+        Yes, in beta. Install the iPhone app through{' '}
+        <a href="https://testflight.apple.com/join/t61a4BFe" target="_blank" rel="noopener noreferrer">
+          TestFlight
+        </a>
+        , or use the web app at armada.buzz. There are also{' '}
         <a
           href="https://armada.buzz/downloads"
           target="_blank"
           rel="noopener noreferrer"
         >
-          native apps exist for Android, Linux, and Windows
+          native apps for Android, macOS, Linux, and Windows
         </a>
         .
       </p>
@@ -617,87 +631,14 @@ export default function ArmadaOpenSourceEncryptedDiscordAlternative() {
         for the full walkthrough.
       </p>
 
-      <h2>Try It With Us</h2>
-
-      <p>
-        The easiest way to judge Armada is inside a live community. We run
-        our public community on Armada, and anyone can join: open the
-        invite, sign up in a minute, and say hi.
-      </p>
-
-      <div className="not-prose my-10">
-        <a
-          href="https://armada.buzz/invite/naddr1qvzqqqyzz5pzp0flk57hwj8x6a969ys0m7f50tl9jlunnadhuxjaqlx4hgh5scktqqqq3w62qc#BAACAwSD_R2taBjMMDl8Ybd670Lq"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block no-underline"
-        >
-          <Card className="border border-[#ec4899]/50 transition-shadow">
-            <CardContent className="p-6 flex flex-col items-center gap-4 text-center">
-              <MessagesSquare className="w-8 h-8 shrink-0 text-[#ec4899]" />
-              <div>
-                <p className="m-0 font-semibold text-white">
-                  Join the Soapbox community on Armada
-                </p>
-                <p className="m-0 text-sm text-white/70">
-                  An end-to-end encrypted community with channels, voice, and
-                  the team that builds Armada. Signing up takes a minute,
-                  with a key you create on the spot.
-                </p>
-              </div>
-              <span className="inline-flex shrink-0 items-center rounded-full bg-[#ec4899] px-6 py-3 font-bold text-white">
-                Join the community
-              </span>
-            </CardContent>
-          </Card>
-        </a>
-      </div>
-
-      <div className="not-prose my-8 flex flex-wrap justify-center gap-3">
-        <Button
-          size="lg"
-          className="bg-[#ec4899] px-8 py-3 text-lg font-bold text-white hover:bg-[#db2777]"
-          asChild
-        >
-          <a href="https://armada.buzz" target="_blank" rel="noopener noreferrer">
-            Try Armada on the Web
-          </a>
-        </Button>
-        <Button
-          size="lg"
-          variant="outline"
-          className="border-[#ec4899] px-8 py-3 text-lg font-bold text-[#ec4899] hover:bg-[#ec4899] hover:text-white"
-          asChild
-        >
-          <a
-            href="https://zapstore.dev/apps/buzz.armada.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="/assets/icons/zapstore.png"
-              alt=""
-              className="mr-2 h-5 w-5 rounded-lg"
-            />
-            Get on Zap Store
-          </a>
-        </Button>
-      </div>
-
-      <div className="not-prose my-10 rounded-3xl border border-border p-6 bg-soap-pink/15">
-        <h3 className="text-xl font-bold mb-1 text-soap-ink">
-          Get notified when Armada comes to iOS
-        </h3>
-        <p className="text-sm text-soap-ink/80 mb-4">
-          There is no iPhone app yet. Drop your email and we will tell you the
-          day it ships.
-        </p>
-        <EmailSignupForm tagId="8983956" />
-      </div>
-
       <h2>Related Reading</h2>
 
       <ul>
+        <li>
+          <a href="/blog/best-discord-alternatives-2026">
+            The Best Discord Alternatives in 2027, Compared
+          </a>
+        </li>
         <li>
           <a href="/armada">Armada: the open source Discord alternative</a>
         </li>

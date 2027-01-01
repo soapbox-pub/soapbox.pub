@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export interface BlogPostMeta {
   slug: string;
@@ -176,8 +175,6 @@ export default function AnnouncingDitto() {
         <li>Direct Messages</li>
         <li><a href="https://gitlab.com/soapbox-pub/ditto/-/issues" target="_blank" rel="noopener noreferrer">Submit a feature request on Gitlab →</a></li>
       </ul></ul>
-      <h3>Get notified of new releases!</h3>
-      <EmailSignupForm tags={['Ditto']}  />
       <h2>Mentorship</h2>
       <p>Supporting the growth of the open source development community is at the heart of our work at Soapbox. I am very proud that this past year has enabled me to provide mentorship to two young software developers, <a href="https://ditto.pub/npub1gujeqakgt7fyp6zjggxhyy7ft623qtcaay5lkc8n8gkry4cvnrzqd3f67z" target="_blank" rel="noopener noreferrer">Patrick dos Reis</a> of Brazil and <a href="https://ditto.pub/npub1q469xmf77nt9ltu4ks3excgts36ayt6v99ryn4rv2r2axmm4ye7q3vnkqp" target="_blank" rel="noopener noreferrer">shantaram</a> of India. Their contributions in the past few months have been immeasurable, and I could not be more grateful to have them on the Soapbox team. <em>Want to get involved? <a href="/mentorships" target="_blank" rel="noopener noreferrer">Learn more</a> about mentorships at Soapbox.</em></p>
       <h2>Special Thanks</h2>

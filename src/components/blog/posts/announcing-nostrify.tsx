@@ -1,5 +1,4 @@
 import React from 'react';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export interface BlogPostMeta {
   slug: string;
@@ -48,8 +47,6 @@ export default function AnnouncingNostrify() {
       </ul><h2>Ditto: Soon</h2>
       <a href="/ditto" target="_blank" rel="noopener noreferrer">Ditto</a> is a decentralized, self-hosted social media server that emphasizes user control and community building across platforms. Key features include a built-in Nostr relay, compatibility with any Mastodon app, and full customizability. Always open-source, no ads, no tracking, and no censorship.
       <p>Please stay tuned. Ditto is almost ready!</p>
-      <h3>Get notified of new releases!</h3>
-      <EmailSignupForm tags={['Nostrify']}   />
       <h2>Bring your projects to life on Nostr 🌱</h2>
       <a href="https://nostrify.dev" className="inline-flex items-center justify-center rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80">Try Nostrify Now!</a>
     </article>

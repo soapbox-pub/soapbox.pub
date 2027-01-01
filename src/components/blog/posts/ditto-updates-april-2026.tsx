@@ -1,7 +1,6 @@
 import type { BlogPostMeta } from '@/lib/blog/types';
 
 import { Button } from '@/components/ui/button';
-import { EmailSignupForm } from '../../EmailSignupForm';
 
 export const meta: BlogPostMeta = {
   slug: 'ditto-updates-april-2026',
@@ -485,9 +484,6 @@ export default function DittoUpdatesApril2026() {
       </p>
 
       <p>We're just getting started. Stay tuned.</p>
-
-      <h3>Get notified of new releases!</h3>
-      <EmailSignupForm tags={['Ditto']} />
     </article>
   );
 }
