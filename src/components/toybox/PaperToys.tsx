@@ -166,7 +166,7 @@ function letter(): Draw {
 }
 
 const three = [
-  { make: book, length: 7.4, still: 5, label: "A pop-up book opens, a castle and a dragon stand up from the pages, and readers' reviews roll in", title: "Bookstr", body: "Watch book videos, write reviews, and join a book club. Bring your history from Goodreads and TikTok.", to: "https://bookstr.shakespeare.wtf/" },
+  { make: book, length: 7.4, still: 5, label: "A pop-up book opens, a castle and a dragon stand up from the pages, and readers' reviews roll in", title: "Bookstr", body: "Watch book videos, write reviews, and join a book club. Bring your history from Goodreads and TikTok.", to: "https://bookstr.xyz/?utm_source=soapbox.pub&utm_campaign=showcase" },
   { make: photos, length: 8.6, still: 8, label: "An instant camera spits out photos that develop and stick to a scrapbook page: a butterfly, a band, and a sunrise", title: "Polaroids", body: "Share instant photos with the world, or only with friends. Save the good ones in albums with pages that turn.", to: "https://polaroids.club/" },
   { make: letter, length: 8, still: 3.8, label: "A handwritten letter folds into an envelope, gets a wax seal, grows leaf wings, and flies to a friend's window", title: "Lief", body: "Choose the stationery, the lettering, and the frame. Each letter is encrypted, so only your friend can open the seal.", to: "https://lief.to/" },
 ];

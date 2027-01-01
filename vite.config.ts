@@ -90,6 +90,7 @@ export default defineConfig({
         "/blog/best-discord-alternatives-2026",
         "/blog/best-nostr-apps",
         "/blog/bitcoin-babies-circular-economy-kenya",
+        "/blog/bookstr-goodreads-alternative",
         "/blog/build-without-coding",
         "/blog/building-an-armada-voyage-to-encrypted-communities",
         "/blog/building-freedom-first-communities",

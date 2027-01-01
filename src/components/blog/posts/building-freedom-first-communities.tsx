@@ -286,7 +286,7 @@ export default function BuildingFreedomFirstCommunities() {
               </a>
               <Button variant="outline" size="sm" asChild>
                 <a
-                  href="https://bookstr.shakespeare.wtf/"
+                  href="https://bookstr.xyz/?utm_source=soapbox.pub&utm_campaign=older-posts"
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Visit app"

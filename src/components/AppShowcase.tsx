@@ -42,6 +42,7 @@ export function AppCard({ app }: { app: ShowcaseApp }) {
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-2">
           {url && <Pill to={url} size="sm">{app.ctaLabel ?? "Open app"}</Pill>}
+          {app.googlePlay && <Pill to={app.googlePlay} size="sm" look="line">Google Play</Pill>}
           {repos.map((r) => {
             const Icon = repoIcons[r.host];
             return (

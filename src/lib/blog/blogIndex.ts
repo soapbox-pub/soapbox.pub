@@ -1,4 +1,5 @@
 // Auto-generated blog posts index
+import * as bookstrgoodreadsalternative from '../../components/blog/posts/bookstr-goodreads-alternative';
 import * as soapbox2026yearinreview from '../../components/blog/posts/soapbox-2026-year-in-review';
 import * as agoraembedwidgetsfundraisinganywhere from '../../components/blog/posts/agora-embed-widgets-fundraising-anywhere';
 import * as dittoimportexporttakeyourhistorywithyou from '../../components/blog/posts/ditto-import-export-take-your-history-with-you';
@@ -163,6 +164,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  bookstrgoodreadsalternative.meta,
   soapbox2026yearinreview.meta,
   agoraembedwidgetsfundraisinganywhere.meta,
   dittoimportexporttakeyourhistorywithyou.meta,
@@ -290,6 +292,8 @@ export const getPostBySlug = async (slug: string) => {
   const normalizedSlug = slug.replace(/-/g, '').replace(/\./g, '');
 
   switch (normalizedSlug) {
+    case 'bookstrgoodreadsalternative':
+      return (await import('../../components/blog/posts/bookstr-goodreads-alternative')).default;
     case 'soapbox2026yearinreview':
       return (await import('../../components/blog/posts/soapbox-2026-year-in-review')).default;
     case 'agoraembedwidgetsfundraisinganywhere':

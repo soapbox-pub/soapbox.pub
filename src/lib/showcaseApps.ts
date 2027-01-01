@@ -19,6 +19,8 @@ export interface ShowcaseApp {
   url?: string;
   /** Label for the main button (defaults to "Open app"). */
   ctaLabel?: string;
+  /** Address on Google Play, for apps published there. */
+  googlePlay?: string;
   repo?: string;
   repoHost?: RepoHost;
   /** Several source repos (used instead of `repo`). */
@@ -381,17 +383,18 @@ export const toys: ShowcaseApp[] = [
     status: "wip",
   },
 
-  // ---- Prototype ----
+  // ---- Feature complete ----
   {
     name: "Bookstr",
     tagline: "BookTok and Goodreads in one app. Film book videos, write reviews, join a book club, and bring your history from Goodreads and TikTok.",
     icon: "/assets/toybox/bookstr-icon.svg",
     screenshot: "/assets/toybox/bookstr-screenshot.webp",
-    url: "https://bookstr.shakespeare.wtf/",
-    repo: "https://gitlab.com/marykatefain/bookstr2",
-    repoHost: "gitlab",
+    url: "https://bookstr.xyz/?utm_source=soapbox.pub&utm_campaign=showcase",
+    googlePlay: "https://play.google.com/store/apps/details?id=pub.soapbox.books",
+    repo: "https://gitworkshop.dev/npub1jvnpg4c6ljadf5t6ry0w9q0rnm4mksde87kglkrc993z46c39axsgq89sc/bookstr",
+    repoHost: "ngit",
     builder: "MK",
-    status: "wip",
+    status: "complete",
     pill: "Ditto support",
   },
 ];

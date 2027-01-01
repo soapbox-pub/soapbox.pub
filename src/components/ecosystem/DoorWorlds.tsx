@@ -45,7 +45,7 @@ const worlds: World[] = [
     },
   },
   {
-    name: "Bookstr", what: "Book videos, reviews, and clubs", href: "https://bookstr.shakespeare.wtf/", icon: "/assets/toybox/bookstr-icon.svg", full: true, bg: C.yellow, floor: "#7a3f10", door: C.violet,
+    name: "Bookstr", what: "Book videos, reviews, and clubs", href: "https://bookstr.xyz/?utm_source=soapbox.pub&utm_campaign=ecosystem", icon: "/assets/toybox/bookstr-icon.svg", full: true, bg: C.yellow, floor: "#7a3f10", door: C.violet,
     draw: (x, m, W, t, a) => {
       const r = dice(8); row(W, 34, (px, i) => { for (const y of [70, 176]) { const h = 58 + r() * 34; if ((i + (y > 100 ? 3 : 0)) % 7 !== 6) box(x, px + 3, y + 92 - h, 27, h, 3, [C.pink, C.white, "#ff9f1a", C.cyan, C.violet, C.green][Math.floor(r() * 6)]); } }); for (const y of [162, 268]) { x.fillStyle = "#c98a1a"; x.fillRect(0, y, W, 11); }
       for (let i = 0; i < 4; i++) { const q = t * 0.5 + i * 1.7, px = m + Math.sin(q) * 170, py = 130 + Math.cos(q * 1.4) * 60, f = Math.sin(t * 13 + i) * 20; poly(x, [[px, py], [px - 34, py - 16 - f], [px - 34, py + 8 - f], [px, py + 20]], C.white); poly(x, [[px, py], [px + 34, py - 16 - f], [px + 34, py + 8 - f], [px, py + 20]], "#fff6e4"); }
