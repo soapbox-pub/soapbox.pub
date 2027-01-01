@@ -15,7 +15,7 @@ export const meta: BlogPostMeta = {
   slug: 'ankh-new-key-hierarchy',
   title: 'Ankh: A New Key Hierarchy for Social Apps',
   excerpt:
-    'Ankh stands for A New Key Hierarchy. One account works in every Ankh app, each device gets its own key, and you can remove a lost one. Try Ankh in Ditto.',
+    'Ankh, short for A New Key Hierarchy, is an open protocol for social apps. If you lose your phone, you can revoke its key and keep your account.',
   coverImage: `${ASSETS}/cover.png`,
   date: '2027-01-01',
   author: {
