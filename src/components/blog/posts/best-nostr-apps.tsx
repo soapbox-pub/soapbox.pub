@@ -4,11 +4,12 @@ import { GitBranch } from 'lucide-react';
 
 export const meta: BlogPostMeta = {
   slug: 'best-nostr-apps',
-  title: 'Best Nostr Apps in 2026: iOS, Android, and Web Clients',
+  title: 'Best Nostr Apps in 2027: iOS, Android, and Web Clients',
   excerpt:
-    'A guide to the best Nostr apps in 2026, from social clients like Damus and Primal to video, photos, music, and chat. One account works across all of them.',
+    'A guide to the best Nostr apps in 2027, from social clients like Damus and Primal to video, photos, music, books, and chat. One account works across all of them.',
   coverImage: '/assets/blog/best-nostr-apps/cover.png',
   date: '2026-07-23',
+  updated: '2027-01-01',
   author: {
     name: 'M. K. Fain',
     picture: '/assets/avatars/mk.jpg',
@@ -31,9 +32,10 @@ export const meta: BlogPostMeta = {
     'nostr ios',
     'nostr android',
     'nostr guide',
+    'nostr book app',
   ],
   keywords:
-    'best nostr apps, nostr apps, nostr clients, best nostr client, nostr apps ios, nostr apps android, nostr web client, damus, primal, amethyst, ditto, nostr social media apps, decentralized social media apps, nostr client comparison, how to use nostr, what is nostr',
+    'best nostr apps, nostr apps, nostr clients, best nostr client, nostr apps ios, nostr apps android, nostr web client, damus, primal, amethyst, ditto, nostr social media apps, decentralized social media apps, nostr client comparison, how to use nostr, what is nostr, nostr book app, nostr goodreads alternative',
   faq: [
     {
       question: 'What is the best Nostr app for beginners?',
@@ -43,7 +45,7 @@ export const meta: BlogPostMeta = {
     {
       question: 'What are the best Nostr apps for iOS?',
       answer:
-        'Damus and Primal are the two most popular Nostr apps on iPhone. Damus is a clean, fast social client, and Primal adds discovery features and a built-in Bitcoin wallet. Nos and Nostur are also solid iOS options.',
+        'Damus and Primal are the two most popular Nostr apps on iPhone. Damus is a clean, fast social client, and Primal adds discovery features and a built-in Bitcoin wallet. Nostur is also a solid iOS option.',
     },
     {
       question: 'What are the best Nostr apps for Android?',
@@ -72,6 +74,9 @@ export const meta: BlogPostMeta = {
     },
   ],
 };
+
+/** The tags let Bookstr count the readers this guide sends. */
+const BOOKSTR = 'https://bookstr.xyz/?utm_source=soapbox.pub&utm_campaign=best-nostr-apps';
 
 const SOAPBOX_APPS: Array<{
   name: string;
@@ -120,19 +125,20 @@ const COMPARISON: Array<{
 }> = [
   { name: 'Ditto', href: 'https://ditto.pub', platforms: 'iOS, Android, Web', bestFor: 'Homebase for every content type' },
   { name: 'Primal', href: 'https://primal.net', platforms: 'iOS, Android, Web', bestFor: 'Discovery and a built-in wallet' },
-  { name: 'Damus', href: 'https://damus.io', platforms: 'iOS', bestFor: 'Clean, fast iPhone social' },
-  { name: 'Amethyst', href: 'https://amethyst.social', platforms: 'Android', bestFor: 'Power users on Android' },
-  { name: 'Nos', href: 'https://nos.social', platforms: 'iOS', bestFor: 'A calmer, human feed' },
-  { name: 'Divine', href: 'https://divine.video', platforms: 'iOS, Android', bestFor: 'Short looping video' },
+  { name: 'Damus', href: 'https://damus.io', platforms: 'iOS, Android, Desktop', bestFor: 'Clean, fast iPhone social' },
+  { name: 'Amethyst', href: 'https://amethyst.social', platforms: 'Android, Desktop', bestFor: 'Power users on Android' },
+  { name: 'Divine', href: 'https://divine.video', platforms: 'iOS, Android, Web', bestFor: 'Short looping video' },
   { name: 'Zappix', href: 'https://zappix.app', platforms: 'Web, Android', bestFor: 'Photos and visual posts' },
-  { name: 'zap.stream', href: 'https://zap.stream', platforms: 'Web, iOS, Android', bestFor: 'Live streaming' },
+  { name: 'zap.stream', href: 'https://zap.stream', platforms: 'Web, Android', bestFor: 'Live streaming' },
   { name: 'Fountain', href: 'https://fountain.fm', platforms: 'iOS, Android', bestFor: 'Podcasts' },
-  { name: 'Wavlake', href: 'https://wavlake.com', platforms: 'Web, iOS, Android', bestFor: 'Music' },
+  { name: 'Wavlake', href: 'https://wavlake.com', platforms: 'Web', bestFor: 'Music' },
   { name: 'ZapTrax', href: 'https://zaptrax.app', platforms: 'Web, Android', bestFor: 'Nostr-native music' },
   { name: 'Plektos', href: 'https://plektos.app', platforms: 'Web, Android', bestFor: 'Events and RSVPs' },
   { name: 'Nests', href: 'https://nostrnests.com', platforms: 'Web, Android', bestFor: 'Live audio rooms' },
+  { name: 'Bookstr', href: BOOKSTR, platforms: 'Android, Web', bestFor: 'Book reviews and book clubs' },
+  { name: 'Polaroids', href: 'https://polaroids.club', platforms: 'Web', bestFor: 'Photo scrapbooks' },
   { name: 'YakiHonne', href: 'https://www.yakihonne.com', platforms: 'iOS, Android, Web', bestFor: 'Long-form writing' },
-  { name: 'Armada', href: 'https://armada.buzz', platforms: 'Web, iOS, Android', bestFor: 'Encrypted communities and chat' },
+  { name: 'Armada', href: 'https://armada.buzz', platforms: 'Web, Android, Desktop, iOS (beta)', bestFor: 'Encrypted communities and chat' },
 ];
 
 export default function BestNostrApps() {
@@ -147,9 +153,9 @@ export default function BestNostrApps() {
         On Nostr there is no separate sign-up for your social feed, your photos,
         your music player, and your group chat. You create one identity once,
         and it logs you in everywhere. This guide covers the best Nostr apps in
-        2026 by category and platform, from the flagship social clients to
-        video, photos, music, and communities. If you want one app that does all
-        of it, we recommend Ditto as your homebase.
+        2027 by category and platform, from the flagship social clients to
+        video, photos, music, books, and communities. If you want one app that
+        does all of it, we recommend Ditto as your homebase.
       </p>
 
       <p>
@@ -205,7 +211,7 @@ export default function BestNostrApps() {
 
       <h2>Ditto: your homebase on Nostr</h2>
       <p>
-        Most Nostr apps do one thing well. Damus and Nos are for social posts,
+        Most Nostr apps do one thing well. Damus is for social posts,
         Zappix is for photos, Fountain is for podcasts.{' '}
         <a href="https://ditto.pub" target="_blank" rel="noopener noreferrer">
           Ditto
@@ -262,15 +268,6 @@ export default function BestNostrApps() {
             </a>
           </strong>
           : Discovery-focused, with a wallet built in for zaps.
-        </li>
-        <li>
-          <strong>
-            <a href="https://nos.social" target="_blank" rel="noopener noreferrer">
-              Nos
-            </a>
-          </strong>
-          : A social client built for humans, not algorithms, with a calmer
-          feed.
         </li>
         <li>
           <strong>
@@ -496,6 +493,17 @@ export default function BestNostrApps() {
           , own your podcast community with Lightning support.
         </li>
         <li>
+          <strong>Books:</strong>{' '}
+          <a href={BOOKSTR} target="_blank" rel="noopener noreferrer">
+            Bookstr
+          </a>
+          , our app for book videos, reviews, reading shelves, and monthly book
+          clubs. You can import your Goodreads history.{' '}
+          <a href="/blog/bookstr-goodreads-alternative">
+            Read more about Bookstr.
+          </a>
+        </li>
+        <li>
           <strong>Photo scrapbooks:</strong>{' '}
           <a href="https://polaroids.club" target="_blank" rel="noopener noreferrer">
             Polaroids
@@ -719,8 +727,7 @@ export default function BestNostrApps() {
                 </a>{' '}
                 are the two most popular Nostr apps on iPhone. Damus is a clean,
                 fast social client, and Primal adds discovery features and a
-                built-in Bitcoin wallet. Nos and Nostur are also solid iOS
-                options.
+                built-in Bitcoin wallet. Nostur is also a solid iOS option.
               </p>
             ),
           },

@@ -170,7 +170,7 @@ export function extractSEOData(post: BlogPost) {
     type: 'article' as const,
     author: post.author.name || 'Soapbox Team',
     publishedTime: post.date + 'T00:00:00Z',
-    modifiedTime: post.date + 'T00:00:00Z',
+    modifiedTime: (post.updated ?? post.date) + 'T00:00:00Z',
     section: 'Technology',
     tags: [
       post.title.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(' ').filter(Boolean),
@@ -193,7 +193,7 @@ export function extractSEOData(post: BlogPost) {
         "height": 630
       },
       "datePublished": post.date + 'T00:00:00Z',
-      "dateModified": post.date + 'T00:00:00Z',
+      "dateModified": (post.updated ?? post.date) + 'T00:00:00Z',
       "author": {
         "@type": "Person",
         "name": post.author.name || "Soapbox Team",

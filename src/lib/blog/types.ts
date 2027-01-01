@@ -34,6 +34,8 @@ export interface BlogPostMeta {
   excerpt: string;
   coverImage: string;
   date: string;
+  /** The day the post last changed in a way readers would notice (YYYY-MM-DD). `date` stays the publish date. */
+  updated?: string;
   author: {
     name?: string;
     picture?: string;

@@ -521,7 +521,7 @@ export default function Nostr101() {
       <ul>
         <li>
           <a href="/blog/best-nostr-apps">
-            Best Nostr Apps in 2026: iOS, Android, and Web Clients
+            Best Nostr Apps in 2027: iOS, Android, and Web Clients
           </a>
         </li>
         <li>
