@@ -68,6 +68,7 @@ export default defineConfig({
         "/blog/agora-connecting-freedom-fighters",
         "/blog/agora-embed-widgets-fundraising-anywhere",
         "/blog/agora-is-live",
+        "/blog/ankh-new-key-hierarchy",
         "/blog/announcing-clawstr",
         "/blog/announcing-ditto",
         "/blog/announcing-ditto-2",

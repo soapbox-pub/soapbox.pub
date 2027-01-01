@@ -1,4 +1,5 @@
 // Auto-generated blog posts index
+import * as ankhnewkeyhierarchy from '../../components/blog/posts/ankh-new-key-hierarchy';
 import * as bookstrgoodreadsalternative from '../../components/blog/posts/bookstr-goodreads-alternative';
 import * as soapbox2026yearinreview from '../../components/blog/posts/soapbox-2026-year-in-review';
 import * as agoraembedwidgetsfundraisinganywhere from '../../components/blog/posts/agora-embed-widgets-fundraising-anywhere';
@@ -164,6 +165,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  ankhnewkeyhierarchy.meta,
   bookstrgoodreadsalternative.meta,
   soapbox2026yearinreview.meta,
   agoraembedwidgetsfundraisinganywhere.meta,
@@ -292,6 +294,8 @@ export const getPostBySlug = async (slug: string) => {
   const normalizedSlug = slug.replace(/-/g, '').replace(/\./g, '');
 
   switch (normalizedSlug) {
+    case 'ankhnewkeyhierarchy':
+      return (await import('../../components/blog/posts/ankh-new-key-hierarchy')).default;
     case 'bookstrgoodreadsalternative':
       return (await import('../../components/blog/posts/bookstr-goodreads-alternative')).default;
     case 'soapbox2026yearinreview':

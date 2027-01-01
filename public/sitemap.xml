@@ -49,6 +49,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://soapbox.pub/blog/ankh-new-key-hierarchy</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://soapbox.pub/blog/announcing-clawstr</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
